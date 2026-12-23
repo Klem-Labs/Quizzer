@@ -1,0 +1,107 @@
+// Some constraints cannot be expressed here and live in the migration SQL.
+// See docs/architecture.md before changing the schema.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+enum NoteStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  /// Stored in lowercase, enforced by a check constraint.
+  email     String   @unique
+  name      String?
+  role      UserRole @default(STUDENT)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model Subject {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  slug      String   @unique
+  name      String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  topics Topic[]
+}
+
+/// A topic, or a subtopic when parentId is set.
+model Topic {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  subjectId String   @db.Uuid
+  parentId  String?  @db.Uuid
+  slug      String
+  name      String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  subject  Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  /// Includes subjectId so a subtopic always belongs to its parent's subject.
+  parent   Topic?  @relation("TopicHierarchy", fields: [parentId, subjectId], references: [id, subjectId], onDelete: Restrict)
+  children Topic[] @relation("TopicHierarchy")
+  notes    Note[]
+
+  @@unique([id, subjectId])
+  /// NULLS NOT DISTINCT in the migration, so top-level slugs are unique too.
+  @@unique([subjectId, parentId, slug])
+  @@index([parentId])
+}
+
+model Note {
+  id                 String     @id @default(uuid(7)) @db.Uuid
+  topicId            String     @db.Uuid
+  slug               String
+  title              String
+  /// Path of the canonical Markdown file, relative to the repository root.
+  sourcePath         String     @unique
+  status             NoteStatus @default(DRAFT)
+  publishedVersionId String?    @db.Uuid
+  createdAt          DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime   @updatedAt @db.Timestamptz(3)
+
+  topic            Topic         @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  versions         NoteVersion[] @relation("NoteVersions")
+  /// Includes id so a note can only publish one of its own versions.
+  publishedVersion NoteVersion?  @relation("PublishedNoteVersion", fields: [publishedVersionId, id], references: [id, noteId], onDelete: Restrict)
+
+  @@unique([topicId, slug])
+  @@unique([publishedVersionId, id])
+  @@index([status])
+}
+
+/// A snapshot of a note. Treat rows as immutable: add a version, never edit one.
+model NoteVersion {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  noteId        String   @db.Uuid
+  versionNumber Int
+  content       String
+  /// SHA-256 of content, in lowercase hexadecimal.
+  contentHash   String   @db.Char(64)
+  gitCommitSha  String?
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  note         Note  @relation("NoteVersions", fields: [noteId], references: [id], onDelete: Restrict)
+  publishedFor Note? @relation("PublishedNoteVersion")
+
+  @@unique([noteId, versionNumber])
+  @@unique([id, noteId])
+}
