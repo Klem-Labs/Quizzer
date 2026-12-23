@@ -1,0 +1,9 @@
+{
+  "slug": "os",
+  "name": "Operating Systems",
+  "description": "Operating system concepts for placement and GATE preparation.",
+  "source": "operating systems.pdf",
+  "topics": [
+    { "slug": "cpu-scheduling", "name": "CPU Scheduling" }
+  ]
+}
