@@ -30,3 +30,6 @@ next-env.d.ts
 *.pem
 npm-debug.log*
 .vercel
+
+# source PDFs for notes (copyrighted, local only)
+/referances/
