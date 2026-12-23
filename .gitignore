@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# production / test output
+/build
+/coverage
+
+# generated Prisma client
+/src/generated/
+
+# environment files (never commit credentials)
+.env
+.env.*
+!.env.example
+
+# Neon CLI local project/branch context
+.neon
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel
