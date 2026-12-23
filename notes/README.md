@@ -1,6 +1,6 @@
 # Study notes
 
-This directory is the version-controlled source of truth for official study notes. Markdown (`.md`) is the canonical authoring format. No notes have been written yet.
+This directory is the version-controlled source of truth for official study notes. Markdown (`.md`) is the canonical authoring format.
 
 ## Structure
 
@@ -26,6 +26,30 @@ Create directories when the first note in them is written. Do not commit empty p
 - Start each file with a single `#` title and use `##` and `###` for sections.
 - Specify a language on fenced code blocks.
 - Store binary assets in the topic's `assets/` directory, link to them with relative paths and include alt text.
+
+## Notes converted from a source document
+
+Source PDFs live in the untracked `referances/` directory. Start each converted note with this frontmatter:
+
+```yaml
+---
+title: Round Robin Scheduling
+subject: os
+topic: cpu-scheduling
+source: operating systems.pdf
+source_pages: [42, 43]            # page positions in the PDF
+printed_pages: ["7.43", "7.44"]   # page numbers printed on those pages
+status: in_review                 # draft, in_review, published or archived
+---
+```
+
+- `**[Added]**` marks content that is not in the source.
+- `**[Corrected]**` marks a factual correction and states what the source said. Spelling and grammar slips are fixed without a mark.
+- End each note with `Key facts`, `Commonly confused` and `Prerequisites`. Key facts and unmarked items restate the note.
+- Draw Gantt charts as tables so they stay readable as text. Use SVG for other diagrams.
+- Leave exercises and past-year questions out of notes.
+
+Each subject has a `_subject.json` with its name, source and ordered topics. It does not list files.
 
 ## Relationship to the database
 
