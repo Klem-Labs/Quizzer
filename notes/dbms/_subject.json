@@ -1,0 +1,20 @@
+{
+  "slug": "dbms",
+  "name": "Database Management Systems",
+  "description": "Database concepts for placement and GATE preparation.",
+  "source": "dbms notes.pdf",
+  "topics": [
+    { "slug": "database-fundamentals", "name": "Database Fundamentals" },
+    { "slug": "er-model", "name": "ER Model" },
+    { "slug": "relational-model", "name": "Relational Model" },
+    { "slug": "relational-algebra", "name": "Relational Algebra" },
+    { "slug": "relational-calculus", "name": "Relational Calculus" },
+    { "slug": "sql", "name": "SQL" },
+    { "slug": "normalization", "name": "Normalization" },
+    { "slug": "transactions", "name": "Transactions" },
+    { "slug": "serializability", "name": "Serializability and Recoverability" },
+    { "slug": "concurrency-control", "name": "Concurrency Control" },
+    { "slug": "file-organization", "name": "File Organization" },
+    { "slug": "indexing", "name": "Indexing" }
+  ]
+}
