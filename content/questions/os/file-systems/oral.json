@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "file-systems",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-file-systems-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/directories.md",
+        "notes/os/file-systems/file-allocation.md",
+        "notes/os/file-systems/file-concepts.md",
+        "notes/os/file-systems/file-organization.md",
+        "notes/os/file-systems/file-system-architecture.md",
+        "notes/os/file-systems/free-space-management.md",
+        "notes/os/file-systems/ntfs.md",
+        "notes/os/file-systems/record-blocking.md",
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nCompare contiguous, linked (chained), and indexed file allocation. For a general-purpose operating system that must support both large growing files and random access, which would you choose and why?",
+      "answer": {
+        "markingPoints": [
+          "**Contiguous:** stores a file in consecutive blocks with a single (start, length) entry. Fast direct access and no pointer overhead, but requires knowing the maximum file size at creation (preallocation) and suffers from external fragmentation needing compaction.",
+          "**Linked (chained):** allocates individual blocks linked by pointers. No external fragmentation and easy dynamic growth, but poor direct access (must follow the chain), poor locality, and a pointer overhead in every block.",
+          "**Indexed:** keeps a per-file index of block pointers (or variable-length portions). Supports dynamic growth without preallocation, avoids external fragmentation with fixed-size blocks, and gives fast direct access through the index. Its overhead is an index block per file (an *n*-block file uses *n* + 1 blocks in a simple one-level scheme).",
+          "**Choice:** indexed allocation (such as UNIX i-nodes with multi-level indirection) is the best fit for a general-purpose OS because it handles unknown growing file sizes and random access cleanly without external fragmentation."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "How do you avoid wasting a whole index block or overflowing a single index block?",
+            "expectedDirection": "Use small direct pointers inside the file's control structure (e.g. an i-node) for small files, and add single, double, and triple indirect blocks only when a file grows beyond them."
+          }
+        ],
+        "modelAnswerSummary": "**Contiguous:** stores a file in consecutive blocks with a single (start, length) entry. Fast direct access and no pointer overhead, but requires knowing the maximum file size at creation (preallocation) and suffers from external fragmentation needing compaction. **Linked (chained):** allocates individual blocks linked by pointers. No external fragmentation and easy dynamic growth, but poor direct access (must follow the chain), poor locality, and a pointer overhead in every block. **Indexed:** keeps a per-file index of block pointers (or variable-length portions). Supports dynamic growth without preallocation, avoids external fragmentation with fixed-size blocks, and gives fast direct access through the index. Its overhead is an index block per file (an *n*-block file uses *n* + 1 blocks in a simple one-level scheme). **Choice:** indexed allocation (such as UNIX i-nodes with multi-level indirection) is the best fit for a general-purpose OS because it handles unknown growing file sizes and random access cleanly without external fragmentation."
+      },
+      "explanationMarkdown": "1. **Contiguous:** stores a file in consecutive blocks with a single (start, length) entry. Fast direct access and no pointer overhead, but requires knowing the maximum file size at creation (preallocation) and suffers from external fragmentation needing compaction.\n2. **Linked (chained):** allocates individual blocks linked by pointers. No external fragmentation and easy dynamic growth, but poor direct access (must follow the chain), poor locality, and a pointer overhead in every block.\n3. **Indexed:** keeps a per-file index of block pointers (or variable-length portions). Supports dynamic growth without preallocation, avoids external fragmentation with fixed-size blocks, and gives fast direct access through the index. Its overhead is an index block per file (an *n*-block file uses *n* + 1 blocks in a simple one-level scheme).\n4. **Choice:** indexed allocation (such as UNIX i-nodes with multi-level indirection) is the best fit for a general-purpose OS because it handles unknown growing file sizes and random access cleanly without external fragmentation.",
+      "trapTag": "legacy-file-systems-oral-013",
+      "tags": [
+        "file-systems",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-file-systems-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/directories.md",
+        "notes/os/file-systems/file-allocation.md",
+        "notes/os/file-systems/file-concepts.md",
+        "notes/os/file-systems/file-organization.md",
+        "notes/os/file-systems/file-system-architecture.md",
+        "notes/os/file-systems/free-space-management.md",
+        "notes/os/file-systems/ntfs.md",
+        "notes/os/file-systems/record-blocking.md",
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nExplain how a UNIX i-node achieves both fast access to small files and a very large maximum file size without making every i-node huge.",
+      "answer": {
+        "markingPoints": [
+          "**Fixed compact layout:** in FreeBSD, the i-node stores only 15 block addresses (120 bytes of 64-bit addresses) alongside file attributes, permissions, timestamps, size, and reference count.",
+          "**Fast small files:** the first 12 pointers are direct addresses pointing straight to data blocks. If the i-node is in memory, reading a direct block takes only 1 disk access (with 4 kB blocks, that covers files up to 48 kB).",
+          "**Scaling via indirection:** the remaining 3 pointers are single, double, and triple indirect pointers that point to blocks of addresses only when a file needs them. Small files do not allocate indirect blocks.",
+          "**Capacity math:** with 4 kB blocks and 8-byte pointers, each indirect block holds 4096 / 8 = 512 addresses. The maximum file size is $(d + k + k^2 + k^3) \\times B$: 12 direct (48 kB), 512 single (2 MB), 256 K double (1 GB), and 128 M triple (512 GB) — over 500 GB total."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Where is the file name stored if it is not in the i-node?",
+            "expectedDirection": "The directory entry stores the mapping between the file name and the i-node number, which allows multiple directory entries (names) to point to the same i-node. This follow-up goes beyond the notes."
+          }
+        ],
+        "modelAnswerSummary": "**Fixed compact layout:** in FreeBSD, the i-node stores only 15 block addresses (120 bytes of 64-bit addresses) alongside file attributes, permissions, timestamps, size, and reference count. **Fast small files:** the first 12 pointers are direct addresses pointing straight to data blocks. If the i-node is in memory, reading a direct block takes only 1 disk access (with 4 kB blocks, that covers files up to 48 kB). **Scaling via indirection:** the remaining 3 pointers are single, double, and triple indirect pointers that point to blocks of addresses only when a file needs them. Small files do not allocate indirect blocks. **Capacity math:** with 4 kB blocks and 8-byte pointers, each indirect block holds 4096 / 8 = 512 addresses. The maximum file size is $(d + k + k^2 + k^3) \\times B$: 12 direct (48 kB), 512 single (2 MB), 256 K double (1 GB), and 128 M triple (512 GB) — over 500 GB total."
+      },
+      "explanationMarkdown": "1. **Fixed compact layout:** in FreeBSD, the i-node stores only 15 block addresses (120 bytes of 64-bit addresses) alongside file attributes, permissions, timestamps, size, and reference count.\n2. **Fast small files:** the first 12 pointers are direct addresses pointing straight to data blocks. If the i-node is in memory, reading a direct block takes only 1 disk access (with 4 kB blocks, that covers files up to 48 kB).\n3. **Scaling via indirection:** the remaining 3 pointers are single, double, and triple indirect pointers that point to blocks of addresses only when a file needs them. Small files do not allocate indirect blocks.\n4. **Capacity math:** with 4 kB blocks and 8-byte pointers, each indirect block holds 4096 / 8 = 512 addresses. The maximum file size is $(d + k + k^2 + k^3) \\times B$: 12 direct (48 kB), 512 single (2 MB), 256 K double (1 GB), and 128 M triple (512 GB) — over 500 GB total.",
+      "trapTag": "legacy-file-systems-oral-014",
+      "tags": [
+        "file-systems",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-file-systems-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/directories.md",
+        "notes/os/file-systems/file-allocation.md",
+        "notes/os/file-systems/file-concepts.md",
+        "notes/os/file-systems/file-organization.md",
+        "notes/os/file-systems/file-system-architecture.md",
+        "notes/os/file-systems/free-space-management.md",
+        "notes/os/file-systems/ntfs.md",
+        "notes/os/file-systems/record-blocking.md",
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nYou are designing a disk-based file system for a multi-user server with variable-length records and mixed workloads. How would you choose between fixed, variable-length spanned, and variable-length unspanned blocking, and which free-space management technique would you pair with it?",
+      "answer": {
+        "markingPoints": [
+          "**Why not fixed blocking:** fixed blocking assumes fixed-length records and causes internal fragmentation when record sizes do not divide the block size evenly, so it does not fit variable-length records.",
+          "**Spanned vs unspanned trade-off:** unspanned blocking caps record size at the block size and wastes space inside most blocks, though each record fits in one I/O. Spanned blocking wastes no space inside blocks and removes the record-size limit, at the cost of extra I/O operations for records that cross block boundaries.",
+          "**Free-space tracking choice:** a bit table (bitmap) uses 1 bit per block (e.g. only 2 MB for a 64 GB disk with 4 kB blocks), is small, and makes it easy to find either a single free block or a contiguous group of free blocks.",
+          "**Alternative comparison:** chained free portions have negligible extra space overhead (pointers live in the free portions themselves), but the disk fragments over time and individual block allocation/deletion is slower. A free block list or indexing variable-length portions are other options."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "If a disk is 99% full, which uses less memory: a bitmap or a free block list?",
+            "expectedDirection": "A bitmap has fixed size proportional to the whole disk, whereas a free block list stores only free block numbers and shrinks as the disk fills up (when nearly empty, the bitmap is usually much smaller). This follow-up goes beyond the notes."
+          }
+        ],
+        "modelAnswerSummary": "**Why not fixed blocking:** fixed blocking assumes fixed-length records and causes internal fragmentation when record sizes do not divide the block size evenly, so it does not fit variable-length records. **Spanned vs unspanned trade-off:** unspanned blocking caps record size at the block size and wastes space inside most blocks, though each record fits in one I/O. Spanned blocking wastes no space inside blocks and removes the record-size limit, at the cost of extra I/O operations for records that cross block boundaries. **Free-space tracking choice:** a bit table (bitmap) uses 1 bit per block (e.g. only 2 MB for a 64 GB disk with 4 kB blocks), is small, and makes it easy to find either a single free block or a contiguous group of free blocks. **Alternative comparison:** chained free portions have negligible extra space overhead (pointers live in the free portions themselves), but the disk fragments over time and individual block allocation/deletion is slower. A free block list or indexing variable-length portions are other options."
+      },
+      "explanationMarkdown": "1. **Why not fixed blocking:** fixed blocking assumes fixed-length records and causes internal fragmentation when record sizes do not divide the block size evenly, so it does not fit variable-length records.\n2. **Spanned vs unspanned trade-off:** unspanned blocking caps record size at the block size and wastes space inside most blocks, though each record fits in one I/O. Spanned blocking wastes no space inside blocks and removes the record-size limit, at the cost of extra I/O operations for records that cross block boundaries.\n3. **Free-space tracking choice:** a bit table (bitmap) uses 1 bit per block (e.g. only 2 MB for a 64 GB disk with 4 kB blocks), is small, and makes it easy to find either a single free block or a contiguous group of free blocks.\n4. **Alternative comparison:** chained free portions have negligible extra space overhead (pointers live in the free portions themselves), but the disk fragments over time and individual block allocation/deletion is slower. A free block list or indexing variable-length portions are other options.",
+      "trapTag": "legacy-file-systems-oral-015",
+      "tags": [
+        "file-systems",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

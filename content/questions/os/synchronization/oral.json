@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "synchronization",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-synchronization-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md",
+        "notes/os/synchronization/critical-section.md",
+        "notes/os/synchronization/dining-philosophers.md",
+        "notes/os/synchronization/hardware-mutual-exclusion.md",
+        "notes/os/synchronization/message-passing.md",
+        "notes/os/synchronization/monitors.md",
+        "notes/os/synchronization/process-interaction.md",
+        "notes/os/synchronization/producer-consumer.md",
+        "notes/os/synchronization/readers-writers.md",
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nCompare **interrupt disabling** and **special machine instructions** (such as `compare_and_swap` or `exchange`) as hardware mechanisms for mutual exclusion. Where does each one break down?",
+      "answer": {
+        "markingPoints": [
+          "**Interrupt disabling:** works only on a uniprocessor by preventing interleaving inside the critical section. It degrades efficiency because the CPU cannot interleave other work, and it fails completely on multiprocessors because other CPUs can still access shared memory concurrently.",
+          "**Special machine instructions:** `compare_and_swap` and `exchange` execute atomically in hardware and work on any number of processes across both uniprocessors and multiprocessors sharing main memory, and can support multiple critical sections.",
+          "**Busy waiting cost:** spinlocks built on these instructions waste CPU cycles because waiting processes keep looping on the lock variable rather than blocking and releasing the CPU.",
+          "**Correctness risks:** starvation is possible (selection is arbitrary), and deadlock is possible under priority scheduling on a uniprocessor if a high-priority process spins waiting for a lock held by a pre-empted low-priority process."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Why is `compare_and_swap` still used in real operating systems if it busy-waits?",
+            "expectedDirection": "For very short critical sections on multiprocessors, spinning can be cheaper than the context-switch overhead of blocking and waking a process. This follow-up goes beyond the notes."
+          }
+        ],
+        "modelAnswerSummary": "**Interrupt disabling:** works only on a uniprocessor by preventing interleaving inside the critical section. It degrades efficiency because the CPU cannot interleave other work, and it fails completely on multiprocessors because other CPUs can still access shared memory concurrently. **Special machine instructions:** `compare_and_swap` and `exchange` execute atomically in hardware and work on any number of processes across both uniprocessors and multiprocessors sharing main memory, and can support multiple critical sections. **Busy waiting cost:** spinlocks built on these instructions waste CPU cycles because waiting processes keep looping on the lock variable rather than blocking and releasing the CPU. **Correctness risks:** starvation is possible (selection is arbitrary), and deadlock is possible under priority scheduling on a uniprocessor if a high-priority process spins waiting for a lock held by a pre-empted low-priority process."
+      },
+      "explanationMarkdown": "1. **Interrupt disabling:** works only on a uniprocessor by preventing interleaving inside the critical section. It degrades efficiency because the CPU cannot interleave other work, and it fails completely on multiprocessors because other CPUs can still access shared memory concurrently.\n2. **Special machine instructions:** `compare_and_swap` and `exchange` execute atomically in hardware and work on any number of processes across both uniprocessors and multiprocessors sharing main memory, and can support multiple critical sections.\n3. **Busy waiting cost:** spinlocks built on these instructions waste CPU cycles because waiting processes keep looping on the lock variable rather than blocking and releasing the CPU.\n4. **Correctness risks:** starvation is possible (selection is arbitrary), and deadlock is possible under priority scheduling on a uniprocessor if a high-priority process spins waiting for a lock held by a pre-empted low-priority process.",
+      "trapTag": "legacy-synchronization-oral-013",
+      "tags": [
+        "synchronization",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md",
+        "notes/os/synchronization/critical-section.md",
+        "notes/os/synchronization/dining-philosophers.md",
+        "notes/os/synchronization/hardware-mutual-exclusion.md",
+        "notes/os/synchronization/message-passing.md",
+        "notes/os/synchronization/monitors.md",
+        "notes/os/synchronization/process-interaction.md",
+        "notes/os/synchronization/producer-consumer.md",
+        "notes/os/synchronization/readers-writers.md",
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nWalk through how the **readers-priority** solution to the readers/writers problem uses its two semaphores `S` and `x`, then explain the starvation trade-off between readers-priority and writers-priority.",
+      "answer": {
+        "markingPoints": [
+          "**Role of each semaphore:** `S` enforces mutual exclusion on the shared data (between writers, and between any writer and the group of readers). `x` protects only the shared counter `Num` so concurrent readers update it atomically.",
+          "**Why only first and last readers touch `S`:** the first reader (`Num == 1`) calls `semwait(S)` to lock out writers while still releasing `x` so other readers can enter. Each subsequent reader skips `S` and reads concurrently. The last reader (`Num == 0`) calls `semsignal(S)` to let a waiting writer in.",
+          "**Readers-priority starvation:** if new readers keep arriving while at least one reader is already active, `Num` never drops to `0`, so writers can starve indefinitely.",
+          "**Writers-priority trade-off:** once a writer is waiting, no new readers are admitted until the writer finishes. This protects writers from starving, but a steady stream of writers can now starve readers."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What happens if a reader forgets to wrap `Num = Num + 1` in `semwait(x)` / `semsignal(x)`?",
+            "expectedDirection": "Two readers could both read `Num == 0`, both increment it to `1`, and both call `semwait(S)` — causing the second reader to block on `S` even though another reader is already inside, or causing a lost update so `Num` never reaches `0` and writers deadlock forever."
+          }
+        ],
+        "modelAnswerSummary": "**Role of each semaphore:** `S` enforces mutual exclusion on the shared data (between writers, and between any writer and the group of readers). `x` protects only the shared counter `Num` so concurrent readers update it atomically. **Why only first and last readers touch `S`:** the first reader (`Num == 1`) calls `semwait(S)` to lock out writers while still releasing `x` so other readers can enter. Each subsequent reader skips `S` and reads concurrently. The last reader (`Num == 0`) calls `semsignal(S)` to let a waiting writer in. **Readers-priority starvation:** if new readers keep arriving while at least one reader is already active, `Num` never drops to `0`, so writers can starve indefinitely. **Writers-priority trade-off:** once a writer is waiting, no new readers are admitted until the writer finishes. This protects writers from starving, but a steady stream of writers can now starve readers."
+      },
+      "explanationMarkdown": "1. **Role of each semaphore:** `S` enforces mutual exclusion on the shared data (between writers, and between any writer and the group of readers). `x` protects only the shared counter `Num` so concurrent readers update it atomically.\n2. **Why only first and last readers touch `S`:** the first reader (`Num == 1`) calls `semwait(S)` to lock out writers while still releasing `x` so other readers can enter. Each subsequent reader skips `S` and reads concurrently. The last reader (`Num == 0`) calls `semsignal(S)` to let a waiting writer in.\n3. **Readers-priority starvation:** if new readers keep arriving while at least one reader is already active, `Num` never drops to `0`, so writers can starve indefinitely.\n4. **Writers-priority trade-off:** once a writer is waiting, no new readers are admitted until the writer finishes. This protects writers from starving, but a steady stream of writers can now starve readers.",
+      "trapTag": "legacy-synchronization-oral-014",
+      "tags": [
+        "synchronization",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md",
+        "notes/os/synchronization/critical-section.md",
+        "notes/os/synchronization/dining-philosophers.md",
+        "notes/os/synchronization/hardware-mutual-exclusion.md",
+        "notes/os/synchronization/message-passing.md",
+        "notes/os/synchronization/monitors.md",
+        "notes/os/synchronization/process-interaction.md",
+        "notes/os/synchronization/producer-consumer.md",
+        "notes/os/synchronization/readers-writers.md",
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nYou need to coordinate concurrent processes in a system. How do **semaphores**, **monitors**, and **message passing** compare, and how would you decide which one to use?",
+      "answer": {
+        "markingPoints": [
+          "**Semaphores:** low-level integer primitives (`semwait` / `semsignal`) that avoid busy waiting when implemented with queues. Because the programmer must place every wait and signal manually, swapping or omitting them easily causes deadlock or breaks mutual exclusion.",
+          "**Monitors:** a language-level construct that encapsulates shared data and procedures so mutual exclusion is enforced automatically (only one process active inside the monitor at a time). Condition variables (`cwait` / `csignal`) handle synchronization, though `csignal` is lost if nobody is waiting.",
+          "**Message passing:** provides both communication and synchronization via `send` and `receive`, without requiring shared memory. Mailboxes (indirect addressing) decouple senders and receivers and can even implement mutual exclusion with a single token message.",
+          "**How to choose:** prefer monitors when a language supports them and processes share memory, for safer mutual exclusion. Use semaphores for lower-level or cross-process OS synchronization where fine-grained signalling counts matter. Use message passing when processes do not share memory or are directly coordinating via communication."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Does a monitor eliminate deadlock?",
+            "expectedDirection": "No. While it guarantees mutual exclusion automatically, a process can still deadlock inside a monitor — for example, by calling `cwait` on a condition that is never signalled, or by calling into a second monitor while holding the first."
+          }
+        ],
+        "modelAnswerSummary": "**Semaphores:** low-level integer primitives (`semwait` / `semsignal`) that avoid busy waiting when implemented with queues. Because the programmer must place every wait and signal manually, swapping or omitting them easily causes deadlock or breaks mutual exclusion. **Monitors:** a language-level construct that encapsulates shared data and procedures so mutual exclusion is enforced automatically (only one process active inside the monitor at a time). Condition variables (`cwait` / `csignal`) handle synchronization, though `csignal` is lost if nobody is waiting. **Message passing:** provides both communication and synchronization via `send` and `receive`, without requiring shared memory. Mailboxes (indirect addressing) decouple senders and receivers and can even implement mutual exclusion with a single token message. **How to choose:** prefer monitors when a language supports them and processes share memory, for safer mutual exclusion. Use semaphores for lower-level or cross-process OS synchronization where fine-grained signalling counts matter. Use message passing when processes do not share memory or are directly coordinating via communication."
+      },
+      "explanationMarkdown": "1. **Semaphores:** low-level integer primitives (`semwait` / `semsignal`) that avoid busy waiting when implemented with queues. Because the programmer must place every wait and signal manually, swapping or omitting them easily causes deadlock or breaks mutual exclusion.\n2. **Monitors:** a language-level construct that encapsulates shared data and procedures so mutual exclusion is enforced automatically (only one process active inside the monitor at a time). Condition variables (`cwait` / `csignal`) handle synchronization, though `csignal` is lost if nobody is waiting.\n3. **Message passing:** provides both communication and synchronization via `send` and `receive`, without requiring shared memory. Mailboxes (indirect addressing) decouple senders and receivers and can even implement mutual exclusion with a single token message.\n4. **How to choose:** prefer monitors when a language supports them and processes share memory, for safer mutual exclusion. Use semaphores for lower-level or cross-process OS synchronization where fine-grained signalling counts matter. Use message passing when processes do not share memory or are directly coordinating via communication.",
+      "trapTag": "legacy-synchronization-oral-015",
+      "tags": [
+        "synchronization",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

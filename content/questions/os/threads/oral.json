@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "threads",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-threads-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md",
+        "notes/os/threads/threading-issues.md",
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "You are building a web server that runs on a multi-core machine and handles many requests that frequently block on disk and network I/O. Compare user-level threads, kernel-level threads and the combined approach for this workload.",
+      "answer": {
+        "markingPoints": [
+          "**User-level threads (ULTs):** fast to create and switch with no mode switch, and allow application-specific scheduling. However, a single blocking system call blocks the entire process, and pure ULTs cannot run across multiple cores.",
+          "**Kernel-level threads (KLTs):** solve both problems — one blocked thread does not stop others in the process, and the kernel can schedule threads across multiple cores. The cost is slower creation and a mode switch to the kernel on every thread switch.",
+          "**Combined approach:** maps user threads to multiple kernel threads. It gives parallel execution on multiple cores and avoids whole-process blocking while retaining much of the speed and flexibility of user-space management.",
+          "**Recommendation:** reject pure ULTs for this server because of blocking I/O and multi-core needs; prefer KLTs for simplicity or the combined approach when high thread counts make kernel overhead noticeable."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "When would pure user-level threads still be a good choice?",
+            "expectedDirection": "For compute-only workloads on a single core where blocking system calls are avoided, or on an OS that does not natively support threads."
+          }
+        ],
+        "modelAnswerSummary": "**User-level threads (ULTs):** fast to create and switch with no mode switch, and allow application-specific scheduling. However, a single blocking system call blocks the entire process, and pure ULTs cannot run across multiple cores. **Kernel-level threads (KLTs):** solve both problems — one blocked thread does not stop others in the process, and the kernel can schedule threads across multiple cores. The cost is slower creation and a mode switch to the kernel on every thread switch. **Combined approach:** maps user threads to multiple kernel threads. It gives parallel execution on multiple cores and avoids whole-process blocking while retaining much of the speed and flexibility of user-space management. **Recommendation:** reject pure ULTs for this server because of blocking I/O and multi-core needs; prefer KLTs for simplicity or the combined approach when high thread counts make kernel overhead noticeable."
+      },
+      "explanationMarkdown": "1. **User-level threads (ULTs):** fast to create and switch with no mode switch, and allow application-specific scheduling. However, a single blocking system call blocks the entire process, and pure ULTs cannot run across multiple cores.\n2. **Kernel-level threads (KLTs):** solve both problems — one blocked thread does not stop others in the process, and the kernel can schedule threads across multiple cores. The cost is slower creation and a mode switch to the kernel on every thread switch.\n3. **Combined approach:** maps user threads to multiple kernel threads. It gives parallel execution on multiple cores and avoids whole-process blocking while retaining much of the speed and flexibility of user-space management.\n4. **Recommendation:** reject pure ULTs for this server because of blocking I/O and multi-core needs; prefer KLTs for simplicity or the combined approach when high thread counts make kernel overhead noticeable.",
+      "trapTag": "legacy-threads-oral-013",
+      "tags": [
+        "threads",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md",
+        "notes/os/threads/threading-issues.md",
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "A thread inside a multithreaded process calls `fork()` and then `exec()`. Explain what happens step by step, including the return values of `fork()` and the design choice UNIX must make when cloning a multithreaded process.",
+      "answer": {
+        "markingPoints": [
+          "**`fork()` return values:** creates a duplicate child process with a copy of the address space. Both continue from the instruction after `fork()`: the child gets **0**, the parent gets the **child's PID** (or a negative value on failure, with no child created).",
+          "**Two `fork()` designs for threads:** UNIX can either duplicate all threads of the process or duplicate only the thread that called `fork()`.",
+          "**Why calling-thread-only works here:** if the child calls `exec()` immediately after `fork()`, duplicating the other threads is wasted work because they are about to be discarded.",
+          "**What `exec()` does:** it does not create a new process; it replaces the entire process's memory space — including all threads — with the new program."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "When would you need `fork()` to duplicate all threads?",
+            "expectedDirection": "When the child does *not* call `exec()` and continues executing as a full copy of the multithreaded parent process."
+          }
+        ],
+        "modelAnswerSummary": "**`fork()` return values:** creates a duplicate child process with a copy of the address space. Both continue from the instruction after `fork()`: the child gets **0**, the parent gets the **child's PID** (or a negative value on failure, with no child created). **Two `fork()` designs for threads:** UNIX can either duplicate all threads of the process or duplicate only the thread that called `fork()`. **Why calling-thread-only works here:** if the child calls `exec()` immediately after `fork()`, duplicating the other threads is wasted work because they are about to be discarded. **What `exec()` does:** it does not create a new process; it replaces the entire process's memory space — including all threads — with the new program."
+      },
+      "explanationMarkdown": "1. **`fork()` return values:** creates a duplicate child process with a copy of the address space. Both continue from the instruction after `fork()`: the child gets **0**, the parent gets the **child's PID** (or a negative value on failure, with no child created).\n2. **Two `fork()` designs for threads:** UNIX can either duplicate all threads of the process or duplicate only the thread that called `fork()`.\n3. **Why calling-thread-only works here:** if the child calls `exec()` immediately after `fork()`, duplicating the other threads is wasted work because they are about to be discarded.\n4. **What `exec()` does:** it does not create a new process; it replaces the entire process's memory space — including all threads — with the new program.",
+      "trapTag": "legacy-threads-oral-014",
+      "tags": [
+        "threads",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md",
+        "notes/os/threads/threading-issues.md",
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "You are designing a GUI application that needs to stay responsive while processing thousands of files in the background and also allowing the user to click **Cancel**. Why would you use threads rather than separate processes, and what threading issues do you need to handle?",
+      "answer": {
+        "markingPoints": [
+          "**Why threads over processes:** responsiveness (the UI thread stays active while the worker thread runs), economy (faster to create, switch and terminate than processes), and resource sharing (both threads access the same address space and data without expensive IPC).",
+          "**What is private vs shared:** the UI and worker threads share code, data, heap and open files, while each keeps its own program counter, register set and execution stack.",
+          "**Synchronization and safety:** because they share memory, any updates to shared state (like progress counters or file lists) need synchronization. A bug in one thread can even overwrite another thread's stack.",
+          "**Cancellation:** use **deferred cancellation** rather than asynchronous cancellation so the worker thread checks periodically for the cancel request, finishes cleanly and does not leave shared data or open files in an inconsistent state."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What happens if this application runs on a single-core CPU?",
+            "expectedDirection": "The OS still interleaves the threads so the UI stays responsive when the worker blocks or its time slice expires, even though they do not run in true parallel."
+          }
+        ],
+        "modelAnswerSummary": "**Why threads over processes:** responsiveness (the UI thread stays active while the worker thread runs), economy (faster to create, switch and terminate than processes), and resource sharing (both threads access the same address space and data without expensive IPC). **What is private vs shared:** the UI and worker threads share code, data, heap and open files, while each keeps its own program counter, register set and execution stack. **Synchronization and safety:** because they share memory, any updates to shared state (like progress counters or file lists) need synchronization. A bug in one thread can even overwrite another thread's stack. **Cancellation:** use **deferred cancellation** rather than asynchronous cancellation so the worker thread checks periodically for the cancel request, finishes cleanly and does not leave shared data or open files in an inconsistent state."
+      },
+      "explanationMarkdown": "1. **Why threads over processes:** responsiveness (the UI thread stays active while the worker thread runs), economy (faster to create, switch and terminate than processes), and resource sharing (both threads access the same address space and data without expensive IPC).\n2. **What is private vs shared:** the UI and worker threads share code, data, heap and open files, while each keeps its own program counter, register set and execution stack.\n3. **Synchronization and safety:** because they share memory, any updates to shared state (like progress counters or file lists) need synchronization. A bug in one thread can even overwrite another thread's stack.\n4. **Cancellation:** use **deferred cancellation** rather than asynchronous cancellation so the worker thread checks periodically for the cancel request, finishes cleanly and does not leave shared data or open files in an inconsistent state.",
+      "trapTag": "legacy-threads-oral-015",
+      "tags": [
+        "threads",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

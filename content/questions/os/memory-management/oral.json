@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "memory-management",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-memory-management-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md",
+        "notes/os/memory-management/buddy-system.md",
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md",
+        "notes/os/memory-management/memory-requirements.md",
+        "notes/os/memory-management/paging.md",
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nCompare fixed partitioning, dynamic partitioning, the buddy system, paging and segmentation in terms of fragmentation. What trade-offs would you highlight if asked to choose among them?",
+      "answer": {
+        "markingPoints": [
+          "**Internal fragmentation only:** fixed partitioning (often large waste inside partitions) and simple paging (small, averaging about half a page per process in the last page).",
+          "**External fragmentation only:** dynamic partitioning (allocates exact sizes, leaves scattered small holes) and segmentation (variable-size segments allocated into dynamic partitions).",
+          "**Both types:** the buddy system has internal fragmentation from rounding requests up to powers of 2, and external fragmentation when adjacent free blocks are not buddies and cannot merge.",
+          "**Trade-off / recommendation:** paging eliminates external fragmentation and avoids expensive compaction with simple fixed-size frames, while segmentation aligns better with a program's logical modules (protection and sharing) at the cost of external fragmentation."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "How do you reduce internal fragmentation in fixed partitioning without switching to paging?",
+            "expectedDirection": "Use unequal-size partitions (with either one queue per partition or a single queue that picks the smallest fitting free partition)."
+          }
+        ],
+        "modelAnswerSummary": "**Internal fragmentation only:** fixed partitioning (often large waste inside partitions) and simple paging (small, averaging about half a page per process in the last page). **External fragmentation only:** dynamic partitioning (allocates exact sizes, leaves scattered small holes) and segmentation (variable-size segments allocated into dynamic partitions). **Both types:** the buddy system has internal fragmentation from rounding requests up to powers of 2, and external fragmentation when adjacent free blocks are not buddies and cannot merge. **Trade-off / recommendation:** paging eliminates external fragmentation and avoids expensive compaction with simple fixed-size frames, while segmentation aligns better with a program's logical modules (protection and sharing) at the cost of external fragmentation."
+      },
+      "explanationMarkdown": "1. **Internal fragmentation only:** fixed partitioning (often large waste inside partitions) and simple paging (small, averaging about half a page per process in the last page).\n2. **External fragmentation only:** dynamic partitioning (allocates exact sizes, leaves scattered small holes) and segmentation (variable-size segments allocated into dynamic partitions).\n3. **Both types:** the buddy system has internal fragmentation from rounding requests up to powers of 2, and external fragmentation when adjacent free blocks are not buddies and cannot merge.\n4. **Trade-off / recommendation:** paging eliminates external fragmentation and avoids expensive compaction with simple fixed-size frames, while segmentation aligns better with a program's logical modules (protection and sharing) at the cost of external fragmentation.",
+      "trapTag": "legacy-memory-management-oral-013",
+      "tags": [
+        "memory-management",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md",
+        "notes/os/memory-management/buddy-system.md",
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md",
+        "notes/os/memory-management/memory-requirements.md",
+        "notes/os/memory-management/paging.md",
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nWalk through how the hardware translates a logical address to a physical address in simple paging versus segmentation. Why do their table entries and address calculations differ?",
+      "answer": {
+        "markingPoints": [
+          "**Paging translation:** split the logical address into page number and offset; index the page table to get the frame number; join (concatenate) the frame number and unchanged offset to form the physical address.",
+          "**Segmentation translation:** split the logical address into segment number and offset; index the segment table to get the base address and length; verify `offset < length` (trap otherwise); add `base + offset` to form the physical address.",
+          "**Why tables and arithmetic differ:** pages and frames are equal power-of-2 sizes, so only the frame number is needed and bit-joining works with no bounds check. Segments are variable lengths placed anywhere, so each entry needs both base and limit, and the hardware must check bounds and add.",
+          "**Programmer visibility:** paging is hidden from the programmer, whereas segmentation reflects logical modules and requires awareness of the maximum segment size."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What happens if an offset equals a segment's length?",
+            "expectedDirection": "It triggers a trap for an addressing error, because valid offsets run from `0` to `length − 1`."
+          }
+        ],
+        "modelAnswerSummary": "**Paging translation:** split the logical address into page number and offset; index the page table to get the frame number; join (concatenate) the frame number and unchanged offset to form the physical address. **Segmentation translation:** split the logical address into segment number and offset; index the segment table to get the base address and length; verify `offset < length` (trap otherwise); add `base + offset` to form the physical address. **Why tables and arithmetic differ:** pages and frames are equal power-of-2 sizes, so only the frame number is needed and bit-joining works with no bounds check. Segments are variable lengths placed anywhere, so each entry needs both base and limit, and the hardware must check bounds and add. **Programmer visibility:** paging is hidden from the programmer, whereas segmentation reflects logical modules and requires awareness of the maximum segment size."
+      },
+      "explanationMarkdown": "1. **Paging translation:** split the logical address into page number and offset; index the page table to get the frame number; join (concatenate) the frame number and unchanged offset to form the physical address.\n2. **Segmentation translation:** split the logical address into segment number and offset; index the segment table to get the base address and length; verify `offset < length` (trap otherwise); add `base + offset` to form the physical address.\n3. **Why tables and arithmetic differ:** pages and frames are equal power-of-2 sizes, so only the frame number is needed and bit-joining works with no bounds check. Segments are variable lengths placed anywhere, so each entry needs both base and limit, and the hardware must check bounds and add.\n4. **Programmer visibility:** paging is hidden from the programmer, whereas segmentation reflects logical modules and requires awareness of the maximum segment size.",
+      "trapTag": "legacy-memory-management-oral-014",
+      "tags": [
+        "memory-management",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md",
+        "notes/os/memory-management/buddy-system.md",
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md",
+        "notes/os/memory-management/memory-requirements.md",
+        "notes/os/memory-management/paging.md",
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nExplain how the buddy system works as a compromise between fixed and dynamic partitioning. What happens during allocation and deallocation, and why can two adjacent free blocks sometimes not be merged?",
+      "answer": {
+        "markingPoints": [
+          "**Structure:** blocks come in powers of 2 ($2^L$ to $2^U$), and the OS keeps a separate free list for each size $2^i$.",
+          "**Allocation:** round request size $S$ up to the smallest power of 2 that fits; if no block of that size is free, split a larger free block in half repeatedly until the right size is produced.",
+          "**Deallocation:** when a block is freed, check whether its buddy is also free; if so, remove both from the $i$ list and coalesce them into one block on the $(i + 1)$ list, repeating up the chain.",
+          "**Why adjacent blocks may not merge:** two free neighbours of equal size can only be coalesced if they are buddies—meaning they came from splitting the same parent block. Otherwise they remain separate and cause external fragmentation."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What kind of fragmentation is introduced when a 100 KB request is given a 128 KB block?",
+            "expectedDirection": "Internal fragmentation of 28 KB inside the allocated block."
+          }
+        ],
+        "modelAnswerSummary": "**Structure:** blocks come in powers of 2 ($2^L$ to $2^U$), and the OS keeps a separate free list for each size $2^i$. **Allocation:** round request size $S$ up to the smallest power of 2 that fits; if no block of that size is free, split a larger free block in half repeatedly until the right size is produced. **Deallocation:** when a block is freed, check whether its buddy is also free; if so, remove both from the $i$ list and coalesce them into one block on the $(i + 1)$ list, repeating up the chain. **Why adjacent blocks may not merge:** two free neighbours of equal size can only be coalesced if they are buddies—meaning they came from splitting the same parent block. Otherwise they remain separate and cause external fragmentation."
+      },
+      "explanationMarkdown": "1. **Structure:** blocks come in powers of 2 ($2^L$ to $2^U$), and the OS keeps a separate free list for each size $2^i$.\n2. **Allocation:** round request size $S$ up to the smallest power of 2 that fits; if no block of that size is free, split a larger free block in half repeatedly until the right size is produced.\n3. **Deallocation:** when a block is freed, check whether its buddy is also free; if so, remove both from the $i$ list and coalesce them into one block on the $(i + 1)$ list, repeating up the chain.\n4. **Why adjacent blocks may not merge:** two free neighbours of equal size can only be coalesced if they are buddies—meaning they came from splitting the same parent block. Otherwise they remain separate and cause external fragmentation.",
+      "trapTag": "legacy-memory-management-oral-015",
+      "tags": [
+        "memory-management",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

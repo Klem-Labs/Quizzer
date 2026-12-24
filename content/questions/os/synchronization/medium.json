@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "synchronization",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-synchronization-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nTwo processes P1 and P2 share global variables `a = 2` and `b = 3` on a **single-processor** multiprogramming system. P1 executes the atomic statement `a = a + b`, and P2 executes the atomic statement `b = a + b`. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A race condition cannot occur on a uniprocessor, so the final values are always `a = 5, b = 8`"
+        },
+        {
+          "key": "B",
+          "text": "A race condition can occur due to interleaving; `(5, 8)` and `(7, 5)` are both possible final values"
+        },
+        {
+          "key": "C",
+          "text": "A race condition can occur only if `a` and `b` are stored on disk rather than in memory"
+        },
+        {
+          "key": "D",
+          "text": "`(5, 8)` is possible, but `(7, 5)` can occur only on a multiprocessor system"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Even on a uniprocessor, the scheduler can interleave processes in different orders, making the final values depend on execution timing.\n\n- If P1 runs before P2: `a = 2 + 3 = 5`, then `b = 5 + 3 = 8` → `(5, 8)`.\n- If P2 runs before P1: `b = 2 + 3 = 5`, then `a = 2 + 5 = 7` → `(7, 5)`.\n\nA and D reflect the common misconception that race conditions need parallel execution on multiple CPUs. Overlap happens only on multiprocessors, but interleaving alone is enough to cause a race condition.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q001",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/process-interaction.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nTwo processes cooperate by sharing variables `p` and `q`, which must always satisfy `p = q`. Initially `p = 3` and `q = 3`.\n\n- P1: `p = p + 1; q = q + 1;`\n- P2: `p = p * 2; q = q * 2;`\n\nSuppose mutual exclusion is applied to `p` and `q` *separately* (one lock for `p`, a different lock for `q`). Which statement is true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because each variable is locked individually, `p = q` is guaranteed at the end"
+        },
+        {
+          "key": "B",
+          "text": "Separate locks prevent data coherence problems, though they may cause starvation"
+        },
+        {
+          "key": "C",
+          "text": "The final state can violate `p = q` (for example, `p = 8, q = 7`) because each process's pair of updates is not a single critical section"
+        },
+        {
+          "key": "D",
+          "text": "Data coherence is a concern only in cooperation by communication, not sharing"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Locking `p` and `q` separately keeps each individual statement atomic, but it allows the two processes to interleave between their first and second statements.\n\nFor example, in program order:\n1. P1 runs `p = p + 1` → `p = 4, q = 3`\n2. P2 runs `p = p * 2` → `p = 8, q = 3`\n3. P2 runs `q = q * 2` → `p = 8, q = 6`\n4. P1 runs `q = q + 1` → `p = 8, q = 7`\n\nThe fix is to place each process's entire pair of updates inside a single critical section. D is backwards: data coherence applies only to cooperation by sharing.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q002",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/critical-section.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nA proposed critical section solution guarantees that:\n\n1. No two processes are ever in their critical sections at the same time.\n2. Whenever the critical section is free and one or more processes want to enter, only processes outside their remainder sections participate in the decision, and one is chosen without indefinite delay.\n3. However, one unlucky process can be repeatedly passed over whenever other processes keep requesting entry.\n\nWhich requirements are satisfied?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mutual exclusion and bounded waiting, but not progress"
+        },
+        {
+          "key": "B",
+          "text": "Progress and bounded waiting, but not mutual exclusion"
+        },
+        {
+          "key": "C",
+          "text": "Mutual exclusion only"
+        },
+        {
+          "key": "D",
+          "text": "Mutual exclusion and progress, but not bounded waiting"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "Statement 1 gives mutual exclusion, and statement 2 gives progress. Statement 3 directly violates bounded waiting, because there is no upper bound on how many times other processes can enter before a waiting process gets its turn.\n\nA and B confuse progress with bounded waiting: progress guarantees that *some* waiting process enters when the section is free, whereas bounded waiting guarantees that *each particular* process enters eventually.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q003",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/hardware-mutual-exclusion.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nA developer writes mutual exclusion using the atomic `exchange` instruction, but accidentally initializes the local variable `ki = 1` **before** the outer `while (true)` loop instead of inside it:\n\n```c\nint ki = 1;\nwhile (true)\n{\n    do\n        exchange(&ki, &S);\n    while (ki != 0);\n    /* critical section */\n    S = 0;\n    /* remainder */\n}\n```\n\nWhat happens when a process tries to enter its critical section a **second** time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mutual exclusion can break, because `ki` is still `0` and `exchange` can reset `S` to `0` while another process is inside"
+        },
+        {
+          "key": "B",
+          "text": "Deadlock occurs immediately, because `ki` is never reset to `1`"
+        },
+        {
+          "key": "C",
+          "text": "The process enters a busy-waiting loop forever on the second iteration"
+        },
+        {
+          "key": "D",
+          "text": "Nothing goes wrong, because `S = 0` already resets the lock at exit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "When the process exits the `do...while` loop on its first entry, `ki` is `0`. On the second iteration, `exchange(&ki, &S)` swaps that `0` into `S`. If another process is currently inside its critical section (`S == 1`), `S` becomes `0` (letting a third process in) and `ki` becomes `1`.\n\nB and C are wrong because `ki` becoming `0` makes entry *too permissive*, not blocked. Setting `ki = 1` before every attempt fixes the bug.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q004",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nA counting semaphore `S` is initialized to `4`. Over some period, processes execute `9` `semwait(S)` operations and `3` `semsignal(S)` operations (and no other operations on `S`). What is the final value of `S`, and how many processes are currently blocked on `S`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`2`, with `0` processes blocked"
+        },
+        {
+          "key": "B",
+          "text": "`−2`, with `2` processes blocked"
+        },
+        {
+          "key": "C",
+          "text": "`−2`, with `0` processes blocked"
+        },
+        {
+          "key": "D",
+          "text": "`0`, with `2` processes blocked"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "For a counting semaphore:\n\n$$\\text{final value} = \\text{initial value} - \\text{waits} + \\text{signals} = 4 - 9 + 3 = -2$$\n\nWhen a counting semaphore is negative, its magnitude gives the number of processes waiting in its queue, so `2` processes are blocked.\n\nA reverses the sign. C and D describe a spinlock misunderstanding: a *blocking* counting semaphore can go negative, whereas a spinlock's value stays non-negative and waiters keep spinning.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q005",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nWhich statement correctly distinguishes **mutex vs binary semaphore** and **strong vs weak semaphore**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A binary semaphore can only be unlocked by the process that locked it, and a strong semaphore uses busy waiting"
+        },
+        {
+          "key": "B",
+          "text": "A mutex can take any non-negative integer value, and a weak semaphore guarantees FIFO order"
+        },
+        {
+          "key": "C",
+          "text": "A mutex and a binary semaphore are identical in every respect, and a strong semaphore can go negative while a weak one cannot"
+        },
+        {
+          "key": "D",
+          "text": "A mutex must be unlocked by the process that locked it (unlike a binary semaphore), and a strong semaphore specifies the order of removal from its queue (unlike a weak one)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "A binary semaphore may be signalled by a different process from the one that waited on it, whereas a mutex enforces ownership: only the locking process may unlock it. A strong semaphore defines the removal order (such as FIFO, which guarantees freedom from starvation); a weak semaphore does not.\n\nA reverses ownership and misstates what makes a semaphore strong. B confuses a mutex with a counting semaphore and swaps strong/weak.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q006",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/producer-consumer.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nIn the bounded-buffer producer–consumer solution with semaphores `S = 1` (mutual exclusion), `n = 0` (items), and `e = size` (empty slots), a programmer swaps the two waits in the producer:\n\n```c\nsemwait(S);\nsemwait(e);\n/* insert item into buffer */\nsemsignal(S);\nsemsignal(n);\n```\n\nWhat is the most serious consequence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deadlock when the buffer is full"
+        },
+        {
+          "key": "B",
+          "text": "Buffer overflow when the producer is faster than the consumer"
+        },
+        {
+          "key": "C",
+          "text": "Loss of mutual exclusion when both producer and consumer access the buffer"
+        },
+        {
+          "key": "D",
+          "text": "No problem, because both semaphores are still acquired before inserting"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "If the buffer is full (`e == 0`), the producer acquires `S` (setting it to `0`) and then blocks on `semwait(e)`. When the consumer tries to remove an item and free a slot, it blocks on `semwait(S)` before it can ever call `semsignal(e)`. Neither process can proceed.\n\nB and C are wrong because `e` still tracks capacity and `S` still protects the buffer; the problem is lock-ordering deadlock. By contrast, swapping the order of the two `semsignal` calls does not cause deadlock.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q007",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/producer-consumer.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nA circular bounded buffer of array size `n = 8` is implemented **without** semaphores. It treats the buffer as empty when `in == out` and full when `(in + 1) % n == out`. At most how many items can this buffer hold at one time, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`8`, because modulo arithmetic wraps `in` around to `0`"
+        },
+        {
+          "key": "B",
+          "text": "`8`, because `in` and `out` are updated by different processes"
+        },
+        {
+          "key": "C",
+          "text": "`7`, because leaving one slot empty distinguishes a full buffer from an empty one"
+        },
+        {
+          "key": "D",
+          "text": "`6`, because one slot is reserved for each of `in` and `out`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "If all `8` slots were allowed to fill, `in` would wrap all the way around to equal `out`, making the full state indistinguishable from the empty state (`in == out`). Stopping when `(in + 1) % 8 == out` reserves one unused slot, so capacity is `n − 1 = 7`.\n\nA and B overlook that ambiguity between full and empty. D reserves an extra slot unnecessarily.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q008",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/readers-writers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nIn the **readers-priority** solution to the readers/writers problem, semaphore `S` protects the shared data, semaphore `x` protects the reader count `Num`, and only the first reader (`Num == 1`) waits on `S` while only the last reader (`Num == 0`) signals `S`.\n\nSuppose `3` readers are currently inside `readunit()`. A writer arrives and calls `semwait(S)`, and then a `4th` reader arrives. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The `4th` reader blocks on `S` behind the writer"
+        },
+        {
+          "key": "B",
+          "text": "The writer stays blocked on `S`, and the `4th` reader enters `readunit()` immediately"
+        },
+        {
+          "key": "C",
+          "text": "Both the writer and the `4th` reader block on `x` until the first `3` readers finish"
+        },
+        {
+          "key": "D",
+          "text": "The writer pre-empts the `3` active readers to prevent starvation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "When the `4th` reader arrives, it acquires `x`, increments `Num` from `3` to `4`, sees `Num != 1`, and skips `semwait(S)` entirely. It releases `x` and enters `readunit()` right away while the writer remains blocked on `S`.\n\nThis exact behaviour is why Solution 1 can starve writers if readers keep arriving continuously. To favour writers instead, Solution 2 stops admitting new readers as soon as a writer is waiting.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q009",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/dining-philosophers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nIn the deadlock-free dining philosophers solution with `5` philosophers and `5` forks, a semaphore `room` is initialized to `4`, and each philosopher executes `wait(room)` before picking up the left and right forks. Which statement is most accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It prevents deadlock because `room` ensures only one philosopher eats at a time"
+        },
+        {
+          "key": "B",
+          "text": "It prevents deadlock because philosophers now pick up both forks in a single atomic step"
+        },
+        {
+          "key": "C",
+          "text": "It prevents deadlock, and guarantees no starvation even with weak semaphores"
+        },
+        {
+          "key": "D",
+          "text": "It prevents deadlock because at most `4` philosophers compete for `5` forks, breaking circular wait; preventing starvation also requires strong (FIFO) semaphores"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "By the pigeonhole principle, if at most `4` philosophers sit at the table competing for `5` forks, at least one philosopher is guaranteed to get both forks and finish eating, so all `5` cannot hold one fork each in a circular wait. Strong (FIFO) semaphores are also needed to ensure no individual philosopher starves.\n\nA is wrong because up to `2` non-adjacent philosophers can still eat concurrently. B describes a different strategy; here each fork is still acquired with a separate `wait`.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q010",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/monitors.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nInside a monitor, process P executes `csignal(c)` when **no** process is currently waiting on condition variable `c`. Later, process Q enters the monitor and executes `cwait(c)`. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Q suspends on `c` and releases the monitor, because the earlier `csignal(c)` was lost"
+        },
+        {
+          "key": "B",
+          "text": "Q continues immediately without suspending, because `c` remembers the earlier signal"
+        },
+        {
+          "key": "C",
+          "text": "`csignal(c)` throws an error because condition queues cannot be empty"
+        },
+        {
+          "key": "D",
+          "text": "Q blocks outside the monitor entry queue until P calls `csignal(c)` a second time"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Unlike `semsignal`, which increments a semaphore's count so the signal is remembered, `csignal(c)` does nothing when no process is waiting on `c`. When Q later calls `cwait(c)`, it always suspends on condition `c`'s queue and frees the monitor for another process.\n\nB describes a semaphore, not a monitor condition variable. D misstates where Q waits: each condition variable has its own queue separate from the monitor's entry queue.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q011",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-synchronization-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/message-passing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume semaphores are blocking and FIFO (strong), and all wait/signal and hardware instructions execute atomically.\n\nProcesses achieve mutual exclusion via **message passing** using a shared mailbox `box`, initialized with a single null message, using `receive(box, msg)` before the critical section and `send(box, msg)` after it. Which combination of addressing and synchronization does this rely on?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Direct explicit addressing with blocking send and non-blocking receive"
+        },
+        {
+          "key": "B",
+          "text": "Indirect addressing with non-blocking send and non-blocking receive"
+        },
+        {
+          "key": "C",
+          "text": "Indirect addressing with non-blocking send and blocking receive"
+        },
+        {
+          "key": "D",
+          "text": "Direct implicit addressing with blocking send and blocking receive (rendezvous)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "A mailbox is **indirect addressing**, decoupling senders from receivers. A process must **block on `receive`** if the mailbox is empty (otherwise two processes could enter the critical section), and `send` is **non-blocking** so a process leaving its critical section can put the token message back into the mailbox without waiting for the next receiver.\n\nA and D use direct addressing rather than a shared mailbox. B fails mutual exclusion because a non-blocking receive would return without the token.",
+      "distractorRationales": {},
+      "trapTag": "legacy-synchronization-q012",
+      "tags": [
+        "synchronization",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

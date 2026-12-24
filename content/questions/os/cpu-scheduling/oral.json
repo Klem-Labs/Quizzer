@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "cpu-scheduling",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-cpu-scheduling-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/first-come-first-served.md",
+        "notes/os/cpu-scheduling/highest-response-ratio-next.md",
+        "notes/os/cpu-scheduling/multilevel-feedback-queue.md",
+        "notes/os/cpu-scheduling/preemptive-and-non-preemptive-scheduling.md",
+        "notes/os/cpu-scheduling/priority-scheduling.md",
+        "notes/os/cpu-scheduling/round-robin.md",
+        "notes/os/cpu-scheduling/scheduler-types.md",
+        "notes/os/cpu-scheduling/scheduling-basics.md",
+        "notes/os/cpu-scheduling/scheduling-criteria.md",
+        "notes/os/cpu-scheduling/shortest-process-next.md",
+        "notes/os/cpu-scheduling/shortest-remaining-time.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nHow would you choose the time quantum for Round Robin? What goes wrong at each extreme?",
+      "answer": {
+        "markingPoints": [
+          "**Too large:** if the quantum exceeds the longest CPU burst, no process is pre-empted and Round Robin behaves like FCFS. Short processes wait behind long ones.",
+          "**Too small:** context switches take up a large share of CPU time and throughput falls.",
+          "**How to choose:** make it large compared with the context switch time but small enough for good response time. The usual range is 10–100 ms.",
+          "**Supporting numbers:** with n ready processes, the wait for the next slice is at most (n − 1)q, ignoring switches. For example, with a 2 ms switch, a 20 ms quantum spends 2/22 ≈ 9% of the time on switching, while a 2 ms quantum spends 50%."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Does Round Robin improve turnaround time?",
+            "expectedDirection": "It mainly improves response time. Its average turnaround time is often worse than that of SPN."
+          }
+        ],
+        "modelAnswerSummary": "**Too large:** if the quantum exceeds the longest CPU burst, no process is pre-empted and Round Robin behaves like FCFS. Short processes wait behind long ones. **Too small:** context switches take up a large share of CPU time and throughput falls. **How to choose:** make it large compared with the context switch time but small enough for good response time. The usual range is 10–100 ms. **Supporting numbers:** with n ready processes, the wait for the next slice is at most (n − 1)q, ignoring switches. For example, with a 2 ms switch, a 20 ms quantum spends 2/22 ≈ 9% of the time on switching, while a 2 ms quantum spends 50%."
+      },
+      "explanationMarkdown": "1. **Too large:** if the quantum exceeds the longest CPU burst, no process is pre-empted and Round Robin behaves like FCFS. Short processes wait behind long ones.\n2. **Too small:** context switches take up a large share of CPU time and throughput falls.\n3. **How to choose:** make it large compared with the context switch time but small enough for good response time. The usual range is 10–100 ms.\n4. **Supporting numbers:** with n ready processes, the wait for the next slice is at most (n − 1)q, ignoring switches. For example, with a 2 ms switch, a 20 ms quantum spends 2/22 ≈ 9% of the time on switching, while a 2 ms quantum spends 50%.",
+      "trapTag": "legacy-cpu-scheduling-oral-013",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/first-come-first-served.md",
+        "notes/os/cpu-scheduling/highest-response-ratio-next.md",
+        "notes/os/cpu-scheduling/multilevel-feedback-queue.md",
+        "notes/os/cpu-scheduling/preemptive-and-non-preemptive-scheduling.md",
+        "notes/os/cpu-scheduling/priority-scheduling.md",
+        "notes/os/cpu-scheduling/round-robin.md",
+        "notes/os/cpu-scheduling/scheduler-types.md",
+        "notes/os/cpu-scheduling/scheduling-basics.md",
+        "notes/os/cpu-scheduling/scheduling-criteria.md",
+        "notes/os/cpu-scheduling/shortest-process-next.md",
+        "notes/os/cpu-scheduling/shortest-remaining-time.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nUsers report that a low-priority batch job submitted yesterday has still not run, although the CPU is always busy. The system uses fixed-priority scheduling. What is happening, and how would you fix it?",
+      "answer": {
+        "markingPoints": [
+          "**Diagnosis:** this is starvation. Higher priority processes keep arriving, and a lower priority queue is served only when all higher ones are empty.",
+          "**Why the metric misleads:** high CPU utilization says nothing about fairness. The two are separate scheduling criteria.",
+          "**Fix:** use aging, which raises a process's priority the longer it waits, so it eventually runs.",
+          "**Where it fits:** a multilevel feedback queue can do this by moving long-waiting processes to a higher queue. A plain multilevel queue cannot, because queue assignment is permanent."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "How is this different from the convoy effect?",
+            "expectedDirection": "In the convoy effect, short processes wait a long time behind a long one but do run eventually. A starving process may never run."
+          }
+        ],
+        "modelAnswerSummary": "**Diagnosis:** this is starvation. Higher priority processes keep arriving, and a lower priority queue is served only when all higher ones are empty. **Why the metric misleads:** high CPU utilization says nothing about fairness. The two are separate scheduling criteria. **Fix:** use aging, which raises a process's priority the longer it waits, so it eventually runs. **Where it fits:** a multilevel feedback queue can do this by moving long-waiting processes to a higher queue. A plain multilevel queue cannot, because queue assignment is permanent."
+      },
+      "explanationMarkdown": "1. **Diagnosis:** this is starvation. Higher priority processes keep arriving, and a lower priority queue is served only when all higher ones are empty.\n2. **Why the metric misleads:** high CPU utilization says nothing about fairness. The two are separate scheduling criteria.\n3. **Fix:** use aging, which raises a process's priority the longer it waits, so it eventually runs.\n4. **Where it fits:** a multilevel feedback queue can do this by moving long-waiting processes to a higher queue. A plain multilevel queue cannot, because queue assignment is permanent.",
+      "trapTag": "legacy-cpu-scheduling-oral-014",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/first-come-first-served.md",
+        "notes/os/cpu-scheduling/highest-response-ratio-next.md",
+        "notes/os/cpu-scheduling/multilevel-feedback-queue.md",
+        "notes/os/cpu-scheduling/preemptive-and-non-preemptive-scheduling.md",
+        "notes/os/cpu-scheduling/priority-scheduling.md",
+        "notes/os/cpu-scheduling/round-robin.md",
+        "notes/os/cpu-scheduling/scheduler-types.md",
+        "notes/os/cpu-scheduling/scheduling-basics.md",
+        "notes/os/cpu-scheduling/scheduling-criteria.md",
+        "notes/os/cpu-scheduling/shortest-process-next.md",
+        "notes/os/cpu-scheduling/shortest-remaining-time.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nYou are designing a scheduler for a machine that runs both interactive applications and long background computations. Burst times are not known in advance. Which policy would you pick, and why not the others?",
+      "answer": {
+        "markingPoints": [
+          "**Choice:** a multilevel feedback queue. It adapts to what a process does, so it does not need burst times in advance.",
+          "**How it serves both groups:** interactive and I/O-bound processes use short bursts and stay in high-priority queues. CPU-bound work uses its full quantum and moves down.",
+          "**Why not the others:** SPN and SRT need burst estimates and can starve long processes. FCFS is unsuitable for interactive use. Round Robin is a reasonable simple option, but it does not favour interactive processes.",
+          "**Costs:** it has high overhead and several parameters to set (number of queues, algorithm per queue, and the promotion, demotion and entry rules). It needs aging to prevent starvation."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Could a process cheat this scheduler?",
+            "expectedDirection": "Yes. If demotion happens only when a full quantum is used, a process can give up the CPU just before its quantum ends and stay in a high-priority queue. Counting total CPU time used at each level prevents this. This follow-up goes beyond the notes."
+          }
+        ],
+        "modelAnswerSummary": "**Choice:** a multilevel feedback queue. It adapts to what a process does, so it does not need burst times in advance. **How it serves both groups:** interactive and I/O-bound processes use short bursts and stay in high-priority queues. CPU-bound work uses its full quantum and moves down. **Why not the others:** SPN and SRT need burst estimates and can starve long processes. FCFS is unsuitable for interactive use. Round Robin is a reasonable simple option, but it does not favour interactive processes. **Costs:** it has high overhead and several parameters to set (number of queues, algorithm per queue, and the promotion, demotion and entry rules). It needs aging to prevent starvation."
+      },
+      "explanationMarkdown": "1. **Choice:** a multilevel feedback queue. It adapts to what a process does, so it does not need burst times in advance.\n2. **How it serves both groups:** interactive and I/O-bound processes use short bursts and stay in high-priority queues. CPU-bound work uses its full quantum and moves down.\n3. **Why not the others:** SPN and SRT need burst estimates and can starve long processes. FCFS is unsuitable for interactive use. Round Robin is a reasonable simple option, but it does not favour interactive processes.\n4. **Costs:** it has high overhead and several parameters to set (number of queues, algorithm per queue, and the promotion, demotion and entry rules). It needs aging to prevent starvation.",
+      "trapTag": "legacy-cpu-scheduling-oral-015",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

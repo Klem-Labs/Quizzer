@@ -1,0 +1,634 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "memory-management",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-memory-management-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA running process is swapped out to disk and later reloaded at a different starting address in main memory. Which address-binding scheme allows this, and how do logical and physical addresses relate in it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Compile-time binding; logical and physical addresses are identical"
+        },
+        {
+          "key": "B",
+          "text": "Load-time binding; logical and physical addresses are identical"
+        },
+        {
+          "key": "C",
+          "text": "Execution-time binding; logical and physical addresses differ"
+        },
+        {
+          "key": "D",
+          "text": "Execution-time binding; logical and physical addresses are identical"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Moving a process during execution requires delaying binding until run time (execution-time binding). The CPU generates logical addresses, and the MMU maps them to different physical addresses at run time.\n\nIn compile-time and load-time binding, logical and physical addresses are identical, and a process cannot be moved after loading. D mixes up execution-time binding with the other two schemes.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q001",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/memory-requirements.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA programmer structures a large application into modules that can be written and compiled independently, given different protection rights, and shared across processes. Which memory management requirement does this illustrate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Physical organization, because the modules are placed in main memory"
+        },
+        {
+          "key": "B",
+          "text": "Logical organization, which deals with program modules rather than moving data between main and secondary memory"
+        },
+        {
+          "key": "C",
+          "text": "Relocation, because independent modules can be compiled separately"
+        },
+        {
+          "key": "D",
+          "text": "Protection, because it stops processes from interfering with each other"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Logical organization handles programs and data as modules, which allows independent compilation, per-module protection and sharing across processes.\n\nA is the common mix-up: physical organization is about managing the flow of information between main memory and secondary memory. C and D describe other requirements, though protection benefits from modular organization.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q002",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA system uses fixed partitioning with four equal-size user partitions of 4 MB each. Three processes of sizes 1.5 MB, 3.2 MB and 2.5 MB are loaded, and a fourth process of 4.5 MB arrives. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total internal fragmentation is 4.8 MB, and the 4.5 MB process cannot fit into the remaining 4 MB partition"
+        },
+        {
+          "key": "B",
+          "text": "Total external fragmentation is 4.8 MB, and compaction would let the 4.5 MB process run"
+        },
+        {
+          "key": "C",
+          "text": "Total internal fragmentation is 8.8 MB, and the 4.5 MB process can run in the free partition"
+        },
+        {
+          "key": "D",
+          "text": "Total internal fragmentation is 4.8 MB, and coalescing the unused space inside the three partitions allows the 4.5 MB process to fit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Internal fragmentation inside each occupied partition is:\n\n- (4 − 1.5) = 2.5 MB\n- (4 − 3.2) = 0.8 MB\n- (4 − 2.5) = 1.5 MB\n\nTotal internal fragmentation = 2.5 + 0.8 + 1.5 = 4.8 MB. Even though 4.8 + 4 = 8.8 MB is unused in total, the 4.5 MB process is larger than the 4 MB partition size and cannot be loaded without overlaying.\n\nB mislabels internal fragmentation as external. C counts the completely free 4 MB partition as internal fragmentation. D misuses coalescing, which only merges adjacent free holes, not unused space inside allocated partitions.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q003",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nIn a dynamic partitioning system, the free blocks (in memory order) are:\n\n`10M, 24M, 9M, 6M, 20M, 14M, 30M`\n\nThe last allocation was made inside the `24M` block, so next fit begins scanning at `9M`. A new request of `12M` arrives. Which blocks are chosen by **first fit, best fit and next fit**, respectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "24M, 14M, 20M"
+        },
+        {
+          "key": "B",
+          "text": "24M, 20M, 14M"
+        },
+        {
+          "key": "C",
+          "text": "20M, 14M, 24M"
+        },
+        {
+          "key": "D",
+          "text": "24M, 14M, 30M"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "| Algorithm | Block chosen | Left over |\n| --- | --- | --- |\n| First fit (from start) | 24M | 12M |\n| Best fit (smallest ≥ 12M) | 14M | 2M |\n| Next fit (starting at 9M) | 20M | 8M |\n\nB swaps best fit and next fit. C starts first fit after the last allocation instead of from the beginning. D chooses 30M, which is what worst fit would select.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q004",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md",
+        "notes/os/memory-management/address-binding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nIn a dynamic partitioning system, a process finishes and leaves a 15 KB hole directly between two existing free holes of 20 KB and 25 KB. Nearby, another 40 KB free hole is separated from them by a running process. Which actions combine the first three holes into 60 KB, and then combine all four into 100 KB?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Coalescing forms the 60 KB hole; compaction (which needs dynamic relocation) is needed to form the 100 KB hole"
+        },
+        {
+          "key": "B",
+          "text": "Compaction forms the 60 KB hole; coalescing is needed to form the 100 KB hole"
+        },
+        {
+          "key": "C",
+          "text": "Coalescing alone forms the 100 KB hole without moving the running process"
+        },
+        {
+          "key": "D",
+          "text": "Compaction is not possible with dynamic partitioning because partition sizes are fixed"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Coalescing merges holes that are already adjacent (20 + 15 + 25 = 60 KB) without moving any process. To combine the 60 KB hole with the separated 40 KB hole, the OS must use compaction to relocate the running process, which requires dynamic relocation.\n\nB swaps the two terms. C forgets that coalescing cannot jump over an allocated process. D describes fixed partitioning, not dynamic partitioning.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q005",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/buddy-system.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA buddy system manages a single 512 KB block, with a minimum block size of 32 KB. Three requests arrive in order: **A = 70 KB**, **B = 130 KB**, **C = 50 KB**. What is the total internal fragmentation caused by A, B and C, and what free memory remains?",
+      "options": [
+        {
+          "key": "A",
+          "text": "198 KB internal fragmentation; one 64 KB free block remains"
+        },
+        {
+          "key": "B",
+          "text": "198 KB internal fragmentation; two 32 KB free blocks remain"
+        },
+        {
+          "key": "C",
+          "text": "64 KB internal fragmentation; one 64 KB free block remains"
+        },
+        {
+          "key": "D",
+          "text": "262 KB internal fragmentation; no free blocks remain"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Each request is rounded up to the smallest power of 2 that fits:\n\n| Step | Request | Block given | Internal waste | Layout after step |\n| --- | --- | --- | --- | --- |\n| Start | | | | 512K free |\n| A | 70K | 128K | 58K | A 128K, 128K free, 256K free |\n| B | 130K | 256K | 126K | A 128K, 128K free, B 256K |\n| C | 50K | 64K | 14K | A 128K, C 64K, 64K free, B 256K |\n\nTotal internal fragmentation = 58 + 126 + 14 = 198 KB, and one 64 KB free block remains.\n\nB splits the remaining 64 KB block unnecessarily. C reports the leftover free block instead of the waste inside A, B and C. D adds the 64 KB free block to the internal fragmentation (198 + 64 = 262 KB).",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q006",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/buddy-system.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nIn a 1 MB buddy system, memory is currently laid out in address order as:\n\n- `0–256K`: Process A\n- `256K–512K`: Process B\n- `512K–768K`: free\n- `768K–1024K`: Process C\n\nProcess B is released, so `256K–512K` and `512K–768K` are now both free. What happens next if a 300 KB request arrives?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The two 256 KB blocks merge into a 512 KB block and satisfy the request"
+        },
+        {
+          "key": "B",
+          "text": "They cannot merge because they are not buddies, so the 300 KB request cannot be satisfied even though 512 KB is free"
+        },
+        {
+          "key": "C",
+          "text": "Both 256 KB blocks are split into 128 KB blocks to allow coalescing"
+        },
+        {
+          "key": "D",
+          "text": "The OS compacts A and C together as part of standard buddy coalescing"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "The 1 MB block was split into `0–512K` and `512K–1024K`. Therefore:\n\n- The buddy of `256K–512K` is `0–256K` (still occupied by A).\n- The buddy of `512K–768K` is `768K–1024K` (still occupied by C).\n\nAdjacent free blocks of equal size are not necessarily buddies; they must come from splitting the same parent block. A 300 KB request needs a 512 KB block, so it fails here due to external fragmentation.\n\nA confuses adjacency with being buddies. C and D are not part of the buddy system's coalescing rule.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q007",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA system uses simple paging with a 16-bit logical address space and a page size of 2 KB. Part of a process's page table is:\n\n| Page | Frame |\n| --- | --- |\n| 0 | 5 |\n| 1 | 2 |\n| 2 | 9 |\n| 3 | 1 |\n\nWhat is the physical address (in decimal) corresponding to the logical address `4620`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`18956`"
+        },
+        {
+          "key": "B",
+          "text": "`18620`"
+        },
+        {
+          "key": "C",
+          "text": "`4620`"
+        },
+        {
+          "key": "D",
+          "text": "`19052`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "With a page size of 2 KB = 2048 bytes:\n\n- Page number = ⌊4620 / 2048⌋ = **2**\n- Offset = 4620 − (2 × 2048) = 4620 − 4096 = **524**\n\nFrom the page table, page 2 is in frame **9**. The offset is unchanged, so:\n\n- Physical address = 9 × 2048 + 524 = 18432 + 524 = **18956**\n\nB treats 2 KB as 2000 bytes (`9 × 2000 + 620`). C leaves the logical address untranslated (it happens to equal `2 × 2048 + 524`, using page 2's number instead of its frame). D mixes 2048 for the frame base with 2000 for the offset (`9 × 2048 + 620`).",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q008",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA processor uses 20-bit logical addresses and a page size of 4 KB ($2^{12}$ bytes). How many bits are used for the page number, how many pages are in the logical address space, and what is the internal fragmentation for a 10 KB process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 bits, 256 pages, 2 KB internal fragmentation"
+        },
+        {
+          "key": "B",
+          "text": "12 bits, 4096 pages, 2 KB internal fragmentation"
+        },
+        {
+          "key": "C",
+          "text": "8 bits, 256 pages, 0 KB internal fragmentation"
+        },
+        {
+          "key": "D",
+          "text": "8 bits, 256 pages, 6 KB internal fragmentation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "A 4 KB ($2^{12}$) page needs 12 bits for the offset, leaving 20 − 12 = **8 bits** for the page number. That gives $2^8 =$ **256 pages** in the logical address space.\n\nA 10 KB process uses 3 pages (3 × 4 KB = 12 KB): two full pages and 2 KB of the third page. The remaining 12 − 10 = **2 KB** is internal fragmentation.\n\nB swaps the page number and offset bits. C forgets that paging still suffers from internal fragmentation in a process's last page. D miscalculates the unused portion of the last page.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q009",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA system uses segmentation with the following segment table:\n\n| Segment | Base | Length |\n| --- | --- | --- |\n| 0 | 1200 | 400 |\n| 1 | 3500 | 600 |\n| 2 | 5000 | 250 |\n\nWhat happens for the logical addresses `(0, 400)`, `(1, 550)` and `(2, 300)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`(0, 400)` → `1600`; `(1, 550)` → `4050`; `(2, 300)` → trap"
+        },
+        {
+          "key": "B",
+          "text": "`(0, 400)` → trap; `(1, 550)` → `4050`; `(2, 300)` → trap"
+        },
+        {
+          "key": "C",
+          "text": "`(0, 400)` → trap; `(1, 550)` → `550`; `(2, 300)` → `5300`"
+        },
+        {
+          "key": "D",
+          "text": "`(0, 400)` → `1600`; `(1, 550)` → `4050`; `(2, 300)` → `5300`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "An address is invalid (causes a trap) whenever `offset >= length`:\n\n- `(0, 400)`: 400 ≥ 400 → **trap** (valid offsets for length 400 are 0 to 399)\n- `(1, 550)`: 550 < 600 → 3500 + 550 = **4050**\n- `(2, 300)`: 300 ≥ 250 → **trap**\n\nA and D miss the boundary check `offset >= length`, treating offset 400 as valid. C omits the base address for segment 1 and skips the bounds check for segment 2.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q010",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/segmentation.md",
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nWhy does simple paging not need a length check on the offset during address translation, whereas segmentation does?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In paging, every possible offset fits inside a page because all pages have the same fixed size, whereas segments vary in length"
+        },
+        {
+          "key": "B",
+          "text": "In paging, pages are always loaded into contiguous frames"
+        },
+        {
+          "key": "C",
+          "text": "In segmentation, the physical address is formed by joining bits rather than adding a base and an offset"
+        },
+        {
+          "key": "D",
+          "text": "In paging, the programmer manually checks the offset before issuing the address"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "With a page size of $2^n$, every $n$-bit offset is automatically within the page. Because segments have unequal lengths, the hardware must compare the offset against the segment's limit and trap if `offset >= length`.\n\nB is false (non-contiguous loading is the main point of paging). C has it backwards: paging joins bits and segmentation adds base plus offset. D is false because paging is invisible to the programmer.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q011",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-memory-management-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, 1 KB = 1024 bytes and 1 MB = 1024 KB.\n\nA system using simple paging has 10 frames (0–9). Process A (3 pages), B (2 pages) and C (3 pages) are loaded in order, occupying frames 0–7. Process B is then swapped out, and Process D (4 pages) arrives. Can D be loaded without moving A or C, and what frames does it occupy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No, because no single run of 4 contiguous frames is free"
+        },
+        {
+          "key": "B",
+          "text": "Yes; D occupies frames 3, 4, 8 and 9, so its pages are non-contiguous"
+        },
+        {
+          "key": "C",
+          "text": "Yes, but only after compacting C down to frame 3 so D gets frames 6–9"
+        },
+        {
+          "key": "D",
+          "text": "Yes; D replaces C in frames 5–7 and uses frame 8"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "After B is swapped out, the free frame list is `3, 4, 8, 9` — four free frames in total. Simple paging allows a process's pages to be loaded into any free frames, so D is loaded non-contiguously:\n\n- D.0 → frame 3\n- D.1 → frame 4\n- D.2 → frame 8\n- D.3 → frame 9\n\nA assumes contiguous allocation. C confuses paging with dynamic partitioning, which would need compaction. D needlessly evicts a running process.",
+      "distractorRationales": {},
+      "trapTag": "legacy-memory-management-q012",
+      "tags": [
+        "memory-management",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

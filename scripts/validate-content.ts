@@ -1,0 +1,247 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import {
+  type CanonicalQuestion,
+  normalizeStem,
+  OfficialQuizzesFileSchema,
+  QuestionBankFileSchema,
+  SyllabusFileSchema,
+  ThirtyDayPlanFileSchema,
+} from "./lib/content-schema";
+import { validateSqlQueryQuestion } from "./lib/sql-grader";
+
+const REPO_ROOT = process.cwd();
+const CONTENT_ROOT = path.join(REPO_ROOT, "content");
+const QUESTIONS_ROOT = path.join(CONTENT_ROOT, "questions");
+const SYLLABUS_FILE = path.join(CONTENT_ROOT, "syllabus", "syllabus.json");
+const PLAN_FILE = path.join(CONTENT_ROOT, "syllabus", "30-day-plan.json");
+const QUIZZES_FILE = path.join(CONTENT_ROOT, "quizzes", "official-quizzes.json");
+
+function walkJsonFiles(dir: string, results: string[] = []): string[] {
+  if (!existsSync(dir)) return results;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkJsonFiles(full, results);
+    } else if (entry.isFile() && entry.name.endsWith(".json")) {
+      results.push(full);
+    }
+  }
+  return results.sort();
+}
+
+function rel(p: string): string {
+  return path.relative(REPO_ROOT, p).split(path.sep).join("/");
+}
+
+function readJson(filePath: string): unknown {
+  return JSON.parse(readFileSync(filePath, "utf8"));
+}
+
+async function main(): Promise<void> {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  const questionFiles = walkJsonFiles(QUESTIONS_ROOT);
+  const questionsById = new Map<string, { file: string; question: CanonicalQuestion }>();
+  const stemsByTopic = new Map<string, Map<string, string>>();
+  let sqlCount = 0;
+  let oralCount = 0;
+
+  for (const filePath of questionFiles) {
+    const fileRel = rel(filePath);
+    let parsed;
+    try {
+      parsed = QuestionBankFileSchema.safeParse(readJson(filePath));
+    } catch (err) {
+      errors.push(`${fileRel}: invalid JSON (${err instanceof Error ? err.message : String(err)})`);
+      continue;
+    }
+
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${fileRel} [${issue.path.join(".")}]: ${issue.message}`);
+      }
+      continue;
+    }
+
+    const bank = parsed.data;
+    const topicKey = `${bank.subject}/${bank.topic}`;
+    const seenStems = stemsByTopic.get(topicKey) ?? new Map<string, string>();
+    stemsByTopic.set(topicKey, seenStems);
+
+    for (const q of bank.questions) {
+      if (questionsById.has(q.id)) {
+        errors.push(`${fileRel}: duplicate question id "${q.id}" (already in ${questionsById.get(q.id)!.file})`);
+        continue;
+      }
+      questionsById.set(q.id, { file: fileRel, question: q });
+
+      // Runtime invariant check (guards even if schema types widen later): INTERVIEW_ORAL <=> includeInQuizScore === false
+      const isScoredFlag: boolean = q.includeInQuizScore;
+      if (q.type === "INTERVIEW_ORAL") {
+        oralCount += 1;
+        if (isScoredFlag !== false) {
+          errors.push(`${fileRel} (${q.id}): INTERVIEW_ORAL must have includeInQuizScore: false`);
+        }
+      } else if (isScoredFlag !== true) {
+        errors.push(`${fileRel} (${q.id}): ${q.type} must have includeInQuizScore: true`);
+      }
+
+      // Check duplicate normalized stems within same topic.
+      const normStem = normalizeStem(q.stemMarkdown);
+      if (normStem.length > 0) {
+        const dupId = seenStems.get(normStem);
+        if (dupId) {
+          errors.push(`${fileRel} (${q.id}): duplicate normalized stem matches "${dupId}" in ${topicKey}`);
+        } else {
+          seenStems.set(normStem, q.id);
+        }
+      }
+
+      // Verify sourceNotes exist on disk.
+      for (const notePath of q.sourceNotes) {
+        const absNote = path.join(REPO_ROOT, ...notePath.split("/"));
+        if (!existsSync(absNote)) {
+          errors.push(`${fileRel} (${q.id}): missing sourceNote "${notePath}"`);
+        }
+      }
+
+      // Verify assetPaths exist in public/content-assets/.
+      for (const assetPath of q.assetPaths ?? []) {
+        const absAsset = path.join(REPO_ROOT, "public", ...assetPath.replace(/^\//, "").split("/"));
+        if (!existsSync(absAsset)) {
+          errors.push(`${fileRel} (${q.id}): missing public asset "${assetPath}" (run npm run assets:sync)`);
+        }
+      }
+
+      // Execute every SQL_QUERY question locally via sql.js.
+      if (q.type === "SQL_QUERY") {
+        sqlCount += 1;
+        const failures = await validateSqlQueryQuestion(q);
+        for (const f of failures) {
+          errors.push(`${fileRel} (${q.id}) SQL testCase "${f.testCase}": ${f.reason}`);
+        }
+      }
+    }
+  }
+
+  // Optional: validate syllabus.json
+  const knownTopicSlugs = new Set<string>();
+  if (existsSync(SYLLABUS_FILE)) {
+    const parsed = SyllabusFileSchema.safeParse(readJson(SYLLABUS_FILE));
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${rel(SYLLABUS_FILE)} [${issue.path.join(".")}]: ${issue.message}`);
+      }
+    } else {
+      for (const subj of parsed.data.subjects) {
+        for (const topic of subj.topics) {
+          knownTopicSlugs.add(topic.slug);
+          knownTopicSlugs.add(`${subj.slug}/${topic.slug}`);
+        }
+      }
+    }
+  } else {
+    warnings.push(`Optional file not present (skipped): ${rel(SYLLABUS_FILE)}`);
+  }
+
+  // Optional: validate official-quizzes.json
+  const knownQuizSlugs = new Set<string>();
+  if (existsSync(QUIZZES_FILE)) {
+    const parsed = OfficialQuizzesFileSchema.safeParse(readJson(QUIZZES_FILE));
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${rel(QUIZZES_FILE)} [${issue.path.join(".")}]: ${issue.message}`);
+      }
+    } else {
+      for (const quiz of parsed.data.quizzes) {
+        if (knownQuizSlugs.has(quiz.slug)) {
+          errors.push(`${rel(QUIZZES_FILE)}: duplicate quiz slug "${quiz.slug}"`);
+        }
+        knownQuizSlugs.add(quiz.slug);
+        const sortOrders = new Set<number>();
+        for (const item of quiz.items) {
+          if (sortOrders.has(item.sortOrder)) {
+            errors.push(`${rel(QUIZZES_FILE)} (${quiz.slug}): duplicate sortOrder ${item.sortOrder}`);
+          }
+          sortOrders.add(item.sortOrder);
+
+          const found = questionsById.get(item.questionId);
+          if (!found) {
+            errors.push(`${rel(QUIZZES_FILE)} (${quiz.slug}): unknown questionId "${item.questionId}"`);
+            continue;
+          }
+          if (found.question.type === "INTERVIEW_ORAL") {
+            if (item.isScored !== false || item.points !== 0) {
+              errors.push(
+                `${rel(QUIZZES_FILE)} (${quiz.slug}): oral question "${item.questionId}" must have isScored: false and points: 0`,
+              );
+            }
+          } else if (item.isScored && item.points <= 0) {
+            errors.push(
+              `${rel(QUIZZES_FILE)} (${quiz.slug}): scored item "${item.questionId}" must have points > 0`,
+            );
+          } else if (!item.isScored && item.points !== 0) {
+            errors.push(
+              `${rel(QUIZZES_FILE)} (${quiz.slug}): unscored item "${item.questionId}" must have points: 0`,
+            );
+          }
+        }
+      }
+    }
+  } else {
+    warnings.push(`Optional file not present (skipped): ${rel(QUIZZES_FILE)}`);
+  }
+
+  // Optional: validate 30-day-plan.json
+  if (existsSync(PLAN_FILE)) {
+    const parsed = ThirtyDayPlanFileSchema.safeParse(readJson(PLAN_FILE));
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${rel(PLAN_FILE)} [${issue.path.join(".")}]: ${issue.message}`);
+      }
+    } else {
+      const seenDays = new Set<number>();
+      for (const day of parsed.data.days) {
+        if (seenDays.has(day.dayNumber)) {
+          errors.push(`${rel(PLAN_FILE)}: duplicate dayNumber ${day.dayNumber}`);
+        }
+        seenDays.add(day.dayNumber);
+        if (knownTopicSlugs.size > 0) {
+          for (const slug of day.topicSlugs) {
+            if (!knownTopicSlugs.has(slug)) {
+              errors.push(`${rel(PLAN_FILE)} (day ${day.dayNumber}): unknown topicSlug "${slug}"`);
+            }
+          }
+        }
+        if (day.quizSlug && knownQuizSlugs.size > 0 && !knownQuizSlugs.has(day.quizSlug)) {
+          errors.push(`${rel(PLAN_FILE)} (day ${day.dayNumber}): unknown quizSlug "${day.quizSlug}"`);
+        }
+      }
+    }
+  } else {
+    warnings.push(`Optional file not present (skipped): ${rel(PLAN_FILE)}`);
+  }
+
+  for (const w of warnings) {
+    console.warn(`WARN: ${w}`);
+  }
+
+  if (errors.length > 0) {
+    console.error(`\ncontent:validate FAILED with ${errors.length} error(s):`);
+    for (const err of errors) {
+      console.error(`  - ${err}`);
+    }
+    process.exit(1);
+  }
+
+  console.log(
+    `content:validate OK — ${questionFiles.length} file(s), ${questionsById.size} question(s) (${questionsById.size - oralCount} scored, ${oralCount} oral unscored, ${sqlCount} SQL verified via sql.js), ${knownQuizSlugs.size} quiz(zes).`,
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

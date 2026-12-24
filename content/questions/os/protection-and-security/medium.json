@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "protection-and-security",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-protection-and-security-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A batch-processing process needs read access to `report.csv` during its entire run, and write access to `temp.log` only during startup. Under the need-to-know principle, how should its access rights be managed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grant read and write rights on both files for the whole run to avoid permission changes"
+        },
+        {
+          "key": "B",
+          "text": "Grant only the rights it currently requires to complete its task, limiting damage if it becomes faulty"
+        },
+        {
+          "key": "C",
+          "text": "Grant ownership of both files so the process can manage its own access matrix entry"
+        },
+        {
+          "key": "D",
+          "text": "Store both files in the same protection domain so every user can read them by default"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "The need-to-know principle limits a process to the resources it currently requires, reducing the damage a faulty process can cause.\n\nA and C grant more privilege than needed. D conflates domains with public read access.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q001",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An operating system decomposes the access matrix by **columns** to store permissions. What structure does this produce, and how does it support lookup?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capability tickets, grouped per user to show every object a user can access"
+        },
+        {
+          "key": "B",
+          "text": "Protection domains, stored in user-writable memory for fast switching"
+        },
+        {
+          "key": "C",
+          "text": "Access control lists, grouped per object to show which subjects have rights on it"
+        },
+        {
+          "key": "D",
+          "text": "Audit logs, grouped per action to trace changes to an entity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Decomposing the access matrix by columns yields access control lists (ACLs), one per object.\n\nA describes row decomposition (capability tickets). B is wrong because tickets must be kept inaccessible to users, and domains are sets of `<object-name, rights-set>` pairs. D describes accountability records.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q002",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why must capability tickets be stored in a region of memory that users cannot access directly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To prevent users from forging or altering their own access rights"
+        },
+        {
+          "key": "B",
+          "text": "To allow default rights to be assigned to unlisted users"
+        },
+        {
+          "key": "C",
+          "text": "To ensure objects are deleted automatically when a process exits"
+        },
+        {
+          "key": "D",
+          "text": "To let processes share the same matrix column without locking"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Capability tickets represent a user's authorized rights; if users could modify them, they could grant themselves unauthorized access.\n\nB is a feature of ACLs. C and D are unrelated to protecting ticket integrity.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q003",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/security-objectives.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A payroll database is updated correctly by an authorized clerk, and the update is not leaked to outsiders. However, the system fails to record which clerk submitted the change. Which security objective is primarily violated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Confidentiality"
+        },
+        {
+          "key": "B",
+          "text": "Integrity"
+        },
+        {
+          "key": "C",
+          "text": "Availability"
+        },
+        {
+          "key": "D",
+          "text": "Accountability"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "Accountability requires that actions of an entity can be traced uniquely to that entity.\n\nConfidentiality concerns unauthorized disclosure, integrity concerns improper modification, and availability concerns timely and reliable access.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q004",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/security-objectives.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A student's exam grades are viewed by an unauthorized person, and then altered without permission. Which pair of objectives from the CIA triad is broken, in that order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Availability, then confidentiality"
+        },
+        {
+          "key": "B",
+          "text": "Confidentiality, then integrity"
+        },
+        {
+          "key": "C",
+          "text": "Integrity, then authenticity"
+        },
+        {
+          "key": "D",
+          "text": "Confidentiality, then accountability"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Unauthorized viewing violates confidentiality; unauthorized modification violates integrity.\n\nA swaps in availability. C and D include objectives outside the core CIA triad and mislabel the actions.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q005",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Even though messages between two offices are encrypted, an observer tracks who communicates with whom, how often, and the length of each message. Which attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traffic analysis (a passive attack)"
+        },
+        {
+          "key": "B",
+          "text": "Interception (an active attack)"
+        },
+        {
+          "key": "C",
+          "text": "Replay (an active attack)"
+        },
+        {
+          "key": "D",
+          "text": "Falsification (a passive attack)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Traffic analysis monitors communication patterns without altering data, making it a passive attack.\n\nB and D misclassify passive/active categories. C is an active attack involving retransmission of captured data.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q006",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A contractor signs a digital approval and later falsely denies ever submitting it. Under the threat taxonomy, which attack and threat category apply?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Masquerade, under usurpation"
+        },
+        {
+          "key": "B",
+          "text": "Repudiation, under deception"
+        },
+        {
+          "key": "C",
+          "text": "Inference, under unauthorized disclosure"
+        },
+        {
+          "key": "D",
+          "text": "Obstruction, under disruption"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Repudiation is falsely denying responsibility for an act, which falls under deception.\n\nMasquerade poses as an authorized entity. Inference deduces sensitive data indirectly. Obstruction hinders system service delivery.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q007",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "How do passive and active attacks primarily differ in terms of difficulty and best defence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Passive attacks are hard to detect, so prevention is preferred; active attacks are hard to prevent, so detection and recovery are key"
+        },
+        {
+          "key": "B",
+          "text": "Passive attacks alter data, so recovery is preferred; active attacks only monitor data, so encryption is preferred"
+        },
+        {
+          "key": "C",
+          "text": "Both are equally easy to detect using basic audit logs"
+        },
+        {
+          "key": "D",
+          "text": "Active attacks cannot affect communication lines, only local hardware"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Passive attacks do not modify data, so they are difficult to detect and best countered by prevention. Active attacks are difficult to prevent completely, so detection and recovery are essential.\n\nB reverses the two. C and D contradict the properties of network attacks.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q008",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/intruders.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An employee uses their own legitimate account to access confidential records they are not authorized to read. How is this intruder classified?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Masquerader"
+        },
+        {
+          "key": "B",
+          "text": "Misfeasor"
+        },
+        {
+          "key": "C",
+          "text": "Clandestine user"
+        },
+        {
+          "key": "D",
+          "text": "External hacker"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "A misfeasor is a legitimate user who accesses unauthorized resources or misuses granted privileges.\n\nA masquerader is an unauthorized outsider using someone else's account. A clandestine user seizes supervisory control to evade auditing.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q009",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/intruders.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What distinguishes a clandestine user from a masquerader and a misfeasor?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A clandestine user can only be an insider"
+        },
+        {
+          "key": "B",
+          "text": "A clandestine user seizes supervisory control to evade auditing and access controls"
+        },
+        {
+          "key": "C",
+          "text": "A clandestine user steals credentials purely for status rather than financial gain"
+        },
+        {
+          "key": "D",
+          "text": "A clandestine user never accesses protected files"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "A clandestine user gains supervisory control and uses it to suppress audit collection or evade controls, and may be either an insider or an outsider.\n\nA is incorrect because outsiders can also be clandestine users. C confuses intruder categories with motivation.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q010",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/malware.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which statement accurately contrasts a virus with a worm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A virus requires a host program and replicates; a worm is independent and replicates across network connections"
+        },
+        {
+          "key": "B",
+          "text": "A virus does not replicate; a worm requires a host program"
+        },
+        {
+          "key": "C",
+          "text": "Both are non-replicating programs triggered by a predefined condition"
+        },
+        {
+          "key": "D",
+          "text": "A worm only executes when a user opens an apparently useful program"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Both replicate, but a virus needs a host program to infect whereas a worm spreads independently across networks.\n\nB reverses their properties. C describes logic bombs and backdoors. D describes a Trojan horse.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q011",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/malware.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "How does a metamorphic virus differ from a polymorphic virus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A metamorphic virus does not have an infection mechanism"
+        },
+        {
+          "key": "B",
+          "text": "A polymorphic virus changes its appearance on each infection, while a metamorphic virus rewrites its code body and may alter behaviour"
+        },
+        {
+          "key": "C",
+          "text": "A polymorphic virus cannot execute a payload"
+        },
+        {
+          "key": "D",
+          "text": "A metamorphic virus is classified as mobile code rather than malware"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Polymorphic viruses change how they look each time they infect, whereas metamorphic viruses rewrite themselves completely and may change behaviour.\n\nA and C are false because both are still viruses with infection mechanisms and payloads. D is wrong because mobile code is not inherently malicious.",
+      "distractorRationales": {},
+      "trapTag": "legacy-protection-and-security-q012",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

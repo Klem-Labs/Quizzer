@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "cpu-scheduling",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-cpu-scheduling-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduler-types.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nA server has admitted a reasonable number of processes, but their memory use has since grown and main memory is now overcommitted. The OS moves some blocked processes out to disk and will bring them back later. Which scheduler makes this decision?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Long-term scheduler"
+        },
+        {
+          "key": "B",
+          "text": "Medium-term scheduler"
+        },
+        {
+          "key": "C",
+          "text": "Short-term scheduler"
+        },
+        {
+          "key": "D",
+          "text": "Dispatcher"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Swapping existing processes out of and into memory is medium-term scheduling.\n\nThe long-term scheduler also affects how many processes are in memory, but it does so by deciding which *new* processes to admit. The short-term scheduler picks among ready processes, and the dispatcher only hands over the CPU.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q001",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/preemptive-and-non-preemptive-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nUnder FCFS, process P1 is running and issues a disk read. The CPU is then given to P2. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "P1 was pre-empted, so this system is not using pure FCFS"
+        },
+        {
+          "key": "B",
+          "text": "P1 was pre-empted, which FCFS allows only for I/O"
+        },
+        {
+          "key": "C",
+          "text": "P1 gave up the CPU itself, which is consistent with non-pre-emptive scheduling"
+        },
+        {
+          "key": "D",
+          "text": "P1 should keep the CPU until the read completes, because FCFS is non-pre-emptive"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Under non-pre-emptive scheduling, a process keeps the CPU until it terminates or moves to the waiting state. Blocking for I/O is voluntary, so it is not pre-emption.\n\nD is the common trap: non-pre-emptive does not mean the process holds the CPU while it waits for I/O.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q002",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduling-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nThe long-term scheduler admits only I/O-bound processes. What is the most likely result?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The ready queue is often empty and the CPU is underused"
+        },
+        {
+          "key": "B",
+          "text": "The device queues are often empty and the I/O devices are underused"
+        },
+        {
+          "key": "C",
+          "text": "The ready queue grows long because each process has long CPU bursts"
+        },
+        {
+          "key": "D",
+          "text": "The convoy effect appears because short bursts wait behind long ones"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "I/O-bound processes have many short CPU bursts and spend most of their time in device queues, so the CPU often has nothing to run.\n\nB and C describe a CPU-bound mix. D needs at least one process with long bursts. This is why a long-term scheduler should aim for a balanced mix.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q003",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/first-come-first-served.md",
+        "notes/os/cpu-scheduling/scheduling-criteria.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nThese processes are scheduled with FCFS:\n\n| Process | Arrival time | Burst time |\n| --- | --- | --- |\n| P1 | 0 | 3 |\n| P2 | 5 | 4 |\n| P3 | 6 | 2 |\n\nWhat are the average turnaround time and the CPU utilization from time 0 until the last process completes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7.67 ms and 100%"
+        },
+        {
+          "key": "B",
+          "text": "7.67 ms and 81.8%"
+        },
+        {
+          "key": "C",
+          "text": "3.33 ms and 100%"
+        },
+        {
+          "key": "D",
+          "text": "4 ms and 81.8%"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "The CPU is idle from 3 to 5 because nothing has arrived.\n\n| P1 | Idle | P2 | P3 |\n| --- | --- | --- | --- |\n| 0–3 | 3–5 | 5–9 | 9–11 |\n\n- Turnaround times: 3 − 0 = 3, 9 − 5 = 4, 11 − 6 = 5. Average = 12/3 = 4 ms.\n- Utilization: 9 busy ms out of 11 = 81.8%.\n\n7.67 ms is the average *completion* time, which you get if you forget to subtract arrival times.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q004",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/shortest-remaining-time.md",
+        "notes/os/cpu-scheduling/shortest-process-next.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nConsider these processes:\n\n| Process | Arrival time | Burst time |\n| --- | --- | --- |\n| P1 | 0 | 7 |\n| P2 | 2 | 4 |\n| P3 | 4 | 1 |\n| P4 | 5 | 4 |\n\nWhat is the average waiting time under SRT and under SPN?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SRT 4 ms, SPN 3 ms"
+        },
+        {
+          "key": "B",
+          "text": "SRT 3 ms, SPN 4 ms"
+        },
+        {
+          "key": "C",
+          "text": "SRT 3 ms, SPN 3 ms"
+        },
+        {
+          "key": "D",
+          "text": "SRT 7 ms, SPN 8 ms"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "SRT:\n\n| P1 | P2 | P3 | P2 | P4 | P1 |\n| --- | --- | --- | --- | --- | --- |\n| 0–2 | 2–4 | 4–5 | 5–7 | 7–11 | 11–16 |\n\nWaiting times (turnaround − burst): P1 = 16 − 7 = 9, P2 = 5 − 4 = 1, P3 = 1 − 1 = 0, P4 = 6 − 4 = 2. Average = 12/4 = 3 ms.\n\nSPN:\n\n| P1 | P3 | P2 | P4 |\n| --- | --- | --- | --- |\n| 0–7 | 7–8 | 8–12 | 12–16 |\n\nWaiting times: P1 = 0, P2 = 6, P3 = 3, P4 = 7. Average = 16/4 = 4 ms.\n\nD gives the average *turnaround* times. Under SPN, P1 runs to completion even though shorter processes arrive.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q005",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/shortest-process-next.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nA candidate says: \"SPN always gives the minimum average waiting time.\" What is the best correction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is true only if burst times are equal"
+        },
+        {
+          "key": "B",
+          "text": "It is true only if the time quantum is large"
+        },
+        {
+          "key": "C",
+          "text": "It is false, because FCFS always gives a lower average"
+        },
+        {
+          "key": "D",
+          "text": "It is guaranteed if all processes are available at the same time, but with staggered arrivals SRT can do better"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "If all processes are available together, running the shortest first minimizes average waiting time. With staggered arrivals, a long process may already be running when a short one arrives, and SPN cannot interrupt it. Question 5 is an example: SRT gives 3 ms and SPN gives 4 ms.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q006",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/round-robin.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nThese processes are scheduled with Round Robin and a time quantum of 3 ms:\n\n| Process | Arrival time | Burst time |\n| --- | --- | --- |\n| P1 | 0 | 5 |\n| P2 | 1 | 4 |\n| P3 | 2 | 2 |\n\nWhat are the average waiting time and the average response time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 ms and 2 ms"
+        },
+        {
+          "key": "B",
+          "text": "2 ms and 5 ms"
+        },
+        {
+          "key": "C",
+          "text": "5 ms and 5 ms"
+        },
+        {
+          "key": "D",
+          "text": "8.67 ms and 2 ms"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "| P1 | P2 | P3 | P1 | P2 |\n| --- | --- | --- | --- | --- |\n| 0–3 | 3–6 | 6–8 | 8–10 | 10–11 |\n\n| Process | Turnaround | Waiting | Response |\n| --- | --- | --- | --- |\n| P1 | 10 | 10 − 5 = 5 | 0 − 0 = 0 |\n| P2 | 10 | 10 − 4 = 6 | 3 − 1 = 2 |\n| P3 | 6 | 6 − 2 = 4 | 6 − 2 = 4 |\n| Average | 8.67 | 5 | 2 |\n\nAt time 3, P2 and P3 are already in the ready queue, so P1 joins behind them.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q007",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/round-robin.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nFive CPU-bound processes share a CPU under Round Robin with a quantum of 20 ms. Every context switch takes 2 ms. After a process's slice ends, how long does it wait until its next slice begins?",
+      "options": [
+        {
+          "key": "A",
+          "text": "80 ms"
+        },
+        {
+          "key": "B",
+          "text": "88 ms"
+        },
+        {
+          "key": "C",
+          "text": "90 ms"
+        },
+        {
+          "key": "D",
+          "text": "110 ms"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Between the two slices there are 4 slices of other processes and 5 context switches: one before each of the other 4 slices, and one more to switch back.\n\n4 × 20 + 5 × 2 = 90 ms\n\nA is the formula (n − 1)q, which ignores context switch time. B misses the final switch. D is the full cycle including the process's own slice.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q008",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/highest-response-ratio-next.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nA scheduler uses HRRN. At time 10 the CPU becomes free and these processes are waiting:\n\n| Process | Arrival time | Service time |\n| --- | --- | --- |\n| X | 0 | 6 |\n| Y | 8 | 2 |\n| Z | 5 | 4 |\n\nNo other processes arrive. In what order do they run?",
+      "options": [
+        {
+          "key": "A",
+          "text": "X, Y, Z"
+        },
+        {
+          "key": "B",
+          "text": "X, Z, Y"
+        },
+        {
+          "key": "C",
+          "text": "Y, Z, X"
+        },
+        {
+          "key": "D",
+          "text": "Y, X, Z"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Response ratio = (W + S)/S, recalculated at every decision.\n\n| Time | X | Y | Z | Chosen |\n| --- | --- | --- | --- | --- |\n| 10 | (10 + 6)/6 = 2.67 | (2 + 2)/2 = 2 | (5 + 4)/4 = 2.25 | X |\n| 16 | finished | (8 + 2)/2 = 5 | (11 + 4)/4 = 3.75 | Y |\n\nZ runs last.\n\nB is what you get if you do not recalculate at time 16. It is also the FCFS order. C is the SPN order. X, the longest process, goes first here because it has waited longest, which shows how HRRN avoids starvation.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q009",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/priority-scheduling.md",
+        "notes/os/cpu-scheduling/first-come-first-served.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nNew processes keep arriving indefinitely, and no aging is used. Under which group of policies can a process starve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FCFS, Round Robin and HRRN"
+        },
+        {
+          "key": "B",
+          "text": "SPN, SRT and fixed-priority scheduling"
+        },
+        {
+          "key": "C",
+          "text": "SPN, HRRN and Round Robin"
+        },
+        {
+          "key": "D",
+          "text": "FCFS, SRT and fixed-priority scheduling"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "In each of these, a stream of favoured processes (shorter or higher priority) can keep a process waiting forever.\n\nFCFS and Round Robin serve processes in queue order, so each one gets its turn. HRRN raises a process's ratio as it waits, so it is eventually chosen. FCFS can cause very long waits through the convoy effect, but that is not starvation.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q010",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/multilevel-feedback-queue.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nA multilevel feedback queue has three queues:\n\n- Q0: Round Robin, quantum 4 ms (highest priority)\n- Q1: Round Robin, quantum 8 ms\n- Q2: FCFS (lowest priority)\n\nA process that uses its full quantum without finishing moves down one queue. A single process with a 20 ms CPU burst enters Q0, and no other process is in the system. In which queue does it finish, and how much CPU time does it get in that queue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Q1, 16 ms"
+        },
+        {
+          "key": "B",
+          "text": "Q1, 8 ms"
+        },
+        {
+          "key": "C",
+          "text": "Q2, 12 ms"
+        },
+        {
+          "key": "D",
+          "text": "Q2, 8 ms"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "It uses 4 ms in Q0, is demoted, uses 8 ms in Q1, is demoted again, and runs its last 20 − 4 − 8 = 8 ms in Q2.\n\nThis is how a feedback queue favours short bursts without knowing burst times in advance: a burst of 4 ms or less would finish in Q0.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q011",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-cpu-scheduling-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduling-criteria.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume one CPU, no I/O and no context switch time. All times are in milliseconds.\n\nEach process has a single CPU burst. In which case is every process's waiting time guaranteed to equal its response time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Round Robin with a quantum of 1 ms"
+        },
+        {
+          "key": "B",
+          "text": "SRT with staggered arrivals"
+        },
+        {
+          "key": "C",
+          "text": "Any non-pre-emptive policy"
+        },
+        {
+          "key": "D",
+          "text": "Any policy that prevents starvation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Without pre-emption, a process waits only once, before it first gets the CPU. That wait is both its waiting time and its response time.\n\nUnder Round Robin and SRT, a pre-empted process returns to the ready queue, so its waiting time grows after the first response. Question 7 shows this: P1 has a response time of 0 but a waiting time of 5.",
+      "distractorRationales": {},
+      "trapTag": "legacy-cpu-scheduling-q012",
+      "tags": [
+        "cpu-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

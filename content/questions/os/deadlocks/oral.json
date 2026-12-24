@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "deadlocks",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-deadlocks-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/bankers-algorithm.md",
+        "notes/os/deadlocks/deadlock-basics.md",
+        "notes/os/deadlocks/deadlock-detection-and-recovery.md",
+        "notes/os/deadlocks/deadlock-prevention.md",
+        "notes/os/deadlocks/resource-allocation-graph.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "A candidate says: \"In the banker's algorithm, refusing to enter an unsafe state means deadlock avoidance guarantees every unsafe state would have led to deadlock.\" Is this right? Explain how safe, unsafe, and deadlocked states relate, and how avoidance works.",
+      "answer": {
+        "markingPoints": [
+          "**Correct the claim:** it is false. Every deadlocked state is unsafe, but an unsafe state does *not* necessarily lead to deadlock—deadlock is possible, not certain.",
+          "**Define safe vs unsafe:** a state is safe if there exists a safe sequence in which each process can obtain its remaining need, finish, and release its resources. An unsafe state has no such sequence, so if processes actually request up to their maximum claims, deadlock may occur.",
+          "**How avoidance works:** avoidance allows mutual exclusion, hold and wait, and no pre-emption, but checks every request dynamically via the resource-request algorithm and refuses (rolls back) any allocation that would leave the system unsafe.",
+          "**Main trade-offs:** it is less restrictive than prevention and needs no pre-emption or rollback of running processes, but it requires knowing future maximum claims in advance, assumes a fixed number of resources, and can block processes for long periods."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What happens if a process asks for more than its declared Claim?",
+            "expectedDirection": "The resource-request algorithm raises an exception (error), because the process has exceeded its maximum claim."
+          }
+        ],
+        "modelAnswerSummary": "**Correct the claim:** it is false. Every deadlocked state is unsafe, but an unsafe state does *not* necessarily lead to deadlock—deadlock is possible, not certain. **Define safe vs unsafe:** a state is safe if there exists a safe sequence in which each process can obtain its remaining need, finish, and release its resources. An unsafe state has no such sequence, so if processes actually request up to their maximum claims, deadlock may occur. **How avoidance works:** avoidance allows mutual exclusion, hold and wait, and no pre-emption, but checks every request dynamically via the resource-request algorithm and refuses (rolls back) any allocation that would leave the system unsafe. **Main trade-offs:** it is less restrictive than prevention and needs no pre-emption or rollback of running processes, but it requires knowing future maximum claims in advance, assumes a fixed number of resources, and can block processes for long periods."
+      },
+      "explanationMarkdown": "1. **Correct the claim:** it is false. Every deadlocked state is unsafe, but an unsafe state does *not* necessarily lead to deadlock—deadlock is possible, not certain.\n2. **Define safe vs unsafe:** a state is safe if there exists a safe sequence in which each process can obtain its remaining need, finish, and release its resources. An unsafe state has no such sequence, so if processes actually request up to their maximum claims, deadlock may occur.\n3. **How avoidance works:** avoidance allows mutual exclusion, hold and wait, and no pre-emption, but checks every request dynamically via the resource-request algorithm and refuses (rolls back) any allocation that would leave the system unsafe.\n4. **Main trade-offs:** it is less restrictive than prevention and needs no pre-emption or rollback of running processes, but it requires knowing future maximum claims in advance, assumes a fixed number of resources, and can block processes for long periods.",
+      "trapTag": "legacy-deadlocks-oral-013",
+      "tags": [
+        "deadlocks",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-deadlocks-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/bankers-algorithm.md",
+        "notes/os/deadlocks/deadlock-basics.md",
+        "notes/os/deadlocks/deadlock-detection-and-recovery.md",
+        "notes/os/deadlocks/deadlock-prevention.md",
+        "notes/os/deadlocks/resource-allocation-graph.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "You are designing a system where resource requests are unpredictable and processes do not know their maximum needs in advance. Which of prevention, avoidance, or detection would you choose, and how do the three compare?",
+      "answer": {
+        "markingPoints": [
+          "**Choice:** deadlock detection and recovery. It grants resources whenever possible and requires no advance knowledge of future requests.",
+          "**Why not avoidance:** the banker's algorithm requires processes to declare future maximum claims in advance and assumes a fixed number of resources.",
+          "**Why not prevention:** prevention is conservative and undercommits resources. Hold-and-wait prevention requires knowing all resources in advance, and resource ordering disallows incremental requests.",
+          "**Trade-off and recovery:** detection allows deadlocks to occur and suffers pre-emption/rollback losses during recovery. Recovery options are aborting all deadlocked processes, rolling them back to checkpoints, successively aborting processes until deadlock clears, or successively pre-empting resources until deadlock clears."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "How do you decide whether to run the detection algorithm on every request or periodically?",
+            "expectedDirection": "Running it on every request catches deadlock immediately but adds overhead; running it periodically reduces overhead but lets deadlocked processes sit longer before recovery. This follow-up goes beyond the notes."
+          }
+        ],
+        "modelAnswerSummary": "**Choice:** deadlock detection and recovery. It grants resources whenever possible and requires no advance knowledge of future requests. **Why not avoidance:** the banker's algorithm requires processes to declare future maximum claims in advance and assumes a fixed number of resources. **Why not prevention:** prevention is conservative and undercommits resources. Hold-and-wait prevention requires knowing all resources in advance, and resource ordering disallows incremental requests. **Trade-off and recovery:** detection allows deadlocks to occur and suffers pre-emption/rollback losses during recovery. Recovery options are aborting all deadlocked processes, rolling them back to checkpoints, successively aborting processes until deadlock clears, or successively pre-empting resources until deadlock clears."
+      },
+      "explanationMarkdown": "1. **Choice:** deadlock detection and recovery. It grants resources whenever possible and requires no advance knowledge of future requests.\n2. **Why not avoidance:** the banker's algorithm requires processes to declare future maximum claims in advance and assumes a fixed number of resources.\n3. **Why not prevention:** prevention is conservative and undercommits resources. Hold-and-wait prevention requires knowing all resources in advance, and resource ordering disallows incremental requests.\n4. **Trade-off and recovery:** detection allows deadlocks to occur and suffers pre-emption/rollback losses during recovery. Recovery options are aborting all deadlocked processes, rolling them back to checkpoints, successively aborting processes until deadlock clears, or successively pre-empting resources until deadlock clears.",
+      "trapTag": "legacy-deadlocks-oral-014",
+      "tags": [
+        "deadlocks",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-deadlocks-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/bankers-algorithm.md",
+        "notes/os/deadlocks/deadlock-basics.md",
+        "notes/os/deadlocks/deadlock-detection-and-recovery.md",
+        "notes/os/deadlocks/deadlock-prevention.md",
+        "notes/os/deadlocks/resource-allocation-graph.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "Deadlock requires four necessary conditions to hold simultaneously. Walk through each condition, explain how prevention tries to break it, and note why one of them is usually treated as the most practical direct method.",
+      "answer": {
+        "markingPoints": [
+          "**Mutual exclusion:** generally cannot be broken because many resources (such as printers) are non-sharable by nature.",
+          "**Hold and wait:** require a process to request all required resources at once and block until all are available. Drawbacks are long waiting times, poor resource utilization, and needing to know all resources in advance.",
+          "**No pre-emption:** if a request blocks, release all currently held resources and request them again later, or pre-empt another process (only when priorities differ). Drawback is pre-empting more often than necessary.",
+          "**Circular wait (the direct method):** impose a total ordering on resource types and require processes to request resources in increasing order. It can be enforced via compile-time checks with no run-time computation, though it disallows incremental requests."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Can one prevention strategy handle both reusable and consumable resources?",
+            "expectedDirection": "No—there is no single effective strategy that handles all types of deadlocks, especially with consumable resources such as blocking message receives."
+          }
+        ],
+        "modelAnswerSummary": "**Mutual exclusion:** generally cannot be broken because many resources (such as printers) are non-sharable by nature. **Hold and wait:** require a process to request all required resources at once and block until all are available. Drawbacks are long waiting times, poor resource utilization, and needing to know all resources in advance. **No pre-emption:** if a request blocks, release all currently held resources and request them again later, or pre-empt another process (only when priorities differ). Drawback is pre-empting more often than necessary. **Circular wait (the direct method):** impose a total ordering on resource types and require processes to request resources in increasing order. It can be enforced via compile-time checks with no run-time computation, though it disallows incremental requests."
+      },
+      "explanationMarkdown": "1. **Mutual exclusion:** generally cannot be broken because many resources (such as printers) are non-sharable by nature.\n2. **Hold and wait:** require a process to request all required resources at once and block until all are available. Drawbacks are long waiting times, poor resource utilization, and needing to know all resources in advance.\n3. **No pre-emption:** if a request blocks, release all currently held resources and request them again later, or pre-empt another process (only when priorities differ). Drawback is pre-empting more often than necessary.\n4. **Circular wait (the direct method):** impose a total ordering on resource types and require processes to request resources in increasing order. It can be enforced via compile-time checks with no run-time computation, though it disallows incremental requests.",
+      "trapTag": "legacy-deadlocks-oral-015",
+      "tags": [
+        "deadlocks",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

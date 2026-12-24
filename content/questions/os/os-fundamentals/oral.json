@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "os-fundamentals",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-os-fundamentals-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md",
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md",
+        "notes/os/os-fundamentals/kernel-execution-models.md",
+        "notes/os/os-fundamentals/microkernels.md",
+        "notes/os/os-fundamentals/os-control-structures.md",
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "Explain the difference between a mode switch and a process switch, and give an example of when each occurs.",
+      "answer": {
+        "markingPoints": [
+          "**Mode switch definition:** changes the privilege level of the CPU (between user mode and kernel mode) by updating the PSW, without changing which process is running.",
+          "**Process switch definition:** changes which process is currently executing on the CPU.",
+          "**Example of mode switch without process switch:** when a user program invokes a system call (or an OS routine runs within the user process), mode context is saved and control passes to kernel-mode code in the same process.",
+          "**Why the distinction matters:** dual-mode execution protects the OS and its control tables from user programs, while keeping OS routines inside the user process avoids the extra cost of a full process switch."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Can a process switch happen without a mode switch?",
+            "expectedDirection": "Usually the OS kernel (in kernel mode) performs the process switch, so an executing user process first enters kernel mode via an interrupt or system call."
+          }
+        ],
+        "modelAnswerSummary": "**Mode switch definition:** changes the privilege level of the CPU (between user mode and kernel mode) by updating the PSW, without changing which process is running. **Process switch definition:** changes which process is currently executing on the CPU. **Example of mode switch without process switch:** when a user program invokes a system call (or an OS routine runs within the user process), mode context is saved and control passes to kernel-mode code in the same process. **Why the distinction matters:** dual-mode execution protects the OS and its control tables from user programs, while keeping OS routines inside the user process avoids the extra cost of a full process switch."
+      },
+      "explanationMarkdown": "1. **Mode switch definition:** changes the privilege level of the CPU (between user mode and kernel mode) by updating the PSW, without changing which process is running.\n2. **Process switch definition:** changes which process is currently executing on the CPU.\n3. **Example of mode switch without process switch:** when a user program invokes a system call (or an OS routine runs within the user process), mode context is saved and control passes to kernel-mode code in the same process.\n4. **Why the distinction matters:** dual-mode execution protects the OS and its control tables from user programs, while keeping OS routines inside the user process avoids the extra cost of a full process switch.",
+      "trapTag": "legacy-os-fundamentals-oral-013",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md",
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md",
+        "notes/os/os-fundamentals/kernel-execution-models.md",
+        "notes/os/os-fundamentals/microkernels.md",
+        "notes/os/os-fundamentals/os-control-structures.md",
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "Walk through the three models of OS execution. When might a designer prefer a process-based OS over running OS functions inside user processes?",
+      "answer": {
+        "markingPoints": [
+          "**Separate kernel:** the kernel executes outside of any process; on an interrupt or supervisor call, mode context is saved and control transfers to the kernel.",
+          "**Within user processes:** virtually all OS software runs in the context of the calling user process, requiring only a mode switch and no process switch.",
+          "**Process-based OS:** the OS is structured as a collection of separate system processes alongside user processes.",
+          "**Why choose process-based:** it encourages a modular OS with minimal, clean interfaces between modules, making the system easier to organize, maintain and evolve compared with embedding OS functions inside every user process."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "How does this connect to the objectives of an OS?",
+            "expectedDirection": "Clean modular boundaries directly support the *ability to evolve* objective—developing, testing and introducing new system functions without interfering with service."
+          }
+        ],
+        "modelAnswerSummary": "**Separate kernel:** the kernel executes outside of any process; on an interrupt or supervisor call, mode context is saved and control transfers to the kernel. **Within user processes:** virtually all OS software runs in the context of the calling user process, requiring only a mode switch and no process switch. **Process-based OS:** the OS is structured as a collection of separate system processes alongside user processes. **Why choose process-based:** it encourages a modular OS with minimal, clean interfaces between modules, making the system easier to organize, maintain and evolve compared with embedding OS functions inside every user process."
+      },
+      "explanationMarkdown": "1. **Separate kernel:** the kernel executes outside of any process; on an interrupt or supervisor call, mode context is saved and control transfers to the kernel.\n2. **Within user processes:** virtually all OS software runs in the context of the calling user process, requiring only a mode switch and no process switch.\n3. **Process-based OS:** the OS is structured as a collection of separate system processes alongside user processes.\n4. **Why choose process-based:** it encourages a modular OS with minimal, clean interfaces between modules, making the system easier to organize, maintain and evolve compared with embedding OS functions inside every user process.",
+      "trapTag": "legacy-os-fundamentals-oral-014",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md",
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md",
+        "notes/os/os-fundamentals/kernel-execution-models.md",
+        "notes/os/os-fundamentals/microkernels.md",
+        "notes/os/os-fundamentals/os-control-structures.md",
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "You are advising a team choosing between a microkernel and a monolithic kernel for a new OS where reliability and easy addition of new drivers matter most. Which would you recommend, what stays inside the kernel, and what cost should the team accept?",
+      "answer": {
+        "markingPoints": [
+          "**Recommendation:** a microkernel, because it keeps a small core and runs other services as modular extensions in user mode.",
+          "**What stays in kernel mode:** only essential functions—such as basic memory management, interprocess communication (IPC) and basic scheduling. Device drivers and other services run in user mode.",
+          "**Key benefits for this team:** higher reliability (a driver bug is isolated in user mode), extensibility, flexibility, portability, uniform interfaces, and support for distributed or object-oriented OS designs.",
+          "**Trade-off to accept:** services communicate by passing messages through the microkernel, which adds performance overhead compared with a monolithic kernel where most services execute directly in kernel mode."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Why don't all general-purpose OSes use pure microkernels?",
+            "expectedDirection": "Because the repeated message-passing and mode-switch overhead hurts raw performance for tightly coupled OS services."
+          }
+        ],
+        "modelAnswerSummary": "**Recommendation:** a microkernel, because it keeps a small core and runs other services as modular extensions in user mode. **What stays in kernel mode:** only essential functions—such as basic memory management, interprocess communication (IPC) and basic scheduling. Device drivers and other services run in user mode. **Key benefits for this team:** higher reliability (a driver bug is isolated in user mode), extensibility, flexibility, portability, uniform interfaces, and support for distributed or object-oriented OS designs. **Trade-off to accept:** services communicate by passing messages through the microkernel, which adds performance overhead compared with a monolithic kernel where most services execute directly in kernel mode."
+      },
+      "explanationMarkdown": "1. **Recommendation:** a microkernel, because it keeps a small core and runs other services as modular extensions in user mode.\n2. **What stays in kernel mode:** only essential functions—such as basic memory management, interprocess communication (IPC) and basic scheduling. Device drivers and other services run in user mode.\n3. **Key benefits for this team:** higher reliability (a driver bug is isolated in user mode), extensibility, flexibility, portability, uniform interfaces, and support for distributed or object-oriented OS designs.\n4. **Trade-off to accept:** services communicate by passing messages through the microkernel, which adds performance overhead compared with a monolithic kernel where most services execute directly in kernel mode.",
+      "trapTag": "legacy-os-fundamentals-oral-015",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

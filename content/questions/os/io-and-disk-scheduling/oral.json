@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "io-and-disk-scheduling",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-io-and-disk-scheduling-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-cache.md",
+        "notes/os/io-and-disk-scheduling/disk-performance.md",
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md",
+        "notes/os/io-and-disk-scheduling/io-buffering.md",
+        "notes/os/io-and-disk-scheduling/io-system-structure.md",
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nA busy multi-user file server is currently using **SSTF** for disk scheduling. Users whose files live near the edges of the disk complain of occasional extreme delays, even though average throughput looks good. Diagnose the problem and compare **SCAN**, **LOOK** and **C-SCAN** as replacements.",
+      "answer": {
+        "markingPoints": [
+          "**Diagnosis:** SSTF can cause **starvation**. It always picks the request closest to the current head position, so a steady stream of requests clustered in one region keeps far-away requests waiting indefinitely.",
+          "**SCAN vs LOOK:** SCAN sweeps across the disk in one direction and reverses at the end, eliminating starvation. However, SCAN travels all the way to the disk edge even when no request is there; LOOK stops at the last pending request in that direction, reducing wasted movement.",
+          "**C-SCAN trade-off:** C-SCAN sweeps in only one direction and jumps back to the start without servicing requests. Its average head movement is higher than SCAN's, but it gives **lower service variability** (more uniform wait times) because outer tracks are not disadvantaged relative to mid-range tracks.",
+          "**Recommendation:** for a multi-user server where predictable latency matters alongside throughput, choose **C-SCAN** (or **C-LOOK** to avoid unnecessary travel to the disk edge)."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Does SSTF at least guarantee the minimum total head movement for a static batch of requests?",
+            "expectedDirection": "No — SSTF is greedy and only picks the nearest next cylinder; it does not guarantee the global minimum."
+          }
+        ],
+        "modelAnswerSummary": "**Diagnosis:** SSTF can cause **starvation**. It always picks the request closest to the current head position, so a steady stream of requests clustered in one region keeps far-away requests waiting indefinitely. **SCAN vs LOOK:** SCAN sweeps across the disk in one direction and reverses at the end, eliminating starvation. However, SCAN travels all the way to the disk edge even when no request is there; LOOK stops at the last pending request in that direction, reducing wasted movement. **C-SCAN trade-off:** C-SCAN sweeps in only one direction and jumps back to the start without servicing requests. Its average head movement is higher than SCAN's, but it gives **lower service variability** (more uniform wait times) because outer tracks are not disadvantaged relative to mid-range tracks. **Recommendation:** for a multi-user server where predictable latency matters alongside throughput, choose **C-SCAN** (or **C-LOOK** to avoid unnecessary travel to the disk edge)."
+      },
+      "explanationMarkdown": "1. **Diagnosis:** SSTF can cause **starvation**. It always picks the request closest to the current head position, so a steady stream of requests clustered in one region keeps far-away requests waiting indefinitely.\n2. **SCAN vs LOOK:** SCAN sweeps across the disk in one direction and reverses at the end, eliminating starvation. However, SCAN travels all the way to the disk edge even when no request is there; LOOK stops at the last pending request in that direction, reducing wasted movement.\n3. **C-SCAN trade-off:** C-SCAN sweeps in only one direction and jumps back to the start without servicing requests. Its average head movement is higher than SCAN's, but it gives **lower service variability** (more uniform wait times) because outer tracks are not disadvantaged relative to mid-range tracks.\n4. **Recommendation:** for a multi-user server where predictable latency matters alongside throughput, choose **C-SCAN** (or **C-LOOK** to avoid unnecessary travel to the disk edge).",
+      "trapTag": "legacy-io-and-disk-scheduling-oral-013",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-cache.md",
+        "notes/os/io-and-disk-scheduling/disk-performance.md",
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md",
+        "notes/os/io-and-disk-scheduling/io-buffering.md",
+        "notes/os/io-and-disk-scheduling/io-system-structure.md",
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nYou are designing storage for a database server that receives frequent small random writes and must stay online if a disk fails. You have 6 identical drives. How would you compare **RAID 0**, **RAID 1**, **RAID 4**, **RAID 5** and **RAID 6** for this workload?",
+      "answer": {
+        "markingPoints": [
+          "**Eliminate RAID 0:** it gives the highest capacity (all 6 drives) and strong performance, but has **no redundancy** — its availability is actually worse than a single disk.",
+          "**Why RAID 4 falls short:** RAID 4 offers `N + 1` capacity (5 data drives) and independent block access, but every write must update the **single parity disk**, creating a severe write bottleneck. Each small write also costs **2 reads and 2 writes**.",
+          "**RAID 5 vs RAID 6:** RAID 5 distributes parity across all drives, removing the single-parity bottleneck while keeping 5 drives' worth of usable capacity. RAID 6 uses dual distributed parity (`N + 2`), reducing usable capacity to 4 drives, but it survives **two simultaneous disk failures**.",
+          "**RAID 1 trade-off:** mirroring gives simple recovery and high availability without parity calculation overhead, at the highest cost — only 3 drives' worth of usable capacity (half the array)."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What happens in a RAID 5 array if one disk dies and you need to reconstruct a missing block?",
+            "expectedDirection": "Each lost block is reconstructed as the XOR of the remaining blocks in the same row (stripe)."
+          }
+        ],
+        "modelAnswerSummary": "**Eliminate RAID 0:** it gives the highest capacity (all 6 drives) and strong performance, but has **no redundancy** — its availability is actually worse than a single disk. **Why RAID 4 falls short:** RAID 4 offers `N + 1` capacity (5 data drives) and independent block access, but every write must update the **single parity disk**, creating a severe write bottleneck. Each small write also costs **2 reads and 2 writes**. **RAID 5 vs RAID 6:** RAID 5 distributes parity across all drives, removing the single-parity bottleneck while keeping 5 drives' worth of usable capacity. RAID 6 uses dual distributed parity (`N + 2`), reducing usable capacity to 4 drives, but it survives **two simultaneous disk failures**. **RAID 1 trade-off:** mirroring gives simple recovery and high availability without parity calculation overhead, at the highest cost — only 3 drives' worth of usable capacity (half the array)."
+      },
+      "explanationMarkdown": "1. **Eliminate RAID 0:** it gives the highest capacity (all 6 drives) and strong performance, but has **no redundancy** — its availability is actually worse than a single disk.\n2. **Why RAID 4 falls short:** RAID 4 offers `N + 1` capacity (5 data drives) and independent block access, but every write must update the **single parity disk**, creating a severe write bottleneck. Each small write also costs **2 reads and 2 writes**.\n3. **RAID 5 vs RAID 6:** RAID 5 distributes parity across all drives, removing the single-parity bottleneck while keeping 5 drives' worth of usable capacity. RAID 6 uses dual distributed parity (`N + 2`), reducing usable capacity to 4 drives, but it survives **two simultaneous disk failures**.\n4. **RAID 1 trade-off:** mirroring gives simple recovery and high availability without parity calculation overhead, at the highest cost — only 3 drives' worth of usable capacity (half the array).",
+      "trapTag": "legacy-io-and-disk-scheduling-oral-014",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-cache.md",
+        "notes/os/io-and-disk-scheduling/disk-performance.md",
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md",
+        "notes/os/io-and-disk-scheduling/io-buffering.md",
+        "notes/os/io-and-disk-scheduling/io-system-structure.md",
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nWhy can pure **LRU** and pure **LFU** both perform poorly for a disk cache in main memory, and how does **frequency-based replacement** address both problems?",
+      "answer": {
+        "markingPoints": [
+          "**Where the cache sits and LRU's weakness:** a disk cache lives in main memory and holds copies of disk sectors. Pure LRU looks only at recency and ignores how often a block is used, so a one-off sequential scan can push out frequently needed blocks.",
+          "**LFU's weakness:** pure LFU counts every reference equally. If a block is hit many times in a short burst and then never used again, its high count keeps it pinned in the cache long after it is cold.",
+          "**How frequency-based replacement fixes it:** it arranges cached blocks in a stack with a **new section** at the top. A hit moves the block to the top, but its count is incremented **only** if it was not already in the new section. That prevents short bursts from inflating counts.",
+          "**Eviction and three-section variant:** on a miss, the new block enters at the top with count 1 and only blocks in the **old section** are eligible for replacement (lowest count, tie-broken by LRU). Adding a **middle section** gives fairly frequently used blocks time to build up their count before becoming eligible for eviction."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "How is a disk cache different from a buffer or a spool?",
+            "expectedDirection": "A cache holds a faster copy of data stored elsewhere (on disk). A buffer holds data in transit and may be the only copy. A spool holds output for a device that can serve only one job at a time, such as a printer."
+          }
+        ],
+        "modelAnswerSummary": "**Where the cache sits and LRU's weakness:** a disk cache lives in main memory and holds copies of disk sectors. Pure LRU looks only at recency and ignores how often a block is used, so a one-off sequential scan can push out frequently needed blocks. **LFU's weakness:** pure LFU counts every reference equally. If a block is hit many times in a short burst and then never used again, its high count keeps it pinned in the cache long after it is cold. **How frequency-based replacement fixes it:** it arranges cached blocks in a stack with a **new section** at the top. A hit moves the block to the top, but its count is incremented **only** if it was not already in the new section. That prevents short bursts from inflating counts. **Eviction and three-section variant:** on a miss, the new block enters at the top with count 1 and only blocks in the **old section** are eligible for replacement (lowest count, tie-broken by LRU). Adding a **middle section** gives fairly frequently used blocks time to build up their count before becoming eligible for eviction."
+      },
+      "explanationMarkdown": "1. **Where the cache sits and LRU's weakness:** a disk cache lives in main memory and holds copies of disk sectors. Pure LRU looks only at recency and ignores how often a block is used, so a one-off sequential scan can push out frequently needed blocks.\n2. **LFU's weakness:** pure LFU counts every reference equally. If a block is hit many times in a short burst and then never used again, its high count keeps it pinned in the cache long after it is cold.\n3. **How frequency-based replacement fixes it:** it arranges cached blocks in a stack with a **new section** at the top. A hit moves the block to the top, but its count is incremented **only** if it was not already in the new section. That prevents short bursts from inflating counts.\n4. **Eviction and three-section variant:** on a miss, the new block enters at the top with count 1 and only blocks in the **old section** are eligible for replacement (lowest count, tie-broken by LRU). Adding a **middle section** gives fairly frequently used blocks time to build up their count before becoming eligible for eviction.",
+      "trapTag": "legacy-io-and-disk-scheduling-oral-015",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

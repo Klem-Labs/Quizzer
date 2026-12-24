@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "virtual-memory",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-virtual-memory-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA running process generates a logical address whose page table entry has its present bit set to `P = 0`. What determines whether the OS loads the page from disk and resumes the process, or terminates it with an error?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whether the modified bit `M` is set to 1"
+        },
+        {
+          "key": "B",
+          "text": "Whether a free frame is currently available in main memory"
+        },
+        {
+          "key": "C",
+          "text": "Whether the page is a valid page in the process's virtual address space"
+        },
+        {
+          "key": "D",
+          "text": "Whether the page number is also present in the TLB"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "A page fault occurs when a process accesses a *valid* page that is not currently in main memory; the OS loads it and continues the process. An access to an invalid address is an error.\n\n`M` only indicates whether a resident page must be written back to disk when replaced. Whether a free frame exists decides whether a victim page must be replaced, not whether the access is valid. A TLB miss happens for valid resident pages too.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q001",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA system with a single-level page table and no page faults has a TLB access time of 15 ns and a main memory access time of 100 ns. If the TLB hit ratio is 90%, what is the effective memory access time (EMAT)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "110 ns"
+        },
+        {
+          "key": "B",
+          "text": "123.5 ns"
+        },
+        {
+          "key": "C",
+          "text": "125 ns"
+        },
+        {
+          "key": "D",
+          "text": "135 ns"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "With hit ratio $h = 0.9$, TLB access time $c = 15$ ns and memory access time $m = 100$ ns:\n\n$$\\text{EMAT} = h(c + m) + (1 - h)(c + 2m) = 0.9(115) + 0.1(215) = 103.5 + 21.5 = 125\\text{ ns}$$\n\nA ignores the TLB access time ($0.9 \\times 100 + 0.1 \\times 200$). B charges the TLB lookup only on a hit, forgetting you still check the TLB on a miss. D uses $c + 3m$ on a miss, which applies to a two-level page table rather than a single-level one.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q002",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA system has a main memory access time of 100 ns and a page fault service time of 8 ms. To keep the effective memory access time at or below 200 ns, what is the maximum allowable page fault rate $p$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$1.25 \\times 10^{-6}$"
+        },
+        {
+          "key": "B",
+          "text": "$1.25 \\times 10^{-5}$"
+        },
+        {
+          "key": "C",
+          "text": "$2.5 \\times 10^{-5}$"
+        },
+        {
+          "key": "D",
+          "text": "$1.25 \\times 10^{-2}$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Convert both times to nanoseconds: $s = 8\\text{ ms} = 8{,}000{,}000\\text{ ns}$ and $m = 100\\text{ ns}$.\n\n$$p \\times 8{,}000{,}000 + (1 - p) \\times 100 \\le 200$$\n$$p \\times 7{,}999{,}900 \\le 100$$\n$$p \\le \\frac{100}{7{,}999{,}900} \\approx 1.25 \\times 10^{-5}$$\n\nThat is at most about 1 page fault in every 80,000 memory references.\n\nC comes from setting $p \\times s \\le 200$ and ignoring the base memory access time. D confuses milliseconds with microseconds, and A is off by a factor of 10.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q003",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-table-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA computer has a 32-bit virtual address space, a 4 KB page size, and 4-byte page table entries. How much memory is required for a single-level page table of one process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 MB"
+        },
+        {
+          "key": "B",
+          "text": "2 MB"
+        },
+        {
+          "key": "C",
+          "text": "4 MB"
+        },
+        {
+          "key": "D",
+          "text": "16 MB"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "A 4 KB ($2^{12}$ byte) page uses 12 bits for the page offset, leaving $32 - 12 = 20$ bits for the page number.\n\n$$\\text{Page table size} = 2^{20} \\text{ entries} \\times 4\\text{ bytes/entry} = 2^{22}\\text{ bytes} = 4\\text{ MB}$$\n\nA gives the number of entries ($2^{20}$) without multiplying by the 4-byte entry size. B assumes 2-byte entries. D corresponds to a 1 KB page size ($2^{22}$ entries).",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q004",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-table-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nAn OS designer wants a single system-wide page table whose size grows with physical memory rather than with each process's virtual address space. Which page table structure should they choose, and which field lets it distinguish identical virtual page numbers belonging to different processes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inverted page table; process ID"
+        },
+        {
+          "key": "B",
+          "text": "Hierarchical page table; process ID"
+        },
+        {
+          "key": "C",
+          "text": "Inverted page table; modified bit"
+        },
+        {
+          "key": "D",
+          "text": "Single-level page table stored in virtual memory; chain pointer"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "An inverted page table has one entry per physical frame for the whole system, so its size scales with physical memory regardless of how many processes run. Because different processes can reuse the same virtual page number, each entry must store the process ID (along with the page number, control bits and a chain pointer for hash collisions).\n\nA hierarchical page table still has one table hierarchy per process and grows with the virtual address space. The modified bit only tracks writes, and a chain pointer resolves hash collisions rather than identifying the owning process.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q005",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nConsider the reference string `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3` with 3 frames. How many page faults occur under FIFO, LRU and Optimal respectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10, 9, 7"
+        },
+        {
+          "key": "B",
+          "text": "9, 10, 7"
+        },
+        {
+          "key": "C",
+          "text": "10, 8, 7"
+        },
+        {
+          "key": "D",
+          "text": "10, 9, 6"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "**FIFO** (10 faults — evict the oldest loaded page):\n\n| Reference | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Frame 1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 |\n| Frame 2 | | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |\n| Frame 3 | | | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 3 | 3 | 3 |\n| Result | F | F | F | F | H | F | F | F | F | F | F | H |\n\n**LRU** (9 faults — evict the least recently used page):\n\n| Reference | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Frame 1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 |\n| Frame 2 | | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 |\n| Frame 3 | | | 1 | 1 | 1 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |\n| Result | F | F | F | F | H | F | H | F | F | F | F | H |\n\n**Optimal** (7 faults — evict the page used furthest in the future):\n\n| Reference | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Frame 1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 |\n| Frame 2 | | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 4 | 4 |\n| Frame 3 | | | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |\n| Result | F | F | F | F | H | F | H | F | H | H | F | H |\n\nAt reference `0` (index 7), LRU refreshes page `0` so it stays a hit until later, saving 1 fault compared with FIFO. Optimal avoids faulting on `2` and `3` at indices 9 and 10 by evicting `0` at index 8.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q006",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nWhich statement correctly describes Belady's anomaly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Under LRU, adding more frames can increase page faults when the reference string repeats"
+        },
+        {
+          "key": "B",
+          "text": "Under FIFO, adding more frames can increase page faults; LRU and Optimal avoid this because they are stack algorithms"
+        },
+        {
+          "key": "C",
+          "text": "Under Optimal, adding more frames always reduces page faults, even after all pages fit in memory"
+        },
+        {
+          "key": "D",
+          "text": "It occurs whenever global replacement lets one process take frames from another"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Belady's anomaly is the counterintuitive result where giving a process more frames under FIFO can produce more page faults (for example, `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` causes 9 faults with 3 frames and 10 with 4). LRU and Optimal are stack algorithms, so the set of pages held with $n$ frames is always a subset of those held with $n + 1$ frames, preventing the anomaly.\n\nC is false because once all pages fit, faults cannot drop below the initial compulsory faults. D describes frame stealing and thrashing, not Belady's anomaly.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q007",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA system uses the Clock page replacement algorithm with 3 frames arranged as a circular buffer:\n\n- Frame 1: page `A` (use bit = 1)\n- Frame 2: page `B` (use bit = 1)\n- Frame 3: page `C` (use bit = 1)\n\nThe clock pointer currently points to **Frame 2**. A page fault occurs for page `D`. Which page is replaced, and what are the use bits of all three frames immediately afterward?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`B` is replaced; use bits are `A: 0, D: 1, C: 0`"
+        },
+        {
+          "key": "B",
+          "text": "`B` is replaced; use bits are `A: 1, D: 1, C: 1`"
+        },
+        {
+          "key": "C",
+          "text": "`A` is replaced; use bits are `D: 1, B: 0, C: 0`"
+        },
+        {
+          "key": "D",
+          "text": "`C` is replaced; use bits are `A: 0, B: 0, D: 1`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Because all frames have a use bit of 1, the pointer makes one full sweep resetting every use bit to 0:\n\n1. Frame 2 (`B`): reset 1 → 0, advance to Frame 3.\n2. Frame 3 (`C`): reset 1 → 0, advance to Frame 1.\n3. Frame 1 (`A`): reset 1 → 0, advance to Frame 2.\n4. Frame 2 (`B`): use bit is now 0, so replace `B` with `D`, set `D`'s use bit to 1, and move the pointer to Frame 3.\n\nB forgets to clear the use bits during the scan. C and D pick the wrong starting frame.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q008",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/segmentation-with-paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nIn a combined segmentation and paging system, where are the present (`P`) and modified (`M`) bits stored, and what does the segment table entry's base field point to?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`P` and `M` are in the segment table entry; the base points to the segment's physical address"
+        },
+        {
+          "key": "B",
+          "text": "`P` and `M` are in the page table entry; the base points to the first frame of the segment"
+        },
+        {
+          "key": "C",
+          "text": "`P` and `M` are in the page table entry; the base points to the segment's page table"
+        },
+        {
+          "key": "D",
+          "text": "`P` and `M` are in both tables; the base points to the global inverted page table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "In combined segmentation and paging, individual *pages* (not whole segments) are loaded into and replaced from memory frames, so `P` and `M` live in the page table entry. The segment table entry's base locates that segment's page table.\n\nA describes pure segmentation. B confuses the segment's page table with the segment's data frames.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q009",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/resident-set-and-working-set.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA process produces the following page reference sequence:\n\n`2, 6, 1, 5, 7, 7, 7, 7, 5, 1, 6`\n\nWith a working set window of $\\Delta = 4$, what are the working sets $W(8, 4)$ and $W(11, 4)$ (where $t = 1$ is the first reference, page `2`)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`{7}` and `{1, 5, 6, 7}`"
+        },
+        {
+          "key": "B",
+          "text": "`{5, 7}` and `{1, 5, 6, 7}`"
+        },
+        {
+          "key": "C",
+          "text": "`{7}` and `{1, 5, 6}`"
+        },
+        {
+          "key": "D",
+          "text": "`{7, 7, 7, 7}` and `{1, 5, 6, 7}`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "$W(t, \\Delta)$ is the set of distinct pages referenced in the last $\\Delta$ virtual time units ending at $t$.\n\n- At $t = 8$, references 5–8 are `7, 7, 7, 7`, so $W(8, 4) = \\{7\\}$.\n- At $t = 11$, references 8–11 are `7, 5, 1, 6`, so $W(11, 4) = \\{1, 5, 6, 7\\}$.\n\nB includes 5 references (4–8) at $t = 8$. C includes only 3 references (9–11) at $t = 11$. D forgets that a working set contains *distinct* pages, not duplicates.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q010",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/resident-set-and-working-set.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nUnder the Page Fault Frequency (PFF) algorithm with threshold $F$, a process suffers a page fault. The virtual time elapsed since its previous page fault is **greater than** $F$. What does the OS do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adds a new frame to the process's resident set"
+        },
+        {
+          "key": "B",
+          "text": "Discards all pages with use bit 0, shrinking the resident set, and resets the remaining use bits to 0"
+        },
+        {
+          "key": "C",
+          "text": "Keeps the resident set size fixed and replaces the oldest page using FIFO"
+        },
+        {
+          "key": "D",
+          "text": "Suspends the process immediately and swaps it out to disk"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Faults are occurring far apart (interval $\\ge F$), meaning the process likely has more frames than it currently needs. PFF discards pages whose use bit is 0 to shrink the resident set, and resets the remaining pages' use bits to 0 for the next interval.\n\nA is what PFF does when the time between faults is *less than* $F$ (faults are coming too close together).",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q011",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/thrashing-and-load-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA server's CPU utilization suddenly drops from 85% to 12%, while the queue for the paging device grows very long. Which action will make the situation **worse**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increasing the degree of multiprogramming by admitting more processes"
+        },
+        {
+          "key": "B",
+          "text": "Switching from global to local page replacement"
+        },
+        {
+          "key": "C",
+          "text": "Reducing the degree of multiprogramming by suspending a process"
+        },
+        {
+          "key": "D",
+          "text": "Using the working set strategy to keep total working sets within available frames"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "High paging disk activity alongside plunging CPU utilization indicates thrashing. Admitting more processes steals frames from already-running processes, triggering even more page faults and making thrashing worse.\n\nB, C and D are all standard ways to prevent or recover from thrashing.",
+      "distractorRationales": {},
+      "trapTag": "legacy-virtual-memory-q012",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

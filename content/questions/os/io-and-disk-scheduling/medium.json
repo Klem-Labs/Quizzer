@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "io-and-disk-scheduling",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-io-and-disk-scheduling-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-system-structure.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nIn the logical structure of a local peripheral device, which layer converts requested operations and data into sequences of I/O instructions, channel commands and controller orders?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Logical I/O"
+        },
+        {
+          "key": "B",
+          "text": "Directory management"
+        },
+        {
+          "key": "C",
+          "text": "Device I/O"
+        },
+        {
+          "key": "D",
+          "text": "Scheduling and control"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Device I/O sits between logical I/O and scheduling and control, translating high-level requests into the exact sequences of I/O instructions, channel commands and controller orders needed by the hardware.\n\nLogical I/O handles general operations such as `open`, `close`, `read` and `write` without dealing with device control details. Scheduling and control queues operations, handles interrupts and reports I/O status. Directory management belongs to the file system structure, where it maps symbolic file names to identifiers.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q001",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-buffering.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nA process reads data block by block from a disk. Each block takes `T = 120 µs` to input from the device, the process spends `C = 80 µs` computing between input requests, and copying a block from an OS buffer to user memory takes `M = 10 µs`.\n\nWhat is the estimated execution time per block with **single buffering** and with **double buffering**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "130 µs and 120 µs"
+        },
+        {
+          "key": "B",
+          "text": "120 µs and 130 µs"
+        },
+        {
+          "key": "C",
+          "text": "200 µs and 120 µs"
+        },
+        {
+          "key": "D",
+          "text": "130 µs and 90 µs"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "- Single buffering: `max[C, T] + M = max[80, 120] + 10 = 130 µs`\n- Double buffering: `max[C, T] = max[80, 120] = 120 µs`\n\nWith double buffering, the OS fills one buffer while the process works with the other, hiding the move time `M` and eliminating the extra copy cost per block.\n\nB swaps the two values. C uses the no-buffering formula (`T + C = 200 µs`) for single buffering. D mistakenly uses `min[C, T] + M` instead of `max[C, T]` for double buffering.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q002",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-buffering.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nWhich statement accurately contrasts **automatic buffering** with **explicit buffering** for message passing between a sender and a receiver?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Automatic buffering uses exactly two buffers; explicit buffering uses more than two"
+        },
+        {
+          "key": "B",
+          "text": "Automatic buffering blocks the sender when the queue is full; explicit buffering never blocks"
+        },
+        {
+          "key": "C",
+          "text": "Explicit buffering eliminates all copy overhead by writing directly to user memory"
+        },
+        {
+          "key": "D",
+          "text": "Automatic buffering provides an indefinite-length queue so the sender never blocks, at the cost of potential memory waste"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "Automatic buffering provides an indefinite-length queue, so the sender never blocks when copying a message; reserving a large region of memory to achieve this typically wastes memory. Explicit buffering specifies a fixed queue size, so memory waste is less likely, but the sender blocks if the requested space exceeds what is available.\n\nA confuses these terms with double buffering and circular buffering. B swaps their blocking behaviour. C describes the goal of unbuffered transfers, not explicit buffering.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q003",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-performance.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nA hard disk has an average seek time of 6 ms and spins at 12,000 rpm. Each track holds 250 sectors of 512 bytes. What is the total average access time to read **4 contiguous sectors** (2,048 bytes) on the same track?",
+      "options": [
+        {
+          "key": "A",
+          "text": "8.50 ms"
+        },
+        {
+          "key": "B",
+          "text": "8.58 ms"
+        },
+        {
+          "key": "C",
+          "text": "8.52 ms"
+        },
+        {
+          "key": "D",
+          "text": "11.08 ms"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "First convert rpm to revolutions per second:\n\n- `r = 12,000 / 60 = 200` revolutions/second, so one full revolution takes `1 / 200 s = 5 ms`\n- Average rotational delay = `1 / (2r) = 2.5 ms`\n- Transfer time = `b / (rN) = (4 / 250) × 5 ms = 0.08 ms`\n- Total average access time = `6 + 2.5 + 0.08 = 8.58 ms`\n\nD forgets to halve the revolution time (`6 + 5 + 0.08 = 11.08 ms`). C computes the transfer time for 1 sector (`0.02 ms`) instead of 4. A omits transfer time altogether.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q004",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nA disk has cylinders 0 to 199. The head starts at cylinder **50** and the request queue is:\n\n`82, 170, 43, 140, 24, 16, 190`\n\nWhat is the total head movement (in cylinders) under **FCFS** and under **SSTF**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FCFS 642, SSTF 208"
+        },
+        {
+          "key": "B",
+          "text": "FCFS 208, SSTF 642"
+        },
+        {
+          "key": "C",
+          "text": "FCFS 642, SSTF 314"
+        },
+        {
+          "key": "D",
+          "text": "FCFS 592, SSTF 208"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "- **FCFS** path: `50 → 82 → 170 → 43 → 140 → 24 → 16 → 190`\n  - Movement: `(82 − 50) + (170 − 82) + (170 − 43) + (140 − 43) + (140 − 24) + (24 − 16) + (190 − 16)`\n  - `= 32 + 88 + 127 + 97 + 116 + 8 + 174 = 642 cylinders`\n- **SSTF** always picks the nearest unserviced request. From 50, cylinder 43 (distance 7) is closer than 82 (distance 32).\n  - Path: `50 → 43 → 24 → 16 → 82 → 140 → 170 → 190`\n  - Movement: `7 + 19 + 8 + 66 + 58 + 30 + 20 = 208 cylinders`\n\nB swaps the two answers. C gives the LOOK total for SSTF. D drops the initial move from 50 to 82 (or makes an arithmetic error in the first step).",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q005",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nUsing the same disk (cylinders 0 to 199) and request queue:\n\n`82, 170, 43, 140, 24, 16, 190`\n\nThe head starts at cylinder **50** and is initially moving **outwards** (towards higher cylinder numbers). What is the total head movement under **SCAN** and under **LOOK**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SCAN 314, LOOK 332"
+        },
+        {
+          "key": "B",
+          "text": "SCAN 332, LOOK 341"
+        },
+        {
+          "key": "C",
+          "text": "SCAN 391, LOOK 314"
+        },
+        {
+          "key": "D",
+          "text": "SCAN 332, LOOK 314"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "Both algorithms move outwards serving `82, 140, 170, 190`, then reverse to serve `43, 24, 16`. The only difference is whether the head continues to the disk edge (cylinder 199).\n\n- **SCAN** path: `50 → 82 → 140 → 170 → 190 → 199 → 43 → 24 → 16`\n  - Movement: `(199 − 50) + (199 − 16) = 149 + 183 = 332 cylinders`\n- **LOOK** path: `50 → 82 → 140 → 170 → 190 → 43 → 24 → 16`\n  - Movement: `(190 − 50) + (190 − 16) = 140 + 174 = 314 cylinders`\n\nSCAN travels 18 extra cylinders: 9 out from 190 to 199 and 9 back.\n\nA swaps SCAN and LOOK. B substitutes C-LOOK (`341`) for LOOK. C substitutes C-SCAN (`391`) for SCAN.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q006",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nWith the same disk (cylinders 0 to 199), initial position **50** moving **outwards**, and request queue:\n\n`82, 170, 43, 140, 24, 16, 190`\n\nWhat is the total head movement under **C-SCAN**, **including** the return sweep from cylinder 199 back to cylinder 0?",
+      "options": [
+        {
+          "key": "A",
+          "text": "192 cylinders"
+        },
+        {
+          "key": "B",
+          "text": "341 cylinders"
+        },
+        {
+          "key": "C",
+          "text": "391 cylinders"
+        },
+        {
+          "key": "D",
+          "text": "332 cylinders"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "C-SCAN sweeps outwards to the end of the disk, jumps back to cylinder 0 without servicing requests, then sweeps outwards again to service the remaining requests.\n\n- Path: `50 → 82 → 140 → 170 → 190 → 199 → 0 → 16 → 24 → 43`\n- Movement: `(199 − 50) + (199 − 0) + (43 − 0) = 149 + 199 + 43 = 391 cylinders`\n\nA (`192`) leaves out the 199-cylinder return sweep. B (`341`) is the C-LOOK total, which jumps from 190 directly to 16 instead of going to 199 and 0. D (`332`) is the SCAN total.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q007",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nWhich statement about disk scheduling algorithms is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSTF guarantees the smallest possible total head movement for any fixed queue"
+        },
+        {
+          "key": "B",
+          "text": "C-SCAN trades higher average head movement than SCAN for lower service variability"
+        },
+        {
+          "key": "C",
+          "text": "SCAN always gives mid-range tracks longer wait times than outer tracks"
+        },
+        {
+          "key": "D",
+          "text": "FCFS cannot cause poor throughput as long as there is no starvation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Because C-SCAN serves requests in only one direction, the wait time for requests arriving just behind the head is more uniform than in SCAN, at the cost of extra head movement on the return sweep.\n\nA is false because SSTF is greedy: picking the closest request at each step does not guarantee the global minimum total movement. C reverses the real effect: in SCAN, the outer tracks are visited less often than mid-range tracks. D is false because FCFS has no starvation yet still suffers from random back-and-forth head movement and poor throughput.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q008",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nA server has **6 identical 4 TB disks**. What is the usable data capacity if they are configured as **RAID 0**, **RAID 1** (mirrored pairs), **RAID 5** and **RAID 6**, respectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "24 TB, 12 TB, 16 TB, 20 TB"
+        },
+        {
+          "key": "B",
+          "text": "24 TB, 12 TB, 20 TB, 16 TB"
+        },
+        {
+          "key": "C",
+          "text": "20 TB, 12 TB, 16 TB, 12 TB"
+        },
+        {
+          "key": "D",
+          "text": "24 TB, 16 TB, 20 TB, 16 TB"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "With 6 disks of 4 TB each:\n\n- **RAID 0** (`N` disks, no redundancy): `6 × 4 = 24 TB`\n- **RAID 1** (`2N` disks, mirrored): `N = 3`, so `3 × 4 = 12 TB`\n- **RAID 5** (`N + 1` disks, single distributed parity): `N = 5`, so `5 × 4 = 20 TB`\n- **RAID 6** (`N + 2` disks, dual distributed parity): `N = 4`, so `4 × 4 = 16 TB`\n\nA swaps RAID 5 and RAID 6. C subtracts a parity disk from RAID 0, 5 and 6. D gives RAID 1 four data disks instead of three.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q009",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nIn a five-disk **RAID 4** array (`X0` to `X3` hold data, `X4` holds parity), a single strip on disk `X1` is updated from `X1` to `X1'`. How is the new parity `X4'` calculated, and what disk operations does this small write require?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`X4' = X0 ⊕ X1' ⊕ X2 ⊕ X3`, requiring 1 read and 1 write"
+        },
+        {
+          "key": "B",
+          "text": "`X4' = X4 ⊕ X1'`, requiring 1 read and 2 writes"
+        },
+        {
+          "key": "C",
+          "text": "`X4' = X4 ⊕ X1 ⊕ X1'`, requiring 4 reads and 1 write"
+        },
+        {
+          "key": "D",
+          "text": "`X4' = X4 ⊕ X1 ⊕ X1'`, requiring 2 reads and 2 writes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "Because XOR is its own inverse (`X1 ⊕ X1 = 0`), the updated parity depends only on the old parity, the old data and the new data:\n\n`X4' = X4 ⊕ X1 ⊕ X1'`\n\nTo perform this update, the controller reads old `X1` and old `X4` (**2 reads**), computes `X4'`, and writes new `X1'` and new `X4'` (**2 writes**).\n\nA writes the correct full-row definition of parity, but forgets that computing it from scratch requires reading `X0`, `X2` and `X3` (and writing both `X1'` and `X4'`). B omits `X1`, which would leave the old data XORed into the parity. C has the right formula but the wrong I/O count.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q010",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nHow does **RAID 3** differ from **RAID 4** when servicing I/O requests?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RAID 3 uses bit-interleaved parity with parallel access across all disks; RAID 4 uses block-level parity with independent access"
+        },
+        {
+          "key": "B",
+          "text": "RAID 3 uses distributed parity across all disks; RAID 4 keeps all parity on one disk"
+        },
+        {
+          "key": "C",
+          "text": "RAID 3 survives two simultaneous disk failures; RAID 4 survives only one"
+        },
+        {
+          "key": "D",
+          "text": "RAID 3 uses mirroring; RAID 4 uses Hamming codes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Both RAID 3 and RAID 4 require `N + 1` disks for single parity, but RAID 3 interleaves data at the bit level and engages every disk for each request (parallel access). RAID 4 stores data in blocks on separate disks, allowing independent access to different requests at the same time.\n\nB describes the difference between **RAID 4 and RAID 5**. C describes **RAID 6** versus single-parity levels. D confuses **RAID 1** and **RAID 2**.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q011",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-io-and-disk-scheduling-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-cache.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, follow the conventions in the notes: convert rpm to revolutions per second before computing rotational delay or transfer time, and check whether a disk scheduling question includes the return sweep.\n\nA disk cache uses **two-section frequency-based replacement** (a stack divided into a *new* section at the top and an *old* section at the bottom). Which sequence of actions happens on a cache **hit** and on a cache **miss**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "On a hit, increment the count and move the block to the top regardless of section; on a miss, replace the LRU block in the whole stack"
+        },
+        {
+          "key": "B",
+          "text": "On a hit in the new section, increment the count; on a hit in the old section, leave the count unchanged; on a miss, bring the new block in with count 0"
+        },
+        {
+          "key": "C",
+          "text": "On a hit, move the block to the top and increment its count only if it was not already in the new section; on a miss, insert the new block at the top with count 1 and replace the smallest-count block in the old section (tie-broken by LRU)"
+        },
+        {
+          "key": "D",
+          "text": "On a hit, leave the block in place; on a miss, replace the block with the smallest count in the new section"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Two-section frequency-based replacement combines recency and frequency while filtering out short bursts:\n\n- A hit moves the block to the top (MRU position), but **does not** increment its reference count if it was already in the new section.\n- A hit on a block in the old section **does** increment its count by 1.\n- A miss brings the new block into the top of the stack with count 1, and evicts the block with the lowest count from the **old** section (breaking ties with LRU).\n\nA ignores the section rule, which would let a bursty block inflate its count. B inverts the increment rule and starts new blocks at 0 instead of 1. D evicts from the new section, which would throw away the most recently fetched blocks.",
+      "distractorRationales": {},
+      "trapTag": "legacy-io-and-disk-scheduling-q012",
+      "tags": [
+        "io-and-disk-scheduling",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

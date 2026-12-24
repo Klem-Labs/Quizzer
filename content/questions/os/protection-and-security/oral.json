@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "protection-and-security",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-protection-and-security-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/intruders.md",
+        "notes/os/protection-and-security/malware.md",
+        "notes/os/protection-and-security/protection-domains.md",
+        "notes/os/protection-and-security/security-objectives.md",
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "Compare access control lists (ACLs) and capability tickets using the access matrix model. When is each easier to manage?",
+      "answer": {
+        "markingPoints": [
+          "**Matrix decomposition:** ACLs split the access matrix by columns (per object); capability tickets split it by rows (per subject).",
+          "**Revocation and per-object review:** ACLs make it easy to check or revoke who can access a given resource because all entries for that object sit together.",
+          "**Per-user review and default rights:** capability tickets make it easy to see what a user can access, while ACLs support default rights for unlisted users.",
+          "**Protection requirement:** capability tickets must be stored in memory inaccessible to users so they cannot be forged or modified."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "How do protection domains relate to the principle of least privilege?",
+            "expectedDirection": "A domain defines the `<object-name, rights-set>` pairs a process can use, and least privilege keeps that set minimal for the current task."
+          }
+        ],
+        "modelAnswerSummary": "**Matrix decomposition:** ACLs split the access matrix by columns (per object); capability tickets split it by rows (per subject). **Revocation and per-object review:** ACLs make it easy to check or revoke who can access a given resource because all entries for that object sit together. **Per-user review and default rights:** capability tickets make it easy to see what a user can access, while ACLs support default rights for unlisted users. **Protection requirement:** capability tickets must be stored in memory inaccessible to users so they cannot be forged or modified."
+      },
+      "explanationMarkdown": "1. **Matrix decomposition:** ACLs split the access matrix by columns (per object); capability tickets split it by rows (per subject).\n2. **Revocation and per-object review:** ACLs make it easy to check or revoke who can access a given resource because all entries for that object sit together.\n3. **Per-user review and default rights:** capability tickets make it easy to see what a user can access, while ACLs support default rights for unlisted users.\n4. **Protection requirement:** capability tickets must be stored in memory inaccessible to users so they cannot be forged or modified.",
+      "trapTag": "legacy-protection-and-security-oral-013",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/intruders.md",
+        "notes/os/protection-and-security/malware.md",
+        "notes/os/protection-and-security/protection-domains.md",
+        "notes/os/protection-and-security/security-objectives.md",
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "An organization wants to protect its networked systems against both passive and active attacks. Explain why a single control cannot fully solve both, and outline the defensive focus for each.",
+      "answer": {
+        "markingPoints": [
+          "**Passive attacks:** monitor transmissions without altering data (release of message contents, traffic analysis). They are hard to detect, so prevention such as encryption is the main focus.",
+          "**Traffic analysis nuance:** encrypting contents hides the message, though metadata patterns (who, how often, length) remain observable.",
+          "**Active attacks:** modify data or create false streams (replay, masquerade, modification, denial of service). They are hard to prevent absolutely, so detection and recovery are central.",
+          "**Objectives protected:** passive attacks mainly threaten confidentiality, while active attacks threaten integrity and availability."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Why is accountability helpful when active attacks occur?",
+            "expectedDirection": "Unique tracing of actions helps detect, attribute, and recover from unauthorized changes or repudiation."
+          }
+        ],
+        "modelAnswerSummary": "**Passive attacks:** monitor transmissions without altering data (release of message contents, traffic analysis). They are hard to detect, so prevention such as encryption is the main focus. **Traffic analysis nuance:** encrypting contents hides the message, though metadata patterns (who, how often, length) remain observable. **Active attacks:** modify data or create false streams (replay, masquerade, modification, denial of service). They are hard to prevent absolutely, so detection and recovery are central. **Objectives protected:** passive attacks mainly threaten confidentiality, while active attacks threaten integrity and availability."
+      },
+      "explanationMarkdown": "1. **Passive attacks:** monitor transmissions without altering data (release of message contents, traffic analysis). They are hard to detect, so prevention such as encryption is the main focus.\n2. **Traffic analysis nuance:** encrypting contents hides the message, though metadata patterns (who, how often, length) remain observable.\n3. **Active attacks:** modify data or create false streams (replay, masquerade, modification, denial of service). They are hard to prevent absolutely, so detection and recovery are central.\n4. **Objectives protected:** passive attacks mainly threaten confidentiality, while active attacks threaten integrity and availability.",
+      "trapTag": "legacy-protection-and-security-oral-014",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-protection-and-security-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/intruders.md",
+        "notes/os/protection-and-security/malware.md",
+        "notes/os/protection-and-security/protection-domains.md",
+        "notes/os/protection-and-security/security-objectives.md",
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "How would you explain the main categories of malware and intruders to a junior engineer setting up system defences?",
+      "answer": {
+        "markingPoints": [
+          "**Malware dimensions:** classify malware by host dependence (needs host vs independent) and replication (replicating vs non-replicating).",
+          "**Key examples:** viruses (host, replicates), worms (independent, replicates), logic bombs/backdoors/Trojan horses (host, non-replicating), and bots (independent, may replicate).",
+          "**Virus structure and phases:** parts are infection mechanism, trigger, and payload; phases are dormant, propagation, triggering, and execution.",
+          "**Intruder types:** masqueraders (outsiders using stolen accounts), misfeasors (insiders misusing legitimate access), and clandestine users (evading auditing through supervisory control)."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Why is mobile code listed alongside malware even though it is not harmful by itself?",
+            "expectedDirection": "Because it can run unchanged across heterogeneous platforms, so it can act as a carrier for malicious software."
+          }
+        ],
+        "modelAnswerSummary": "**Malware dimensions:** classify malware by host dependence (needs host vs independent) and replication (replicating vs non-replicating). **Key examples:** viruses (host, replicates), worms (independent, replicates), logic bombs/backdoors/Trojan horses (host, non-replicating), and bots (independent, may replicate). **Virus structure and phases:** parts are infection mechanism, trigger, and payload; phases are dormant, propagation, triggering, and execution. **Intruder types:** masqueraders (outsiders using stolen accounts), misfeasors (insiders misusing legitimate access), and clandestine users (evading auditing through supervisory control)."
+      },
+      "explanationMarkdown": "1. **Malware dimensions:** classify malware by host dependence (needs host vs independent) and replication (replicating vs non-replicating).\n2. **Key examples:** viruses (host, replicates), worms (independent, replicates), logic bombs/backdoors/Trojan horses (host, non-replicating), and bots (independent, may replicate).\n3. **Virus structure and phases:** parts are infection mechanism, trigger, and payload; phases are dormant, propagation, triggering, and execution.\n4. **Intruder types:** masqueraders (outsiders using stolen accounts), misfeasors (insiders misusing legitimate access), and clandestine users (evading auditing through supervisory control).",
+      "trapTag": "legacy-protection-and-security-oral-015",
+      "tags": [
+        "protection-and-security",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

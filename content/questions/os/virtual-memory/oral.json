@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "virtual-memory",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-virtual-memory-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md",
+        "notes/os/virtual-memory/page-replacement.md",
+        "notes/os/virtual-memory/page-table-structures.md",
+        "notes/os/virtual-memory/resident-set-and-working-set.md",
+        "notes/os/virtual-memory/segmentation-with-paging.md",
+        "notes/os/virtual-memory/thrashing-and-load-control.md",
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA production server uses global page replacement and admits new processes whenever CPU utilization drops. Suddenly CPU utilization falls to near zero while paging disk activity spikes. Explain what is happening and how you would prevent it.",
+      "answer": {
+        "markingPoints": [
+          "**Diagnosis:** the system is thrashing — processes spend far more time paging (swapping pages in and out) than executing instructions.",
+          "**Feedback loop:** with global replacement, a faulting process steals frames from other processes. Those processes then fault and queue for the paging device, emptying the ready queue. CPU utilization falls, and the scheduler admits even more processes, intensifying the thrashing.",
+          "**Why low CPU utilization misleads:** low utilization can mean either too few processes or thrashing. High paging disk activity distinguishes thrashing from underloading.",
+          "**Prevention:** switch to local replacement so one process cannot steal frames from others, use the working set strategy or PFF to adjust resident sets, and reduce the degree of multiprogramming when total working sets exceed available frames."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What goes wrong if the multiprogramming level is too *low* instead?",
+            "expectedDirection": "All resident processes may block on I/O at the same time, leaving the CPU idle and forcing the OS to swap other processes in."
+          }
+        ],
+        "modelAnswerSummary": "**Diagnosis:** the system is thrashing — processes spend far more time paging (swapping pages in and out) than executing instructions. **Feedback loop:** with global replacement, a faulting process steals frames from other processes. Those processes then fault and queue for the paging device, emptying the ready queue. CPU utilization falls, and the scheduler admits even more processes, intensifying the thrashing. **Why low CPU utilization misleads:** low utilization can mean either too few processes or thrashing. High paging disk activity distinguishes thrashing from underloading. **Prevention:** switch to local replacement so one process cannot steal frames from others, use the working set strategy or PFF to adjust resident sets, and reduce the degree of multiprogramming when total working sets exceed available frames."
+      },
+      "explanationMarkdown": "1. **Diagnosis:** the system is thrashing — processes spend far more time paging (swapping pages in and out) than executing instructions.\n2. **Feedback loop:** with global replacement, a faulting process steals frames from other processes. Those processes then fault and queue for the paging device, emptying the ready queue. CPU utilization falls, and the scheduler admits even more processes, intensifying the thrashing.\n3. **Why low CPU utilization misleads:** low utilization can mean either too few processes or thrashing. High paging disk activity distinguishes thrashing from underloading.\n4. **Prevention:** switch to local replacement so one process cannot steal frames from others, use the working set strategy or PFF to adjust resident sets, and reduce the degree of multiprogramming when total working sets exceed available frames.",
+      "trapTag": "legacy-virtual-memory-oral-013",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md",
+        "notes/os/virtual-memory/page-replacement.md",
+        "notes/os/virtual-memory/page-table-structures.md",
+        "notes/os/virtual-memory/resident-set-and-working-set.md",
+        "notes/os/virtual-memory/segmentation-with-paging.md",
+        "notes/os/virtual-memory/thrashing-and-load-control.md",
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nA colleague says: \"A TLB miss is the same as a page fault, so raising our TLB hit ratio from 90% to 99% will eliminate page faults.\" Correct their misunderstanding and explain how both affect effective memory access time (EMAT).",
+      "answer": {
+        "markingPoints": [
+          "**Separate concepts:** a TLB miss means the page table entry is not in the TLB cache. The page itself may still be in main memory, so no disk I/O occurs.",
+          "**Two distinct ratios:** the TLB hit ratio measures how often a page table entry is found in the TLB; the page hit ratio measures how often the referenced page is in main memory.",
+          "**Impact on EMAT:** a TLB miss adds an extra main memory lookup (or two in a two-level page table), whereas a page fault incurs disk service time $s$, which is orders of magnitude larger than memory access time $m$.",
+          "**Practical takeaway:** even a tiny page fault rate dominates EMAT. Improving the TLB hit ratio speeds up address translation for resident pages but does not eliminate page faults."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "In a two-level page table without a TLB, how many memory accesses does one data reference require?",
+            "expectedDirection": "Three: outer page table, inner page table, then the data itself."
+          }
+        ],
+        "modelAnswerSummary": "**Separate concepts:** a TLB miss means the page table entry is not in the TLB cache. The page itself may still be in main memory, so no disk I/O occurs. **Two distinct ratios:** the TLB hit ratio measures how often a page table entry is found in the TLB; the page hit ratio measures how often the referenced page is in main memory. **Impact on EMAT:** a TLB miss adds an extra main memory lookup (or two in a two-level page table), whereas a page fault incurs disk service time $s$, which is orders of magnitude larger than memory access time $m$. **Practical takeaway:** even a tiny page fault rate dominates EMAT. Improving the TLB hit ratio speeds up address translation for resident pages but does not eliminate page faults."
+      },
+      "explanationMarkdown": "1. **Separate concepts:** a TLB miss means the page table entry is not in the TLB cache. The page itself may still be in main memory, so no disk I/O occurs.\n2. **Two distinct ratios:** the TLB hit ratio measures how often a page table entry is found in the TLB; the page hit ratio measures how often the referenced page is in main memory.\n3. **Impact on EMAT:** a TLB miss adds an extra main memory lookup (or two in a two-level page table), whereas a page fault incurs disk service time $s$, which is orders of magnitude larger than memory access time $m$.\n4. **Practical takeaway:** even a tiny page fault rate dominates EMAT. Improving the TLB hit ratio speeds up address translation for resident pages but does not eliminate page faults.",
+      "trapTag": "legacy-virtual-memory-oral-014",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-virtual-memory-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md",
+        "notes/os/virtual-memory/page-replacement.md",
+        "notes/os/virtual-memory/page-table-structures.md",
+        "notes/os/virtual-memory/resident-set-and-working-set.md",
+        "notes/os/virtual-memory/segmentation-with-paging.md",
+        "notes/os/virtual-memory/thrashing-and-load-control.md",
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, assume page frames start empty and page tables are single-level.\n\nYou are designing the virtual memory system for a new OS. How does choosing a smaller versus larger page size affect internal fragmentation, page table size, disk I/O and page fault rate? How would you keep page table memory overhead manageable for a very large virtual address space?",
+      "answer": {
+        "markingPoints": [
+          "**Smaller pages:** reduce internal fragmentation, but increase the number of pages per process and therefore make page tables larger.",
+          "**Larger pages:** suit rotational secondary storage for more efficient block transfers, but waste more memory to internal fragmentation.",
+          "**Page fault rate:** very large page tables may themselves be paged out, risking two faults per reference (one for the page table, one for the page). As page size grows toward the entire process size, the page fault rate falls toward zero.",
+          "**Managing large page tables:** use a hierarchical (multilevel) page table so inner tables for unused regions do not exist and tables can be paged, or use an inverted page table with one entry per physical frame shared across the whole system."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Does a hierarchical page table reduce the maximum number of page table entries?",
+            "expectedDirection": "No. It has the same number of possible entries as a single-level table, but saves memory because inner tables for unused address ranges are omitted and others can be paged out."
+          }
+        ],
+        "modelAnswerSummary": "**Smaller pages:** reduce internal fragmentation, but increase the number of pages per process and therefore make page tables larger. **Larger pages:** suit rotational secondary storage for more efficient block transfers, but waste more memory to internal fragmentation. **Page fault rate:** very large page tables may themselves be paged out, risking two faults per reference (one for the page table, one for the page). As page size grows toward the entire process size, the page fault rate falls toward zero. **Managing large page tables:** use a hierarchical (multilevel) page table so inner tables for unused regions do not exist and tables can be paged, or use an inverted page table with one entry per physical frame shared across the whole system."
+      },
+      "explanationMarkdown": "1. **Smaller pages:** reduce internal fragmentation, but increase the number of pages per process and therefore make page tables larger.\n2. **Larger pages:** suit rotational secondary storage for more efficient block transfers, but waste more memory to internal fragmentation.\n3. **Page fault rate:** very large page tables may themselves be paged out, risking two faults per reference (one for the page table, one for the page). As page size grows toward the entire process size, the page fault rate falls toward zero.\n4. **Managing large page tables:** use a hierarchical (multilevel) page table so inner tables for unused regions do not exist and tables can be paged, or use an inverted page table with one entry per physical frame shared across the whole system.",
+      "trapTag": "legacy-virtual-memory-oral-015",
+      "tags": [
+        "virtual-memory",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

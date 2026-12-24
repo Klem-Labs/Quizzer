@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "os-fundamentals",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-os-fundamentals-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A machine powers on and must initialize its CPU registers, device controllers and memory contents before loading the OS kernel into main memory. Which component runs first, and where is it stored?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The kernel, loaded from secondary storage"
+        },
+        {
+          "key": "B",
+          "text": "The bootstrap program, stored in firmware (EEPROM)"
+        },
+        {
+          "key": "C",
+          "text": "The utilities layer, stored in main memory"
+        },
+        {
+          "key": "D",
+          "text": "The scheduler, stored in the primary process table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "The bootstrap program runs at power-up or restart, initializes system components, and then loads the OS kernel into main memory and starts it. It is stored in firmware (EEPROM) so it is available before the OS is loaded.\n\nA is backwards: the kernel is loaded *by* the bootstrap program. C and D describe software components that only run after the OS is initialized.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q001",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which statement accurately describes the OS as a resource manager?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It runs on a dedicated processor so it never relinquishes control to user programs"
+        },
+        {
+          "key": "B",
+          "text": "It manages main memory allocation entirely on its own without processor hardware support"
+        },
+        {
+          "key": "C",
+          "text": "It executes like ordinary software on the processor and must frequently relinquish control, relying on the processor to regain it"
+        },
+        {
+          "key": "D",
+          "text": "It is identical to the kernel, since the entire OS stays permanently resident in main memory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "An OS is a program or suite of programs executed by the same processor as user software. It frequently gives up the CPU to let applications run and depends on the processor to return control to it.\n\nA is false for standard systems. B misses that main memory allocation is controlled jointly by the OS and memory management hardware in the processor. D confuses the OS with the kernel: only the kernel (and portions currently in use) resides in main memory.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q002",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A single-CPU server keeps several jobs in memory so that when one job waits for I/O, the CPU switches to another job to avoid sitting idle. Which term best describes this design?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multiprogramming"
+        },
+        {
+          "key": "B",
+          "text": "Multiprocessing"
+        },
+        {
+          "key": "C",
+          "text": "Serial processing"
+        },
+        {
+          "key": "D",
+          "text": "Simple batch processing"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "Multiprogramming divides a single CPU's time between more than one job in order to keep the CPU busy and improve throughput and resource utilization.\n\nB is the common trap: multiprocessing uses *multiple* CPUs to run more than one job at the same time. C had no OS at all and ran one job at a time directly on the hardware. D groups similar jobs to run sequentially, rather than switching between multiple resident jobs.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q003",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A time sharing system has 8 active users simultaneously requesting service. Ignoring OS overhead, what fraction of the effective computer capacity does each user see on average, and how does the goal of this system differ from plain multiprogramming?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1/8; both aim solely to minimize setup time between jobs"
+        },
+        {
+          "key": "B",
+          "text": "Full capacity because each user has their own CPU; time sharing maximizes throughput"
+        },
+        {
+          "key": "C",
+          "text": "1/n where n is the number of CPUs; time sharing avoids context switching"
+        },
+        {
+          "key": "D",
+          "text": "1/8; multiprogramming aims to keep the CPU busy, whereas time sharing aims to give each user a quick response"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "With $n$ users actively requesting service, each receives on average $1/n$ of the effective capacity (here, $1/8$), not counting OS overhead. By switching rapidly between users, time sharing gives each the impression of having their own computer, focusing on responsiveness rather than only CPU utilization.\n\nA describes a problem from serial processing. B describes dedicated hardware rather than time sharing. C wrongly ties the fraction to CPU count and contradicts how time sharing works (it relies on rapid switching).",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q004",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-control-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "The OS needs to check whether a particular file exists, where it sits on secondary memory, and its current status. Which OS control structure stores this information?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memory tables"
+        },
+        {
+          "key": "B",
+          "text": "I/O tables"
+        },
+        {
+          "key": "C",
+          "text": "File tables"
+        },
+        {
+          "key": "D",
+          "text": "Primary process table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "File tables store information about the existence of files, their location on secondary memory, their current status and other attributes.\n\nA is the closest distractor because memory tables also involve secondary memory, but memory tables track free and allocated *memory* (both main and secondary), not file metadata. B manages I/O devices and channels. D tracks active processes.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q005",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-control-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the difference between the primary process table and a process control block (PCB)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The primary process table has one entry per process pointing to its process image, while the PCB holds that process's detailed attributes"
+        },
+        {
+          "key": "B",
+          "text": "The primary process table tracks only blocked processes, while the PCB tracks running processes"
+        },
+        {
+          "key": "C",
+          "text": "The primary process table lives in secondary memory, while the PCB tracks I/O channels"
+        },
+        {
+          "key": "D",
+          "text": "There is no difference; the two terms describe the exact same structure"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "The primary process table has one entry for each process so the OS can locate it; each entry contains at least a pointer to a process image. The PCB stores that specific process's detailed attributes.\n\nB is wrong because the table covers all managed processes, not just blocked ones. C mixes up process structures with I/O tables. D ignores the distinction between the index table and the per-process attribute record.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q006",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A user application attempts to directly modify the program status word (PSW) control register without going through the OS. Why is this blocked on modern processors?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The PSW can only be altered by the bootstrap program during startup"
+        },
+        {
+          "key": "B",
+          "text": "The application must first request access through the file tables"
+        },
+        {
+          "key": "C",
+          "text": "The PSW is read-only hardware that not even the OS can modify"
+        },
+        {
+          "key": "D",
+          "text": "Altering a control register is a privileged instruction that is allowed only in kernel mode, protecting the OS and its tables"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "Most processors provide at least two execution modes—kernel mode (more-privileged) and user mode (less-privileged)—specifically to protect the OS and key OS tables from user programs. Reading or altering control registers such as the PSW and executing primitive I/O instructions are allowed only in kernel mode.\n\nA and C are false: the OS routinely updates the PSW (for example, when changing mode during a system call). B is irrelevant to CPU privilege enforcement.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q007",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A program calls a standard math helper function written inside its own source code, and then invokes a system call to open a file. Which statement correctly compares the two calls?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both calls switch the processor from user mode to kernel mode"
+        },
+        {
+          "key": "B",
+          "text": "The math helper call stays in user mode, while the system call switches the PSW mode from user mode to kernel mode"
+        },
+        {
+          "key": "C",
+          "text": "The system call stays in user mode, while the math helper call executes in kernel mode"
+        },
+        {
+          "key": "D",
+          "text": "Whether the PSW mode changes depends on whether the call is for file system or scheduling services"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "An ordinary function call stays inside user mode. A system call is the interface for accessing OS services, and all system call routines execute in kernel mode, so invoking one changes the mode in the PSW from user mode to kernel mode. (Whether that bit flips `0 → 1` or `1 → 0` depends on the processor.)\n\nA and C confuse ordinary calls with privileged transitions. D is wrong because all six types of system calls (file system, process, scheduling, IPC, socket and miscellaneous) execute in kernel mode.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q008",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/kernel-execution-models.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In an OS where virtually all OS functions execute within user processes, the running process invokes an OS routine. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The mode context is saved and a mode switch occurs within the same process, with no process switch"
+        },
+        {
+          "key": "B",
+          "text": "A full process switch moves the CPU to a separate OS system process"
+        },
+        {
+          "key": "C",
+          "text": "The kernel executes outside of any process, replacing the user process table entry"
+        },
+        {
+          "key": "D",
+          "text": "No context is saved and no privilege level changes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "explanationMarkdown": "When OS software executes in the context of the user process, calling the OS saves the mode context and performs a mode switch (changing privilege level) within that same process. A process switch is not performed.\n\nB describes a process-based OS, where OS functions run as separate system processes. C describes the separate kernel model. D is wrong because entering an OS routine still changes privilege level and requires saving the mode context.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q009",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/kernel-execution-models.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which pair correctly matches an OS execution model with its defining characteristic?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Separate kernel — OS is a collection of system processes running side by side with user processes"
+        },
+        {
+          "key": "B",
+          "text": "Execution within user processes — kernel code runs completely outside any process"
+        },
+        {
+          "key": "C",
+          "text": "Process-based OS — calling an OS routine never changes which process is running"
+        },
+        {
+          "key": "D",
+          "text": "Process-based OS — OS is organized as separate system processes, encouraging modularity with minimal, clean interfaces"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "explanationMarkdown": "In a process-based OS, OS functions run as a collection of separate system processes. This encourages a modular design with minimal, clean interfaces between modules.\n\nA swaps the definition of separate kernel with process-based OS. B swaps the definition of execution within user processes with separate kernel. C confuses a process-based OS with execution within user processes, where only a mode switch occurs.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q010",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/microkernels.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An OS uses a microkernel architecture. A third-party device driver crashes due to a memory bug. Why is this less likely to bring down the entire OS than in a monolithic kernel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In a microkernel, all device drivers are statically verified before boot"
+        },
+        {
+          "key": "B",
+          "text": "In a microkernel, device drivers run in user mode rather than kernel mode, isolating the core microkernel"
+        },
+        {
+          "key": "C",
+          "text": "In a microkernel, device drivers run directly above the hardware with full control of the processor"
+        },
+        {
+          "key": "D",
+          "text": "In a microkernel, there is no memory protection, so crashes are silently ignored"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "In the microkernel architecture, only the microkernel runs in kernel mode directly above the hardware. Client processes and device drivers run in user mode and communicate via message passing through the microkernel, which improves reliability and fault isolation.\n\nA is not a property of microkernels. C describes kernel-mode execution (as in a monolithic kernel). D is the opposite of how user-mode isolation works.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q011",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-os-fundamentals-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/microkernels.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the main trade-off of choosing a microkernel over a monolithic kernel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A microkernel is less portable and harder to extend"
+        },
+        {
+          "key": "B",
+          "text": "A microkernel cannot support distributed systems or object-oriented OS designs"
+        },
+        {
+          "key": "C",
+          "text": "A microkernel improves reliability, extensibility and modularity, but message passing between user-mode services adds performance overhead"
+        },
+        {
+          "key": "D",
+          "text": "A microkernel puts more services into kernel mode, reducing interface uniformity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Microkernels offer uniform interfaces, extensibility, flexibility, portability, reliability, distributed system support and support for object-oriented OS designs. The cost is that moving services into user mode requires message passing through the microkernel, adding performance overhead compared with a monolithic kernel where most services run in kernel mode.\n\nA and B contradict the listed advantages of microkernels. D describes the opposite of a microkernel's minimal core.",
+      "distractorRationales": {},
+      "trapTag": "legacy-os-fundamentals-q012",
+      "tags": [
+        "os-fundamentals",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

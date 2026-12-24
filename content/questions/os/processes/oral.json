@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "processes",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-processes-oral-013",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-and-pcb.md",
+        "notes/os/processes/process-creation-and-termination.md",
+        "notes/os/processes/process-states.md",
+        "notes/os/processes/process-switching.md",
+        "notes/os/processes/suspended-processes.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "What is the difference between a **mode switch** and a **process switch**? Walk through an example where one happens without the other.",
+      "answer": {
+        "markingPoints": [
+          "**Definitions:** a mode switch changes the processor mode (user to kernel or back), whereas a process switch interrupts the running process and assigns the CPU to a different process.",
+          "**Process state:** during a mode switch alone, the currently running process may stay in the Running state. A process switch changes the state of the running process (e.g., Running → Ready or Blocked) and dispatches another.",
+          "**Overhead:** a mode switch requires only lightweight context saving and restoration (PC, registers, stack information in the PCB). A process switch requires more effort because the OS must make substantial changes to the process's environment.",
+          "**Concrete example:** a clock interrupt or non-blocking system call triggers a mode switch into kernel mode; after handling it, the OS can return directly to the same process without switching to another."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "What are the three mechanisms that give the OS control from a running process?",
+            "expectedDirection": "Interrupts (external, such as clock or I/O), traps (errors or exceptions within the process) and supervisor calls (explicit system calls)."
+          }
+        ],
+        "modelAnswerSummary": "**Definitions:** a mode switch changes the processor mode (user to kernel or back), whereas a process switch interrupts the running process and assigns the CPU to a different process. **Process state:** during a mode switch alone, the currently running process may stay in the Running state. A process switch changes the state of the running process (e.g., Running → Ready or Blocked) and dispatches another. **Overhead:** a mode switch requires only lightweight context saving and restoration (PC, registers, stack information in the PCB). A process switch requires more effort because the OS must make substantial changes to the process's environment. **Concrete example:** a clock interrupt or non-blocking system call triggers a mode switch into kernel mode; after handling it, the OS can return directly to the same process without switching to another."
+      },
+      "explanationMarkdown": "1. **Definitions:** a mode switch changes the processor mode (user to kernel or back), whereas a process switch interrupts the running process and assigns the CPU to a different process.\n2. **Process state:** during a mode switch alone, the currently running process may stay in the Running state. A process switch changes the state of the running process (e.g., Running → Ready or Blocked) and dispatches another.\n3. **Overhead:** a mode switch requires only lightweight context saving and restoration (PC, registers, stack information in the PCB). A process switch requires more effort because the OS must make substantial changes to the process's environment.\n4. **Concrete example:** a clock interrupt or non-blocking system call triggers a mode switch into kernel mode; after handling it, the OS can return directly to the same process without switching to another.",
+      "trapTag": "legacy-processes-oral-013",
+      "tags": [
+        "processes",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-processes-oral-014",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-and-pcb.md",
+        "notes/os/processes/process-creation-and-termination.md",
+        "notes/os/processes/process-states.md",
+        "notes/os/processes/process-switching.md",
+        "notes/os/processes/suspended-processes.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "Even with multiprogramming in the five-state model, the CPU can still sit idle most of the time. Why does this happen, and how do swapping and the two-suspend-state model solve it?",
+      "answer": {
+        "markingPoints": [
+          "**Why the CPU idles:** the processor is much faster than I/O, so all processes held in main memory can easily end up in the Blocked state waiting for I/O at the same time.",
+          "**Swapping:** instead of simply expanding main memory (which is inefficient), the OS moves part or all of a blocked process out to disk (suspend queue) and activates a ready process from disk or admits a new one.",
+          "**Why two suspend states:** with a single suspend state, the OS cannot tell whether a swapped-out process is still waiting on an event or ready to run. Splitting it into **Ready/suspend** and **Blocked/suspend** tracks both independently.",
+          "**Key transitions:** when a **Blocked/suspend** process's event occurs, it moves to **Ready/suspend** (not Ready, since it is still on disk). Only activation moves **Ready/suspend → Ready** (or **Blocked/suspend → Blocked**)."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Besides swapping to free memory, why else might a process be suspended?",
+            "expectedDirection": "Interactive user request, parent process request, timing (periodic execution suspended between runs), or another OS reason such as suspending a background process."
+          }
+        ],
+        "modelAnswerSummary": "**Why the CPU idles:** the processor is much faster than I/O, so all processes held in main memory can easily end up in the Blocked state waiting for I/O at the same time. **Swapping:** instead of simply expanding main memory (which is inefficient), the OS moves part or all of a blocked process out to disk (suspend queue) and activates a ready process from disk or admits a new one. **Why two suspend states:** with a single suspend state, the OS cannot tell whether a swapped-out process is still waiting on an event or ready to run. Splitting it into **Ready/suspend** and **Blocked/suspend** tracks both independently. **Key transitions:** when a **Blocked/suspend** process's event occurs, it moves to **Ready/suspend** (not Ready, since it is still on disk). Only activation moves **Ready/suspend → Ready** (or **Blocked/suspend → Blocked**)."
+      },
+      "explanationMarkdown": "1. **Why the CPU idles:** the processor is much faster than I/O, so all processes held in main memory can easily end up in the Blocked state waiting for I/O at the same time.\n2. **Swapping:** instead of simply expanding main memory (which is inefficient), the OS moves part or all of a blocked process out to disk (suspend queue) and activates a ready process from disk or admits a new one.\n3. **Why two suspend states:** with a single suspend state, the OS cannot tell whether a swapped-out process is still waiting on an event or ready to run. Splitting it into **Ready/suspend** and **Blocked/suspend** tracks both independently.\n4. **Key transitions:** when a **Blocked/suspend** process's event occurs, it moves to **Ready/suspend** (not Ready, since it is still on disk). Only activation moves **Ready/suspend → Ready** (or **Blocked/suspend → Blocked**).",
+      "trapTag": "legacy-processes-oral-014",
+      "tags": [
+        "processes",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-processes-oral-015",
+      "type": "INTERVIEW_ORAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-and-pcb.md",
+        "notes/os/processes/process-creation-and-termination.md",
+        "notes/os/processes/process-states.md",
+        "notes/os/processes/process-switching.md",
+        "notes/os/processes/suspended-processes.md"
+      ],
+      "includeInQuizScore": false,
+      "estimatedSec": 150,
+      "targetSpeakSec": 120,
+      "stemMarkdown": "How does the OS create a new process, and what must it store in the PCB so that the process can be interrupted and resumed later?",
+      "answer": {
+        "markingPoints": [
+          "**Creation triggers:** new batch job, interactive logon, created by the OS to provide a service, or spawned by an existing process (parent creating a child).",
+          "**Creation steps (in order):** assign a unique PID, allocate space for the process, initialize the PCB, set appropriate linkages, and create or expand other data structures.",
+          "**Three PCB attribute groups:** process identification (PID, parent PID, user ID), process state information (user-visible registers, control and status registers, stack pointers), and process control information (scheduling/state info, data structuring, IPC, privileges, memory management, resource ownership/utilization).",
+          "**Why it enables resume:** saving the register contents, program counter and stack details lets the OS interrupt the process at any point and later restore its execution as if no interruption had occurred."
+        ],
+        "redFlags": [],
+        "followUps": [
+          {
+            "condition": "GENERAL",
+            "question": "Does a process image always occupy a contiguous block of memory?",
+            "expectedDirection": "Only in the simplest case. With paging or segmentation, the process image can be spread over several blocks, and the OS tracks its location using process tables."
+          }
+        ],
+        "modelAnswerSummary": "**Creation triggers:** new batch job, interactive logon, created by the OS to provide a service, or spawned by an existing process (parent creating a child). **Creation steps (in order):** assign a unique PID, allocate space for the process, initialize the PCB, set appropriate linkages, and create or expand other data structures. **Three PCB attribute groups:** process identification (PID, parent PID, user ID), process state information (user-visible registers, control and status registers, stack pointers), and process control information (scheduling/state info, data structuring, IPC, privileges, memory management, resource ownership/utilization). **Why it enables resume:** saving the register contents, program counter and stack details lets the OS interrupt the process at any point and later restore its execution as if no interruption had occurred."
+      },
+      "explanationMarkdown": "1. **Creation triggers:** new batch job, interactive logon, created by the OS to provide a service, or spawned by an existing process (parent creating a child).\n2. **Creation steps (in order):** assign a unique PID, allocate space for the process, initialize the PCB, set appropriate linkages, and create or expand other data structures.\n3. **Three PCB attribute groups:** process identification (PID, parent PID, user ID), process state information (user-visible registers, control and status registers, stack pointers), and process control information (scheduling/state info, data structuring, IPC, privileges, memory management, resource ownership/utilization).\n4. **Why it enables resume:** saving the register contents, program counter and stack details lets the OS interrupt the process at any point and later restore its execution as if no interruption had occurred.",
+      "trapTag": "legacy-processes-oral-015",
+      "tags": [
+        "processes",
+        "legacy-medium",
+        "oral"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "threads",
+  "difficulty": "MEDIUM",
+  "questions": [
+    {
+      "id": "os-threads-med-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two threads belong to the same process. Thread 1 allocates an object on the heap and declares a local variable `x` inside a function. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Thread 2 can access both the heap object and `x` directly, because they share the same stack"
+        },
+        {
+          "key": "B",
+          "text": "Thread 2 can access the heap object directly, while `x` lives on Thread 1's private stack"
+        },
+        {
+          "key": "C",
+          "text": "Neither can be accessed by Thread 2, because each thread has its own address space"
+        },
+        {
+          "key": "D",
+          "text": "Thread 2 can access `x` directly, while the heap is private to Thread 1"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Threads of the same process share the code section, data section, heap and OS resources (such as open files). Each thread has its own thread ID, program counter, register set and execution stack.\n\nA gets the stack wrong: each thread has a separate stack for its own function calls and local variables. C describes separate processes, not threads. D swaps the heap and the stack.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q001",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is context switching between two threads of the same process faster than switching between two different processes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Threads do not need a program counter or registers saved during a switch"
+        },
+        {
+          "key": "B",
+          "text": "Threads share the same address space and OS resources, so the OS does not need to switch those"
+        },
+        {
+          "key": "C",
+          "text": "Threads always run in user space, so no scheduler is involved"
+        },
+        {
+          "key": "D",
+          "text": "Threads cannot block for I/O, so switches happen only when a thread finishes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Because threads within one process share its address space and resources, switching between them requires less bookkeeping than switching between processes. That is also why creating and terminating a thread is more economical.\n\nA is false: each thread has its own program counter and register set, which must be saved and restored. C is false for kernel-level threads. D is false: threads can block for events and I/O just like processes.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q002",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A process has three threads: T1 is running, T2 is ready and T3 is blocked waiting for disk I/O. The OS decides to swap this process out to disk because main memory is overcommitted. What happens to the thread states?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only T3 is suspended, because it is already blocked"
+        },
+        {
+          "key": "B",
+          "text": "Each thread moves to its own independent suspend state"
+        },
+        {
+          "key": "C",
+          "text": "All three threads are swapped out together, because threads do not have a suspend state of their own"
+        },
+        {
+          "key": "D",
+          "text": "T1 stays in memory to keep running while T2 and T3 are swapped out"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Threads have three key states: running, ready and blocked. They have no suspend state of their own, because suspending is a process-level operation — swapping out a process swaps out its address space and all of its threads.\n\nA, B and D assume threads can be swapped out independently of their parent process, which cannot happen when they share one address space.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q003",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A developer argues: \"Since threads share memory inside one process, they are both safer and faster than separate processes.\" What is the best correction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are slower than processes, though sharing memory makes them safer"
+        },
+        {
+          "key": "B",
+          "text": "Sharing memory speeds up communication and creation, but it lowers isolation: one thread can overwrite another thread's stack"
+        },
+        {
+          "key": "C",
+          "text": "Interprocess communication between separate processes is cheaper because they do not share memory"
+        },
+        {
+          "key": "D",
+          "text": "Separate processes and threads have the same security risk because they both share the heap"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Resource sharing is a double-edged sword. It makes communication and thread management economical, but threads cooperate within a single address space, so one thread can corrupt another thread's stack.\n\nC reverses the actual reason: IPC between processes is expensive *because* they do not share memory by default. D is wrong because separate processes do not share a heap.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q004",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A multithreaded application uses pure user-level threads (ULTs) and runs on a four-core CPU. It spawns four CPU-bound threads and no other process is ready. One thread makes a blocking system call. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The four threads run in parallel on the four cores; when one blocks, the other three keep running"
+        },
+        {
+          "key": "B",
+          "text": "The application uses only one core at a time, and when one thread blocks, the entire process blocks"
+        },
+        {
+          "key": "C",
+          "text": "The application uses only one core at a time, but the thread library switches to another ready thread when the blocking call runs"
+        },
+        {
+          "key": "D",
+          "text": "The kernel detects the blocking call and moves the other three threads to the remaining cores"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "With pure ULTs, the kernel is unaware of the threads and sees only a single process. It cannot schedule multiple threads across the four cores simultaneously, and when one thread issues a blocking system call, the kernel blocks the entire process.\n\nC misses that the thread library never gets control back while the process is blocked in the kernel. A and D describe kernel-level thread behaviour.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q005",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the main disadvantage of pure kernel-level threads (KLTs) compared with pure user-level threads?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KLTs cannot take advantage of multiple processors"
+        },
+        {
+          "key": "B",
+          "text": "If one KLT blocks on a system call, all other threads in the same process are blocked"
+        },
+        {
+          "key": "C",
+          "text": "Switching between two KLTs in the same process requires a mode switch to the kernel"
+        },
+        {
+          "key": "D",
+          "text": "Kernel routines themselves cannot be multithreaded"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "Because the kernel creates, schedules and manages KLTs, transferring control from one thread to another inside the same process requires entering kernel mode. That makes KLT creation and switching slower than ULT management in user space.\n\nA, B and D are all false — they actually state the exact *advantages* of KLTs.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q006",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A server must handle many concurrent requests on a multi-core machine. Requests frequently block on disk I/O, and the team also wants fast thread creation and application-specific scheduling. Which threading approach best fits these requirements?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pure user-level threads"
+        },
+        {
+          "key": "B",
+          "text": "Pure kernel-level threads"
+        },
+        {
+          "key": "C",
+          "text": "Combined approach"
+        },
+        {
+          "key": "D",
+          "text": "Single-threaded process per request"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "In the combined approach, user-level threads map through a thread library to multiple kernel-level threads. Multiple threads from the same application can run in parallel across cores, and a blocking system call does not have to block the entire process, while still keeping much of the flexibility and speed of user-space management.\n\nA fails on both parallelism and blocking calls. B meets parallelism and non-blocking goals, but gives up fast user-space creation and application-specific scheduling. D loses the economy and resource sharing of threads.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q007",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A candidate says: \"Linux is many-to-one, so all of a process's user threads must share a single kernel thread.\" What is wrong with this statement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; Linux does not support kernel-level threads"
+        },
+        {
+          "key": "B",
+          "text": "The candidate is confusing the two uses of \"many-to-one\": Linux allows many threads per process, but maps each user thread to its own kernel thread (one-to-one)"
+        },
+        {
+          "key": "C",
+          "text": "Linux is one-to-many, where a single thread migrates across processes"
+        },
+        {
+          "key": "D",
+          "text": "Linux is one-to-one for threads-to-processes, meaning each thread is a separate process with its own address space"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "\"Many-to-one\" is used in two different senses:\n\n- **Threads to processes:** Linux is *many-to-one* (multiple threads can live in one process's address space).\n- **User threads to kernel threads:** Linux is *one-to-one* (each user thread has a corresponding kernel thread).\n\nThe candidate mixed up the two definitions. C describes Emerald, and D describes traditional UNIX.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q008",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A single process executes three consecutive `fork()` calls with no branching on the return value, and none of them fail. How many total processes exist at the end, and what value does `fork()` return to the child?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 total processes; child receives its parent's PID"
+        },
+        {
+          "key": "B",
+          "text": "8 total processes; child receives 0"
+        },
+        {
+          "key": "C",
+          "text": "7 total processes; child receives 0"
+        },
+        {
+          "key": "D",
+          "text": "8 total processes; child receives its own PID"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "After $n$ consecutive `fork()` calls with no branching, there are $2^n$ total processes, of which $2^n - 1$ are new. For $n = 3$, that is $2^3 = 8$ total processes (7 newly created). In each call, `fork()` returns **0** to the child and the **child's PID** to the parent (or a negative value to the parent on failure).\n\nC gives the number of *new* processes, not the total. A uses $2n$ instead of $2^n$. D confuses the return value given to the parent with the one given to the child.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q009",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "One thread in a four-thread process calls `fork()`, and the new child process immediately calls `exec()` to load a different program. Which statement is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`fork()` must duplicate all four threads, or `exec()` will fail"
+        },
+        {
+          "key": "B",
+          "text": "`exec()` replaces only the thread that called it; the other three threads keep running the old program"
+        },
+        {
+          "key": "C",
+          "text": "Duplicating only the calling thread is enough during `fork()`, because `exec()` replaces the entire process including all its threads"
+        },
+        {
+          "key": "D",
+          "text": "`exec()` creates a brand-new process and leaves the child running the old program"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "explanationMarkdown": "When a thread invokes `fork()`, UNIX has two options: duplicate all threads, or duplicate only the calling thread. If `exec()` is called immediately afterwards, duplicating only the calling thread is sufficient because `exec()` replaces the entire process's memory space, including all threads.\n\nA is unnecessarily expensive for this pattern. B is wrong because `exec()` replaces the whole process, not one thread. D confuses `exec()` with `fork()`: `exec()` creates no new process.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q010",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A worker thread is updating a shared data structure in memory when the main thread needs to stop it before it finishes. Which cancellation mode should be used, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asynchronous cancellation, because it waits for the worker to reach a safe checkpoint"
+        },
+        {
+          "key": "B",
+          "text": "Deferred cancellation, because the target thread periodically checks whether it should terminate and can shut down in an orderly fashion"
+        },
+        {
+          "key": "C",
+          "text": "Asynchronous cancellation, because it guarantees the shared data structure stays consistent"
+        },
+        {
+          "key": "D",
+          "text": "Deferred cancellation, because the main thread immediately kills the target thread without notifying it"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "In deferred cancellation, the target thread periodically checks a flag to see if it should terminate, giving it a chance to finish critical updates and exit cleanly.\n\nA and D swap the two definitions. C is backwards: asynchronous cancellation terminates the target thread immediately, which can leave shared data in an inconsistent state.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q011",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    },
+    {
+      "id": "os-threads-med-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why does a multithreaded program need synchronization mechanisms even though all threads belong to the same process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because threads have separate address spaces that can drift out of sync"
+        },
+        {
+          "key": "B",
+          "text": "Because threads share the same address space and OS resources, so one thread modifying a resource affects the other threads"
+        },
+        {
+          "key": "C",
+          "text": "Because the kernel cannot schedule threads without a lock"
+        },
+        {
+          "key": "D",
+          "text": "Because `fork()` automatically shares all local variables across threads"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "explanationMarkdown": "Threads share the process's memory and resources such as open files. Any change made by one thread changes the environment seen by the other threads, so the same synchronization techniques used for processes are needed to coordinate access.\n\nA describes separate processes, not threads. C confuses CPU scheduling with application-level synchronization. D is false: `fork()` creates a copy of the address space for a new process, and local variables are on private stacks.",
+      "distractorRationales": {},
+      "trapTag": "legacy-threads-q012",
+      "tags": [
+        "threads",
+        "legacy-medium"
+      ],
+      "status": "IN_REVIEW",
+      "legacyImport": true
+    }
+  ]
+}
