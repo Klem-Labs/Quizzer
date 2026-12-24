@@ -22,6 +22,73 @@ enum NoteStatus {
   ARCHIVED
 }
 
+enum QuestionType {
+  MCQ_SINGLE
+  MSQ_MULTI
+  NUMERICAL
+  CODE_OUTPUT
+  SQL_QUERY
+  INTERVIEW_ORAL
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum YieldTier {
+  P0
+  P1
+  P2
+}
+
+enum InterviewStyle {
+  FUNDAMENTALS
+  NUMERICAL_GATE
+  OA_TRICK
+  SCENARIO_DEBUG
+  SYSTEM_TRADEOFF
+  CROSS_SUBJECT
+  SQL_PRACTICAL
+}
+
+enum ContentScope {
+  OFFICIAL
+  PRIVATE
+  UNLISTED_LINK
+  GROUP
+}
+
+enum QuestionStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum GroundSource {
+  REPO_NOTES
+  STANDARD_SYLLABUS
+  PLACEMENT_SQL
+}
+
+enum Track {
+  SERVICE_OA
+  PRODUCT_SDE
+  CORE_SYSTEMS
+  GATE
+}
+
+enum QuizKind {
+  TOPIC_QUIZ
+  DAILY_SPRINT
+  SUBJECT_MOCK
+  GRAND_OA
+  SQL_DRILL
+  CUSTOM
+}
+
 model User {
   id        String   @id @default(uuid(7)) @db.Uuid
   /// Stored in lowercase, enforced by a check constraint.
@@ -30,6 +97,9 @@ model User {
   role      UserRole @default(STUDENT)
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  ownedQuestions Question[]       @relation("OwnedQuestions")
+  ownedQuizzes   QuizDefinition[] @relation("OwnedQuizzes")
 }
 
 model Subject {
@@ -40,30 +110,36 @@ model Subject {
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
-  topics Topic[]
+  topics  Topic[]
+  quizzes QuizDefinition[]
 }
 
 /// A topic, or a subtopic when parentId is set.
 model Topic {
-  id        String   @id @default(uuid(7)) @db.Uuid
-  subjectId String   @db.Uuid
-  parentId  String?  @db.Uuid
-  slug      String
-  name      String
-  sortOrder Int      @default(0)
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  id             String    @id @default(uuid(7)) @db.Uuid
+  subjectId      String    @db.Uuid
+  parentId       String?   @db.Uuid
+  slug           String
+  name           String
+  sortOrder      Int       @default(0)
+  yieldTier      YieldTier @default(P1)
+  isPostMonthOne Boolean   @default(false)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
 
-  subject  Subject @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  subject   Subject          @relation(fields: [subjectId], references: [id], onDelete: Restrict)
   /// Includes subjectId so a subtopic always belongs to its parent's subject.
-  parent   Topic?  @relation("TopicHierarchy", fields: [parentId, subjectId], references: [id, subjectId], onDelete: Restrict)
-  children Topic[] @relation("TopicHierarchy")
-  notes    Note[]
+  parent    Topic?           @relation("TopicHierarchy", fields: [parentId, subjectId], references: [id, subjectId], onDelete: Restrict)
+  children  Topic[]          @relation("TopicHierarchy")
+  notes     Note[]
+  questions Question[]
+  quizzes   QuizDefinition[]
 
   @@unique([id, subjectId])
   /// NULLS NOT DISTINCT in the migration, so top-level slugs are unique too.
   @@unique([subjectId, parentId, slug])
   @@index([parentId])
+  @@index([yieldTier, isPostMonthOne])
 }
 
 model Note {
@@ -90,18 +166,157 @@ model Note {
 
 /// A snapshot of a note. Treat rows as immutable: add a version, never edit one.
 model NoteVersion {
-  id            String   @id @default(uuid(7)) @db.Uuid
-  noteId        String   @db.Uuid
-  versionNumber Int
-  content       String
+  id                String   @id @default(uuid(7)) @db.Uuid
+  noteId            String   @db.Uuid
+  versionNumber     Int
+  content           String
   /// SHA-256 of content, in lowercase hexadecimal.
-  contentHash   String   @db.Char(64)
-  gitCommitSha  String?
-  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+  contentHash       String   @db.Char(64)
+  gitCommitSha      String?
+  /// Extracted Markdown bullet strings from "## Key facts" for 60s revision cards.
+  keyFacts          Json?
+  /// Extracted Markdown bullet strings from "## Commonly confused" for revision cards.
+  commonlyConfused  Json?
+  /// Repo-relative paths extracted from "## Prerequisites" links for the Skill Tree DAG.
+  prerequisitePaths Json?
+  createdAt         DateTime @default(now()) @db.Timestamptz(3)
 
   note         Note  @relation("NoteVersions", fields: [noteId], references: [id], onDelete: Restrict)
   publishedFor Note? @relation("PublishedNoteVersion")
 
   @@unique([noteId, versionNumber])
   @@unique([id, noteId])
+}
+
+model Question {
+  id                 String         @id @default(uuid(7)) @db.Uuid
+  /// Stable kebab-case key from canonical JSON, e.g. os-deadlocks-rag-multi-003.
+  externalKey        String         @unique
+  topicId            String         @db.Uuid
+  type               QuestionType
+  difficulty         Difficulty
+  yieldTier          YieldTier      @default(P1)
+  interviewStyle     InterviewStyle
+  tracks             Track[]
+  groundedIn         GroundSource
+  /// Always false for INTERVIEW_ORAL and true for auto-gradable types (CHECK constraint in SQL).
+  includeInQuizScore Boolean        @default(true)
+  status             QuestionStatus @default(DRAFT)
+  scope              ContentScope   @default(OFFICIAL)
+  ownerId            String?        @db.Uuid
+  currentVersionId   String?        @db.Uuid
+  createdAt          DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime       @updatedAt @db.Timestamptz(3)
+
+  topic          Topic             @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  owner          User?             @relation("OwnedQuestions", fields: [ownerId], references: [id], onDelete: SetNull)
+  versions       QuestionVersion[] @relation("QuestionVersions")
+  /// Includes id so a question can only point to one of its own versions.
+  currentVersion QuestionVersion?  @relation("CurrentQuestionVersion", fields: [currentVersionId, id], references: [id, questionId], onDelete: Restrict)
+
+  @@unique([currentVersionId, id])
+  @@index([topicId, difficulty, type])
+  @@index([yieldTier, status])
+  @@index([scope, ownerId])
+}
+
+/// Immutable snapshot of a canonical question JSON payload. Never edit rows in place.
+model QuestionVersion {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  questionId    String   @db.Uuid
+  versionNumber Int
+  /// SHA-256 of canonicalized payload JSON, in lowercase hexadecimal.
+  contentHash   String   @db.Char(64)
+  payload       Json
+  gitCommitSha  String?
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  question   Question                 @relation("QuestionVersions", fields: [questionId], references: [id], onDelete: Restrict)
+  currentFor Question?                @relation("CurrentQuestionVersion")
+  quizItems  QuizDefinitionQuestion[]
+
+  @@unique([questionId, versionNumber])
+  @@unique([id, questionId])
+}
+
+model QuizDefinition {
+  id                    String       @id @default(uuid(7)) @db.Uuid
+  slug                  String       @unique
+  title                 String
+  description           String?
+  subjectId             String?      @db.Uuid
+  topicId               String?      @db.Uuid
+  quizKind              QuizKind
+  scope                 ContentScope @default(OFFICIAL)
+  ownerId               String?      @db.Uuid
+  durationMinutes       Int?
+  negativeMarkingFactor Float        @default(0)
+  tracks                Track[]
+  createdAt             DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime     @updatedAt @db.Timestamptz(3)
+
+  subject      Subject?                 @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  topic        Topic?                   @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  owner        User?                    @relation("OwnedQuizzes", fields: [ownerId], references: [id], onDelete: SetNull)
+  items        QuizDefinitionQuestion[]
+  syllabusDays SyllabusPlanDay[]
+
+  @@index([quizKind, scope])
+  @@index([subjectId, topicId])
+  @@index([ownerId])
+}
+
+model QuizDefinitionQuestion {
+  id                String  @id @default(uuid(7)) @db.Uuid
+  quizDefinitionId  String  @db.Uuid
+  questionVersionId String  @db.Uuid
+  sortOrder         Int
+  /// Always 0 when isScored is false (CHECK constraint in SQL).
+  points            Int     @default(1)
+  /// Always false for INTERVIEW_ORAL items.
+  isScored          Boolean @default(true)
+  section           String
+
+  quizDefinition  QuizDefinition  @relation(fields: [quizDefinitionId], references: [id], onDelete: Cascade)
+  questionVersion QuestionVersion @relation(fields: [questionVersionId], references: [id], onDelete: Restrict)
+
+  @@unique([quizDefinitionId, questionVersionId])
+  @@unique([quizDefinitionId, sortOrder])
+  @@index([questionVersionId])
+}
+
+model SyllabusPlan {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  slug         String   @unique
+  name         String
+  description  String?
+  durationDays Int
+  track        Track
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  days SyllabusPlanDay[]
+}
+
+model SyllabusPlanDay {
+  id                   String   @id @default(uuid(7)) @db.Uuid
+  syllabusPlanId       String   @db.Uuid
+  dayNumber            Int
+  weekNumber           Int
+  title                String
+  isMilestone          Boolean  @default(false)
+  estimatedMinutes     Int
+  minimumViableSummary String?
+  topicSlugs           String[]
+  focusSummary         String
+  quizDefinitionId     String?  @db.Uuid
+  createdAt            DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime @updatedAt @db.Timestamptz(3)
+
+  syllabusPlan   SyllabusPlan    @relation(fields: [syllabusPlanId], references: [id], onDelete: Cascade)
+  quizDefinition QuizDefinition? @relation(fields: [quizDefinitionId], references: [id], onDelete: SetNull)
+
+  @@unique([syllabusPlanId, dayNumber])
+  @@index([quizDefinitionId])
 }
