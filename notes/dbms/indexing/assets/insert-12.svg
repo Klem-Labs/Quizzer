@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="185" viewBox="0 0 420 185" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="none" stroke="#231f20">
+<title>B+ tree after inserting 12</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="174" y="10" width="72" height="28" fill="none"/>
+<path d="M210 10V38"/>
+<text x="192" y="30" text-anchor="middle" fill="#231f20" stroke="none">5</text>
+<rect x="69" y="75" width="72" height="28" fill="none"/>
+<path d="M105 75V103"/>
+<text x="87" y="95" text-anchor="middle" fill="#231f20" stroke="none">3</text>
+<rect x="279" y="75" width="72" height="28" fill="none"/>
+<path d="M315 75V103"/>
+<text x="297" y="95" text-anchor="middle" fill="#231f20" stroke="none">8</text>
+<rect x="14" y="145" width="72" height="28" fill="none"/>
+<path d="M50 145V173"/>
+<text x="32" y="165" text-anchor="middle" fill="#231f20" stroke="none">1</text>
+<text x="68" y="165" text-anchor="middle" fill="#231f20" stroke="none">3</text>
+<rect x="119" y="145" width="72" height="28" fill="none"/>
+<path d="M155 145V173"/>
+<text x="137" y="165" text-anchor="middle" fill="#231f20" stroke="none">5</text>
+<rect x="229" y="145" width="72" height="28" fill="none"/>
+<path d="M265 145V173"/>
+<text x="247" y="165" text-anchor="middle" fill="#231f20" stroke="none">7</text>
+<text x="283" y="165" text-anchor="middle" fill="#231f20" stroke="none">8</text>
+<rect x="334" y="145" width="72" height="28" fill="none"/>
+<path d="M370 145V173"/>
+<text x="352" y="165" text-anchor="middle" fill="#231f20" stroke="none">12</text>
+<path d="M174 38L115 74" marker-end="url(#a)"/>
+<path d="M210 38L305 74" marker-end="url(#a)"/>
+<path d="M69 103L52 144" marker-end="url(#a)"/>
+<path d="M105 103L145 144" marker-end="url(#a)"/>
+<path d="M279 103L267 144" marker-end="url(#a)"/>
+<path d="M315 103L360 144" marker-end="url(#a)"/>
+<path d="M86 159L118 159" marker-end="url(#a)"/>
+<path d="M191 159L228 159" marker-end="url(#a)"/>
+<path d="M301 159L333 159" marker-end="url(#a)"/>
+</svg>
