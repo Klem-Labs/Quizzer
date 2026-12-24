@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="580 845 395 275" width="790" height="550" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle">
+  <title>Priority queuing</title>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0.5L8 4L0 7.5z"/></marker></defs>
+  <rect x="580" y="845" width="395" height="275" fill="#fff"/>
+  <g fill="none" stroke="#000">
+    <path d="M681 885H756V904H681M696 885V904M711 885V904M726 885V904M741 885V904"/>
+    <path d="M681 936H756V955H681M696 936V955M711 936V955M726 936V955M741 936V955"/>
+    <path d="M681 1001H756V1020H681M696 1001V1020M711 1001V1020M726 1001V1020M741 1001V1020"/>
+    <path d="M756 1083H681V1102H756M696 1083V1102M711 1083V1102M726 1083V1102M741 1083V1102"/>
+    <path d="M698 965V993" stroke-dasharray="4 3"/>
+    <path d="M824 873H895V921H824ZM824 873L840 857H911V905L895 921M895 873L911 857"/>
+    <path d="M637 895V1093H681"/>
+    <g marker-end="url(#a)">
+      <path d="M597 979H637"/>
+      <path d="M637 895H666"/><path d="M637 946H666"/><path d="M637 1010H666"/>
+      <path d="M756 895H824"/>
+      <path d="M756 946H790"/>
+      <path d="M756 1010H790V895"/>
+      <path d="M904 880H940"/>
+      <path d="M904 895H935V1093H757"/>
+      <path d="M935 1050H638"/>
+    </g>
+  </g>
+  <g font-style="italic"><text x="718" y="877">RQ<tspan font-size="9" dy="3">0</tspan></text><text x="718" y="929">RQ<tspan font-size="9" dy="3">1</tspan></text><text x="720" y="993">RQ<tspan font-size="9" dy="3">n</tspan></text></g>
+  <text x="789" y="887">Dispatch</text>
+  <text x="859" y="902">Processor</text>
+  <text x="942" y="873">Release</text>
+  <text x="607" y="973">Admit</text>
+  <text x="846" y="1044">Pre-emption</text>
+  <text x="717" y="1075">Blocked queue</text>
+  <text x="846" y="1085">Event wait</text>
+  <text x="613" y="1093">Event</text><text x="613" y="1108">occur</text>
+</svg>

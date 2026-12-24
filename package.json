@@ -7,11 +7,18 @@
   },
   "scripts": {
     "dev": "next dev",
+    "predev": "npm run assets:sync",
     "build": "next build",
+    "prebuild": "npm run assets:sync",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "postinstall": "prisma generate",
+    "assets:sync": "tsx scripts/sync-assets.ts",
+    "assets:check": "tsx scripts/sync-assets.ts --check",
+    "content:validate": "tsx scripts/validate-content.ts",
+    "content:sync": "tsx scripts/sync-content.ts",
+    "content:sync:dry": "tsx scripts/sync-content.ts --dry-run",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
@@ -29,10 +36,14 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.1",
     "dotenv": "^18.0.10",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "prisma": "^7.10.1",
-    "typescript": "^5.9.3"
+    "sql.js": "^1.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
   }
 }
