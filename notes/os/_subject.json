@@ -4,6 +4,16 @@
   "description": "Operating system concepts for placement and GATE preparation.",
   "source": "operating systems.pdf",
   "topics": [
-    { "slug": "cpu-scheduling", "name": "CPU Scheduling" }
+    { "slug": "os-fundamentals", "name": "OS Fundamentals" },
+    { "slug": "processes", "name": "Processes" },
+    { "slug": "threads", "name": "Threads" },
+    { "slug": "cpu-scheduling", "name": "CPU Scheduling" },
+    { "slug": "synchronization", "name": "Synchronization" },
+    { "slug": "deadlocks", "name": "Deadlocks" },
+    { "slug": "memory-management", "name": "Memory Management" },
+    { "slug": "virtual-memory", "name": "Virtual Memory" },
+    { "slug": "file-systems", "name": "File Systems" },
+    { "slug": "io-and-disk-scheduling", "name": "I/O and Disk Scheduling" },
+    { "slug": "protection-and-security", "name": "Protection and Security" }
   ]
 }
