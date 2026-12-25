@@ -69,6 +69,10 @@ Every requirement below must be implemented in the final product (unless explici
 - Keep **minimal authentication** because only a small friend group / college cohort will use Quizzer (e.g., lightweight invite/passcode + member identity, or simple magic link / OAuth / credentials — avoid heavy enterprise auth flows).
 - **Ask every member for their LeetCode username** during onboarding and allow editing it in profile settings so cohort DSA tracking/links work cleanly.
 
+### Content Bank & Notes Expansion
+- **Quiz bank coverage:** Create **at least 25 quiz questions for every topic** (across Operating Systems, DBMS, and any future subjects), grounded directly in `notes/` and validated with `npm run content:validate`. Count only scorable quiz items toward the 25-question minimum (`INTERVIEW_ORAL` prompts stay separate since `includeInQuizScore = false`).
+- **Computer Networks (CN) notes:** Create structured CN notes under `notes/cn/` **only if a reference/book is attached or provided** (for example, supplied in the session or placed locally inside `/referances/`). **If no reference/book is provided for CN, do not create CN notes yet** — wait until a source is supplied. Never commit copyrighted reference PDFs.
+
 ### Lesser-Known, High-Signal LeetCode Problems by Concept
 - For the daily DSA schedule, avoid filling the entire calendar with only overdone textbook problems (like *Two Sum*, *Valid Parentheses*, or *Climbing Stairs*).
 - Select **not-very-popular, yet well-crafted ("hidden gem") LeetCode problems** for **every DSA concept** so cohort members actually test structural understanding.
