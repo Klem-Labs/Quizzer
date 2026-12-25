@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "src/app/globals.css",
+  "direction": "canon",
+  "craftBenchmarks": ["Linear", "LeetCode", "Stripe Docs / Mintlify", "Notion"],
+  "extensions": {
+    "shadows": {
+      "card": "0 1px 2px rgba(15, 23, 42, 0.04)",
+      "overlay": "0 16px 40px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06)"
+    },
+    "breakpoints": {
+      "readerRightRailHide": "1140px",
+      "mobileShell": "960px",
+      "compactMobile": "640px"
+    },
+    "heatmapRamp": ["#E2E8F0", "#BBF7D0", "#4ADE80", "#16A34A", "#15803D"],
+    "motion": {
+      "hoverTransition": "140ms ease",
+      "progressTransition": "180ms ease",
+      "reducedMotionRespected": true
+    }
+  }
+}
