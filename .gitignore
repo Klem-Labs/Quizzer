@@ -25,6 +25,10 @@ next-env.d.ts
 # local Claude Code settings
 .claude/settings.local.json
 
+# installed by `npx impeccable install` (see AGENTS.md)
+.claude/skills/impeccable/
+.claude/agents/impeccable-*.md
+
 # misc
 .DS_Store
 *.pem
