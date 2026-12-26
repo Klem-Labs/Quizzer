@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "file-systems",
+  "questions": [
+    {
+      "id": "os-file-systems-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-organization.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How is a record found in a **pile** file?",
+      "options": [
+        {
+          "key": "A",
+          "text": "By searching through the records one after another"
+        },
+        {
+          "key": "B",
+          "text": "By looking in an index"
+        },
+        {
+          "key": "C",
+          "text": "By binary search on the key"
+        },
+        {
+          "key": "D",
+          "text": "By hashing its key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A pile has no index.",
+        "C": "The records are in arrival order, not key order.",
+        "D": "That is how a direct or hashed file works."
+      },
+      "explanationMarkdown": "A pile has no structure. Data are stored as they arrive, so finding a record needs an exhaustive search.",
+      "trapTag": "pile-access",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-allocation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A disk uses contiguous allocation. There are 500 free blocks in total, but a new file of 60 blocks cannot be stored. What is the reason?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internal fragmentation: the last block of each file is partly empty"
+        },
+        {
+          "key": "B",
+          "text": "External fragmentation: no free run is 60 blocks long"
+        },
+        {
+          "key": "C",
+          "text": "The file allocation table has no room for 60 pointers"
+        },
+        {
+          "key": "D",
+          "text": "The new file needs one more block for an index"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That waste is inside allocated blocks and does not affect the 500 free ones.",
+        "C": "Contiguous allocation needs only the start and the length.",
+        "D": "That applies to indexed allocation."
+      },
+      "explanationMarkdown": "Contiguous allocation needs a single run of free blocks. Compaction can join the free blocks again.",
+      "trapTag": "contiguous-weakness",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-003",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An i-node has 12 direct pointers and one single indirect pointer. Blocks are 4 KB and a block address takes 4 bytes. What is the largest number of data blocks a file can have with only these pointers?",
+      "answer": {
+        "numericValue": 1036,
+        "tolerance": 0,
+        "unit": "blocks"
+      },
+      "explanationMarkdown": "An indirect block holds $4096 / 4 = 1024$ addresses. The file can have $12 + 1024 = 1036$ data blocks.",
+      "trapTag": "single-indirect-capacity",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-004",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "The i-node of a file is already in memory, and nothing else is cached. How many disk accesses are needed to read a data block that is reached through the **double indirect** pointer?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The system reads the double indirect block, then a single indirect block, then the data block. That is 3 accesses.",
+      "trapTag": "indirect-block-accesses",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-005",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/free-space-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A disk of 256 GB is divided into blocks of 4 KB. A bit table with one bit for each block records the free space. How large is the bit table, in MB?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0,
+        "unit": "MB"
+      },
+      "explanationMarkdown": "There are $2^{38} / 2^{12} = 2^{26}$ blocks. The table takes $2^{26}$ bits, which is $2^{23}$ bytes or 8 MB.",
+      "trapTag": "bitmap-size",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/directories.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which problem does a **two-level** directory solve that a single-level directory has?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two users can give their files the same name"
+        },
+        {
+          "key": "B",
+          "text": "A user can group files by project"
+        },
+        {
+          "key": "C",
+          "text": "Files no longer need a unique owner"
+        },
+        {
+          "key": "D",
+          "text": "One user can give two files the same name"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A user directory is still a simple list.",
+        "C": "Ownership is not a problem of the single-level directory.",
+        "D": "This needs subdirectories, as in a tree-structured directory."
+      },
+      "explanationMarkdown": "Each user has a separate directory, so names need to be unique only for one user.",
+      "trapTag": "two-level-naming",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-007",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/directories.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A user has the **appending** right to a log file and no greater right. What can the user do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delete the file"
+        },
+        {
+          "key": "B",
+          "text": "Add new entries at the end"
+        },
+        {
+          "key": "C",
+          "text": "Correct an old entry"
+        },
+        {
+          "key": "D",
+          "text": "Know that the file exists"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This needs the deletion right.",
+        "C": "Changing existing data needs the updating right."
+      },
+      "explanationMarkdown": "Appending allows data to be added but not changed. The rights are ordered, so a user with a greater right also knows that the file exists.",
+      "trapTag": "access-rights",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-organization.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does an **indexed file** give up, compared with an indexed sequential file?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Access to a single record"
+        },
+        {
+          "key": "B",
+          "text": "The index"
+        },
+        {
+          "key": "C",
+          "text": "Search by more than one field"
+        },
+        {
+          "key": "D",
+          "text": "Keeping the records in key order"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is designed for fast access to single records.",
+        "B": "An indexed file relies entirely on indexes.",
+        "C": "It gains this, because it can have several indexes."
+      },
+      "explanationMarkdown": "Without the ordering, records can have variable length and be reached through indexes on many fields. Processing all records in order is no longer natural.",
+      "trapTag": "indexed-vs-indexed-sequential",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-009",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/record-blocking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A file has 1,000 fixed-length records of 120 bytes. Blocks are 1,000 bytes and records are not split between blocks. How many blocks does the file need?",
+      "answer": {
+        "numericValue": 125,
+        "tolerance": 0,
+        "unit": "blocks"
+      },
+      "explanationMarkdown": "Each block holds $\\lfloor 1000/120 \\rfloor = 8$ records, so the file needs $1000/8 = 125$ blocks.",
+      "trapTag": "blocking-factor",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/record-blocking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What limits the size of a record with variable-length **unspanned** blocking?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The size of a block"
+        },
+        {
+          "key": "B",
+          "text": "The average record length"
+        },
+        {
+          "key": "C",
+          "text": "The size of a track"
+        },
+        {
+          "key": "D",
+          "text": "Nothing, because the records have variable length"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This affects the waste, not the limit.",
+        "C": "Records are placed in blocks, not directly on tracks.",
+        "D": "A record may not continue in another block."
+      },
+      "explanationMarkdown": "A record must fit in one block. Spanned blocking removes this limit, but some records then need two I/O operations.",
+      "trapTag": "unspanned-limit",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-system-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which layer of the file system talks **directly** to the disk hardware?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Access method"
+        },
+        {
+          "key": "B",
+          "text": "Basic file system"
+        },
+        {
+          "key": "C",
+          "text": "Device driver"
+        },
+        {
+          "key": "D",
+          "text": "Logical I/O"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is close to the application and reflects the file structure.",
+        "B": "It places and buffers blocks but relies on the driver below it.",
+        "D": "It gives users and applications access to records."
+      },
+      "explanationMarkdown": "Device drivers are the lowest layer. They start I/O operations and process their completion.",
+      "trapTag": "device-driver-layer",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/ntfs.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does the **master file table** of an NTFS volume contain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The code that starts the operating system"
+        },
+        {
+          "key": "B",
+          "text": "The permissions of shared folders only"
+        },
+        {
+          "key": "C",
+          "text": "Only the list of free blocks"
+        },
+        {
+          "key": "D",
+          "text": "Information about all files and folders on the volume"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is related to the partition boot sector.",
+        "B": "NTFS also records permissions on individual files.",
+        "C": "Free space is only one part of the volume's data."
+      },
+      "explanationMarkdown": "Formatting a volume with NTFS creates the partition boot sector, the master file table, other system files and the file area.",
+      "trapTag": "mft-role",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-allocation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A video archive writes each file once, knows its size in advance, and then reads it from start to end or jumps to any point. Files are almost never deleted. Which allocation method fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chained, because it avoids fragmentation"
+        },
+        {
+          "key": "B",
+          "text": "Indexed, because the size is unknown"
+        },
+        {
+          "key": "C",
+          "text": "Contiguous"
+        },
+        {
+          "key": "D",
+          "text": "Chained"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Files are almost never deleted, so fragmentation is not a serious problem here.",
+        "B": "The size is known here, so an index is an unnecessary cost.",
+        "D": "Jumping to a point in the file would mean following the chain from the start."
+      },
+      "explanationMarkdown": "The usual problems of contiguous allocation are an unknown size and external fragmentation. Neither applies here, and it gives the fastest sequential and direct access.",
+      "trapTag": "allocation-choice",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

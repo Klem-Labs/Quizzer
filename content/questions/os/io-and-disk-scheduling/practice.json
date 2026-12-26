@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "io-and-disk-scheduling",
+  "questions": [
+    {
+      "id": "os-io-and-disk-scheduling-prac-001",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A disk has cylinders 0 to 199 and its head is at 53. The queue is `98, 183, 37, 122, 14, 124, 65, 67`. What is the total head movement with **SSTF**, in cylinders?",
+      "answer": {
+        "numericValue": 236,
+        "tolerance": 0,
+        "unit": "cylinders"
+      },
+      "explanationMarkdown": "The order is 65, 67, 37, 14, 98, 122, 124, 183. The movement is $12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236$.",
+      "trapTag": "sstf-total",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-002",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A disk has cylinders 0 to 199. The head is at 53 and moves towards **higher** numbers. The queue is `98, 183, 37, 122, 14, 124, 65, 67`. What is the total head movement with **LOOK**, in cylinders?",
+      "answer": {
+        "numericValue": 299,
+        "tolerance": 0,
+        "unit": "cylinders"
+      },
+      "explanationMarkdown": "The head goes up to the last request at 183 and then down to 14: $(183 - 53) + (183 - 14) = 130 + 169 = 299$.",
+      "trapTag": "look-total",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-003",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-performance.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A disk rotates at 15,000 rpm. What is its average rotational delay in milliseconds?",
+      "answer": {
+        "numericValue": 2,
+        "tolerance": 0,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "One revolution takes $60{,}000 / 15{,}000 = 4$ ms. On average the head waits half a revolution, which is 2 ms.",
+      "trapTag": "rotational-delay",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-004",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-performance.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A disk has an average seek time of 5 ms, an average rotational delay of 4 ms, and 400 sectors per track. A file has 100 sectors that are scattered at random over the disk. About how long does it take to read the file, in milliseconds? Give a value within 1 ms.",
+      "answer": {
+        "numericValue": 902,
+        "tolerance": 1.0,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "The rotational delay of 4 ms means that a revolution takes 8 ms, so one sector takes $8/400 = 0.02$ ms. Each sector needs $5 + 4 + 0.02 = 9.02$ ms, and 100 sectors need 902 ms.",
+      "trapTag": "random-vs-sequential",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which disk scheduling algorithm can leave a request waiting without limit while new requests arrive near the head?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SCAN"
+        },
+        {
+          "key": "B",
+          "text": "LOOK"
+        },
+        {
+          "key": "C",
+          "text": "FCFS"
+        },
+        {
+          "key": "D",
+          "text": "SSTF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The head sweeps across the whole disk and passes every request.",
+        "B": "It also sweeps in both directions and reaches every request.",
+        "C": "Requests are served in order of arrival, so each one is reached."
+      },
+      "explanationMarkdown": "SSTF always chooses the nearest request. A distant one can be passed over again and again.",
+      "trapTag": "sstf-starvation",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-006",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-buffering.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Reading a block from a device takes 80 ms, computing on it takes 30 ms, and copying it from the system buffer to user memory takes 4 ms. What is the execution time per block with a **single** buffer, in milliseconds?",
+      "answer": {
+        "numericValue": 84,
+        "tolerance": 0,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "With a single buffer the time is $\\max(C, T) + M = \\max(30, 80) + 4 = 84$ ms.",
+      "trapTag": "single-buffer-time",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-buffering.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A process computes for 10 ms on each block, and the device needs 50 ms to deliver one. Buffering has been changed from double to circular with eight buffers. The blocks arrive steadily. How much faster is each block processed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10 ms faster"
+        },
+        {
+          "key": "B",
+          "text": "Eight times"
+        },
+        {
+          "key": "C",
+          "text": "Not at all, because the device sets the pace"
+        },
+        {
+          "key": "D",
+          "text": "Four times"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The computation already overlaps with the transfer.",
+        "B": "Buffers do not make the device faster.",
+        "D": "The number of buffers does not multiply the transfer rate."
+      },
+      "explanationMarkdown": "The time per block is $\\max(C, T) = 50$ ms. More buffers help with bursts, not with a device that is slower on average.",
+      "trapTag": "double-buffer-limit",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A company stores data on four disks in RAID 0. One disk fails. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The data are read from the mirror"
+        },
+        {
+          "key": "B",
+          "text": "Only the last quarter of each file is lost"
+        },
+        {
+          "key": "C",
+          "text": "The data are rebuilt from parity"
+        },
+        {
+          "key": "D",
+          "text": "Data are lost, because RAID 0 has no redundancy"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Mirroring is RAID 1.",
+        "B": "Data are striped over all disks, so almost every larger file loses parts.",
+        "C": "RAID 0 stores no parity."
+      },
+      "explanationMarkdown": "RAID 0 is fast, but the array is less available than a single disk, because the failure of any disk destroys it.",
+      "trapTag": "raid0-availability",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-009",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "An array of eight 4 TB disks uses RAID 6. What is its usable capacity in TB?",
+      "answer": {
+        "numericValue": 24,
+        "tolerance": 0,
+        "unit": "TB"
+      },
+      "explanationMarkdown": "RAID 6 uses the space of two disks for redundancy: $(8 - 2) \\times 4 = 24$ TB.",
+      "trapTag": "raid6-capacity",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does RAID 5 improve compared with RAID 4?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It survives the failure of two disks"
+        },
+        {
+          "key": "B",
+          "text": "Parity is spread over all disks, so no single parity disk limits the writes"
+        },
+        {
+          "key": "C",
+          "text": "It gives more usable space"
+        },
+        {
+          "key": "D",
+          "text": "It needs no parity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That is RAID 6.",
+        "C": "Both use the space of one disk for parity.",
+        "D": "It has the same amount of parity as RAID 4."
+      },
+      "explanationMarkdown": "In RAID 4, every write must update the one parity disk. With distributed parity, writes to different strips can often go on at the same time.",
+      "trapTag": "raid4-bottleneck",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "In a RAID 4 array, three data disks hold the values 6, 9 and 4 (decimal, one value per strip), and the parity is their bitwise XOR. What is the parity value in decimal?",
+      "answer": {
+        "numericValue": 11,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$6 = 0110$, $9 = 1001$ and $4 = 0100$. $0110 \\oplus 1001 = 1111$ and $1111 \\oplus 0100 = 1011$, which is 11. If one disk fails, XOR of the others with 11 gives its value.",
+      "trapTag": "parity-recovery",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-system-structure.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Several users print at the same time, and the pages of their documents must not be mixed. Which kernel I/O service solves this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spooling"
+        },
+        {
+          "key": "B",
+          "text": "Error handling"
+        },
+        {
+          "key": "C",
+          "text": "Caching"
+        },
+        {
+          "key": "D",
+          "text": "Buffering"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "No error has occurred.",
+        "C": "A cache keeps a faster copy of data that is stored elsewhere.",
+        "D": "A buffer holds data in transit but does not separate whole jobs."
+      },
+      "explanationMarkdown": "The spool stores the output of each job in full. The printer then receives one job at a time.",
+      "trapTag": "spooling-use",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-cache.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A block is read 50 times in one second and never again, yet it stays in the disk cache for hours. Which replacement policy explains this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FIFO"
+        },
+        {
+          "key": "B",
+          "text": "LFU"
+        },
+        {
+          "key": "C",
+          "text": "Random"
+        },
+        {
+          "key": "D",
+          "text": "LRU"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The block would leave when it became the oldest.",
+        "C": "It would be replaced sooner or later, whatever its count.",
+        "D": "The block would soon be the least recently used and would be replaced."
+      },
+      "explanationMarkdown": "LFU keeps blocks with a high reference count. Frequency-based replacement avoids this by not counting repeated references in the new section.",
+      "trapTag": "lfu-burst-problem",
+      "tags": [
+        "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

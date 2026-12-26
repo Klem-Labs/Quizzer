@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "memory-management",
+  "questions": [
+    {
+      "id": "os-memory-management-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Memory that is wasted **inside** an allocated partition, because the process is smaller than the partition, is called",
+      "options": [
+        {
+          "key": "A",
+          "text": "Compaction"
+        },
+        {
+          "key": "B",
+          "text": "Internal fragmentation"
+        },
+        {
+          "key": "C",
+          "text": "External fragmentation"
+        },
+        {
+          "key": "D",
+          "text": "Overlaying"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a technique for joining free memory.",
+        "C": "That is free memory outside partitions, split into pieces that are too small.",
+        "D": "This lets modules of a program share the same region of memory."
+      },
+      "explanationMarkdown": "Fixed partitioning suffers from internal fragmentation. Dynamic partitioning suffers from external fragmentation.",
+      "trapTag": "internal-vs-external",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-002",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md",
+        "notes/os/memory-management/paging.md",
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which schemes suffer from **external** fragmentation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dynamic partitioning"
+        },
+        {
+          "key": "B",
+          "text": "Simple paging"
+        },
+        {
+          "key": "C",
+          "text": "Simple segmentation"
+        },
+        {
+          "key": "D",
+          "text": "Fixed partitioning"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Any free frame can hold any page, so no free frame is unusable.",
+        "D": "Its waste is inside the partitions."
+      },
+      "explanationMarkdown": "External fragmentation appears when pieces of different sizes are allocated. Paging uses frames of one size.",
+      "trapTag": "fragmentation-by-scheme",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-003",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A system uses simple paging with a page size of 4 KB. Page 2 of a process is in frame 3. What is the physical address, in decimal, for the logical address 9228?",
+      "answer": {
+        "numericValue": 13324,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$9228 = 2 \\times 4096 + 1036$, so the page is 2 and the offset is 1036. The physical address is $3 \\times 4096 + 1036 = 13324$.",
+      "trapTag": "physical-address",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-004",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A process needs 72,728 bytes. The page size is 2,048 bytes. How many bytes of internal fragmentation are there?",
+      "answer": {
+        "numericValue": 1000,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "$72{,}728 / 2{,}048 \\approx 35.5$, so 36 pages are needed. They hold $36 \\times 2{,}048 = 73{,}728$ bytes, and $73{,}728 - 72{,}728 = 1{,}000$ bytes are unused.",
+      "trapTag": "internal-fragmentation-paging",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A process has this segment table.\n\n| Segment | Base | Length |\n| --- | --- | --- |\n| 0 | 2000 | 500 |\n| 1 | 4300 | 300 |\n| 2 | 900 | 1000 |\n\nWhich logical address (segment, offset) causes an error?",
+      "options": [
+        {
+          "key": "A",
+          "text": "(2, 999)"
+        },
+        {
+          "key": "B",
+          "text": "(1, 299)"
+        },
+        {
+          "key": "C",
+          "text": "(0, 499)"
+        },
+        {
+          "key": "D",
+          "text": "(1, 300)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "999 is less than 1000, so it maps to 1899.",
+        "B": "299 is less than 300, so it maps to 4599.",
+        "C": "499 is less than 500, so it maps to 2499."
+      },
+      "explanationMarkdown": "Valid offsets run from 0 to length − 1. For segment 1 the last valid offset is 299.",
+      "trapTag": "segment-limit-check",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-006",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/buddy-system.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A buddy system manages 1 MB. It receives requests for 50 KB, 130 KB, 33 KB and 200 KB, and none of the blocks is released. The smallest block is 32 KB. How much memory, in KB, is lost to internal fragmentation?",
+      "answer": {
+        "numericValue": 227,
+        "tolerance": 0,
+        "unit": "KB"
+      },
+      "explanationMarkdown": "Each request is rounded up to a power of two: 64, 256, 64 and 256 KB. The waste is $14 + 126 + 31 + 56 = 227$ KB.",
+      "trapTag": "buddy-internal-waste",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/buddy-system.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In a buddy system, a free 128 KB block starts at address 128K. Which free 128 KB block can it be merged with?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The one that starts at address 0"
+        },
+        {
+          "key": "B",
+          "text": "The one that starts at address 384K"
+        },
+        {
+          "key": "C",
+          "text": "The one that starts at address 256K"
+        },
+        {
+          "key": "D",
+          "text": "Either neighbour"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It is not adjacent. Its buddy is the block at 256K.",
+        "C": "It is adjacent, but its buddy is the block at 384K.",
+        "D": "Buddies must come from splitting the same larger block."
+      },
+      "explanationMarkdown": "The blocks at 0 and 128K are the two halves of the 256 KB block that starts at 0. For a block of size $s$, the buddy of address $a$ is found by flipping the bit for $s$ in $a$.",
+      "trapTag": "which-are-buddies",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Free blocks, in memory order, are 100 KB, 500 KB, 200 KB, 300 KB and 600 KB. A process asks for 212 KB. Which block does **best fit** use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "200 KB"
+        },
+        {
+          "key": "B",
+          "text": "300 KB"
+        },
+        {
+          "key": "C",
+          "text": "500 KB"
+        },
+        {
+          "key": "D",
+          "text": "600 KB"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is too small for 212 KB.",
+        "C": "First fit takes this one, because it is the first that is large enough.",
+        "D": "Worst fit takes this one, because it is the largest."
+      },
+      "explanationMarkdown": "Best fit takes the smallest block that is large enough. 300 KB leaves 88 KB free.",
+      "trapTag": "best-fit-choice",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does a system need so that it can use **compaction**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fixed partitions of equal size"
+        },
+        {
+          "key": "B",
+          "text": "Relocation of programs while they are running"
+        },
+        {
+          "key": "C",
+          "text": "A page table for each process"
+        },
+        {
+          "key": "D",
+          "text": "Absolute addresses bound at compile time"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "These have no external fragmentation to remove.",
+        "C": "Paging makes compaction unnecessary.",
+        "D": "Programs with fixed addresses cannot be moved."
+      },
+      "explanationMarkdown": "Compaction moves resident programs together. Their addresses change, so binding must happen at execution time.",
+      "trapTag": "compaction-requirement",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which hardware device converts logical addresses into physical addresses at run time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Linkage editor"
+        },
+        {
+          "key": "B",
+          "text": "Disk controller"
+        },
+        {
+          "key": "C",
+          "text": "Program counter"
+        },
+        {
+          "key": "D",
+          "text": "Memory management unit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is software that combines modules before the program runs.",
+        "B": "It manages transfers to and from the disk.",
+        "C": "It holds the address of the next instruction."
+      },
+      "explanationMarkdown": "The MMU performs the mapping for every memory reference, so the process can be placed anywhere in main memory.",
+      "trapTag": "mmu-role",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A program was compiled as relocatable code and its addresses were fixed when it was loaded at 40000. The OS now wants to run it at 90000. What is the least work needed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, the MMU maps the old addresses"
+        },
+        {
+          "key": "B",
+          "text": "Load it again at the new address"
+        },
+        {
+          "key": "C",
+          "text": "Copy it to 90000 while it runs"
+        },
+        {
+          "key": "D",
+          "text": "Compile it again"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Run-time mapping is used only with execution-time binding.",
+        "C": "The addresses were fixed at load time, so they would still point near 40000.",
+        "D": "This is only needed with absolute code from compile-time binding."
+      },
+      "explanationMarkdown": "With load-time binding, a change of the starting address needs only a reload.",
+      "trapTag": "load-time-binding",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-012",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/memory-requirements.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Moving **down** the memory hierarchy, from registers to disk, which statements are true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capacity increases"
+        },
+        {
+          "key": "B",
+          "text": "The processor uses the level more often"
+        },
+        {
+          "key": "C",
+          "text": "Access time increases"
+        },
+        {
+          "key": "D",
+          "text": "Cost per bit decreases"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The frequency of access goes down."
+      },
+      "explanationMarkdown": "Lower levels are slower, larger and cheaper. The hierarchy works because most accesses are served by the fast levels.",
+      "trapTag": "hierarchy-trends",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-013",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A process has a 27-bit logical address space. The page size is 4 KB and each page table entry takes 4 bytes. How large is its full page table, in KB?",
+      "answer": {
+        "numericValue": 128,
+        "tolerance": 0,
+        "unit": "KB"
+      },
+      "explanationMarkdown": "The offset takes 12 bits, so the page number takes 15 bits and there are $2^{15} = 32{,}768$ entries. The table takes $32{,}768 \\times 4 = 131{,}072$ bytes, which is 128 KB.",
+      "trapTag": "page-table-size",
+      "tags": [
+        "memory-management"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

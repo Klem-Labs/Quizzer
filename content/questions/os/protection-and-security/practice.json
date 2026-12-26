@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "protection-and-security",
+  "questions": [
+    {
+      "id": "os-protection-and-security-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A backup program can read all files but cannot change or delete any. Which principle does this follow?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repudiation"
+        },
+        {
+          "key": "B",
+          "text": "Least privilege"
+        },
+        {
+          "key": "C",
+          "text": "Accountability"
+        },
+        {
+          "key": "D",
+          "text": "Availability"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That is a false denial of an action.",
+        "C": "That is about tracing actions to the one who carried them out.",
+        "D": "That is about reliable access to information."
+      },
+      "explanationMarkdown": "Programs and users get only the privileges they need for their tasks. This limits the damage if the program is faulty or attacked.",
+      "trapTag": "least-privilege",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An administrator must take away **every** right that one user has to any file. With which structure is this easiest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capability tickets, because they are kept for each user"
+        },
+        {
+          "key": "B",
+          "text": "Both are equally easy"
+        },
+        {
+          "key": "C",
+          "text": "Neither records rights for a user"
+        },
+        {
+          "key": "D",
+          "text": "Access control lists, because they are kept for each file"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Each structure makes a different question easy to answer.",
+        "C": "Capability tickets do exactly this.",
+        "D": "Every file's list would have to be searched for the user."
+      },
+      "explanationMarkdown": "Tickets come from the rows of the access matrix, one row for each user. Lists come from the columns, one for each object.",
+      "trapTag": "acl-vs-capability",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-003",
+      "type": "MSQ_MULTI",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which of these are **active** attacks?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Replay"
+        },
+        {
+          "key": "B",
+          "text": "Traffic analysis"
+        },
+        {
+          "key": "C",
+          "text": "Denial of service"
+        },
+        {
+          "key": "D",
+          "text": "Release of message contents"
+        },
+        {
+          "key": "E",
+          "text": "Modification of messages"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It only observes the pattern of messages.",
+        "D": "It is monitoring and changes nothing."
+      },
+      "explanationMarkdown": "An active attack changes the data stream or creates a false one. A passive attack only listens.",
+      "trapTag": "active-attacks",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An attacker records an encrypted \"open the gate\" message without being able to read it, and sends it again the next day. The gate opens. Which attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Replay"
+        },
+        {
+          "key": "B",
+          "text": "Traffic analysis"
+        },
+        {
+          "key": "C",
+          "text": "Falsification"
+        },
+        {
+          "key": "D",
+          "text": "Modification of messages"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The attacker did more than observe.",
+        "C": "The data in the message are genuine. They are only used at the wrong time.",
+        "D": "The message was not changed."
+      },
+      "explanationMarkdown": "Encryption hides the contents, but it does not show whether a message is fresh.",
+      "trapTag": "replay-attack",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/malware.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A free game works as promised, but it also copies the user's saved passwords to an attacker. What kind of malware is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Virus"
+        },
+        {
+          "key": "B",
+          "text": "Trojan horse"
+        },
+        {
+          "key": "C",
+          "text": "Logic bomb"
+        },
+        {
+          "key": "D",
+          "text": "Worm"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A virus infects other programs by modifying them.",
+        "C": "A logic bomb waits for a condition before it acts.",
+        "D": "A worm spreads by itself over a network."
+      },
+      "explanationMarkdown": "A Trojan horse is a program that appears useful but contains hidden harmful code.",
+      "trapTag": "trojan-horse",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/malware.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A dismissed employee leaves code in the payroll system that deletes all records if their name is missing from the staff list. What is this code?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A logic bomb"
+        },
+        {
+          "key": "B",
+          "text": "A backdoor"
+        },
+        {
+          "key": "C",
+          "text": "A worm"
+        },
+        {
+          "key": "D",
+          "text": "A bot"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A backdoor gives secret access. It does not wait for a condition.",
+        "C": "The code does not copy itself to other computers.",
+        "D": "A bot takes over a computer in order to attack others."
+      },
+      "explanationMarkdown": "A logic bomb stays dormant until a predefined condition is met and then carries out an unauthorised act.",
+      "trapTag": "logic-bomb",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/malware.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In which phase does a virus copy itself into other programs?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Propagation phase"
+        },
+        {
+          "key": "B",
+          "text": "Triggering phase"
+        },
+        {
+          "key": "C",
+          "text": "Execution phase"
+        },
+        {
+          "key": "D",
+          "text": "Dormant phase"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The virus is activated by some event.",
+        "C": "The payload is carried out.",
+        "D": "The virus is idle."
+      },
+      "explanationMarkdown": "The phases are dormant, propagation, triggering and execution. Not all viruses have a dormant phase.",
+      "trapTag": "virus-phases",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-008",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/malware.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statements describe a **worm**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It replicates itself"
+        },
+        {
+          "key": "B",
+          "text": "It is activated only by a date or another condition"
+        },
+        {
+          "key": "C",
+          "text": "It does not need a host program"
+        },
+        {
+          "key": "D",
+          "text": "It must be attached to another program in order to run"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "That describes a logic bomb.",
+        "D": "That describes a virus."
+      },
+      "explanationMarkdown": "A worm is an independent program that sends copies of itself from computer to computer.",
+      "trapTag": "host-and-replication",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/security-objectives.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Attackers send so many requests that a results server stops answering. No data are read or changed. Which objective is broken?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Integrity"
+        },
+        {
+          "key": "B",
+          "text": "Authenticity"
+        },
+        {
+          "key": "C",
+          "text": "Confidentiality"
+        },
+        {
+          "key": "D",
+          "text": "Availability"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Nothing was altered or destroyed.",
+        "B": "No one used a false identity to reach information.",
+        "C": "Nothing was disclosed."
+      },
+      "explanationMarkdown": "Availability means timely and reliable access to information. This is a denial of service attack.",
+      "trapTag": "availability-breach",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An attacker takes control of an office computer and uses it to send spam. Which class of threat is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Unauthorised disclosure"
+        },
+        {
+          "key": "B",
+          "text": "Deception"
+        },
+        {
+          "key": "C",
+          "text": "Disruption"
+        },
+        {
+          "key": "D",
+          "text": "Usurpation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The attack is about control, not about reading sensitive data.",
+        "B": "No authorised entity is deceived with false data or a false identity.",
+        "C": "The system continues to operate. It is used by the wrong party."
+      },
+      "explanationMarkdown": "Usurpation results in control of system services or functions by an unauthorised entity. Its attacks are misappropriation and misuse.",
+      "trapTag": "usurpation",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An outsider notices that a company's order servers are busy every Friday night and concludes that a product launch is near. Which attack is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Interception"
+        },
+        {
+          "key": "B",
+          "text": "Inference"
+        },
+        {
+          "key": "C",
+          "text": "Intrusion"
+        },
+        {
+          "key": "D",
+          "text": "Exposure"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The outsider did not read any data in transit.",
+        "C": "No security protection was bypassed.",
+        "D": "No sensitive data were released directly."
+      },
+      "explanationMarkdown": "Inference obtains sensitive information indirectly, by reasoning from characteristics or by-products of communication.",
+      "trapTag": "inference-attack",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/intruders.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A person with no account guesses an employee's password and logs in with it. Which type of intruder is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bot"
+        },
+        {
+          "key": "B",
+          "text": "Clandestine user"
+        },
+        {
+          "key": "C",
+          "text": "Misfeasor"
+        },
+        {
+          "key": "D",
+          "text": "Masquerader"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A bot is a program, not a type of intruder.",
+        "B": "This type takes supervisory control to avoid auditing.",
+        "C": "A misfeasor is a legitimate user who goes beyond their rights."
+      },
+      "explanationMarkdown": "A masquerader is not authorised to use the computer and exploits a legitimate user's account.",
+      "trapTag": "masquerader-definition",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-013",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/security-objectives.md",
+        "notes/os/protection-and-security/threats-and-attacks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Two offices want to protect the messages they exchange. Which statements are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An observer can still learn from the number and length of encrypted messages"
+        },
+        {
+          "key": "B",
+          "text": "Encryption can prevent the release of message contents"
+        },
+        {
+          "key": "C",
+          "text": "Passive attacks are best handled by detecting them and recovering"
+        },
+        {
+          "key": "D",
+          "text": "Encryption alone prevents an attacker from delaying or replaying messages"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "They leave no trace, so they must be prevented.",
+        "D": "The attacker does not have to read a message to do this."
+      },
+      "explanationMarkdown": "Passive attacks are hard to detect, so prevention matters. Active attacks are hard to prevent completely, so detection and recovery matter.",
+      "trapTag": "defence-against-passive",
+      "tags": [
+        "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

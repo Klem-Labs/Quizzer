@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "synchronization",
+  "questions": [
+    {
+      "id": "os-synchronization-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Two threads update the same counter without any protection, and the final value differs from run to run. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Busy waiting"
+        },
+        {
+          "key": "B",
+          "text": "Starvation"
+        },
+        {
+          "key": "C",
+          "text": "A deadlock"
+        },
+        {
+          "key": "D",
+          "text": "A race condition"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Neither thread is looping while it waits for a condition.",
+        "B": "Both threads run, so neither is overlooked.",
+        "C": "In a deadlock the threads would stop making progress."
+      },
+      "explanationMarkdown": "In a race condition the result depends on the relative timing of processes or threads that read and write shared data.",
+      "trapTag": "race-definition",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-002",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A shared variable `x` is 5. One process runs `x = x + 1` and another runs `x = x - 1`, each exactly once. Each statement is carried out as a separate load, update and store. How many different final values of `x` are possible?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "If one statement finishes before the other loads `x`, the result is 5. If both load 5 first, the last store wins and gives 6 or 4. So the possible values are 4, 5 and 6.",
+      "trapTag": "race-outcomes",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-003",
+      "type": "MSQ_MULTI",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/critical-section.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which are requirements for a correct solution to the critical section problem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Progress"
+        },
+        {
+          "key": "B",
+          "text": "Bounded waiting"
+        },
+        {
+          "key": "C",
+          "text": "Mutual exclusion"
+        },
+        {
+          "key": "D",
+          "text": "Equal speed of all processes"
+        },
+        {
+          "key": "E",
+          "text": "Strict alternation between the processes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "D": "No assumption about relative speed is allowed.",
+        "E": "This breaks progress, because a process may have to wait for one that does not want to enter."
+      },
+      "explanationMarkdown": "A solution must keep processes out while one is inside, let someone in when the section is free, and limit how long each one waits.",
+      "trapTag": "cs-requirements",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A counting semaphore implemented with a queue has the value −3. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Three processes are blocked on it"
+        },
+        {
+          "key": "B",
+          "text": "Three processes are in the critical section"
+        },
+        {
+          "key": "C",
+          "text": "Three more processes can enter without blocking"
+        },
+        {
+          "key": "D",
+          "text": "The semaphore was initialised to −3"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The count of those inside cannot be read from a negative value.",
+        "C": "That would be the meaning of +3.",
+        "D": "A semaphore must start with a non-negative value."
+      },
+      "explanationMarkdown": "When the value is negative, its magnitude is the number of processes that wait to be unblocked.",
+      "trapTag": "semaphore-negative-value",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-005",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A counting semaphore has the initial value 7. After some time, 15 `semwait` and 9 `semsignal` operations have been started and completed their update of the value. How many more `semwait` operations are needed before the value becomes −5?",
+      "answer": {
+        "numericValue": 6,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The current value is $7 - 15 + 9 = 1$. Going from 1 to −5 takes 6 more decrements.",
+      "trapTag": "semaphore-arithmetic",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "When can a spinlock be a better choice than a blocking semaphore?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the waiting process must be served in FIFO order"
+        },
+        {
+          "key": "B",
+          "text": "On a multiprocessor, when the lock is held for a very short time"
+        },
+        {
+          "key": "C",
+          "text": "On a uniprocessor, when the lock is held for a long time"
+        },
+        {
+          "key": "D",
+          "text": "When waiting processes should not use the CPU"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A simple spinlock gives no order at all.",
+        "C": "The waiting process uses the CPU that the holder needs.",
+        "D": "A spinlock keeps using the CPU while it waits."
+      },
+      "explanationMarkdown": "Blocking costs two process switches. If the lock is released within a few instructions by another processor, spinning is cheaper.",
+      "trapTag": "spinlock-vs-blocking",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "By mistake, one process calls `semsignal(S)` **before** its critical section and `semwait(S)` after it. `S` starts at 1 and the other processes are correct. What can go wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, because the two calls still balance"
+        },
+        {
+          "key": "B",
+          "text": "Two processes can be in their critical sections at the same time"
+        },
+        {
+          "key": "C",
+          "text": "All processes block on their first operation"
+        },
+        {
+          "key": "D",
+          "text": "`S` becomes −1 immediately"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The order matters. The section is no longer protected.",
+        "C": "The faulty process increments `S`, which lets more processes in.",
+        "D": "The first operation of the faulty process increases `S`."
+      },
+      "explanationMarkdown": "The signal raises `S` to 2 or lets a waiting process in, so mutual exclusion is broken.",
+      "trapTag": "swapped-wait-signal",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/producer-consumer.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the bounded buffer solution, the producer calls `semwait(S)` first and `semwait(e)` second, where `S` is the mutex and `e` counts empty slots. What can happen when the buffer is full?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The consumer reads from an empty buffer"
+        },
+        {
+          "key": "B",
+          "text": "The producer overwrites an item"
+        },
+        {
+          "key": "C",
+          "text": "Two producers enter the critical section together"
+        },
+        {
+          "key": "D",
+          "text": "The producer blocks while holding `S`, so the consumer cannot remove an item"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The buffer is full, and `n` protects against reading an empty one.",
+        "B": "It blocks on `e` before it writes.",
+        "C": "`S` still allows only one process at a time."
+      },
+      "explanationMarkdown": "The consumer needs `S` to take an item and signal `e`. Both processes wait for each other, which is a deadlock. The wait on `e` must come first.",
+      "trapTag": "producer-order",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/monitors.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A process calls `csignal(c)` in a monitor when no process waits on `c`. How does this differ from `semsignal(s)` with no waiting process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both have no effect"
+        },
+        {
+          "key": "B",
+          "text": "Both are remembered for the next waiter"
+        },
+        {
+          "key": "C",
+          "text": "`csignal` blocks the caller, while `semsignal` returns"
+        },
+        {
+          "key": "D",
+          "text": "`csignal` has no effect, while `semsignal` increases the value of the semaphore"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`semsignal` always increments the value.",
+        "B": "Only the semaphore remembers the signal.",
+        "C": "The definition says that `csignal` does nothing if no process waits."
+      },
+      "explanationMarkdown": "A condition variable has no value. A signal that no one waits for is lost.",
+      "trapTag": "csignal-vs-semsignal",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/hardware-mutual-exclusion.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why does disabling interrupts **not** give mutual exclusion on a multiprocessor?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Processes on the other processors keep running and can enter the critical section"
+        },
+        {
+          "key": "B",
+          "text": "The critical section would run in user mode"
+        },
+        {
+          "key": "C",
+          "text": "Interrupts cannot be disabled on a multiprocessor"
+        },
+        {
+          "key": "D",
+          "text": "It causes a deadlock between the processors"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The mode has nothing to do with the problem.",
+        "C": "They can, but only on the processor that runs the instruction.",
+        "D": "The problem is that nothing stops the others, not that they stop."
+      },
+      "explanationMarkdown": "Disabling interrupts only stops the current processor from switching to another process.",
+      "trapTag": "interrupt-disable-smp",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-011",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/hardware-mutual-exclusion.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "`compare_and_swap(int *word, int testval, int newval)` atomically replaces `*word` with `newval` if `*word == testval`, and always returns the old value. What is printed?\n\n```c\nint s = 0;\nint a = compare_and_swap(&s, 0, 1);\nint b = compare_and_swap(&s, 0, 1);\nprintf(\"%d %d %d\\n\", a, b, s);\n```",
+      "language": "c",
+      "options": [
+        {
+          "key": "A",
+          "text": "`0 1 1`"
+        },
+        {
+          "key": "B",
+          "text": "`0 1 0`"
+        },
+        {
+          "key": "C",
+          "text": "`0 0 1`"
+        },
+        {
+          "key": "D",
+          "text": "`1 1 1`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Nothing sets `s` back to 0.",
+        "C": "The first call already changed `s` to 1, so the second returns 1.",
+        "D": "The first call returns the old value, 0, not the new one."
+      },
+      "explanationMarkdown": "The first call finds 0, stores 1 and returns 0. The second finds 1, stores nothing and returns 1. A process enters its critical section only when it gets 0.",
+      "trapTag": "compare-and-swap-result",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/readers-writers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the readers-priority solution, why does only the **first** reader call `semwait(S)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It gives writers a chance to enter between readers"
+        },
+        {
+          "key": "B",
+          "text": "One wait is enough to keep writers out while any reader is reading"
+        },
+        {
+          "key": "C",
+          "text": "Later readers must wait until the first one finishes"
+        },
+        {
+          "key": "D",
+          "text": "The other readers do not need to be counted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Writers cannot enter until the last reader signals `S`.",
+        "C": "Several readers may read at the same time.",
+        "D": "Every reader updates the count, which decides who is first and last."
+      },
+      "explanationMarkdown": "If each reader waited on `S`, the second one would block and reading would no longer be concurrent. The last reader releases `S`.",
+      "trapTag": "first-reader-role",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-013",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/dining-philosophers.md",
+        "notes/os/synchronization/message-passing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which changes stop the deadlock in the dining philosophers problem with five philosophers and five forks?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Allow at most four philosophers to sit at the table"
+        },
+        {
+          "key": "B",
+          "text": "Let all philosophers pick up the left fork first, then wait for the right one"
+        },
+        {
+          "key": "C",
+          "text": "Give every philosopher a longer thinking time"
+        },
+        {
+          "key": "D",
+          "text": "Let one philosopher pick up the right fork first while the others pick up the left first"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is the version that can deadlock.",
+        "C": "This makes the deadlock less likely but does not make it impossible."
+      },
+      "explanationMarkdown": "Both correct changes make a circular wait impossible. With four at the table someone can always get two forks, and mixing the order breaks the circle.",
+      "trapTag": "philosopher-fixes",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

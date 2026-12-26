@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "virtual-memory",
+  "questions": [
+    {
+      "id": "os-virtual-memory-prac-001",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "How many page faults does **LRU** cause for the reference string `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5` with **three** frames that are empty at the start?",
+      "answer": {
+        "numericValue": 10,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The first seven references all fault, because each page was replaced before it was needed again. The next 1 and 2 are hits. Then 3, 4 and 5 fault. The total is 10.",
+      "trapTag": "lru-faults-3-frames",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-002",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "How many page faults does **FIFO** cause for the reference string `2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2` with three frames that are empty at the start?",
+      "answer": {
+        "numericValue": 9,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Faults occur at 2, 3, 1, 5 (replaces 2), 2 (replaces 3), 4 (replaces 1), 3 (replaces 5), 5 (replaces 2) and 2 (replaces 4). That is 9 faults.",
+      "trapTag": "fifo-faults",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-003",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "How many page faults does the **optimal** policy cause for the reference string `2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2` with three frames that are empty at the start?",
+      "answer": {
+        "numericValue": 6,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The pages 2, 3 and 1 fault. Page 5 replaces 1, which is never used again. Page 4 replaces 2, whose next use is the furthest away. Pages 5 and 3 are hits, and 2 then replaces 4. The last references are hits, so there are 6 faults.",
+      "trapTag": "optimal-faults",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-004",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A TLB lookup takes 20 ns and a memory access takes 100 ns. The page table has one level and there are no page faults. What TLB hit ratio, in percent, gives an effective access time of 130 ns?",
+      "answer": {
+        "numericValue": 90,
+        "tolerance": 0,
+        "unit": "%"
+      },
+      "explanationMarkdown": "A hit costs $20 + 100 = 120$ ns and a miss costs $20 + 100 + 100 = 220$ ns. So $120h + 220(1 - h) = 130$, which gives $h = 0.9$.",
+      "trapTag": "tlb-hit-ratio",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-005",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-table-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A 32-bit virtual address is translated with a two-level page table. Pages are 8 KB, and the inner index has 11 bits. How many bits does the **outer** index have?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0,
+        "unit": "bits"
+      },
+      "explanationMarkdown": "8 KB pages need a 13-bit offset. The outer index gets the rest: $32 - 13 - 11 = 8$ bits.",
+      "trapTag": "two-level-split",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A page is chosen for replacement and its modified bit is 0. What does the OS save because of this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reading the new page from disk"
+        },
+        {
+          "key": "B",
+          "text": "Writing the page back to disk"
+        },
+        {
+          "key": "C",
+          "text": "Updating the page table"
+        },
+        {
+          "key": "D",
+          "text": "Handling the page fault"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The new page is needed in any case.",
+        "C": "The entry must still be marked as not present.",
+        "D": "The replacement is part of handling the fault."
+      },
+      "explanationMarkdown": "A modified bit of 0 means that the copy on disk is still correct. A page that has changed must be written out first.",
+      "trapTag": "modified-bit",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-007",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What does virtual memory make possible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accessing disk pages as fast as main memory"
+        },
+        {
+          "key": "B",
+          "text": "Keeping more processes in main memory at once"
+        },
+        {
+          "key": "C",
+          "text": "Running every process without page faults"
+        },
+        {
+          "key": "D",
+          "text": "Running a process that is larger than main memory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A page fault takes far longer than a memory access.",
+        "C": "Demand paging relies on page faults to bring in pages."
+      },
+      "explanationMarkdown": "Only part of each process has to be in main memory. The principle of locality keeps the number of faults low.",
+      "trapTag": "vm-benefits",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which replacement policy can cause **more** page faults when a process gets more frames?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Optimal"
+        },
+        {
+          "key": "B",
+          "text": "Neither FIFO nor any other policy"
+        },
+        {
+          "key": "C",
+          "text": "FIFO"
+        },
+        {
+          "key": "D",
+          "text": "LRU"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It has the same inclusion property, so more frames never hurt.",
+        "B": "FIFO shows this effect, known as Belady's anomaly.",
+        "D": "With LRU, the pages held in $n$ frames are always also held in $n + 1$ frames."
+      },
+      "explanationMarkdown": "For the string `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`, FIFO causes 9 faults with three frames and 10 with four.",
+      "trapTag": "stack-algorithms",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-009",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/thrashing-and-load-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A server spends most of its time paging and its CPU use has dropped. Which actions are likely to help?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start more processes to raise the CPU use"
+        },
+        {
+          "key": "B",
+          "text": "Suspend some of the processes"
+        },
+        {
+          "key": "C",
+          "text": "Add main memory"
+        },
+        {
+          "key": "D",
+          "text": "Use local instead of global page replacement"
+        },
+        {
+          "key": "E",
+          "text": "Install a faster CPU"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Each new process takes frames from the others and causes more faults.",
+        "E": "The CPU is already idle. The shortage is of frames."
+      },
+      "explanationMarkdown": "Thrashing means that the processes together need more frames than there are. The remedy is to lower the demand or raise the supply.",
+      "trapTag": "thrashing-remedies",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/resident-set-and-working-set.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A process makes the page references `3, 4, 4, 2, 3, 2, 2, 1`. What is its working set after the last reference, with a window of 4 references?",
+      "options": [
+        {
+          "key": "A",
+          "text": "{1, 2}"
+        },
+        {
+          "key": "B",
+          "text": "{1, 2, 3, 4}"
+        },
+        {
+          "key": "C",
+          "text": "{1, 2, 3}"
+        },
+        {
+          "key": "D",
+          "text": "{2, 1} plus the next page to be used"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The window of 4 also includes the reference to page 3.",
+        "B": "Page 4 was last used outside the window.",
+        "D": "The working set looks only at past references."
+      },
+      "explanationMarkdown": "The last four references are 3, 2, 2 and 1, so the working set is {1, 2, 3}.",
+      "trapTag": "working-set-definition",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-table-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What determines the number of entries in an **inverted** page table?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number of pages in the virtual address space of each process"
+        },
+        {
+          "key": "B",
+          "text": "The number of entries in the TLB"
+        },
+        {
+          "key": "C",
+          "text": "The number of processes"
+        },
+        {
+          "key": "D",
+          "text": "The number of frames in main memory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This determines the size of an ordinary page table.",
+        "B": "The TLB is a separate hardware cache.",
+        "C": "There is one table for the whole system, and it does not grow with processes."
+      },
+      "explanationMarkdown": "An inverted table has one entry for each real page frame. A hash of the page number is used to find the entry.",
+      "trapTag": "inverted-table-size",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "When the pointer of the clock algorithm meets a frame whose use bit is 1, what happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The page in that frame is replaced"
+        },
+        {
+          "key": "B",
+          "text": "The page is written to disk and its frame is locked"
+        },
+        {
+          "key": "C",
+          "text": "The bit is set to 0 and the pointer moves on"
+        },
+        {
+          "key": "D",
+          "text": "The bit stays 1 and the pointer moves on"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only a frame with a use bit of 0 is replaced.",
+        "B": "Neither action is part of the scan.",
+        "D": "The scan might never end if the bits were not cleared."
+      },
+      "explanationMarkdown": "A page that was used recently gets a second chance. It is replaced on the next pass if it has not been used again.",
+      "trapTag": "clock-second-chance",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/resident-set-and-working-set.md",
+        "notes/os/virtual-memory/thrashing-and-load-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Why can **fixed allocation** not be combined with **global replacement**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Global replacement needs hardware that fixed allocation lacks"
+        },
+        {
+          "key": "B",
+          "text": "Fixed allocation does not allow page replacement"
+        },
+        {
+          "key": "C",
+          "text": "Taking a frame from another process changes how many frames each process has"
+        },
+        {
+          "key": "D",
+          "text": "A global victim page can never be written back"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both use the same paging hardware.",
+        "B": "Pages are replaced, but only among the process's own frames.",
+        "D": "A modified page is written back under any scope."
+      },
+      "explanationMarkdown": "With global scope, the victim may belong to any process, so resident set sizes vary. That contradicts a fixed number of frames.",
+      "trapTag": "allocation-scope",
+      "tags": [
+        "virtual-memory"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}
