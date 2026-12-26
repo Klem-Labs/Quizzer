@@ -4,7 +4,7 @@
 
 Quizzer uses a **Git-as-Content-CMS** architecture backed by **Next.js 16 (App Router)**, **Prisma 7** (`@prisma/adapter-neon`), and **Neon PostgreSQL**:
 
-- **Git repository** is the canonical authoring source of truth for study notes (`notes/`), binary/SVG assets (`notes/**/assets/`), canonical question banks (`content/questions/`), official quiz blueprints (`content/quizzes/`), and syllabus plans (`content/syllabus/`).
+- **Git repository** is the canonical authoring source of truth for study notes (`notes/`), binary/SVG assets (`notes/**/assets/`), canonical question banks (`content/questions/`), DSA problems (`content/dsa/`), the daily schedule (`content/schedule/`), official quiz blueprints (`content/quizzes/`), and syllabus plans (`content/syllabus/`).
 - **PostgreSQL (Neon)** mirrors published content via idempotent, versioned snapshots (`NoteVersion`, `QuestionVersion`) so future attempts and historical scores remain immutable when content is updated.
 - **Runtime quiz grading** is deterministic and zero-AI for `MCQ_SINGLE`, `MSQ_MULTI`, `NUMERICAL`, `CODE_OUTPUT`, and `SQL_QUERY` (executed locally on the user's device via `sql.js` / SQLite WASM). `INTERVIEW_ORAL` prompts carry `includeInQuizScore = false` and `points = 0` in quizzes.
 
@@ -34,6 +34,53 @@ Prisma schema cannot express every PostgreSQL invariant directly. Keep these con
 6. **`QuizDefinition_negativeMarking_check`:** `CHECK ("negativeMarkingFactor" >= 0 AND "negativeMarkingFactor" <= 1)`.
 7. **`SyllabusPlanDay_day_week_check`:** `CHECK ("dayNumber" >= 1 AND "weekNumber" >= 1 AND "estimatedMinutes" > 0)`.
 
+8. **`QuizAttempt_one_ranked_per_quiz_key`:** partial unique index on `("userId", "quizId") WHERE "isRanked"`, so each member has at most one ranked attempt per daily quiz, even with two simultaneous submissions.
+9. **`QuizAttempt_submission_check`:** `submittedAt`, `score` and `day` are set together or not at all.
+10. **`QuizAttempt_score_range_check`:** `CHECK ("total" > 0 AND ("score" IS NULL OR ("score" >= 0 AND "score" <= "total")))`.
+11. **`User_leetcodeUsername_check`:** limits the characters and length of the LeetCode username.
+
+## Runtime Data
+
+The app reads notes, questions, DSA problems and the schedule from the repository files that ship with the build. PostgreSQL holds what members create:
+
+| Table | Holds |
+| --- | --- |
+| `User` | Account, scrypt password hash and LeetCode username |
+| `Session` | SHA-256 hash of each session token and its expiry. The token itself exists only in the member's cookie |
+| `QuizAttempt` | Questions served, answers, score and the GMT day of submission |
+| `StudyActivity` | One row per member, item and day for notes read, cards reviewed and DSA problems solved |
+
+`content:sync` keeps versioned copies of notes and questions in PostgreSQL. Pages do not depend on them.
+
+### Accounts
+
+Members create an account with an email address, a password, their LeetCode username and the cohort's `INVITE_CODE`. There is no email service, so a forgotten password cannot be reset by the member.
+
+### Day boundary
+
+A day ends at 00:00 GMT (5:30 AM IST). `src/lib/day.ts` is the only place that computes the current day.
+
+### Schedule
+
+`content/schedule/daily.json` lists two quizzes of 10 questions and two DSA problems for each date. `npm run schedule:extend` only appends. Keeping it in Git means that all members get the same questions, and past days stay reproducible.
+
+### Quiz attempts
+
+- A member's first attempt at a daily quiz is **ranked** if it is timed and is taken on the quiz's own day. Practising a daily quiz first gives up the ranked attempt. Topic quizzes and later attempts are not ranked.
+- A timed attempt has a deadline set by the server. Reloading resumes it, and a late submission is not ranked.
+- While a timed attempt is running, its questions cannot be checked in another attempt.
+- `startAttempt` stores the served question ids and returns questions without answers. `checkAnswer` works only in practice mode. `submitAttempt` grades on the server.
+
+### Points and streaks
+
+Defined in `src/lib/scoring.ts`:
+
+- 5 points for each correct answer in a ranked quiz, so 50 for a perfect score
+- 25 points for each scheduled DSA problem marked as solved
+- A streak counts consecutive days with a submitted quiz or a solved DSA problem
+
+Members mark DSA problems as solved themselves. LeetCode is not contacted to check them.
+
 ## Versioning & Immutability
 
 - **`Note` / `NoteVersion`:** `Note.publishedVersionId` uses a composite FK `(publishedVersionId, id) -> NoteVersion(id, noteId)` so a note can only publish one of its own versions. `NoteVersion` also caches extracted `keyFacts`, `commonlyConfused`, and `prerequisitePaths` during sync for instant revision cards and the prerequisite Skill Tree DAG.
@@ -46,7 +93,9 @@ Prisma schema cannot express every PostgreSQL invariant directly. Keep these con
 | --- | --- | --- |
 | `npm run assets:sync` | `scripts/sync-assets.ts` | Copy `notes/**/assets/` to `public/content-assets/` and prune stale files |
 | `npm run assets:check` | `scripts/sync-assets.ts --check` | Fail if `public/content-assets/` drifts from `notes/**/assets/` |
-| `npm run content:validate` | `scripts/validate-content.ts` | Validate JSON schemas (Zod), unique IDs, duplicate stems, note/asset refs, oral scoring invariant, and execute every `SQL_QUERY` fixture in `sql.js` |
+| `npm run content:validate` | `scripts/validate-content.ts` | Validate JSON schemas (Zod), unique IDs, duplicate stems, note/asset refs, oral scoring invariant, DSA problems, schedule, at least 25 scored questions per topic, and execute every `SQL_QUERY` fixture in `sql.js` |
+| `npm run dsa:verify` | `scripts/verify-dsa.ts` | Check each DSA slug, number, title, difficulty and free status against LeetCode |
+| `npm run schedule:extend` | `scripts/extend-schedule.ts` | Append days to the daily schedule |
 | `npm run content:sync:dry` | `scripts/sync-content.ts --dry-run` | Preview DB upserts without writing |
 | `npm run content:sync` | `scripts/sync-content.ts` | Idempotently upsert subjects, topics, notes, questions, quizzes, and syllabus plans into Neon |
 
@@ -54,4 +103,4 @@ Prisma schema cannot express every PostgreSQL invariant directly. Keep these con
 
 ## Answer-Key Security Rule
 
-Future quiz API routes and Server Components must **strip** `answer`, `distractorRationales`, `explanationMarkdown`, `solutionSql`, and non-sample `testCases` before sending questions to the browser during active official/timed attempts.
+Server actions and Server Components must **strip** `answer`, `distractorRationales`, `explanationMarkdown`, `solutionSql`, and non-sample `testCases` before sending questions to the browser during active official/timed attempts.

@@ -1,128 +1,116 @@
 # Quizzer
 
-Placement and GATE preparation platform built with **Next.js 16**, **React 19**, **TypeScript**, and **Prisma 7** backed by **Neon PostgreSQL**. The repository also serves as the version-controlled source of truth for structured study notes and topic-wise quizzes.
+A shared study workspace for a cohort preparing for placements and GATE. Members read verified notes, take two daily quizzes, solve two daily DSA problems and compare progress. It is built with **Next.js 16**, **React 19**, **TypeScript** and **Prisma 7** on **Neon PostgreSQL**.
 
-## Current Contents
+This repository is also the source of truth for the content: notes, questions, DSA problems and the daily schedule.
 
-- **Web App (`src/`)** — Next.js App Router scaffold with a database health check endpoint (`GET /api/health`).
-- **Database (`prisma/`)** — Prisma 7 configuration and initial schema (`User`, `Subject`, `Topic`, `Note`, `NoteVersion`) using `@prisma/adapter-neon`.
-- **Study Notes (`notes/`)** — Markdown-authored notes organized by subject and topic. See [`notes/README.md`](notes/README.md) for formatting and frontmatter conventions.
-  - **Operating Systems (`notes/os/`)** — 11 topics:
-    1. OS Fundamentals
-    2. Processes
-    3. Threads
-    4. CPU Scheduling
-    5. Synchronization
-    6. Deadlocks
-    7. Memory Management
-    8. Virtual Memory
-    9. File Systems
-    10. I/O and Disk Scheduling
-    11. Protection and Security
-- **Quizzes (`quizzes/`)** — Topic-wise Markdown quizzes (starting with `quizzes/os/cpu-scheduling/medium.md`).
+## Features
 
-## Tech Stack
-
-| Layer | Technology |
+| Page | What it does |
 | --- | --- |
-| Framework | Next.js 16 (App Router) |
-| UI | React 19 |
-| Language | TypeScript 5.9 |
-| ORM / Migrations | Prisma 7 (`@prisma/adapter-neon`) |
-| Database | Neon PostgreSQL |
-| Linting | ESLint 9 (`eslint-config-next`) |
-| Runtime | Node.js `>=22.12.0` |
+| `/` | Today's two quizzes and two DSA problems, streak, activity heatmap and standings |
+| `/schedule` | Every past and upcoming day, with topics, note links and completion status |
+| `/quizzes`, `/quiz/[quizId]` | Daily and topic quizzes, in practice or timed mode, with the notes beside the questions |
+| `/notes` | Markdown notes with formulas and diagrams |
+| `/revision` | Flip cards made from the notes |
+| `/dsa` | Daily LeetCode problems with hints and related notes |
+| `/leaderboard` | Cohort standings by week, month and all time |
+| `/interview` | Placeholder screens for audio mock interviews. There is no backend yet |
+| `/join`, `/login`, `/profile` | Invite-only accounts, LeetCode username and password change |
 
-## Repository Structure
+A day ends at **00:00 GMT (5:30 AM IST)** everywhere in the app.
 
-```text
-Quizzer/
-├── notes/                  # Version-controlled study notes (Markdown)
-│   ├── README.md           # Authoring & frontmatter conventions
-│   └── os/                 # Operating Systems notes + _subject.json
-├── quizzes/                # Topic-wise quiz files (Markdown)
-│   └── os/
-│       └── cpu-scheduling/
-├── prisma/
-│   └── schema.prisma       # Initial database schema
-├── src/
-│   ├── app/
-│   │   ├── api/health/     # Health check API route
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   └── lib/
-│       └── db.ts           # Prisma client setup
-├── .env.example            # Required environment variable placeholders
-├── next.config.ts
-├── prisma.config.ts
-└── tsconfig.json
-```
+## Content
 
-## Getting Started
+| Subject | Notes | Scored questions |
+| --- | --- | --- |
+| Operating Systems | 73 files, 11 topics | 275 |
+| Database Management Systems | 46 files, 12 topics | 300 |
+| Computer Networks | 46 files, 10 topics | 250 |
 
-### Prerequisites
+There are 131 DSA problems in `content/dsa/problems.json`. OOPS notes will be added when a source is available.
 
-- **Node.js** `>=22.12.0`
-- **npm**
-- A **Neon PostgreSQL** database (pooled and direct connection strings)
+## Getting started
 
-### 1. Install dependencies
+You need **Node.js** `>=22.12.0`, npm and a **Neon PostgreSQL** database.
 
-```bash
-npm install
-```
+1. Install the packages. This also generates the Prisma client.
 
-`postinstall` runs `prisma generate` automatically to generate the Prisma client into `src/generated/prisma`.
+   ```bash
+   npm install
+   ```
 
-### 2. Configure environment variables
+2. Copy the environment file and fill it in.
 
-Copy `.env.example` to `.env.local` and fill in your Neon connection strings:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-```bash
-cp .env.example .env.local
-```
+   | Variable | Purpose |
+   | --- | --- |
+   | `DATABASE_URL` | Pooled Neon connection (host contains `-pooler`), used by the app |
+   | `DATABASE_URL_UNPOOLED` | Direct Neon connection, used by migrations |
+   | `INVITE_CODE` | Code that members enter to create an account. Leave it empty to close sign-ups |
 
-```env
-# Pooled connection (host contains "-pooler"), used by the application.
-DATABASE_URL="postgresql://USER:PASSWORD@ENDPOINT-pooler.REGION.aws.neon.tech/DATABASE?sslmode=require"
+   Never commit `.env.local` or real credentials.
 
-# Direct connection, used by Prisma migrations.
-DATABASE_URL_UNPOOLED="postgresql://USER:PASSWORD@ENDPOINT.REGION.aws.neon.tech/DATABASE?sslmode=require"
-```
+3. Apply the migrations.
 
-> Never commit `.env.local` or real database credentials.
+   ```bash
+   npm run db:deploy
+   ```
 
-### 3. Run the development server
+4. Start the app and open [http://localhost:3000](http://localhost:3000). `/api/health` reports whether the database can be reached.
+
+   ```bash
+   npm run dev
+   ```
+
+Set the same three variables in the hosting environment when you deploy.
+
+## Extending the schedule
+
+The app shows the days listed in `content/schedule/daily.json`. When the schedule runs out, there are no new daily quizzes, so extend it in advance:
 
 ```bash
-npm run dev
+npm run schedule:extend -- --days 30
+npm run content:validate
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. You can check database connectivity at `/api/health`.
+The script only adds days after the last one. It rotates through every subject that has at least 25 scored questions in each topic, and it uses the least-used topics, questions and problems first. Do not edit past days, because members' results refer to them.
 
 ## Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the Next.js development server |
-| `npm run build` | Build the production bundle |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run ESLint across the repository |
-| `npm run typecheck` | Run `next typegen` and TypeScript checking |
-| `npm run db:generate` | Generate the Prisma client |
-| `npm run db:migrate` | Create and apply migrations in development |
-| `npm run db:deploy` | Apply pending migrations in production |
-| `npm run db:status` | Check Prisma migration status |
-| `npm run db:studio` | Open Prisma Studio |
+| `npm run dev` | Start the development server |
+| `npm run build`, `npm run start` | Build and start the production server |
+| `npm run typecheck`, `npm run lint`, `npm test` | Code checks |
+| `npm run assets:sync`, `npm run assets:check` | Copy note diagrams to `public/`, or check that the copies match |
+| `npm run content:validate` | Check questions, notes references, DSA problems, the schedule and topic coverage |
+| `npm run content:sync:dry`, `npm run content:sync` | Preview, or write, a versioned copy of the content in Neon |
+| `npm run dsa:verify` | Check DSA problems against LeetCode |
+| `npm run schedule:extend` | Add days to the schedule |
+| `npm run db:migrate`, `npm run db:deploy`, `npm run db:status`, `npm run db:studio` | Prisma database commands |
 
-## Database Setup Notes
+## Repository structure
 
-- The application uses `DATABASE_URL` (pooled Neon connection) for normal queries.
-- Prisma CLI migrations use `DATABASE_URL_UNPOOLED` (direct connection), configured in [`prisma.config.ts`](prisma.config.ts).
-- Study notes are authored in `notes/` first; `Note.sourcePath` and `NoteVersion` are designed to mirror published Markdown files from Git into PostgreSQL (the importer is not implemented yet).
+```text
+notes/<subject>/<topic>/          study notes and their diagrams
+content/questions/<subject>/      question banks (JSON)
+content/dsa/problems.json         DSA problems
+content/schedule/daily.json       daily quizzes and problems by date
+prisma/                           schema and migrations
+scripts/                          content checks, sync and schedule tools
+src/app/                          pages and server actions
+src/components/                   interface components
+src/lib/                          grading, scoring, sessions, content and schedule loading
+```
 
-## Contributing Notes & Quizzes
+## Contributing content
 
-- Follow the directory layout and Markdown rules in [`notes/README.md`](notes/README.md).
-- Use lowercase `kebab-case` for file and directory names.
-- Keep binary assets inside the relevant topic's `assets/` directory with relative links and alt text.
+- Notes: follow [`notes/README.md`](notes/README.md).
+- Questions: ground every question in a note, and keep at least 25 scored questions in each topic. `npm run content:validate` checks this.
+- DSA: run `npm run dsa:verify` after adding a problem. It must be free on LeetCode.
+
+See [`docs/architecture.md`](docs/architecture.md) for how scoring, attempts and answer security work.

@@ -48,6 +48,7 @@ status: in_review                 # draft, in_review, published or archived
 - End each note with `Key facts`, `Commonly confused` and `Prerequisites`. Key facts and unmarked items restate the note.
 - Draw Gantt charts as tables so they stay readable as text. Use SVG for other diagrams.
 - Leave exercises and past-year questions out of notes.
+- Every topic listed in `_subject.json` needs at least 25 scored questions in `content/questions/`. `npm run content:validate` fails otherwise.
 
 Each subject has a `_subject.json` with its name, source and ordered topics. It does not list files.
 
@@ -62,4 +63,4 @@ Notes are edited here first. The database stores published copies and metadata:
 | Concept file path, relative to the repository root | `Note.sourcePath` |
 | File content at a given commit | `NoteVersion.content` and `NoteVersion.gitCommitSha` |
 
-Importing notes into the database is not implemented yet.
+`npm run content:sync` copies notes to the database. The app itself reads them from the repository files, so a copy is not needed to see a change locally.

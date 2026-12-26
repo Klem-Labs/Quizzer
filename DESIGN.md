@@ -1,6 +1,6 @@
 ---
 name: Quizzer
-description: Calm, high-contrast study workspace for cohort placement and GATE prep pairing structured OS and DBMS notes with daily quizzes, DSA challenges, and streak tracking.
+description: Calm, high-contrast study workspace for cohort placement and GATE prep pairing structured OS, DBMS and CN notes with daily quizzes, DSA challenges, and streak tracking.
 colors:
   canvas: "#F8FAFC"
   surface: "#FFFFFF"
@@ -24,6 +24,7 @@ colors:
   crimson-danger: "#DC2626"
   crimson-bg: "#FEF2F2"
   crimson-text: "#B91C1C"
+  teal-subject: "#0E7490"
 typography:
   page-title:
     fontFamily: "Inter, system-ui, -apple-system, sans-serif"
@@ -87,14 +88,14 @@ components:
 
 ## Overview
 
-Quizzer follows a clean, familiar light study-workspace direction (`canon`) tuned to the craft bar of Linear, LeetCode, Stripe Docs / Mintlify, and Notion. The interface stays quiet and highly readable for long Operating Systems and DBMS reading sessions on both laptops and phones, ensuring synced light-background SVG diagrams and KaTeX formulas read effortlessly without dark-mode inversion.
+Quizzer follows a clean, familiar light study-workspace direction (`canon`) tuned to the craft bar of Linear, LeetCode, Stripe Docs / Mintlify, and Notion. The interface stays quiet and highly readable for long reading sessions on both laptops and phones, ensuring synced light-background SVG diagrams and KaTeX formulas read effortlessly without dark-mode inversion.
 
 ## Colors
 
 - **Canvas & Surfaces:** Cool slate-tinted canvas (`#F8FAFC`) behind crisp white cards, sidebar, and reading panes (`#FFFFFF`).
 - **Ink:** Deep slate primary text (`#0F172A`) and calibrated secondary/muted tiers (`#334155`, `#475569`, `#64748B`) for comfortable contrast.
 - **Primary Accent:** Cobalt blue (`#2563EB`, hover/active `#1D4ED8`, soft tint `#EFF6FF`, hairline `#BFDBFE`) reserved for active navigation, primary actions, selected quiz options, and links.
-- **Semantic States:** Emerald (`#059669`) for completed/correct states and DBMS subject dots; Amber (`#D97706`) for due-today, streaks, flags, and Medium DSA tags; Crimson (`#DC2626`) for incorrect quiz states and low timed-quiz countdowns.
+- **Semantic States:** Emerald (`#059669`) for completed/correct states and DBMS subject dots; Teal (`#0E7490`) for the Computer Networks subject; Amber (`#D97706`) for due-today, streaks, flags, and Medium DSA tags; Crimson (`#DC2626`) for incorrect quiz states and low timed-quiz countdowns.
 - **Streak Heatmap Ramp:** `#E2E8F0` → `#BBF7D0` → `#4ADE80` → `#16A34A` → `#15803D`.
 
 ## Typography
@@ -105,6 +106,7 @@ Quizzer follows a clean, familiar light study-workspace direction (`canon`) tune
 ## Layout
 
 - **Desktop Shell:** Sticky `240px` left sidebar + sticky `60px` top bar with `Ctrl+K` quick-jump palette.
+- **Page set:** Dashboard, Schedule, Notes, Quizzes, Revision, DSA, Leaderboard, Interview and Profile, plus sign-in and join screens outside the shell.
 - **Mobile Shell (`≤960px`):** Sidebar collapses into a slide-over drawer; fixed `60px` bottom navigation bar surfaces Today, Notes, Quizzes, DSA, and Cards.
 - **Notes Reader:** 3-column desktop grid (`260px` topic tree / `minmax(0, 1fr)` reading card / `232px` outline & practice rail). Right rail hides at `≤1140px`; left tree moves to a drawer button at `≤960px`.
 - **Dashboard:** Two daily subject quizzes side by side, two daily DSA challenges side by side, followed by the 26-week LeetCode-style streak heatmap and cohort leaderboard.
@@ -130,7 +132,8 @@ Cards rely on `1px solid #E2E8F0` hairlines and subtle elevation (`0 1px 2px rgb
 ## Do's and Don'ts
 
 - **Do** pair every daily quiz, topic quiz, DSA prompt, and revision card directly back to its real Git Markdown note.
-- **Do** label synthetic cohort standings, streak activity, DBMS sample questions, and DSA sample prompts honestly as sample data.
+- **Do** show an honest empty state when a member or cohort has no activity yet. Every number comes from the database.
+- **Do** label features that are not working yet, such as mock interviews, as unavailable.
 - **Don't** invent placement outcomes, testimonials, or live backend metrics.
 - **Don't** clutter the distraction-free notes reader with full source-PDF provenance or editorial tags inline; keep only the minimal status badge in the header.
-- **Don't** use dark-mode inversion hacks on light-background OS/DBMS SVG diagrams.
+- **Don't** use dark-mode inversion hacks on light-background note diagrams.
