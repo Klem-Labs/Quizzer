@@ -15,7 +15,7 @@ This repository is also the source of truth for the content: notes, questions, D
 | `/revision` | Flip cards made from the notes |
 | `/dsa` | Daily LeetCode problems with hints and related notes |
 | `/leaderboard` | Cohort standings by week, month and all time |
-| `/interview` | Placeholder screens for audio mock interviews. There is no backend yet |
+| `/interview` | Audio-only AI mock interviews with setup, live Web Speech/Whisper room, rubric reports, and sanitized share links |
 | `/join`, `/login`, `/profile` | Accounts, LeetCode username and password change |
 
 A day ends at **00:00 GMT (5:30 AM IST)** everywhere in the app.
@@ -50,8 +50,15 @@ You need **Node.js** `>=22.12.0`, npm and a **Neon PostgreSQL** database.
    | --- | --- |
    | `DATABASE_URL` | Pooled Neon connection (host contains `-pooler`), used by the app |
    | `DATABASE_URL_UNPOOLED` | Direct Neon connection, used by migrations |
+   | `GEMINI_API_KEY` | Optional server-side key for AI mock interviews (Gemini free tier primary) |
+   | `GROQ_API_KEY` | Optional server-side key for Groq free-tier failover and Whisper STT |
+   | `OPENROUTER_API_KEY` | Optional server-side key for OpenRouter `:free` tertiary backup |
+   | `GEMINI_TURN_MODEL`, `GEMINI_REPORT_MODEL` | Optional Gemini model overrides (defaults: `gemini-3.5-flash-lite`, `gemini-3.8-flash`) |
+   | `GROQ_TURN_MODEL`, `GROQ_REPORT_MODEL`, `GROQ_WHISPER_MODEL` | Optional Groq model overrides (defaults: `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `whisper-large-v3-turbo`) |
+   | `OPENROUTER_FREE_MODEL` | Optional OpenRouter model override (default: `openrouter/free`) |
+   | `INTERVIEW_DAILY_LIMIT` | Optional per-user daily soft limit on mock interviews (UTC day, default `6`) |
 
-   Never commit `.env.local` or real credentials.
+   All AI provider keys stay strictly server-side and are never requested in the UI. Before sending resume/JD text to free-tier LLMs or saving summaries, emails and phone numbers are redacted automatically; free-tier providers may log anonymized requests, so omit confidential data. Never commit `.env.local` or real credentials.
 
 3. Apply the migrations.
 

@@ -49,6 +49,9 @@ The app reads notes, questions, DSA problems and the schedule from the repositor
 | `Session` | SHA-256 hash of each session token and its expiry. The token itself exists only in the member's cookie |
 | `QuizAttempt` | Questions served, answers, score and the GMT day of submission |
 | `StudyActivity` | One row per member, item and day for notes read, cards reviewed and DSA problems solved |
+| `InterviewSession` | One AI audio-only mock interview sitting with redacted brief, compact `ledger`, delivery aggregates, and final `report` JSON |
+| `InterviewTurn` | Ordered spoken/typed transcript turns (`interviewer` / `candidate`) with adaptive routing `decision`, `durationSec`, `wpm`, and `fillerCounts` |
+| `SharedInterview` | Read-only sanitized report snapshot addressed by an unguessable slug (omits raw resume/JD by default) |
 
 `content:sync` keeps versioned copies of notes and questions in PostgreSQL. Pages do not depend on them.
 
@@ -80,6 +83,15 @@ Defined in `src/lib/scoring.ts`:
 - A streak counts consecutive days with a submitted quiz or a solved DSA problem
 
 Members mark DSA problems as solved themselves. LeetCode is not contacted to check them.
+
+### AI Mock Interviews
+
+- **Routes:** `/interview` (setup + history archive), `/interview/session/[id]` (live audio-only room with refresh-safe resume), `/interview/report/[id]` (owner report + exports), and `/interview/share/[slug]` (read-only sanitized share snapshot).
+- **API endpoints:** `/api/interview/{providers,prep,turn,report,transcribe,share}` and `/api/interview/sessions{,/[id]}`. All endpoints except the read-only `/interview/share/[slug]` page require an active session (`getCurrentUser()`).
+- **Zero-context-loss failover router (`src/lib/interview/providers.ts` & `engine.ts`):** Every turn replays the capped/PII-redacted brief, compact `InterviewLedger`, and full ordered `InterviewTurn[]` transcript from Postgres. Providers fail over automatically on HTTP `429`, transient `5xx`, timeouts, or malformed JSON in priority order: Gemini free tier (`gemini-3.5-flash-lite` turns / `gemini-3.8-flash` reports) → Groq (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) → OpenRouter (`openrouter/free`), all overridable via env vars.
+- **Voice pipeline:** Browser `SpeechRecognition` (with auto-restart) and sentence-by-sentence `speechSynthesis` by default at `$0` voice cost, plus optional push-to-talk Groq Whisper (`whisper-large-v3-turbo`) when `GROQ_API_KEY` is configured and typed-answer fallback for browsers without speech recognition.
+- **Quizzer-native grounding:** Prep and final reports match role/JD/weak spots against real `notes/{os,dbms,cn}/` files and `oral.json` marking points, linking study plan items straight to verified `/notes/[subject]/[topic]/[slug]` URLs.
+- **Privacy & soft limits:** Emails and phone numbers are redacted before storage/LLM calls, raw resume/JD text is omitted from `SharedInterview` snapshots by default, and `INTERVIEW_DAILY_LIMIT` (default `6`) enforces a per-user daily soft cap using the `utcDay()` boundary.
 
 ## Versioning & Immutability
 
