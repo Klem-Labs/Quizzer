@@ -89,17 +89,91 @@ enum QuizKind {
   CUSTOM
 }
 
+enum AttemptMode {
+  PRACTICE
+  TIMED
+}
+
+enum ActivityKind {
+  NOTE_READ
+  CARD_REVIEWED
+  DSA_SOLVED
+}
+
 model User {
-  id        String   @id @default(uuid(7)) @db.Uuid
+  id               String   @id @default(uuid(7)) @db.Uuid
   /// Stored in lowercase, enforced by a check constraint.
-  email     String   @unique
-  name      String?
-  role      UserRole @default(STUDENT)
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+  email            String   @unique
+  name             String?
+  /// "salt:hash" from scrypt, both in hexadecimal. See src/lib/password.ts.
+  passwordHash     String?
+  leetcodeUsername String?
+  role             UserRole @default(STUDENT)
+  createdAt        DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime @updatedAt @db.Timestamptz(3)
 
   ownedQuestions Question[]       @relation("OwnedQuestions")
   ownedQuizzes   QuizDefinition[] @relation("OwnedQuizzes")
+  sessions       Session[]
+  quizAttempts   QuizAttempt[]
+  activities     StudyActivity[]
+}
+
+model Session {
+  /// SHA-256 of the cookie token, so a database leak does not expose live sessions.
+  tokenHash String   @id @db.Char(64)
+  userId    String   @db.Uuid
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// One sitting of a quiz. Quizzes are defined in Git, so quizId is a key such as
+/// "daily-2026-12-26-os" or "os-threads", not a foreign key.
+model QuizAttempt {
+  id          String      @id @default(uuid(7)) @db.Uuid
+  userId      String      @db.Uuid
+  quizId      String
+  subjectSlug String
+  mode        AttemptMode
+  /// Counts for the leaderboard. At most one per user and quiz (partial unique index in SQL).
+  isRanked    Boolean     @default(false)
+  /// Questions in the order shown, by Question.externalKey.
+  questionIds String[]
+  /// Submitted answers by question ID: { keys?: string[], value?: string, correct: boolean }.
+  responses   Json?
+  score       Int?
+  total       Int
+  startedAt   DateTime    @default(now()) @db.Timestamptz(3)
+  /// Deadline for timed attempts.
+  expiresAt   DateTime?   @db.Timestamptz(3)
+  submittedAt DateTime?   @db.Timestamptz(3)
+  /// UTC day of submission, used for streaks and the leaderboard.
+  day         DateTime?   @db.Date
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, quizId])
+  @@index([day])
+}
+
+/// Notes read, cards reviewed and DSA problems solved, at most once per item per UTC day.
+model StudyActivity {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  userId    String       @db.Uuid
+  kind      ActivityKind
+  /// Note path, card ID or LeetCode slug.
+  refId     String
+  day       DateTime     @db.Date
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, kind, refId, day])
+  @@index([day])
 }
 
 model Subject {
