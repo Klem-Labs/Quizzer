@@ -455,6 +455,7 @@
       "concept": "Graphs",
       "estimatedMinutes": 45,
       "why": "The standard way to learn Tarjan's bridge-finding algorithm.",
+      "note": "notes/cn/network-fundamentals/network-types-and-topologies.md",
       "hints": [
         "Track discovery time and the lowest time reachable from each subtree.",
         "Edge u–v is a bridge if low[v] > disc[u]."
@@ -468,6 +469,7 @@
       "concept": "Shortest Path",
       "estimatedMinutes": 35,
       "why": "Extends Dijkstra to count shortest paths as well as find them.",
+      "note": "notes/cn/routing/link-state-routing.md",
       "hints": [
         "Keep ways[v] next to dist[v].",
         "Reset ways on a shorter path and add to it on an equal path, modulo 10^9 + 7."
@@ -481,6 +483,7 @@
       "concept": "Shortest Path",
       "estimatedMinutes": 25,
       "why": "A natural use for all-pairs shortest paths on a small graph.",
+      "note": "notes/cn/routing/distance-vector-routing.md",
       "hints": [
         "n is at most 100, so O(n³) is fine.",
         "Run Floyd–Warshall, then break ties by the larger city number."
@@ -507,6 +510,7 @@
       "concept": "Shortest Path",
       "estimatedMinutes": 45,
       "why": "Run Dijkstra on the original graph and count the hidden nodes afterwards.",
+      "note": "notes/cn/routing/link-state-routing.md",
       "hints": [
         "Do not build the subdivided graph.",
         "Each edge contributes min(count, movesLeft[u] + movesLeft[v])."
@@ -1229,6 +1233,7 @@
       "concept": "Union-Find",
       "estimatedMinutes": 20,
       "why": "Counts spare edges and components in the same pass.",
+      "note": "notes/cn/network-fundamentals/network-types-and-topologies.md",
       "hints": [
         "With fewer than n − 1 cables it cannot be done.",
         "Otherwise the answer is the number of components minus 1."
@@ -1465,6 +1470,7 @@
       "concept": "Backtracking",
       "estimatedMinutes": 25,
       "why": "Small search space, but the validity rules need care.",
+      "note": "notes/cn/ip-addressing/classful-addressing.md",
       "hints": [
         "Choose segments of length 1 to 3.",
         "Reject leading zeros and values above 255."

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>DNS name resolution</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="20" y="140" width="90" height="44" fill="none"/>
+<text x="65" y="166.9" text-anchor="middle" fill="#231f20" stroke="none">Host</text>
+<rect x="230" y="140" width="120" height="44" fill="#e6e6e6"/>
+<text x="290" y="158.4" text-anchor="middle" fill="#231f20" stroke="none">Local DNS</text>
+<text x="290" y="175.4" text-anchor="middle" fill="#231f20" stroke="none">server</text>
+<rect x="500" y="20" width="140" height="50" fill="none"/>
+<text x="570" y="49.9" text-anchor="middle" fill="#231f20" stroke="none">Root server</text>
+<rect x="500" y="140" width="140" height="50" fill="none"/>
+<text x="570" y="161.4" text-anchor="middle" fill="#231f20" stroke="none">Top-level domain</text>
+<text x="570" y="178.4" text-anchor="middle" fill="#231f20" stroke="none">server</text>
+<rect x="500" y="260" width="140" height="50" fill="none"/>
+<text x="570" y="281.4" text-anchor="middle" fill="#231f20" stroke="none">Authoritative</text>
+<text x="570" y="298.4" text-anchor="middle" fill="#231f20" stroke="none">server</text>
+<path d="M110 152 L230 152" marker-end="url(#a)"/>
+<text x="170" y="146" text-anchor="middle" fill="#231f20" stroke="none">1</text>
+<path d="M230 174 L110 174" marker-end="url(#a)"/>
+<text x="170" y="190" text-anchor="middle" fill="#231f20" stroke="none">8</text>
+<path d="M350 145 L500 36" marker-end="url(#a)"/>
+<path d="M500 54 L350 155" marker-end="url(#a)"/>
+<text x="450" y="65.297" text-anchor="middle" fill="#231f20" stroke="none">2</text>
+<text x="450" y="105.633" text-anchor="middle" fill="#231f20" stroke="none">3</text>
+<path d="M350 157 L500 156" marker-end="url(#a)"/>
+<path d="M500 174 L350 167" marker-end="url(#a)"/>
+<text x="450" y="149.333" text-anchor="middle" fill="#231f20" stroke="none">4</text>
+<text x="450" y="189.669" text-anchor="middle" fill="#231f20" stroke="none">5</text>
+<path d="M350 169 L500 276" marker-end="url(#a)"/>
+<path d="M500 294 L350 179" marker-end="url(#a)"/>
+<text x="450" y="233.369" text-anchor="middle" fill="#231f20" stroke="none">6</text>
+<text x="450" y="273.705" text-anchor="middle" fill="#231f20" stroke="none">7</text>
+</svg>

@@ -1,0 +1,2825 @@
+{
+ "schemaVersion": 1,
+ "days": [
+  {
+   "date": "2026-12-26",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "os-fundamentals",
+      "processes"
+     ],
+     "questionIds": [
+      "os-os-fundamentals-prac-003",
+      "os-os-fundamentals-med-009",
+      "os-os-fundamentals-med-010",
+      "os-os-fundamentals-prac-011",
+      "os-os-fundamentals-med-001",
+      "os-processes-med-009",
+      "os-processes-prac-009",
+      "os-processes-prac-003",
+      "os-processes-med-011",
+      "os-processes-prac-006"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "database-fundamentals",
+      "er-model"
+     ],
+     "questionIds": [
+      "dbms-database-fundamentals-prac-022",
+      "dbms-database-fundamentals-prac-020",
+      "dbms-database-fundamentals-prac-007",
+      "dbms-database-fundamentals-prac-001",
+      "dbms-database-fundamentals-prac-012",
+      "dbms-er-model-prac-011",
+      "dbms-er-model-prac-020",
+      "dbms-er-model-prac-016",
+      "dbms-er-model-prac-023",
+      "dbms-er-model-prac-014"
+     ]
+    }
+   ],
+   "dsa": [
+    "most-stones-removed-with-same-row-or-column",
+    "flatten-a-multilevel-doubly-linked-list"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-006",
+      "cn-network-fundamentals-prac-009",
+      "cn-network-fundamentals-prac-012",
+      "cn-network-fundamentals-prac-010",
+      "cn-network-fundamentals-prac-025",
+      "cn-physical-layer-prac-018",
+      "cn-physical-layer-prac-004",
+      "cn-physical-layer-prac-002",
+      "cn-physical-layer-prac-019",
+      "cn-physical-layer-prac-016"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "threads",
+      "cpu-scheduling"
+     ],
+     "questionIds": [
+      "os-threads-prac-007",
+      "os-threads-prac-013",
+      "os-threads-med-005",
+      "os-threads-med-001",
+      "os-threads-prac-002",
+      "os-cpu-scheduling-prac-005",
+      "os-cpu-scheduling-med-008",
+      "os-cpu-scheduling-prac-002",
+      "os-cpu-scheduling-med-010",
+      "os-cpu-scheduling-prac-008"
+     ]
+    }
+   ],
+   "dsa": [
+    "critical-connections-in-a-network",
+    "maximum-number-of-events-that-can-be-attended"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-model",
+      "relational-algebra"
+     ],
+     "questionIds": [
+      "dbms-relational-model-prac-001",
+      "dbms-relational-model-prac-012",
+      "dbms-relational-model-prac-019",
+      "dbms-relational-model-prac-002",
+      "dbms-relational-model-prac-024",
+      "dbms-relational-algebra-prac-017",
+      "dbms-relational-algebra-prac-023",
+      "dbms-relational-algebra-prac-015",
+      "dbms-relational-algebra-prac-016",
+      "dbms-relational-algebra-prac-012"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-010",
+      "cn-data-link-layer-prac-021",
+      "cn-data-link-layer-prac-019",
+      "cn-data-link-layer-prac-013",
+      "cn-data-link-layer-prac-020",
+      "cn-medium-access-control-prac-016",
+      "cn-medium-access-control-prac-006",
+      "cn-medium-access-control-prac-004",
+      "cn-medium-access-control-prac-011",
+      "cn-medium-access-control-prac-023"
+     ]
+    }
+   ],
+   "dsa": [
+    "russian-doll-envelopes",
+    "boats-to-save-people"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "synchronization",
+      "deadlocks"
+     ],
+     "questionIds": [
+      "os-synchronization-prac-009",
+      "os-synchronization-prac-007",
+      "os-synchronization-med-005",
+      "os-synchronization-med-012",
+      "os-synchronization-med-009",
+      "os-deadlocks-prac-011",
+      "os-deadlocks-prac-001",
+      "os-deadlocks-prac-005",
+      "os-deadlocks-prac-012",
+      "os-deadlocks-prac-009"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-calculus",
+      "sql"
+     ],
+     "questionIds": [
+      "dbms-relational-calculus-prac-006",
+      "dbms-relational-calculus-prac-009",
+      "dbms-relational-calculus-prac-011",
+      "dbms-relational-calculus-prac-012",
+      "dbms-relational-calculus-prac-024",
+      "dbms-sql-prac-016",
+      "dbms-sql-prac-004",
+      "dbms-sql-prac-017",
+      "dbms-sql-prac-005",
+      "dbms-sql-prac-012"
+     ]
+    }
+   ],
+   "dsa": [
+    "course-schedule-iv",
+    "find-eventual-safe-states"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-019",
+      "cn-ip-addressing-prac-008",
+      "cn-ip-addressing-prac-010",
+      "cn-ip-addressing-prac-004",
+      "cn-ip-addressing-prac-006",
+      "cn-ipv4-prac-012",
+      "cn-ipv4-prac-001",
+      "cn-ipv4-prac-009",
+      "cn-ipv4-prac-003",
+      "cn-ipv4-prac-017"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "memory-management",
+      "virtual-memory"
+     ],
+     "questionIds": [
+      "os-memory-management-prac-001",
+      "os-memory-management-med-002",
+      "os-memory-management-med-008",
+      "os-memory-management-prac-010",
+      "os-memory-management-med-007",
+      "os-virtual-memory-med-003",
+      "os-virtual-memory-prac-007",
+      "os-virtual-memory-med-012",
+      "os-virtual-memory-med-008",
+      "os-virtual-memory-prac-004"
+     ]
+    }
+   ],
+   "dsa": [
+    "restore-ip-addresses",
+    "bitwise-and-of-numbers-range"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "normalization",
+      "transactions"
+     ],
+     "questionIds": [
+      "dbms-normalization-prac-014",
+      "dbms-normalization-prac-021",
+      "dbms-normalization-prac-025",
+      "dbms-normalization-prac-009",
+      "dbms-normalization-prac-006",
+      "dbms-transactions-prac-022",
+      "dbms-transactions-prac-012",
+      "dbms-transactions-prac-019",
+      "dbms-transactions-prac-007",
+      "dbms-transactions-prac-001"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-017",
+      "cn-routing-prac-010",
+      "cn-routing-prac-024",
+      "cn-routing-prac-004",
+      "cn-routing-prac-015",
+      "cn-transport-layer-prac-010",
+      "cn-transport-layer-prac-017",
+      "cn-transport-layer-prac-012",
+      "cn-transport-layer-prac-013",
+      "cn-transport-layer-prac-025"
+     ]
+    }
+   ],
+   "dsa": [
+    "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+    "delete-nodes-and-return-forest"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "file-systems",
+      "io-and-disk-scheduling"
+     ],
+     "questionIds": [
+      "os-file-systems-med-009",
+      "os-file-systems-prac-006",
+      "os-file-systems-prac-001",
+      "os-file-systems-med-008",
+      "os-file-systems-med-010",
+      "os-io-and-disk-scheduling-prac-007",
+      "os-io-and-disk-scheduling-med-002",
+      "os-io-and-disk-scheduling-med-010",
+      "os-io-and-disk-scheduling-med-008",
+      "os-io-and-disk-scheduling-prac-013"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "serializability",
+      "concurrency-control"
+     ],
+     "questionIds": [
+      "dbms-serializability-prac-020",
+      "dbms-serializability-prac-008",
+      "dbms-serializability-prac-009",
+      "dbms-serializability-prac-013",
+      "dbms-serializability-prac-003",
+      "dbms-concurrency-control-prac-007",
+      "dbms-concurrency-control-prac-004",
+      "dbms-concurrency-control-prac-017",
+      "dbms-concurrency-control-prac-009",
+      "dbms-concurrency-control-prac-010"
+     ]
+    }
+   ],
+   "dsa": [
+    "snapshot-array",
+    "brick-wall"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-002",
+      "cn-application-layer-prac-021",
+      "cn-application-layer-prac-003",
+      "cn-application-layer-prac-011",
+      "cn-application-layer-prac-015",
+      "cn-network-security-prac-025",
+      "cn-network-security-prac-006",
+      "cn-network-security-prac-008",
+      "cn-network-security-prac-022",
+      "cn-network-security-prac-007"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "protection-and-security",
+      "os-fundamentals"
+     ],
+     "questionIds": [
+      "os-protection-and-security-med-004",
+      "os-protection-and-security-prac-013",
+      "os-protection-and-security-med-008",
+      "os-protection-and-security-prac-008",
+      "os-protection-and-security-prac-003",
+      "os-os-fundamentals-med-006",
+      "os-os-fundamentals-med-012",
+      "os-os-fundamentals-med-008",
+      "os-os-fundamentals-prac-006",
+      "os-os-fundamentals-med-003"
+     ]
+    }
+   ],
+   "dsa": [
+    "longest-word-in-dictionary",
+    "count-square-submatrices-with-all-ones"
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "file-organization",
+      "indexing"
+     ],
+     "questionIds": [
+      "dbms-file-organization-prac-012",
+      "dbms-file-organization-prac-021",
+      "dbms-file-organization-prac-013",
+      "dbms-file-organization-prac-008",
+      "dbms-file-organization-prac-014",
+      "dbms-indexing-prac-019",
+      "dbms-indexing-prac-021",
+      "dbms-indexing-prac-006",
+      "dbms-indexing-prac-005",
+      "dbms-indexing-prac-001"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-005",
+      "cn-network-fundamentals-prac-019",
+      "cn-network-fundamentals-prac-017",
+      "cn-network-fundamentals-prac-004",
+      "cn-network-fundamentals-prac-021",
+      "cn-physical-layer-prac-006",
+      "cn-physical-layer-prac-013",
+      "cn-physical-layer-prac-012",
+      "cn-physical-layer-prac-011",
+      "cn-physical-layer-prac-022"
+     ]
+    }
+   ],
+   "dsa": [
+    "number-of-operations-to-make-network-connected",
+    "insert-delete-getrandom-o1-duplicates-allowed"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "processes",
+      "threads"
+     ],
+     "questionIds": [
+      "os-processes-prac-008",
+      "os-processes-prac-013",
+      "os-processes-med-012",
+      "os-processes-prac-001",
+      "os-processes-med-001",
+      "os-threads-med-011",
+      "os-threads-med-009",
+      "os-threads-prac-005",
+      "os-threads-prac-004",
+      "os-threads-med-004"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "database-fundamentals",
+      "er-model"
+     ],
+     "questionIds": [
+      "dbms-database-fundamentals-prac-004",
+      "dbms-database-fundamentals-prac-018",
+      "dbms-database-fundamentals-prac-015",
+      "dbms-database-fundamentals-prac-021",
+      "dbms-database-fundamentals-prac-010",
+      "dbms-er-model-prac-022",
+      "dbms-er-model-prac-017",
+      "dbms-er-model-prac-018",
+      "dbms-er-model-prac-013",
+      "dbms-er-model-prac-007"
+     ]
+    }
+   ],
+   "dsa": [
+    "subarray-sums-divisible-by-k",
+    "minimum-operations-to-reduce-x-to-zero"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-016",
+      "cn-data-link-layer-prac-007",
+      "cn-data-link-layer-prac-018",
+      "cn-data-link-layer-prac-009",
+      "cn-data-link-layer-prac-025",
+      "cn-medium-access-control-prac-019",
+      "cn-medium-access-control-prac-021",
+      "cn-medium-access-control-prac-001",
+      "cn-medium-access-control-prac-009",
+      "cn-medium-access-control-prac-018"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "cpu-scheduling",
+      "synchronization"
+     ],
+     "questionIds": [
+      "os-cpu-scheduling-prac-012",
+      "os-cpu-scheduling-med-004",
+      "os-cpu-scheduling-med-001",
+      "os-cpu-scheduling-prac-007",
+      "os-cpu-scheduling-prac-001",
+      "os-synchronization-med-011",
+      "os-synchronization-prac-004",
+      "os-synchronization-prac-010",
+      "os-synchronization-prac-001",
+      "os-synchronization-prac-012"
+     ]
+    }
+   ],
+   "dsa": [
+    "single-threaded-cpu",
+    "maximum-running-time-of-n-computers"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-model",
+      "relational-algebra"
+     ],
+     "questionIds": [
+      "dbms-relational-model-prac-015",
+      "dbms-relational-model-prac-004",
+      "dbms-relational-model-prac-013",
+      "dbms-relational-model-prac-005",
+      "dbms-relational-model-prac-023",
+      "dbms-relational-algebra-prac-022",
+      "dbms-relational-algebra-prac-014",
+      "dbms-relational-algebra-prac-025",
+      "dbms-relational-algebra-prac-013",
+      "dbms-relational-algebra-prac-001"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-020",
+      "cn-ip-addressing-prac-007",
+      "cn-ip-addressing-prac-001",
+      "cn-ip-addressing-prac-009",
+      "cn-ip-addressing-prac-018",
+      "cn-ipv4-prac-025",
+      "cn-ipv4-prac-023",
+      "cn-ipv4-prac-008",
+      "cn-ipv4-prac-015",
+      "cn-ipv4-prac-013"
+     ]
+    }
+   ],
+   "dsa": [
+    "diagonal-traverse-ii",
+    "strange-printer"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "deadlocks",
+      "memory-management"
+     ],
+     "questionIds": [
+      "os-deadlocks-med-002",
+      "os-deadlocks-prac-004",
+      "os-deadlocks-med-008",
+      "os-deadlocks-prac-013",
+      "os-deadlocks-prac-008",
+      "os-memory-management-prac-005",
+      "os-memory-management-med-004",
+      "os-memory-management-prac-007",
+      "os-memory-management-med-011",
+      "os-memory-management-prac-004"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-calculus",
+      "sql"
+     ],
+     "questionIds": [
+      "dbms-relational-calculus-prac-020",
+      "dbms-relational-calculus-prac-017",
+      "dbms-relational-calculus-prac-014",
+      "dbms-relational-calculus-prac-018",
+      "dbms-relational-calculus-prac-002",
+      "dbms-sql-prac-003",
+      "dbms-sql-prac-002",
+      "dbms-sql-prac-021",
+      "dbms-sql-prac-025",
+      "dbms-sql-prac-001"
+     ]
+    }
+   ],
+   "dsa": [
+    "split-linked-list-in-parts",
+    "car-fleet"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-006",
+      "cn-routing-prac-023",
+      "cn-routing-prac-012",
+      "cn-routing-prac-022",
+      "cn-routing-prac-013",
+      "cn-transport-layer-prac-008",
+      "cn-transport-layer-prac-001",
+      "cn-transport-layer-prac-024",
+      "cn-transport-layer-prac-020",
+      "cn-transport-layer-prac-009"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "virtual-memory",
+      "file-systems"
+     ],
+     "questionIds": [
+      "os-virtual-memory-med-005",
+      "os-virtual-memory-prac-001",
+      "os-virtual-memory-prac-006",
+      "os-virtual-memory-med-004",
+      "os-virtual-memory-med-001",
+      "os-file-systems-med-001",
+      "os-file-systems-prac-010",
+      "os-file-systems-med-012",
+      "os-file-systems-prac-003",
+      "os-file-systems-prac-008"
+     ]
+    }
+   ],
+   "dsa": [
+    "step-by-step-directions-from-a-binary-tree-node-to-another",
+    "number-of-ways-to-arrive-at-destination"
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "normalization",
+      "transactions"
+     ],
+     "questionIds": [
+      "dbms-normalization-prac-003",
+      "dbms-normalization-prac-001",
+      "dbms-normalization-prac-019",
+      "dbms-normalization-prac-012",
+      "dbms-normalization-prac-016",
+      "dbms-transactions-prac-024",
+      "dbms-transactions-prac-016",
+      "dbms-transactions-prac-008",
+      "dbms-transactions-prac-009",
+      "dbms-transactions-prac-020"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-016",
+      "cn-application-layer-prac-008",
+      "cn-application-layer-prac-001",
+      "cn-application-layer-prac-014",
+      "cn-application-layer-prac-017",
+      "cn-network-security-prac-018",
+      "cn-network-security-prac-020",
+      "cn-network-security-prac-021",
+      "cn-network-security-prac-005",
+      "cn-network-security-prac-015"
+     ]
+    }
+   ],
+   "dsa": [
+    "find-the-safest-path-in-a-grid",
+    "sum-of-subarray-minimums"
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "io-and-disk-scheduling",
+      "protection-and-security"
+     ],
+     "questionIds": [
+      "os-io-and-disk-scheduling-prac-012",
+      "os-io-and-disk-scheduling-prac-011",
+      "os-io-and-disk-scheduling-prac-009",
+      "os-io-and-disk-scheduling-prac-002",
+      "os-io-and-disk-scheduling-prac-003",
+      "os-protection-and-security-med-009",
+      "os-protection-and-security-prac-010",
+      "os-protection-and-security-prac-011",
+      "os-protection-and-security-prac-005",
+      "os-protection-and-security-med-001"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "serializability",
+      "concurrency-control"
+     ],
+     "questionIds": [
+      "dbms-serializability-prac-025",
+      "dbms-serializability-prac-016",
+      "dbms-serializability-prac-024",
+      "dbms-serializability-prac-001",
+      "dbms-serializability-prac-012",
+      "dbms-concurrency-control-prac-012",
+      "dbms-concurrency-control-prac-002",
+      "dbms-concurrency-control-prac-024",
+      "dbms-concurrency-control-prac-018",
+      "dbms-concurrency-control-prac-003"
+     ]
+    }
+   ],
+   "dsa": [
+    "time-based-key-value-store",
+    "single-number-iii"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-022",
+      "cn-network-fundamentals-prac-024",
+      "cn-network-fundamentals-prac-011",
+      "cn-network-fundamentals-prac-003",
+      "cn-network-fundamentals-prac-001",
+      "cn-physical-layer-prac-015",
+      "cn-physical-layer-prac-017",
+      "cn-physical-layer-prac-024",
+      "cn-physical-layer-prac-007",
+      "cn-physical-layer-prac-020"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "os-fundamentals",
+      "processes"
+     ],
+     "questionIds": [
+      "os-os-fundamentals-prac-004",
+      "os-os-fundamentals-prac-002",
+      "os-os-fundamentals-prac-008",
+      "os-os-fundamentals-med-004",
+      "os-os-fundamentals-prac-010",
+      "os-processes-prac-005",
+      "os-processes-med-006",
+      "os-processes-prac-004",
+      "os-processes-prac-012",
+      "os-processes-med-010"
+     ]
+    }
+   ],
+   "dsa": [
+    "minimum-falling-path-sum-ii",
+    "minimum-number-of-swaps-to-make-the-string-balanced"
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "file-organization",
+      "indexing"
+     ],
+     "questionIds": [
+      "dbms-file-organization-prac-024",
+      "dbms-file-organization-prac-020",
+      "dbms-file-organization-prac-006",
+      "dbms-file-organization-prac-005",
+      "dbms-file-organization-prac-007",
+      "dbms-indexing-prac-016",
+      "dbms-indexing-prac-003",
+      "dbms-indexing-prac-022",
+      "dbms-indexing-prac-008",
+      "dbms-indexing-prac-009"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-022",
+      "cn-data-link-layer-prac-005",
+      "cn-data-link-layer-prac-023",
+      "cn-data-link-layer-prac-014",
+      "cn-data-link-layer-prac-003",
+      "cn-medium-access-control-prac-025",
+      "cn-medium-access-control-prac-003",
+      "cn-medium-access-control-prac-010",
+      "cn-medium-access-control-prac-017",
+      "cn-medium-access-control-prac-014"
+     ]
+    }
+   ],
+   "dsa": [
+    "maximum-sum-bst-in-binary-tree",
+    "132-pattern"
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "threads",
+      "cpu-scheduling"
+     ],
+     "questionIds": [
+      "os-threads-prac-001",
+      "os-threads-prac-009",
+      "os-threads-prac-003",
+      "os-threads-med-006",
+      "os-threads-prac-006",
+      "os-cpu-scheduling-med-012",
+      "os-cpu-scheduling-prac-011",
+      "os-cpu-scheduling-med-007",
+      "os-cpu-scheduling-med-002",
+      "os-cpu-scheduling-med-005"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "database-fundamentals",
+      "er-model"
+     ],
+     "questionIds": [
+      "dbms-database-fundamentals-prac-017",
+      "dbms-database-fundamentals-prac-014",
+      "dbms-database-fundamentals-prac-005",
+      "dbms-database-fundamentals-prac-006",
+      "dbms-database-fundamentals-prac-016",
+      "dbms-er-model-prac-002",
+      "dbms-er-model-prac-024",
+      "dbms-er-model-prac-025",
+      "dbms-er-model-prac-010",
+      "dbms-er-model-prac-019"
+     ]
+    }
+   ],
+   "dsa": [
+    "reorganize-string",
+    "maximum-profit-in-job-scheduling"
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-002",
+      "cn-ip-addressing-prac-014",
+      "cn-ip-addressing-prac-011",
+      "cn-ip-addressing-prac-017",
+      "cn-ip-addressing-prac-013",
+      "cn-ipv4-prac-024",
+      "cn-ipv4-prac-006",
+      "cn-ipv4-prac-018",
+      "cn-ipv4-prac-007",
+      "cn-ipv4-prac-016"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "synchronization",
+      "deadlocks"
+     ],
+     "questionIds": [
+      "os-synchronization-prac-005",
+      "os-synchronization-med-002",
+      "os-synchronization-prac-008",
+      "os-synchronization-med-007",
+      "os-synchronization-med-006",
+      "os-deadlocks-med-007",
+      "os-deadlocks-med-012",
+      "os-deadlocks-prac-002",
+      "os-deadlocks-med-009",
+      "os-deadlocks-med-004"
+     ]
+    }
+   ],
+   "dsa": [
+    "minimum-cost-to-merge-stones",
+    "get-equal-substrings-within-budget"
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-model",
+      "relational-algebra"
+     ],
+     "questionIds": [
+      "dbms-relational-model-prac-022",
+      "dbms-relational-model-prac-008",
+      "dbms-relational-model-prac-007",
+      "dbms-relational-model-prac-003",
+      "dbms-relational-model-prac-025",
+      "dbms-relational-algebra-prac-009",
+      "dbms-relational-algebra-prac-006",
+      "dbms-relational-algebra-prac-004",
+      "dbms-relational-algebra-prac-018",
+      "dbms-relational-algebra-prac-003"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-003",
+      "cn-routing-prac-014",
+      "cn-routing-prac-019",
+      "cn-routing-prac-002",
+      "cn-routing-prac-020",
+      "cn-transport-layer-prac-002",
+      "cn-transport-layer-prac-011",
+      "cn-transport-layer-prac-019",
+      "cn-transport-layer-prac-015",
+      "cn-transport-layer-prac-007"
+     ]
+    }
+   ],
+   "dsa": [
+    "reachable-nodes-in-subdivided-graph",
+    "interval-list-intersections"
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "memory-management",
+      "virtual-memory"
+     ],
+     "questionIds": [
+      "os-memory-management-med-012",
+      "os-memory-management-med-005",
+      "os-memory-management-prac-002",
+      "os-memory-management-prac-012",
+      "os-memory-management-prac-003",
+      "os-virtual-memory-prac-012",
+      "os-virtual-memory-med-009",
+      "os-virtual-memory-med-010",
+      "os-virtual-memory-prac-009",
+      "os-virtual-memory-med-002"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-calculus",
+      "sql"
+     ],
+     "questionIds": [
+      "dbms-relational-calculus-prac-021",
+      "dbms-relational-calculus-prac-004",
+      "dbms-relational-calculus-prac-023",
+      "dbms-relational-calculus-prac-025",
+      "dbms-relational-calculus-prac-016",
+      "dbms-sql-prac-022",
+      "dbms-sql-prac-014",
+      "dbms-sql-prac-019",
+      "dbms-sql-prac-007",
+      "dbms-sql-prac-015"
+     ]
+    }
+   ],
+   "dsa": [
+    "matchsticks-to-square",
+    "map-sum-pairs"
+   ]
+  },
+  {
+   "date": "2027-01-17",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-005",
+      "cn-application-layer-prac-006",
+      "cn-application-layer-prac-012",
+      "cn-application-layer-prac-025",
+      "cn-application-layer-prac-019",
+      "cn-network-security-prac-004",
+      "cn-network-security-prac-024",
+      "cn-network-security-prac-019",
+      "cn-network-security-prac-003",
+      "cn-network-security-prac-023"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "file-systems",
+      "io-and-disk-scheduling"
+     ],
+     "questionIds": [
+      "os-file-systems-prac-007",
+      "os-file-systems-prac-012",
+      "os-file-systems-med-005",
+      "os-file-systems-med-002",
+      "os-file-systems-med-003",
+      "os-io-and-disk-scheduling-prac-001",
+      "os-io-and-disk-scheduling-med-012",
+      "os-io-and-disk-scheduling-prac-006",
+      "os-io-and-disk-scheduling-prac-004",
+      "os-io-and-disk-scheduling-med-005"
+     ]
+    }
+   ],
+   "dsa": [
+    "split-array-into-consecutive-subsequences",
+    "number-of-submatrices-that-sum-to-target"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "normalization",
+      "transactions"
+     ],
+     "questionIds": [
+      "dbms-normalization-prac-010",
+      "dbms-normalization-prac-023",
+      "dbms-normalization-prac-020",
+      "dbms-normalization-prac-013",
+      "dbms-normalization-prac-011",
+      "dbms-transactions-prac-002",
+      "dbms-transactions-prac-005",
+      "dbms-transactions-prac-023",
+      "dbms-transactions-prac-003",
+      "dbms-transactions-prac-015"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-018",
+      "cn-network-fundamentals-prac-023",
+      "cn-network-fundamentals-prac-007",
+      "cn-network-fundamentals-prac-008",
+      "cn-network-fundamentals-prac-016",
+      "cn-physical-layer-prac-001",
+      "cn-physical-layer-prac-009",
+      "cn-physical-layer-prac-014",
+      "cn-physical-layer-prac-023",
+      "cn-physical-layer-prac-021"
+     ]
+    }
+   ],
+   "dsa": [
+    "magnetic-force-between-two-balls",
+    "loud-and-rich"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "protection-and-security",
+      "os-fundamentals"
+     ],
+     "questionIds": [
+      "os-protection-and-security-prac-002",
+      "os-protection-and-security-prac-004",
+      "os-protection-and-security-med-003",
+      "os-protection-and-security-prac-012",
+      "os-protection-and-security-med-002",
+      "os-os-fundamentals-med-002",
+      "os-os-fundamentals-med-011",
+      "os-os-fundamentals-prac-013",
+      "os-os-fundamentals-prac-005",
+      "os-os-fundamentals-med-005"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "serializability",
+      "concurrency-control"
+     ],
+     "questionIds": [
+      "dbms-serializability-prac-011",
+      "dbms-serializability-prac-019",
+      "dbms-serializability-prac-006",
+      "dbms-serializability-prac-018",
+      "dbms-serializability-prac-007",
+      "dbms-concurrency-control-prac-001",
+      "dbms-concurrency-control-prac-025",
+      "dbms-concurrency-control-prac-011",
+      "dbms-concurrency-control-prac-021",
+      "dbms-concurrency-control-prac-005"
+     ]
+    }
+   ],
+   "dsa": [
+    "where-will-the-ball-fall",
+    "swim-in-rising-water"
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-002",
+      "cn-data-link-layer-prac-006",
+      "cn-data-link-layer-prac-024",
+      "cn-data-link-layer-prac-008",
+      "cn-data-link-layer-prac-012",
+      "cn-medium-access-control-prac-024",
+      "cn-medium-access-control-prac-015",
+      "cn-medium-access-control-prac-020",
+      "cn-medium-access-control-prac-008",
+      "cn-medium-access-control-prac-002"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "processes",
+      "threads"
+     ],
+     "questionIds": [
+      "os-processes-med-005",
+      "os-processes-med-002",
+      "os-processes-med-004",
+      "os-processes-med-008",
+      "os-processes-med-003",
+      "os-threads-med-002",
+      "os-threads-med-012",
+      "os-threads-med-003",
+      "os-threads-prac-012",
+      "os-threads-prac-011"
+     ]
+    }
+   ],
+   "dsa": [
+    "splitting-a-string-into-descending-consecutive-values",
+    "score-after-flipping-matrix"
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "file-organization",
+      "indexing"
+     ],
+     "questionIds": [
+      "dbms-file-organization-prac-022",
+      "dbms-file-organization-prac-019",
+      "dbms-file-organization-prac-003",
+      "dbms-file-organization-prac-010",
+      "dbms-file-organization-prac-025",
+      "dbms-indexing-prac-007",
+      "dbms-indexing-prac-011",
+      "dbms-indexing-prac-025",
+      "dbms-indexing-prac-002",
+      "dbms-indexing-prac-004"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-023",
+      "cn-ip-addressing-prac-022",
+      "cn-ip-addressing-prac-012",
+      "cn-ip-addressing-prac-003",
+      "cn-ip-addressing-prac-015",
+      "cn-ipv4-prac-022",
+      "cn-ipv4-prac-005",
+      "cn-ipv4-prac-019",
+      "cn-ipv4-prac-004",
+      "cn-ipv4-prac-002"
+     ]
+    }
+   ],
+   "dsa": [
+    "all-oone-data-structure",
+    "find-duplicate-subtrees"
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "cpu-scheduling",
+      "synchronization"
+     ],
+     "questionIds": [
+      "os-cpu-scheduling-prac-009",
+      "os-cpu-scheduling-prac-013",
+      "os-cpu-scheduling-prac-004",
+      "os-cpu-scheduling-med-011",
+      "os-cpu-scheduling-prac-006",
+      "os-synchronization-prac-011",
+      "os-synchronization-med-008",
+      "os-synchronization-prac-013",
+      "os-synchronization-prac-003",
+      "os-synchronization-med-001"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "database-fundamentals",
+      "er-model"
+     ],
+     "questionIds": [
+      "dbms-database-fundamentals-prac-008",
+      "dbms-database-fundamentals-prac-019",
+      "dbms-database-fundamentals-prac-024",
+      "dbms-database-fundamentals-prac-011",
+      "dbms-database-fundamentals-prac-023",
+      "dbms-er-model-prac-012",
+      "dbms-er-model-prac-021",
+      "dbms-er-model-prac-009",
+      "dbms-er-model-prac-006",
+      "dbms-er-model-prac-004"
+     ]
+    }
+   ],
+   "dsa": [
+    "process-tasks-using-servers",
+    "replace-words"
+   ]
+  },
+  {
+   "date": "2027-01-23",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-025",
+      "cn-routing-prac-011",
+      "cn-routing-prac-018",
+      "cn-routing-prac-001",
+      "cn-routing-prac-009",
+      "cn-transport-layer-prac-003",
+      "cn-transport-layer-prac-004",
+      "cn-transport-layer-prac-006",
+      "cn-transport-layer-prac-023",
+      "cn-transport-layer-prac-018"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "deadlocks",
+      "memory-management"
+     ],
+     "questionIds": [
+      "os-deadlocks-med-003",
+      "os-deadlocks-med-005",
+      "os-deadlocks-prac-007",
+      "os-deadlocks-med-010",
+      "os-deadlocks-prac-003",
+      "os-memory-management-prac-011",
+      "os-memory-management-med-006",
+      "os-memory-management-prac-008",
+      "os-memory-management-med-010",
+      "os-memory-management-prac-013"
+     ]
+    }
+   ],
+   "dsa": [
+    "number-of-subarrays-with-bounded-maximum",
+    "regions-cut-by-slashes"
+   ]
+  },
+  {
+   "date": "2027-01-24",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-model",
+      "relational-algebra"
+     ],
+     "questionIds": [
+      "dbms-relational-model-prac-020",
+      "dbms-relational-model-prac-018",
+      "dbms-relational-model-prac-017",
+      "dbms-relational-model-prac-021",
+      "dbms-relational-model-prac-010",
+      "dbms-relational-algebra-prac-021",
+      "dbms-relational-algebra-prac-020",
+      "dbms-relational-algebra-prac-002",
+      "dbms-relational-algebra-prac-005",
+      "dbms-relational-algebra-prac-010"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-018",
+      "cn-application-layer-prac-024",
+      "cn-application-layer-prac-013",
+      "cn-application-layer-prac-004",
+      "cn-application-layer-prac-009",
+      "cn-network-security-prac-017",
+      "cn-network-security-prac-002",
+      "cn-network-security-prac-013",
+      "cn-network-security-prac-016",
+      "cn-network-security-prac-014"
+     ]
+    }
+   ],
+   "dsa": [
+    "maximum-twin-sum-of-a-linked-list",
+    "validate-binary-tree-nodes"
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "virtual-memory",
+      "file-systems"
+     ],
+     "questionIds": [
+      "os-virtual-memory-prac-008",
+      "os-virtual-memory-prac-013",
+      "os-virtual-memory-med-006",
+      "os-virtual-memory-prac-003",
+      "os-virtual-memory-med-007",
+      "os-file-systems-med-006",
+      "os-file-systems-prac-013",
+      "os-file-systems-med-004",
+      "os-file-systems-med-011",
+      "os-file-systems-med-007"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-calculus",
+      "sql"
+     ],
+     "questionIds": [
+      "dbms-relational-calculus-prac-005",
+      "dbms-relational-calculus-prac-007",
+      "dbms-relational-calculus-prac-003",
+      "dbms-relational-calculus-prac-015",
+      "dbms-relational-calculus-prac-022",
+      "dbms-sql-prac-018",
+      "dbms-sql-prac-006",
+      "dbms-sql-prac-023",
+      "dbms-sql-prac-008",
+      "dbms-sql-prac-024"
+     ]
+    }
+   ],
+   "dsa": [
+    "frequency-of-the-most-frequent-element",
+    "maximum-product-of-word-lengths"
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-013",
+      "cn-network-fundamentals-prac-002",
+      "cn-network-fundamentals-prac-015",
+      "cn-network-fundamentals-prac-014",
+      "cn-network-fundamentals-prac-020",
+      "cn-physical-layer-prac-025",
+      "cn-physical-layer-prac-003",
+      "cn-physical-layer-prac-010",
+      "cn-physical-layer-prac-005",
+      "cn-physical-layer-prac-008"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "io-and-disk-scheduling",
+      "protection-and-security"
+     ],
+     "questionIds": [
+      "os-io-and-disk-scheduling-med-004",
+      "os-io-and-disk-scheduling-med-007",
+      "os-io-and-disk-scheduling-prac-008",
+      "os-io-and-disk-scheduling-med-006",
+      "os-io-and-disk-scheduling-prac-010",
+      "os-protection-and-security-med-012",
+      "os-protection-and-security-prac-009",
+      "os-protection-and-security-prac-001",
+      "os-protection-and-security-med-010",
+      "os-protection-and-security-med-006"
+     ]
+    }
+   ],
+   "dsa": [
+    "minimized-maximum-of-products-distributed-to-any-store",
+    "parallel-courses-iii"
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "normalization",
+      "transactions"
+     ],
+     "questionIds": [
+      "dbms-normalization-prac-024",
+      "dbms-normalization-prac-015",
+      "dbms-normalization-prac-007",
+      "dbms-normalization-prac-008",
+      "dbms-normalization-prac-018",
+      "dbms-transactions-prac-025",
+      "dbms-transactions-prac-006",
+      "dbms-transactions-prac-011",
+      "dbms-transactions-prac-013",
+      "dbms-transactions-prac-018"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-001",
+      "cn-data-link-layer-prac-017",
+      "cn-data-link-layer-prac-011",
+      "cn-data-link-layer-prac-004",
+      "cn-data-link-layer-prac-015",
+      "cn-medium-access-control-prac-013",
+      "cn-medium-access-control-prac-007",
+      "cn-medium-access-control-prac-005",
+      "cn-medium-access-control-prac-012",
+      "cn-medium-access-control-prac-022"
+     ]
+    }
+   ],
+   "dsa": [
+    "out-of-boundary-paths",
+    "path-with-minimum-effort"
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "os-fundamentals",
+      "processes"
+     ],
+     "questionIds": [
+      "os-os-fundamentals-prac-012",
+      "os-os-fundamentals-med-007",
+      "os-os-fundamentals-prac-001",
+      "os-os-fundamentals-prac-009",
+      "os-os-fundamentals-prac-007",
+      "os-processes-prac-002",
+      "os-processes-med-007",
+      "os-processes-prac-011",
+      "os-processes-prac-010",
+      "os-processes-prac-007"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "serializability",
+      "concurrency-control"
+     ],
+     "questionIds": [
+      "dbms-serializability-prac-005",
+      "dbms-serializability-prac-015",
+      "dbms-serializability-prac-004",
+      "dbms-serializability-prac-010",
+      "dbms-serializability-prac-014",
+      "dbms-concurrency-control-prac-019",
+      "dbms-concurrency-control-prac-013",
+      "dbms-concurrency-control-prac-020",
+      "dbms-concurrency-control-prac-023",
+      "dbms-concurrency-control-prac-022"
+     ]
+    }
+   ],
+   "dsa": [
+    "minimum-cost-to-cut-a-stick",
+    "remove-covered-intervals"
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-024",
+      "cn-ip-addressing-prac-025",
+      "cn-ip-addressing-prac-021",
+      "cn-ip-addressing-prac-016",
+      "cn-ip-addressing-prac-005",
+      "cn-ipv4-prac-011",
+      "cn-ipv4-prac-010",
+      "cn-ipv4-prac-021",
+      "cn-ipv4-prac-020",
+      "cn-ipv4-prac-014"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "threads",
+      "cpu-scheduling"
+     ],
+     "questionIds": [
+      "os-threads-med-008",
+      "os-threads-prac-010",
+      "os-threads-med-010",
+      "os-threads-med-007",
+      "os-threads-prac-008",
+      "os-cpu-scheduling-prac-010",
+      "os-cpu-scheduling-med-009",
+      "os-cpu-scheduling-med-006",
+      "os-cpu-scheduling-prac-003",
+      "os-cpu-scheduling-med-003"
+     ]
+    }
+   ],
+   "dsa": [
+    "maximum-number-of-events-that-can-be-attended-ii",
+    "minimum-cost-tree-from-leaf-values"
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "file-organization",
+      "indexing"
+     ],
+     "questionIds": [
+      "dbms-file-organization-prac-011",
+      "dbms-file-organization-prac-004",
+      "dbms-file-organization-prac-017",
+      "dbms-file-organization-prac-023",
+      "dbms-file-organization-prac-016",
+      "dbms-indexing-prac-023",
+      "dbms-indexing-prac-020",
+      "dbms-indexing-prac-014",
+      "dbms-indexing-prac-012",
+      "dbms-indexing-prac-018"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-021",
+      "cn-routing-prac-008",
+      "cn-routing-prac-007",
+      "cn-routing-prac-016",
+      "cn-routing-prac-005",
+      "cn-transport-layer-prac-005",
+      "cn-transport-layer-prac-022",
+      "cn-transport-layer-prac-021",
+      "cn-transport-layer-prac-016",
+      "cn-transport-layer-prac-014"
+     ]
+    }
+   ],
+   "dsa": [
+    "continuous-subarray-sum",
+    "distribute-coins-in-binary-tree"
+   ]
+  },
+  {
+   "date": "2027-01-31",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "synchronization",
+      "deadlocks"
+     ],
+     "questionIds": [
+      "os-synchronization-prac-002",
+      "os-synchronization-prac-006",
+      "os-synchronization-med-010",
+      "os-synchronization-med-003",
+      "os-synchronization-med-004",
+      "os-deadlocks-med-011",
+      "os-deadlocks-prac-006",
+      "os-deadlocks-med-001",
+      "os-deadlocks-prac-010",
+      "os-deadlocks-med-006"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "database-fundamentals",
+      "er-model"
+     ],
+     "questionIds": [
+      "dbms-database-fundamentals-prac-002",
+      "dbms-database-fundamentals-prac-013",
+      "dbms-database-fundamentals-prac-009",
+      "dbms-database-fundamentals-prac-025",
+      "dbms-database-fundamentals-prac-003",
+      "dbms-er-model-prac-008",
+      "dbms-er-model-prac-001",
+      "dbms-er-model-prac-015",
+      "dbms-er-model-prac-003",
+      "dbms-er-model-prac-005"
+     ]
+    }
+   ],
+   "dsa": [
+    "delete-and-earn",
+    "furthest-building-you-can-reach"
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-022",
+      "cn-application-layer-prac-010",
+      "cn-application-layer-prac-020",
+      "cn-application-layer-prac-023",
+      "cn-application-layer-prac-007",
+      "cn-network-security-prac-010",
+      "cn-network-security-prac-012",
+      "cn-network-security-prac-009",
+      "cn-network-security-prac-001",
+      "cn-network-security-prac-011"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "memory-management",
+      "virtual-memory"
+     ],
+     "questionIds": [
+      "os-memory-management-med-003",
+      "os-memory-management-med-009",
+      "os-memory-management-prac-006",
+      "os-memory-management-med-001",
+      "os-memory-management-prac-009",
+      "os-virtual-memory-prac-010",
+      "os-virtual-memory-med-011",
+      "os-virtual-memory-prac-002",
+      "os-virtual-memory-prac-011",
+      "os-virtual-memory-prac-005"
+     ]
+    }
+   ],
+   "dsa": [
+    "sort-items-by-groups-respecting-dependencies",
+    "next-greater-node-in-linked-list"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-model",
+      "relational-algebra"
+     ],
+     "questionIds": [
+      "dbms-relational-model-prac-011",
+      "dbms-relational-model-prac-016",
+      "dbms-relational-model-prac-009",
+      "dbms-relational-model-prac-006",
+      "dbms-relational-model-prac-014",
+      "dbms-relational-algebra-prac-019",
+      "dbms-relational-algebra-prac-007",
+      "dbms-relational-algebra-prac-024",
+      "dbms-relational-algebra-prac-008",
+      "dbms-relational-algebra-prac-011"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-006",
+      "cn-network-fundamentals-prac-021",
+      "cn-network-fundamentals-prac-011",
+      "cn-network-fundamentals-prac-003",
+      "cn-network-fundamentals-prac-008",
+      "cn-physical-layer-prac-007",
+      "cn-physical-layer-prac-002",
+      "cn-physical-layer-prac-004",
+      "cn-physical-layer-prac-001",
+      "cn-physical-layer-prac-012"
+     ]
+    }
+   ],
+   "dsa": [
+    "minimum-number-of-days-to-make-m-bouquets",
+    "bag-of-tokens"
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "file-systems",
+      "io-and-disk-scheduling"
+     ],
+     "questionIds": [
+      "os-file-systems-prac-002",
+      "os-file-systems-prac-011",
+      "os-file-systems-prac-005",
+      "os-file-systems-prac-004",
+      "os-file-systems-prac-009",
+      "os-io-and-disk-scheduling-med-009",
+      "os-io-and-disk-scheduling-med-001",
+      "os-io-and-disk-scheduling-med-011",
+      "os-io-and-disk-scheduling-prac-005",
+      "os-io-and-disk-scheduling-med-003"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-calculus",
+      "sql"
+     ],
+     "questionIds": [
+      "dbms-relational-calculus-prac-001",
+      "dbms-relational-calculus-prac-013",
+      "dbms-relational-calculus-prac-008",
+      "dbms-relational-calculus-prac-019",
+      "dbms-relational-calculus-prac-010",
+      "dbms-sql-prac-011",
+      "dbms-sql-prac-013",
+      "dbms-sql-prac-010",
+      "dbms-sql-prac-009",
+      "dbms-sql-prac-020"
+     ]
+    }
+   ],
+   "dsa": [
+    "find-the-longest-substring-containing-vowels-in-even-counts",
+    "design-underground-system"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-018",
+      "cn-data-link-layer-prac-014",
+      "cn-data-link-layer-prac-025",
+      "cn-data-link-layer-prac-006",
+      "cn-data-link-layer-prac-010",
+      "cn-medium-access-control-prac-010",
+      "cn-medium-access-control-prac-015",
+      "cn-medium-access-control-prac-003",
+      "cn-medium-access-control-prac-006",
+      "cn-medium-access-control-prac-004"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "protection-and-security",
+      "os-fundamentals"
+     ],
+     "questionIds": [
+      "os-protection-and-security-prac-007",
+      "os-protection-and-security-med-005",
+      "os-protection-and-security-med-007",
+      "os-protection-and-security-prac-006",
+      "os-protection-and-security-med-011",
+      "os-os-fundamentals-med-008",
+      "os-os-fundamentals-med-006",
+      "os-os-fundamentals-med-011",
+      "os-os-fundamentals-med-001",
+      "os-os-fundamentals-med-003"
+     ]
+    }
+   ],
+   "dsa": [
+    "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+    "partition-to-k-equal-sum-subsets"
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "normalization",
+      "transactions"
+     ],
+     "questionIds": [
+      "dbms-normalization-prac-005",
+      "dbms-normalization-prac-017",
+      "dbms-normalization-prac-004",
+      "dbms-normalization-prac-002",
+      "dbms-normalization-prac-022",
+      "dbms-transactions-prac-004",
+      "dbms-transactions-prac-010",
+      "dbms-transactions-prac-014",
+      "dbms-transactions-prac-021",
+      "dbms-transactions-prac-017"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-018",
+      "cn-ip-addressing-prac-013",
+      "cn-ip-addressing-prac-015",
+      "cn-ip-addressing-prac-009",
+      "cn-ip-addressing-prac-020",
+      "cn-ipv4-prac-012",
+      "cn-ipv4-prac-024",
+      "cn-ipv4-prac-002",
+      "cn-ipv4-prac-016",
+      "cn-ipv4-prac-011"
+     ]
+    }
+   ],
+   "dsa": [
+    "smallest-string-with-swaps",
+    "prefix-and-suffix-search"
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "processes",
+      "threads"
+     ],
+     "questionIds": [
+      "os-processes-prac-006",
+      "os-processes-prac-008",
+      "os-processes-prac-005",
+      "os-processes-med-008",
+      "os-processes-med-004",
+      "os-threads-prac-008",
+      "os-threads-prac-009",
+      "os-threads-med-002",
+      "os-threads-prac-010",
+      "os-threads-med-004"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "serializability",
+      "concurrency-control"
+     ],
+     "questionIds": [
+      "dbms-serializability-prac-023",
+      "dbms-serializability-prac-022",
+      "dbms-serializability-prac-021",
+      "dbms-serializability-prac-017",
+      "dbms-serializability-prac-002",
+      "dbms-concurrency-control-prac-014",
+      "dbms-concurrency-control-prac-008",
+      "dbms-concurrency-control-prac-016",
+      "dbms-concurrency-control-prac-015",
+      "dbms-concurrency-control-prac-006"
+     ]
+    }
+   ],
+   "dsa": [
+    "minimum-number-of-vertices-to-reach-all-nodes",
+    "maximal-rectangle"
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-015",
+      "cn-routing-prac-023",
+      "cn-routing-prac-017",
+      "cn-routing-prac-012",
+      "cn-routing-prac-007",
+      "cn-transport-layer-prac-012",
+      "cn-transport-layer-prac-004",
+      "cn-transport-layer-prac-009",
+      "cn-transport-layer-prac-001",
+      "cn-transport-layer-prac-022"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "cpu-scheduling",
+      "synchronization"
+     ],
+     "questionIds": [
+      "os-cpu-scheduling-med-006",
+      "os-cpu-scheduling-med-004",
+      "os-cpu-scheduling-med-002",
+      "os-cpu-scheduling-prac-011",
+      "os-cpu-scheduling-med-005",
+      "os-synchronization-med-003",
+      "os-synchronization-prac-008",
+      "os-synchronization-prac-007",
+      "os-synchronization-med-004",
+      "os-synchronization-med-011"
+     ]
+    }
+   ],
+   "dsa": [
+    "number-of-subsequences-that-satisfy-the-given-sum-condition",
+    "palindrome-partitioning-ii"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "file-organization",
+      "indexing"
+     ],
+     "questionIds": [
+      "dbms-file-organization-prac-001",
+      "dbms-file-organization-prac-015",
+      "dbms-file-organization-prac-018",
+      "dbms-file-organization-prac-009",
+      "dbms-file-organization-prac-002",
+      "dbms-indexing-prac-013",
+      "dbms-indexing-prac-010",
+      "dbms-indexing-prac-017",
+      "dbms-indexing-prac-015",
+      "dbms-indexing-prac-024"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-006",
+      "cn-application-layer-prac-014",
+      "cn-application-layer-prac-009",
+      "cn-application-layer-prac-010",
+      "cn-application-layer-prac-003",
+      "cn-network-security-prac-009",
+      "cn-network-security-prac-005",
+      "cn-network-security-prac-015",
+      "cn-network-security-prac-021",
+      "cn-network-security-prac-016"
+     ]
+    }
+   ],
+   "dsa": [
+    "length-of-longest-fibonacci-subsequence",
+    "longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit"
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "deadlocks",
+      "memory-management"
+     ],
+     "questionIds": [
+      "os-deadlocks-prac-013",
+      "os-deadlocks-prac-008",
+      "os-deadlocks-prac-011",
+      "os-deadlocks-prac-001",
+      "os-deadlocks-prac-010",
+      "os-memory-management-med-004",
+      "os-memory-management-prac-008",
+      "os-memory-management-prac-004",
+      "os-memory-management-med-009",
+      "os-memory-management-med-012"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "database-fundamentals",
+      "er-model"
+     ],
+     "questionIds": [
+      "dbms-database-fundamentals-prac-005",
+      "dbms-database-fundamentals-prac-020",
+      "dbms-database-fundamentals-prac-025",
+      "dbms-database-fundamentals-prac-011",
+      "dbms-database-fundamentals-prac-006",
+      "dbms-er-model-prac-014",
+      "dbms-er-model-prac-025",
+      "dbms-er-model-prac-008",
+      "dbms-er-model-prac-022",
+      "dbms-er-model-prac-002"
+     ]
+    }
+   ],
+   "dsa": [
+    "find-the-longest-valid-obstacle-course-at-each-position",
+    "number-of-longest-increasing-subsequence"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-022",
+      "cn-network-fundamentals-prac-010",
+      "cn-network-fundamentals-prac-025",
+      "cn-network-fundamentals-prac-001",
+      "cn-network-fundamentals-prac-017",
+      "cn-physical-layer-prac-020",
+      "cn-physical-layer-prac-023",
+      "cn-physical-layer-prac-016",
+      "cn-physical-layer-prac-014",
+      "cn-physical-layer-prac-006"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "virtual-memory",
+      "file-systems"
+     ],
+     "questionIds": [
+      "os-virtual-memory-prac-003",
+      "os-virtual-memory-prac-001",
+      "os-virtual-memory-prac-002",
+      "os-virtual-memory-prac-004",
+      "os-virtual-memory-med-008",
+      "os-file-systems-med-005",
+      "os-file-systems-prac-005",
+      "os-file-systems-prac-011",
+      "os-file-systems-med-002",
+      "os-file-systems-prac-001"
+     ]
+    }
+   ],
+   "dsa": [
+    "subarrays-with-k-different-integers",
+    "satisfiability-of-equality-equations"
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-model",
+      "relational-algebra"
+     ],
+     "questionIds": [
+      "dbms-relational-model-prac-019",
+      "dbms-relational-model-prac-016",
+      "dbms-relational-model-prac-010",
+      "dbms-relational-model-prac-005",
+      "dbms-relational-model-prac-023",
+      "dbms-relational-algebra-prac-023",
+      "dbms-relational-algebra-prac-022",
+      "dbms-relational-algebra-prac-006",
+      "dbms-relational-algebra-prac-011",
+      "dbms-relational-algebra-prac-009"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-022",
+      "cn-data-link-layer-prac-002",
+      "cn-data-link-layer-prac-004",
+      "cn-data-link-layer-prac-019",
+      "cn-data-link-layer-prac-024",
+      "cn-medium-access-control-prac-013",
+      "cn-medium-access-control-prac-016",
+      "cn-medium-access-control-prac-012",
+      "cn-medium-access-control-prac-024",
+      "cn-medium-access-control-prac-021"
+     ]
+    }
+   ],
+   "dsa": [
+    "as-far-from-land-as-possible",
+    "total-hamming-distance"
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "io-and-disk-scheduling",
+      "protection-and-security"
+     ],
+     "questionIds": [
+      "os-io-and-disk-scheduling-prac-013",
+      "os-io-and-disk-scheduling-med-001",
+      "os-io-and-disk-scheduling-med-009",
+      "os-io-and-disk-scheduling-med-002",
+      "os-io-and-disk-scheduling-prac-002",
+      "os-protection-and-security-prac-004",
+      "os-protection-and-security-prac-007",
+      "os-protection-and-security-prac-010",
+      "os-protection-and-security-prac-001",
+      "os-protection-and-security-prac-003"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-calculus",
+      "sql"
+     ],
+     "questionIds": [
+      "dbms-relational-calculus-prac-009",
+      "dbms-relational-calculus-prac-002",
+      "dbms-relational-calculus-prac-008",
+      "dbms-relational-calculus-prac-010",
+      "dbms-relational-calculus-prac-020",
+      "dbms-sql-prac-025",
+      "dbms-sql-prac-006",
+      "dbms-sql-prac-004",
+      "dbms-sql-prac-001",
+      "dbms-sql-prac-010"
+     ]
+    }
+   ],
+   "dsa": [
+    "number-of-boomerangs",
+    "maximum-xor-of-two-numbers-in-an-array"
+   ]
+  },
+  {
+   "date": "2027-02-13",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-002",
+      "cn-ip-addressing-prac-014",
+      "cn-ip-addressing-prac-019",
+      "cn-ip-addressing-prac-003",
+      "cn-ip-addressing-prac-016",
+      "cn-ipv4-prac-010",
+      "cn-ipv4-prac-001",
+      "cn-ipv4-prac-019",
+      "cn-ipv4-prac-013",
+      "cn-ipv4-prac-022"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "os-fundamentals",
+      "processes"
+     ],
+     "questionIds": [
+      "os-os-fundamentals-med-004",
+      "os-os-fundamentals-med-012",
+      "os-os-fundamentals-prac-009",
+      "os-os-fundamentals-prac-011",
+      "os-os-fundamentals-prac-002",
+      "os-processes-prac-011",
+      "os-processes-prac-012",
+      "os-processes-prac-004",
+      "os-processes-prac-001",
+      "os-processes-med-009"
+     ]
+    }
+   ],
+   "dsa": [
+    "queue-reconstruction-by-height",
+    "maximum-width-ramp"
+   ]
+  },
+  {
+   "date": "2027-02-14",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "normalization",
+      "transactions"
+     ],
+     "questionIds": [
+      "dbms-normalization-prac-012",
+      "dbms-normalization-prac-015",
+      "dbms-normalization-prac-025",
+      "dbms-normalization-prac-021",
+      "dbms-normalization-prac-023",
+      "dbms-transactions-prac-020",
+      "dbms-transactions-prac-021",
+      "dbms-transactions-prac-014",
+      "dbms-transactions-prac-013",
+      "dbms-transactions-prac-022"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-006",
+      "cn-routing-prac-010",
+      "cn-routing-prac-019",
+      "cn-routing-prac-009",
+      "cn-routing-prac-018",
+      "cn-transport-layer-prac-025",
+      "cn-transport-layer-prac-020",
+      "cn-transport-layer-prac-019",
+      "cn-transport-layer-prac-002",
+      "cn-transport-layer-prac-010"
+     ]
+    }
+   ],
+   "dsa": [
+    "unique-paths-iii",
+    "capacity-to-ship-packages-within-d-days"
+   ]
+  },
+  {
+   "date": "2027-02-15",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "threads",
+      "cpu-scheduling"
+     ],
+     "questionIds": [
+      "os-threads-med-001",
+      "os-threads-med-008",
+      "os-threads-prac-005",
+      "os-threads-med-011",
+      "os-threads-med-005",
+      "os-cpu-scheduling-med-011",
+      "os-cpu-scheduling-med-008",
+      "os-cpu-scheduling-prac-008",
+      "os-cpu-scheduling-prac-001",
+      "os-cpu-scheduling-med-007"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "serializability",
+      "concurrency-control"
+     ],
+     "questionIds": [
+      "dbms-serializability-prac-018",
+      "dbms-serializability-prac-005",
+      "dbms-serializability-prac-024",
+      "dbms-serializability-prac-017",
+      "dbms-serializability-prac-016",
+      "dbms-concurrency-control-prac-010",
+      "dbms-concurrency-control-prac-012",
+      "dbms-concurrency-control-prac-009",
+      "dbms-concurrency-control-prac-016",
+      "dbms-concurrency-control-prac-024"
+     ]
+    }
+   ],
+   "dsa": [
+    "design-browser-history",
+    "binary-tree-cameras"
+   ]
+  },
+  {
+   "date": "2027-02-16",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-004",
+      "cn-application-layer-prac-018",
+      "cn-application-layer-prac-002",
+      "cn-application-layer-prac-023",
+      "cn-application-layer-prac-025",
+      "cn-network-security-prac-004",
+      "cn-network-security-prac-017",
+      "cn-network-security-prac-023",
+      "cn-network-security-prac-008",
+      "cn-network-security-prac-018"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "synchronization",
+      "deadlocks"
+     ],
+     "questionIds": [
+      "os-synchronization-prac-002",
+      "os-synchronization-med-012",
+      "os-synchronization-prac-004",
+      "os-synchronization-med-010",
+      "os-synchronization-prac-005",
+      "os-deadlocks-med-002",
+      "os-deadlocks-med-001",
+      "os-deadlocks-prac-007",
+      "os-deadlocks-prac-003",
+      "os-deadlocks-med-012"
+     ]
+    }
+   ],
+   "dsa": [
+    "construct-target-array-with-multiple-sums",
+    "remove-zero-sum-consecutive-nodes-from-linked-list"
+   ]
+  },
+  {
+   "date": "2027-02-17",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "file-organization",
+      "indexing"
+     ],
+     "questionIds": [
+      "dbms-file-organization-prac-016",
+      "dbms-file-organization-prac-024",
+      "dbms-file-organization-prac-022",
+      "dbms-file-organization-prac-021",
+      "dbms-file-organization-prac-023",
+      "dbms-indexing-prac-010",
+      "dbms-indexing-prac-021",
+      "dbms-indexing-prac-009",
+      "dbms-indexing-prac-016",
+      "dbms-indexing-prac-012"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "network-fundamentals",
+      "physical-layer"
+     ],
+     "questionIds": [
+      "cn-network-fundamentals-prac-014",
+      "cn-network-fundamentals-prac-019",
+      "cn-network-fundamentals-prac-015",
+      "cn-network-fundamentals-prac-018",
+      "cn-network-fundamentals-prac-012",
+      "cn-physical-layer-prac-024",
+      "cn-physical-layer-prac-015",
+      "cn-physical-layer-prac-003",
+      "cn-physical-layer-prac-008",
+      "cn-physical-layer-prac-018"
+     ]
+    }
+   ],
+   "dsa": [
+    "largest-color-value-in-a-directed-graph",
+    "minimum-score-triangulation-of-polygon"
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "memory-management",
+      "virtual-memory"
+     ],
+     "questionIds": [
+      "os-memory-management-med-003",
+      "os-memory-management-med-007",
+      "os-memory-management-prac-009",
+      "os-memory-management-prac-007",
+      "os-memory-management-med-006",
+      "os-virtual-memory-prac-006",
+      "os-virtual-memory-med-006",
+      "os-virtual-memory-med-010",
+      "os-virtual-memory-prac-009",
+      "os-virtual-memory-prac-013"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "database-fundamentals",
+      "er-model"
+     ],
+     "questionIds": [
+      "dbms-database-fundamentals-prac-008",
+      "dbms-database-fundamentals-prac-024",
+      "dbms-database-fundamentals-prac-010",
+      "dbms-database-fundamentals-prac-001",
+      "dbms-database-fundamentals-prac-007",
+      "dbms-er-model-prac-007",
+      "dbms-er-model-prac-024",
+      "dbms-er-model-prac-011",
+      "dbms-er-model-prac-020",
+      "dbms-er-model-prac-010"
+     ]
+    }
+   ],
+   "dsa": [
+    "shortest-bridge",
+    "stone-game-iii"
+   ]
+  },
+  {
+   "date": "2027-02-19",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "data-link-layer",
+      "medium-access-control"
+     ],
+     "questionIds": [
+      "cn-data-link-layer-prac-023",
+      "cn-data-link-layer-prac-021",
+      "cn-data-link-layer-prac-012",
+      "cn-data-link-layer-prac-016",
+      "cn-data-link-layer-prac-009",
+      "cn-medium-access-control-prac-020",
+      "cn-medium-access-control-prac-017",
+      "cn-medium-access-control-prac-008",
+      "cn-medium-access-control-prac-022",
+      "cn-medium-access-control-prac-002"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "file-systems",
+      "io-and-disk-scheduling"
+     ],
+     "questionIds": [
+      "os-file-systems-prac-007",
+      "os-file-systems-med-011",
+      "os-file-systems-prac-003",
+      "os-file-systems-prac-006",
+      "os-file-systems-med-007",
+      "os-io-and-disk-scheduling-med-006",
+      "os-io-and-disk-scheduling-prac-008",
+      "os-io-and-disk-scheduling-med-007",
+      "os-io-and-disk-scheduling-med-011",
+      "os-io-and-disk-scheduling-med-005"
+     ]
+    }
+   ],
+   "dsa": [
+    "letter-tile-possibilities",
+    "minimum-number-of-taps-to-open-to-water-a-garden"
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-model",
+      "relational-algebra"
+     ],
+     "questionIds": [
+      "dbms-relational-model-prac-003",
+      "dbms-relational-model-prac-002",
+      "dbms-relational-model-prac-007",
+      "dbms-relational-model-prac-004",
+      "dbms-relational-model-prac-025",
+      "dbms-relational-algebra-prac-005",
+      "dbms-relational-algebra-prac-001",
+      "dbms-relational-algebra-prac-013",
+      "dbms-relational-algebra-prac-018",
+      "dbms-relational-algebra-prac-010"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "ip-addressing",
+      "ipv4"
+     ],
+     "questionIds": [
+      "cn-ip-addressing-prac-004",
+      "cn-ip-addressing-prac-022",
+      "cn-ip-addressing-prac-024",
+      "cn-ip-addressing-prac-007",
+      "cn-ip-addressing-prac-017",
+      "cn-ipv4-prac-006",
+      "cn-ipv4-prac-025",
+      "cn-ipv4-prac-008",
+      "cn-ipv4-prac-015",
+      "cn-ipv4-prac-007"
+     ]
+    }
+   ],
+   "dsa": [
+    "palindrome-pairs",
+    "longest-univalue-path"
+   ]
+  },
+  {
+   "date": "2027-02-21",
+   "quizzes": [
+    {
+     "subject": "os",
+     "topics": [
+      "protection-and-security",
+      "os-fundamentals"
+     ],
+     "questionIds": [
+      "os-protection-and-security-prac-012",
+      "os-protection-and-security-med-007",
+      "os-protection-and-security-prac-002",
+      "os-protection-and-security-med-009",
+      "os-protection-and-security-med-001",
+      "os-os-fundamentals-prac-006",
+      "os-os-fundamentals-prac-005",
+      "os-os-fundamentals-med-010",
+      "os-os-fundamentals-prac-001",
+      "os-os-fundamentals-med-002"
+     ]
+    },
+    {
+     "subject": "dbms",
+     "topics": [
+      "relational-calculus",
+      "sql"
+     ],
+     "questionIds": [
+      "dbms-relational-calculus-prac-006",
+      "dbms-relational-calculus-prac-004",
+      "dbms-relational-calculus-prac-017",
+      "dbms-relational-calculus-prac-013",
+      "dbms-relational-calculus-prac-005",
+      "dbms-sql-prac-018",
+      "dbms-sql-prac-023",
+      "dbms-sql-prac-022",
+      "dbms-sql-prac-016",
+      "dbms-sql-prac-011"
+     ]
+    }
+   ],
+   "dsa": [
+    "meeting-rooms-iii",
+    "minimum-flips-to-make-a-or-b-equal-to-c"
+   ]
+  },
+  {
+   "date": "2027-02-22",
+   "quizzes": [
+    {
+     "subject": "cn",
+     "topics": [
+      "routing",
+      "transport-layer"
+     ],
+     "questionIds": [
+      "cn-routing-prac-003",
+      "cn-routing-prac-024",
+      "cn-routing-prac-004",
+      "cn-routing-prac-020",
+      "cn-routing-prac-008",
+      "cn-transport-layer-prac-015",
+      "cn-transport-layer-prac-003",
+      "cn-transport-layer-prac-005",
+      "cn-transport-layer-prac-007",
+      "cn-transport-layer-prac-024"
+     ]
+    },
+    {
+     "subject": "os",
+     "topics": [
+      "processes",
+      "threads"
+     ],
+     "questionIds": [
+      "os-processes-prac-013",
+      "os-processes-med-006",
+      "os-processes-med-012",
+      "os-processes-med-007",
+      "os-processes-prac-007",
+      "os-threads-med-003",
+      "os-threads-med-006",
+      "os-threads-prac-011",
+      "os-threads-med-012",
+      "os-threads-prac-004"
+     ]
+    }
+   ],
+   "dsa": [
+    "maximum-frequency-stack",
+    "sum-of-subarray-ranges"
+   ]
+  },
+  {
+   "date": "2027-02-23",
+   "quizzes": [
+    {
+     "subject": "dbms",
+     "topics": [
+      "normalization",
+      "transactions"
+     ],
+     "questionIds": [
+      "dbms-normalization-prac-004",
+      "dbms-normalization-prac-014",
+      "dbms-normalization-prac-016",
+      "dbms-normalization-prac-009",
+      "dbms-normalization-prac-024",
+      "dbms-transactions-prac-019",
+      "dbms-transactions-prac-010",
+      "dbms-transactions-prac-006",
+      "dbms-transactions-prac-017",
+      "dbms-transactions-prac-018"
+     ]
+    },
+    {
+     "subject": "cn",
+     "topics": [
+      "application-layer",
+      "network-security"
+     ],
+     "questionIds": [
+      "cn-application-layer-prac-020",
+      "cn-application-layer-prac-019",
+      "cn-application-layer-prac-008",
+      "cn-application-layer-prac-007",
+      "cn-application-layer-prac-022",
+      "cn-network-security-prac-011",
+      "cn-network-security-prac-025",
+      "cn-network-security-prac-001",
+      "cn-network-security-prac-002",
+      "cn-network-security-prac-012"
+     ]
+    }
+   ],
+   "dsa": [
+    "similar-string-groups",
+    "reverse-nodes-in-even-length-groups"
+   ]
+  }
+ ]
+}

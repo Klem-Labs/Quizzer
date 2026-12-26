@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="none" stroke="#231f20">
+<title>Subnet for link state routing</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M40 120 L140 40"/>
+<path d="M40 120 L140 200"/>
+<path d="M140 40 L280 40"/>
+<path d="M280 40 L380 120"/>
+<path d="M280 40 L140 200"/>
+<path d="M140 40 L280 200"/>
+<path d="M380 120 L280 200"/>
+<path d="M140 200 L280 200"/>
+<text x="80" y="68" text-anchor="middle" fill="#231f20" stroke="none">4</text>
+<text x="80" y="182" text-anchor="middle" fill="#231f20" stroke="none">5</text>
+<text x="210" y="32" text-anchor="middle" fill="#231f20" stroke="none">2</text>
+<text x="340" y="68" text-anchor="middle" fill="#231f20" stroke="none">3</text>
+<text x="248" y="92" text-anchor="middle" fill="#231f20" stroke="none">1</text>
+<text x="172" y="92" text-anchor="middle" fill="#231f20" stroke="none">6</text>
+<text x="340" y="182" text-anchor="middle" fill="#231f20" stroke="none">7</text>
+<text x="210" y="220" text-anchor="middle" fill="#231f20" stroke="none">8</text>
+<circle cx="40" cy="120" r="17" fill="#fff"/>
+<text x="40" y="125.6" text-anchor="middle" fill="#231f20" stroke="none">A</text>
+<circle cx="140" cy="40" r="17" fill="#fff"/>
+<text x="140" y="45.6" text-anchor="middle" fill="#231f20" stroke="none">B</text>
+<circle cx="280" cy="40" r="17" fill="#fff"/>
+<text x="280" y="45.6" text-anchor="middle" fill="#231f20" stroke="none">C</text>
+<circle cx="380" cy="120" r="17" fill="#fff"/>
+<text x="380" y="125.6" text-anchor="middle" fill="#231f20" stroke="none">D</text>
+<circle cx="140" cy="200" r="17" fill="#fff"/>
+<text x="140" y="205.6" text-anchor="middle" fill="#231f20" stroke="none">E</text>
+<circle cx="280" cy="200" r="17" fill="#fff"/>
+<text x="280" y="205.6" text-anchor="middle" fill="#231f20" stroke="none">F</text>
+</svg>

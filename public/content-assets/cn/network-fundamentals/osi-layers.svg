@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="none" stroke="#231f20">
+<title>OSI reference model</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<text x="130" y="24" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Sender</text>
+<text x="510" y="24" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Receiver</text>
+<rect x="50" y="40" width="160" height="36" fill="none"/>
+<text x="130" y="63.25" text-anchor="middle" fill="#231f20" stroke="none">7  Application</text>
+<rect x="430" y="40" width="160" height="36" fill="none"/>
+<text x="510" y="63.25" text-anchor="middle" fill="#231f20" stroke="none">7  Application</text>
+<path d="M216 58 L270 58" stroke-dasharray="5 4"/>
+<path d="M370 58 L424 58" stroke-dasharray="5 4"/>
+<text x="320" y="63" text-anchor="middle" fill="#231f20" stroke="none">Data</text>
+<rect x="50" y="86" width="160" height="36" fill="none"/>
+<text x="130" y="109.25" text-anchor="middle" fill="#231f20" stroke="none">6  Presentation</text>
+<rect x="430" y="86" width="160" height="36" fill="none"/>
+<text x="510" y="109.25" text-anchor="middle" fill="#231f20" stroke="none">6  Presentation</text>
+<path d="M216 104 L270 104" stroke-dasharray="5 4"/>
+<path d="M370 104 L424 104" stroke-dasharray="5 4"/>
+<text x="320" y="109" text-anchor="middle" fill="#231f20" stroke="none">Data</text>
+<rect x="50" y="132" width="160" height="36" fill="none"/>
+<text x="130" y="155.25" text-anchor="middle" fill="#231f20" stroke="none">5  Session</text>
+<rect x="430" y="132" width="160" height="36" fill="none"/>
+<text x="510" y="155.25" text-anchor="middle" fill="#231f20" stroke="none">5  Session</text>
+<path d="M216 150 L270 150" stroke-dasharray="5 4"/>
+<path d="M370 150 L424 150" stroke-dasharray="5 4"/>
+<text x="320" y="155" text-anchor="middle" fill="#231f20" stroke="none">Data</text>
+<rect x="50" y="178" width="160" height="36" fill="#e6e6e6"/>
+<text x="130" y="201.25" text-anchor="middle" fill="#231f20" stroke="none">4  Transport</text>
+<rect x="430" y="178" width="160" height="36" fill="#e6e6e6"/>
+<text x="510" y="201.25" text-anchor="middle" fill="#231f20" stroke="none">4  Transport</text>
+<path d="M216 196 L270 196" stroke-dasharray="5 4"/>
+<path d="M370 196 L424 196" stroke-dasharray="5 4"/>
+<text x="320" y="201" text-anchor="middle" fill="#231f20" stroke="none">Segments</text>
+<rect x="50" y="224" width="160" height="36" fill="#e6e6e6"/>
+<text x="130" y="247.25" text-anchor="middle" fill="#231f20" stroke="none">3  Network</text>
+<rect x="430" y="224" width="160" height="36" fill="#e6e6e6"/>
+<text x="510" y="247.25" text-anchor="middle" fill="#231f20" stroke="none">3  Network</text>
+<path d="M216 242 L270 242" stroke-dasharray="5 4"/>
+<path d="M370 242 L424 242" stroke-dasharray="5 4"/>
+<text x="320" y="247" text-anchor="middle" fill="#231f20" stroke="none">Packets</text>
+<rect x="50" y="270" width="160" height="36" fill="#e6e6e6"/>
+<text x="130" y="293.25" text-anchor="middle" fill="#231f20" stroke="none">2  Data link</text>
+<rect x="430" y="270" width="160" height="36" fill="#e6e6e6"/>
+<text x="510" y="293.25" text-anchor="middle" fill="#231f20" stroke="none">2  Data link</text>
+<path d="M216 288 L270 288" stroke-dasharray="5 4"/>
+<path d="M370 288 L424 288" stroke-dasharray="5 4"/>
+<text x="320" y="293" text-anchor="middle" fill="#231f20" stroke="none">Frames</text>
+<rect x="50" y="316" width="160" height="36" fill="#e6e6e6"/>
+<text x="130" y="339.25" text-anchor="middle" fill="#231f20" stroke="none">1  Physical</text>
+<rect x="430" y="316" width="160" height="36" fill="#e6e6e6"/>
+<text x="510" y="339.25" text-anchor="middle" fill="#231f20" stroke="none">1  Physical</text>
+<path d="M216 334 L270 334" stroke-dasharray="5 4"/>
+<path d="M370 334 L424 334" stroke-dasharray="5 4"/>
+<text x="320" y="339" text-anchor="middle" fill="#231f20" stroke="none">Bits</text>
+<path d="M30 45 L30 350" marker-end="url(#a)"/>
+<path d="M610 350 L610 45" marker-end="url(#a)"/>
+<path d="M130 352 L130 390"/>
+<path d="M510 390 L510 352" marker-end="url(#a)"/>
+<rect x="50" y="390" width="540" height="30" fill="none"/>
+<text x="320" y="410.25" text-anchor="middle" fill="#231f20" stroke="none">Transmission medium</text>
+</svg>
