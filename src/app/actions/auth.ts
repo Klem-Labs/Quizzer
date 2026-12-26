@@ -1,6 +1,5 @@
 "use server";
 
-import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSession, destroySession, requireUser } from "@/lib/auth";
@@ -56,13 +55,6 @@ function parseLeetcodeUsername(input: string): string | null {
   return /^[A-Za-z0-9_-]{1,40}$/.test(name) ? name : null;
 }
 
-function matchesInviteCode(input: string): boolean {
-  const expected = process.env.INVITE_CODE;
-  if (!expected) return false;
-  const digest = (text: string) => createHash("sha256").update(text).digest();
-  return timingSafeEqual(digest(input), digest(expected));
-}
-
 function checkPassword(password: string): string | null {
   if (password.length < MIN_PASSWORD_LENGTH) {
     return `Use at least ${MIN_PASSWORD_LENGTH} characters for the password.`;
@@ -78,14 +70,6 @@ export async function join(_: FormState, form: FormData): Promise<FormState> {
   const values = { name, email, leetcode };
   const fail = (error: string): FormState => ({ error, values });
 
-  if (!process.env.INVITE_CODE) {
-    return fail("Sign-ups are closed. Ask your cohort admin to set an invite code.");
-  }
-  if (isLockedOut("join")) return fail("Too many attempts. Try again in 15 minutes.");
-  if (!matchesInviteCode(field(form, "invite"))) {
-    recordFailure("join");
-    return fail("That invite code is not right. Check it with whoever invited you.");
-  }
   if (!name || name.length > 60) return fail("Enter your name, up to 60 characters.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
     return fail("Enter a valid email address.");

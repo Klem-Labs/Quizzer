@@ -16,7 +16,7 @@ This repository is also the source of truth for the content: notes, questions, D
 | `/dsa` | Daily LeetCode problems with hints and related notes |
 | `/leaderboard` | Cohort standings by week, month and all time |
 | `/interview` | Placeholder screens for audio mock interviews. There is no backend yet |
-| `/join`, `/login`, `/profile` | Invite-only accounts, LeetCode username and password change |
+| `/join`, `/login`, `/profile` | Accounts, LeetCode username and password change |
 
 A day ends at **00:00 GMT (5:30 AM IST)** everywhere in the app.
 
@@ -50,7 +50,6 @@ You need **Node.js** `>=22.12.0`, npm and a **Neon PostgreSQL** database.
    | --- | --- |
    | `DATABASE_URL` | Pooled Neon connection (host contains `-pooler`), used by the app |
    | `DATABASE_URL_UNPOOLED` | Direct Neon connection, used by migrations |
-   | `INVITE_CODE` | Code that members enter to create an account. Leave it empty to close sign-ups |
 
    Never commit `.env.local` or real credentials.
 
@@ -66,7 +65,7 @@ You need **Node.js** `>=22.12.0`, npm and a **Neon PostgreSQL** database.
    npm run dev
    ```
 
-Set the same three variables in the hosting environment when you deploy.
+Set the same two variables in the hosting environment when you deploy.
 
 ## Extending the schedule
 

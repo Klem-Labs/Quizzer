@@ -54,7 +54,7 @@ The app reads notes, questions, DSA problems and the schedule from the repositor
 
 ### Accounts
 
-Members create an account with an email address, a password, their LeetCode username and the cohort's `INVITE_CODE`. There is no email service, so a forgotten password cannot be reset by the member.
+Members create an account with an email address, a password and their LeetCode username. There is no email service, so a forgotten password cannot be reset by the member.
 
 ### Day boundary
 

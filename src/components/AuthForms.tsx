@@ -52,7 +52,7 @@ export function SignInForm() {
           {pending ? "Signing in…" : "Sign in"}
         </button>
         <p className="form-hint" style={{ margin: 0 }}>
-          Have an invite code?{" "}
+          New here?{" "}
           <Link href="/join" className="text-link">
             Create an account
           </Link>
@@ -65,9 +65,8 @@ export function SignInForm() {
 export function JoinForm() {
   const [state, action, pending] = useActionState(join, {});
   return (
-    <AuthCard title="Join your cohort" intro="You need the invite code from your group.">
+    <AuthCard title="Join your cohort" intro="Create your account to start today's quizzes and problems.">
       <form action={action} className="form-stack">
-        <FormField name="invite" label="Invite code" autoComplete="off" required />
         <FormField
           name="name"
           label="Name"
