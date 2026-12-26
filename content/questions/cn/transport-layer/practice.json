@@ -1,0 +1,1209 @@
+{
+  "schemaVersion": 1,
+  "subject": "cn",
+  "topic": "transport-layer",
+  "questions": [
+    {
+      "id": "cn-transport-layer-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/ports-and-sockets.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the transport layer provide that the network layer does not?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delivery to a particular process on a host"
+        },
+        {
+          "key": "B",
+          "text": "Delivery to a particular host"
+        },
+        {
+          "key": "C",
+          "text": "Conversion of bits to signals"
+        },
+        {
+          "key": "D",
+          "text": "Delivery across a single link"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The network layer does this.",
+        "C": "The physical layer does this.",
+        "D": "The data link layer does this."
+      },
+      "explanationMarkdown": "Port numbers identify the processes.",
+      "trapTag": "process-delivery",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/ports-and-sockets.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which range holds the **well-known** ports?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 to 255"
+        },
+        {
+          "key": "B",
+          "text": "49,152 to 65,535"
+        },
+        {
+          "key": "C",
+          "text": "0 to 1023"
+        },
+        {
+          "key": "D",
+          "text": "1024 to 49,151"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The well-known range is larger.",
+        "B": "These are dynamic or ephemeral ports.",
+        "D": "These are registered ports."
+      },
+      "explanationMarkdown": "Servers use well-known ports so that clients know where to reach them.",
+      "trapTag": "well-known-range",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/ports-and-sockets.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does a socket address consist of?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A domain name and a MAC address"
+        },
+        {
+          "key": "B",
+          "text": "An IP address and a port number"
+        },
+        {
+          "key": "C",
+          "text": "Two port numbers"
+        },
+        {
+          "key": "D",
+          "text": "A MAC address and an IP address"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "These do not identify a process.",
+        "C": "The host must be identified as well.",
+        "D": "Neither identifies a process."
+      },
+      "explanationMarkdown": "The IP address identifies the host, and the port identifies the process.",
+      "trapTag": "socket-address",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/ports-and-sockets.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Many clients are connected to one web server on port 80. How does the server's TCP tell the connections apart?",
+      "options": [
+        {
+          "key": "A",
+          "text": "By the client's IP address and port together with its own"
+        },
+        {
+          "key": "B",
+          "text": "By the client's MAC address"
+        },
+        {
+          "key": "C",
+          "text": "By giving each client a different server port"
+        },
+        {
+          "key": "D",
+          "text": "By the order in which the clients connected"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It is not visible beyond the local link.",
+        "C": "The server port stays 80.",
+        "D": "Order does not identify a segment."
+      },
+      "explanationMarkdown": "Four values identify a TCP connection: both IP addresses and both ports.",
+      "trapTag": "same-server-port",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-005",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "How long is the UDP header, in bytes?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "It has four 16-bit fields: source port, destination port, length and checksum.",
+      "trapTag": "udp-header-size",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-006",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An IP datagram has a total length of 100 bytes and a 20-byte header. It carries a UDP datagram. How many bytes of application data are there?",
+      "answer": {
+        "numericValue": 72,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "The UDP length is $100 - 20 = 80$ bytes. Without the 8-byte UDP header, 72 remain.",
+      "trapTag": "udp-data-length",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-007",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which applications usually suit UDP?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Downloading a file that must be complete"
+        },
+        {
+          "key": "B",
+          "text": "Online games"
+        },
+        {
+          "key": "C",
+          "text": "Short DNS queries"
+        },
+        {
+          "key": "D",
+          "text": "Live voice calls"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This needs the reliability of TCP."
+      },
+      "explanationMarkdown": "UDP has little overhead and does not hold up new data to recover old data.",
+      "trapTag": "udp-uses",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A UDP receiver finds that the checksum of a datagram is wrong. What does it do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Corrects the damaged bits"
+        },
+        {
+          "key": "B",
+          "text": "Discards the datagram silently"
+        },
+        {
+          "key": "C",
+          "text": "Asks the sender to transmit it again"
+        },
+        {
+          "key": "D",
+          "text": "Closes the connection"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The checksum only detects errors.",
+        "C": "UDP has no retransmission.",
+        "D": "UDP has no connection."
+      },
+      "explanationMarkdown": "The sender is not told. An application that needs reliability must provide it.",
+      "trapTag": "udp-error-handling",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why does the UDP checksum include a pseudo header with the IP addresses?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To encrypt the addresses"
+        },
+        {
+          "key": "B",
+          "text": "To make the UDP header longer"
+        },
+        {
+          "key": "C",
+          "text": "To detect a datagram delivered to the wrong host"
+        },
+        {
+          "key": "D",
+          "text": "To replace the IP header"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A checksum does not encrypt.",
+        "B": "The pseudo header is not transmitted.",
+        "D": "The IP header is still needed."
+      },
+      "explanationMarkdown": "It also contains the protocol number and the UDP length.",
+      "trapTag": "pseudo-header",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A TCP receiver has correctly received all bytes up to number 4000. What acknowledgement number does it send?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3999"
+        },
+        {
+          "key": "B",
+          "text": "4000"
+        },
+        {
+          "key": "C",
+          "text": "1"
+        },
+        {
+          "key": "D",
+          "text": "4001"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This byte has already been received.",
+        "B": "The number names the next byte expected.",
+        "C": "Acknowledgement numbers count bytes of the stream."
+      },
+      "explanationMarkdown": "TCP acknowledgements are cumulative and name the next byte expected.",
+      "trapTag": "ack-number-meaning",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A TCP segment has sequence number 5000 and carries 700 bytes of data. What sequence number does the next data segment have?",
+      "answer": {
+        "numericValue": 5700,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The segment carries bytes 5000 to 5699, so the next begins with 5700.",
+      "trapTag": "next-sequence-number",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-012",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "The HLEN field of a TCP header is 8. How long is the header, in bytes?",
+      "answer": {
+        "numericValue": 32,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "HLEN counts 4-byte words: $8 \\times 4 = 32$ bytes, of which 12 are options.",
+      "trapTag": "tcp-header-length",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which TCP flag refuses or aborts a connection at once?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RST"
+        },
+        {
+          "key": "B",
+          "text": "PSH"
+        },
+        {
+          "key": "C",
+          "text": "FIN"
+        },
+        {
+          "key": "D",
+          "text": "URG"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This asks for prompt delivery of data.",
+        "C": "This ends a connection in an orderly way.",
+        "D": "This marks urgent data."
+      },
+      "explanationMarkdown": "FIN says that the sender has no more data. RST resets the connection.",
+      "trapTag": "flag-roles",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A program writes 300 bytes and then 200 bytes to a TCP connection. What can the receiving program rely on?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Some of the bytes may be missing"
+        },
+        {
+          "key": "B",
+          "text": "The 200 bytes may arrive before the 300"
+        },
+        {
+          "key": "C",
+          "text": "It reads exactly 300 bytes and then 200"
+        },
+        {
+          "key": "D",
+          "text": "The 500 bytes arrive in order, but not necessarily as two pieces"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "TCP resends lost data.",
+        "B": "TCP delivers bytes in order.",
+        "C": "TCP does not keep message boundaries."
+      },
+      "explanationMarkdown": "TCP is a byte stream. UDP keeps the boundaries between messages.",
+      "trapTag": "byte-stream",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the order of segments in the TCP three-way handshake?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ACK, SYN, SYN + ACK"
+        },
+        {
+          "key": "B",
+          "text": "SYN, ACK, SYN + ACK"
+        },
+        {
+          "key": "C",
+          "text": "SYN, SYN + ACK, ACK"
+        },
+        {
+          "key": "D",
+          "text": "SYN, SYN + ACK, FIN"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "There is nothing to acknowledge at the start.",
+        "B": "The server sends SYN and ACK together.",
+        "D": "FIN ends a connection."
+      },
+      "explanationMarkdown": "The client opens with SYN, and the server answers with its own SYN and an ACK.",
+      "trapTag": "handshake-order",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-016",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A client's SYN has sequence number 7300. What acknowledgement number does the server's SYN + ACK contain?",
+      "answer": {
+        "numericValue": 7301,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "A SYN uses one sequence number, so the server expects 7301 next.",
+      "trapTag": "handshake-ack",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A client has sent FIN, and the server has acknowledged it. What can still happen on this connection?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neither side can send anything"
+        },
+        {
+          "key": "B",
+          "text": "The client can open a new handshake on it"
+        },
+        {
+          "key": "C",
+          "text": "The client can send more data"
+        },
+        {
+          "key": "D",
+          "text": "The server can send data to the client"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only one direction is closed.",
+        "B": "The connection is still closing.",
+        "C": "FIN says that it has no more."
+      },
+      "explanationMarkdown": "This is a half-close. The server sends its own FIN when it has finished.",
+      "trapTag": "half-close",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why does the side that closes first stay in TIME-WAIT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To let delayed segments die out and to repeat its last ACK if needed"
+        },
+        {
+          "key": "B",
+          "text": "To wait for its application to close"
+        },
+        {
+          "key": "C",
+          "text": "To keep the connection ready for new data"
+        },
+        {
+          "key": "D",
+          "text": "To wait for the ACK of its FIN"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is CLOSE-WAIT on the other side.",
+        "C": "The connection is over.",
+        "D": "This is FIN-WAIT-1."
+      },
+      "explanationMarkdown": "It lasts for twice the maximum segment lifetime.",
+      "trapTag": "time-wait-reason",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A server shows thousands of connections in CLOSE-WAIT. What is the most likely cause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The server is waiting for 2 MSL"
+        },
+        {
+          "key": "B",
+          "text": "The network loses every ACK"
+        },
+        {
+          "key": "C",
+          "text": "The server program does not close its sockets after the clients have closed"
+        },
+        {
+          "key": "D",
+          "text": "The clients never sent a FIN"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is TIME-WAIT.",
+        "B": "This would affect other states.",
+        "D": "CLOSE-WAIT begins when a FIN arrives."
+      },
+      "explanationMarkdown": "In CLOSE-WAIT, TCP waits for its own application to close the connection.",
+      "trapTag": "close-wait-state",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does the congestion window grow during slow start?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It doubles every round trip"
+        },
+        {
+          "key": "B",
+          "text": "It stays constant"
+        },
+        {
+          "key": "C",
+          "text": "It halves every round trip"
+        },
+        {
+          "key": "D",
+          "text": "It grows by 1 MSS every round trip"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It grows until the threshold is reached.",
+        "C": "The window falls only after a sign of congestion.",
+        "D": "This is congestion avoidance."
+      },
+      "explanationMarkdown": "Despite its name, slow start is exponential.",
+      "trapTag": "slow-start-growth",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-021",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "Slow start begins with a window of 1 MSS, and the threshold is 8 MSS. A timeout occurs at the seventh transmission, and the window restarts at 1 MSS. What is the window, in MSS, for the twelfth transmission?",
+      "answer": {
+        "numericValue": 6,
+        "tolerance": 0,
+        "unit": "MSS"
+      },
+      "explanationMarkdown": "The windows are 1, 2, 4, 8, 9, 10, 11. The timeout at 11 sets the threshold to 5 (half of 11, rounded down). The windows continue as 1, 2, 4, 5, 6, so the twelfth is 6.",
+      "trapTag": "congestion-window-trace",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "The congestion window is 20 KB, and the receiver announces a window of 12 KB. How much unacknowledged data may the sender have?",
+      "options": [
+        {
+          "key": "A",
+          "text": "12 KB"
+        },
+        {
+          "key": "B",
+          "text": "8 KB"
+        },
+        {
+          "key": "C",
+          "text": "32 KB"
+        },
+        {
+          "key": "D",
+          "text": "20 KB"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The windows are not subtracted.",
+        "C": "The two windows are not added.",
+        "D": "The receiver could not hold it all."
+      },
+      "explanationMarkdown": "The limit is the smaller of the two windows.",
+      "trapTag": "effective-window",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "How does TCP Reno react to three duplicate ACKs?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It halves the window and continues with additive increase"
+        },
+        {
+          "key": "B",
+          "text": "It returns to a window of 1 MSS"
+        },
+        {
+          "key": "C",
+          "text": "It ignores them"
+        },
+        {
+          "key": "D",
+          "text": "It closes the connection"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Reno does this only after a timeout.",
+        "C": "They signal a lost segment.",
+        "D": "The connection continues."
+      },
+      "explanationMarkdown": "Duplicate ACKs show that later segments are still arriving, so the congestion is less severe than with a timeout.",
+      "trapTag": "reno-duplicate-acks",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A receiver announces a window of 0. Its later ACK, which opens the window, is lost. What prevents a deadlock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The TIME-WAIT timer"
+        },
+        {
+          "key": "B",
+          "text": "The persistence timer, which makes the sender probe the receiver"
+        },
+        {
+          "key": "C",
+          "text": "The keep-alive timer, after 2 hours"
+        },
+        {
+          "key": "D",
+          "text": "A NAK from the receiver"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is used after closing.",
+        "C": "It handles idle connections and would be far too slow.",
+        "D": "TCP has no NAKs."
+      },
+      "explanationMarkdown": "Plain ACKs are not acknowledged, so the receiver cannot know that its ACK was lost.",
+      "trapTag": "persistence-timer",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-025",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which tools does TCP use for error control?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Negative acknowledgement"
+        },
+        {
+          "key": "B",
+          "text": "Checksum"
+        },
+        {
+          "key": "C",
+          "text": "Timeout"
+        },
+        {
+          "key": "D",
+          "text": "Acknowledgement"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "TCP has none."
+      },
+      "explanationMarkdown": "Damaged segments are discarded without an acknowledgement, so the sender sends them again.",
+      "trapTag": "tcp-error-tools",
+      "tags": [
+        "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

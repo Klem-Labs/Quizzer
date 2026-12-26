@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": 1,
+  "subject": "cn",
+  "topic": "medium-access-control",
+  "questions": [
+    {
+      "id": "cn-medium-access-control-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/channel-allocation-and-aloha.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "When does a station transmit in **pure ALOHA**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only after sensing an idle channel"
+        },
+        {
+          "key": "B",
+          "text": "As soon as it has a frame"
+        },
+        {
+          "key": "C",
+          "text": "Only at the start of a slot"
+        },
+        {
+          "key": "D",
+          "text": "Only when it holds the token"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is CSMA.",
+        "C": "This is slotted ALOHA.",
+        "D": "This is token passing."
+      },
+      "explanationMarkdown": "The station does not check the channel. If no acknowledgement arrives, it tries again.",
+      "trapTag": "pure-aloha-rule",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/channel-allocation-and-aloha.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does slotted ALOHA change compared with pure ALOHA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stations listen before transmitting"
+        },
+        {
+          "key": "B",
+          "text": "Collisions become impossible"
+        },
+        {
+          "key": "C",
+          "text": "Stations may start transmitting only at slot boundaries"
+        },
+        {
+          "key": "D",
+          "text": "Each station owns a fixed slot"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is CSMA.",
+        "B": "Two stations can still choose the same slot.",
+        "D": "This is synchronous TDM."
+      },
+      "explanationMarkdown": "Frames now collide completely or not at all, which halves the vulnerable time.",
+      "trapTag": "slotted-aloha-rule",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/channel-allocation-and-aloha.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the maximum throughput of **slotted** ALOHA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "50%"
+        },
+        {
+          "key": "B",
+          "text": "About 18.4%"
+        },
+        {
+          "key": "C",
+          "text": "100%"
+        },
+        {
+          "key": "D",
+          "text": "About 36.8%"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The maximum is $1/e$.",
+        "B": "This is the maximum for pure ALOHA.",
+        "C": "Collisions and empty slots prevent this."
+      },
+      "explanationMarkdown": "$S = Ge^{-G}$ is largest at $G = 1$, where it equals $1/e \\approx 0.368$.",
+      "trapTag": "aloha-maximum",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-004",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/channel-allocation-and-aloha.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A slotted ALOHA channel has a capacity of 100 kbps. What is the highest throughput it can reach, in kbps, to one decimal place?",
+      "answer": {
+        "numericValue": 36.8,
+        "tolerance": 0.3,
+        "unit": "kbps"
+      },
+      "explanationMarkdown": "The maximum is $1/e \\approx 0.368$ of the capacity, or 36.8 kbps.",
+      "trapTag": "aloha-throughput-value",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/channel-allocation-and-aloha.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A frame takes time $T$ to send. What is the vulnerable time of pure ALOHA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$T/2$"
+        },
+        {
+          "key": "B",
+          "text": "$2T$"
+        },
+        {
+          "key": "C",
+          "text": "$T$"
+        },
+        {
+          "key": "D",
+          "text": "$4T$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Another frame can collide if it starts within $T$ before or after.",
+        "C": "This is the vulnerable time of slotted ALOHA.",
+        "D": "Only frames that overlap this one matter."
+      },
+      "explanationMarkdown": "A frame collides with any frame that starts from $T$ before it to $T$ after it begins.",
+      "trapTag": "vulnerable-time",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/channel-allocation-and-aloha.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which sublayer of the data link layer decides who may use a shared medium?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Network control"
+        },
+        {
+          "key": "B",
+          "text": "Logical link control (LLC)"
+        },
+        {
+          "key": "C",
+          "text": "Medium access control (MAC)"
+        },
+        {
+          "key": "D",
+          "text": "Session control"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "There is no such sublayer.",
+        "B": "This is the upper sublayer and does not control access.",
+        "D": "This is a separate OSI layer's work."
+      },
+      "explanationMarkdown": "MAC is the lower sublayer, next to the physical layer.",
+      "trapTag": "mac-sublayer",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does \"carrier sense\" mean in CSMA?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The station measures the strength of its own signal"
+        },
+        {
+          "key": "B",
+          "text": "The station waits for a token"
+        },
+        {
+          "key": "C",
+          "text": "The station asks a central controller for permission"
+        },
+        {
+          "key": "D",
+          "text": "The station listens to the channel before transmitting"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is not carrier sensing.",
+        "B": "This is token passing.",
+        "C": "CSMA has no controller."
+      },
+      "explanationMarkdown": "CSMA performs better than ALOHA because it avoids sending while another station is heard.",
+      "trapTag": "carrier-sense",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why can collisions still occur in CSMA, although stations listen first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every station has the same MAC address"
+        },
+        {
+          "key": "B",
+          "text": "A signal takes time to reach the other stations"
+        },
+        {
+          "key": "C",
+          "text": "The channel is divided into slots"
+        },
+        {
+          "key": "D",
+          "text": "Stations ignore the result of listening"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "MAC addresses are unique.",
+        "C": "Slots do not cause this.",
+        "D": "They defer when they hear a signal."
+      },
+      "explanationMarkdown": "A station may sense an idle channel while another station's signal is still on its way.",
+      "trapTag": "collision-still-possible",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A **1-persistent** station finds the channel busy. What does it do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transmits at once"
+        },
+        {
+          "key": "B",
+          "text": "Keeps listening and transmits as soon as the channel is free"
+        },
+        {
+          "key": "C",
+          "text": "Gives up and reports an error"
+        },
+        {
+          "key": "D",
+          "text": "Waits a random time before listening again"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "No CSMA station transmits on a busy channel.",
+        "C": "It continues to wait.",
+        "D": "This is non-persistent CSMA."
+      },
+      "explanationMarkdown": "If two stations are waiting like this, both transmit when the channel becomes free and collide.",
+      "trapTag": "one-persistent",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-010",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A CSMA/CD network runs at 100 Mbps. The one-way propagation time is 10 µs. What is the minimum frame size in bits?",
+      "answer": {
+        "numericValue": 2000,
+        "tolerance": 0,
+        "unit": "bits"
+      },
+      "explanationMarkdown": "The frame must last for a round trip: $2 \\times 10\\ \\mu s \\times 100\\ \\text{Mbps} = 2000$ bits.",
+      "trapTag": "min-frame-size",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A 10 Mbps CSMA/CD network has a minimum frame of 100 bits. Signals travel at $2 \\times 10^8$ m/s. What is the longest cable in metres, ignoring other delays?",
+      "answer": {
+        "numericValue": 1000,
+        "tolerance": 0,
+        "unit": "m"
+      },
+      "explanationMarkdown": "The frame lasts $100 / 10^7 = 10\\ \\mu s$, so the one-way time is at most $5\\ \\mu s$. The distance is $2 \\times 10^8 \\times 5 \\times 10^{-6} = 1000$ m.",
+      "trapTag": "max-cable-length",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-012",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "After the third collision in a row, what is the largest value of $K$ that an Ethernet station can choose?",
+      "answer": {
+        "numericValue": 7,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$K$ is chosen from 0 to $2^3 - 1 = 7$.",
+      "trapTag": "backoff-range",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-013",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "After two collisions, a station on 10 Mbps Ethernet chooses the largest possible $K$. How long does it wait, in microseconds? One slot is 51.2 µs.",
+      "answer": {
+        "numericValue": 153.6,
+        "tolerance": 0.05,
+        "unit": "µs"
+      },
+      "explanationMarkdown": "After two collisions, $K$ is at most $2^2 - 1 = 3$. The wait is $3 \\times 51.2 = 153.6$ µs.",
+      "trapTag": "backoff-time",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Stations A and B collide for the first time, and both back off. What is the probability that they collide again in the next round because both choose the same $K$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "1/4"
+        },
+        {
+          "key": "D",
+          "text": "1/2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both can choose the same value.",
+        "B": "They choose at random.",
+        "C": "This is the probability of one particular pair of choices."
+      },
+      "explanationMarkdown": "After one collision, each chooses 0 or 1. Two of the four equally likely pairs are equal.",
+      "trapTag": "backoff-collision-probability",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/csma-cd.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which change **raises** the efficiency of a CSMA/CD network?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Longer frames"
+        },
+        {
+          "key": "B",
+          "text": "A higher bandwidth with the same frame size"
+        },
+        {
+          "key": "C",
+          "text": "More collisions per frame"
+        },
+        {
+          "key": "D",
+          "text": "A longer cable"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Each frame takes less time, so contention takes a larger share.",
+        "C": "Time spent on contention is wasted.",
+        "D": "This increases the propagation time."
+      },
+      "explanationMarkdown": "Efficiency is $1/(1 + 2BLe/(cF))$. It rises with the frame length $F$.",
+      "trapTag": "efficiency-trend",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-016",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/ethernet.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What is the minimum size of the data field in an Ethernet frame, in bytes, including any padding?",
+      "answer": {
+        "numericValue": 46,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "The minimum frame is 64 bytes, and the header and trailer take 18, which leaves 46.",
+      "trapTag": "min-payload",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/ethernet.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why does Ethernet have a minimum frame size?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To leave room for the preamble"
+        },
+        {
+          "key": "B",
+          "text": "So that a sender is still transmitting when news of a collision arrives"
+        },
+        {
+          "key": "C",
+          "text": "To reduce the cost of buffer memory"
+        },
+        {
+          "key": "D",
+          "text": "To make addresses fit in the frame"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The preamble is not counted in the frame size.",
+        "C": "This is a reason for the maximum size.",
+        "D": "Addresses take only 12 bytes."
+      },
+      "explanationMarkdown": "If a frame ended too early, its sender would not notice the collision.",
+      "trapTag": "padding-reason",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-018",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/ethernet.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "How many bits does an Ethernet MAC address have?",
+      "answer": {
+        "numericValue": 48,
+        "tolerance": 0,
+        "unit": "bits"
+      },
+      "explanationMarkdown": "It has 6 bytes, which is 48 bits.",
+      "trapTag": "mac-address-bits",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/ethernet.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the role of the start frame delimiter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It identifies the sender"
+        },
+        {
+          "key": "B",
+          "text": "It detects errors in the frame"
+        },
+        {
+          "key": "C",
+          "text": "It signals that the destination address comes next"
+        },
+        {
+          "key": "D",
+          "text": "It carries the length of the data"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The source address does this.",
+        "B": "The CRC does this.",
+        "D": "The length or type field does this."
+      },
+      "explanationMarkdown": "Its value is `10101011`. The final 11 ends the alternating pattern of the preamble.",
+      "trapTag": "sfd-value",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/ethernet.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which IEEE standard describes Ethernet?",
+      "options": [
+        {
+          "key": "A",
+          "text": "802.3"
+        },
+        {
+          "key": "B",
+          "text": "802.2"
+        },
+        {
+          "key": "C",
+          "text": "802.11"
+        },
+        {
+          "key": "D",
+          "text": "802.5"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is logical link control.",
+        "C": "This is wireless LAN.",
+        "D": "This is token ring."
+      },
+      "explanationMarkdown": "IEEE 802 standards cover the physical and data link layers.",
+      "trapTag": "standard-number",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-021",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/ethernet.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An application has 5000 bytes of data. Ignoring the headers of higher layers, how many Ethernet frames are needed?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Each frame carries at most 1500 bytes. $5000 / 1500 = 3.33$, so 4 frames are needed.",
+      "trapTag": "frame-count",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/token-ring.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "When may a station transmit data in a token ring?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Whenever the medium is idle"
+        },
+        {
+          "key": "B",
+          "text": "When it has captured the token"
+        },
+        {
+          "key": "C",
+          "text": "Whenever it has data"
+        },
+        {
+          "key": "D",
+          "text": "At the start of any time slot"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is CSMA.",
+        "C": "This is ALOHA.",
+        "D": "This is slotted ALOHA."
+      },
+      "explanationMarkdown": "Only the token holder transmits, so there are no collisions.",
+      "trapTag": "token-permission",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/token-ring.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A frame returns to its sender with A = 1 and C = 0. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The destination is absent"
+        },
+        {
+          "key": "B",
+          "text": "The destination is present but did not copy the frame"
+        },
+        {
+          "key": "C",
+          "text": "The token was lost"
+        },
+        {
+          "key": "D",
+          "text": "The destination received and copied the frame"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Then A would be 0.",
+        "C": "The A and C bits do not report this.",
+        "D": "Then C would be 1."
+      },
+      "explanationMarkdown": "The destination may have lacked buffer space. The sender can try again.",
+      "trapTag": "frame-status",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-024",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/token-ring.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which are duties of the **monitor** station in a token ring?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Creating a new token if the token is lost"
+        },
+        {
+          "key": "B",
+          "text": "Approving every transmission"
+        },
+        {
+          "key": "C",
+          "text": "Removing a frame that has gone round the ring twice"
+        },
+        {
+          "key": "D",
+          "text": "Assigning IP addresses to stations"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Capturing the token is enough.",
+        "D": "This is not part of token ring."
+      },
+      "explanationMarkdown": "It uses a timer for lost tokens and the monitor bit for orphan frames.",
+      "trapTag": "monitor-duties",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-medium-access-control-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/medium-access-control/token-ring.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which three fields make up a token?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start delimiter, access control, end delimiter"
+        },
+        {
+          "key": "B",
+          "text": "Source address, destination address, data"
+        },
+        {
+          "key": "C",
+          "text": "Start delimiter, data, frame status"
+        },
+        {
+          "key": "D",
+          "text": "Preamble, SFD, CRC"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "These belong to a data frame.",
+        "C": "A token carries no data.",
+        "D": "These belong to an Ethernet frame."
+      },
+      "explanationMarkdown": "An abort frame is even shorter: it has only the start and end delimiters.",
+      "trapTag": "token-frame-fields",
+      "tags": [
+        "medium-access-control"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

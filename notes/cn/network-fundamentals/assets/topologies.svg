@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="470" viewBox="0 0 640 470" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="none" stroke="#231f20">
+<title>LAN topologies</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M160 115 L160 35"/>
+<path d="M160 115 L229.282 75"/>
+<path d="M160 115 L229.282 155"/>
+<path d="M160 115 L160 195"/>
+<path d="M160 115 L90.718 155"/>
+<path d="M160 115 L90.718 75"/>
+<circle cx="160" cy="35" r="15" fill="#fff"/>
+<circle cx="229.282" cy="75" r="15" fill="#fff"/>
+<circle cx="229.282" cy="155" r="15" fill="#fff"/>
+<circle cx="160" cy="195" r="15" fill="#fff"/>
+<circle cx="90.718" cy="155" r="15" fill="#fff"/>
+<circle cx="90.718" cy="75" r="15" fill="#fff"/>
+<rect x="132" y="100" width="56" height="30" fill="#e6e6e6"/>
+<text x="160" y="120.25" text-anchor="middle" fill="#231f20" stroke="none">Hub</text>
+<text x="160" y="225" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Star</text>
+<path d="M345 110 L615 110"/>
+<path d="M385 110 L385 65"/>
+<circle cx="385" cy="65" r="15" fill="#fff"/>
+<rect x="381" y="106" width="8" height="8" fill="#231f20"/>
+<path d="M455 110 L455 155"/>
+<circle cx="455" cy="155" r="15" fill="#fff"/>
+<rect x="451" y="106" width="8" height="8" fill="#231f20"/>
+<path d="M525 110 L525 65"/>
+<circle cx="525" cy="65" r="15" fill="#fff"/>
+<rect x="521" y="106" width="8" height="8" fill="#231f20"/>
+<path d="M585 110 L585 155"/>
+<circle cx="585" cy="155" r="15" fill="#fff"/>
+<rect x="581" y="106" width="8" height="8" fill="#231f20"/>
+<rect x="337" y="102" width="8" height="16" fill="#231f20"/>
+<rect x="615" y="102" width="8" height="16" fill="#231f20"/>
+<text x="480" y="225" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Bus</text>
+<path d="M160 270 L224.952 307.5"/>
+<path d="M224.952 307.5 L224.952 382.5"/>
+<path d="M224.952 382.5 L160 420"/>
+<path d="M160 420 L95.0481 382.5"/>
+<path d="M95.0481 382.5 L95.0481 307.5"/>
+<path d="M95.0481 307.5 L160 270"/>
+<circle cx="160" cy="270" r="15" fill="#fff"/>
+<circle cx="224.952" cy="307.5" r="15" fill="#fff"/>
+<circle cx="224.952" cy="382.5" r="15" fill="#fff"/>
+<circle cx="160" cy="420" r="15" fill="#fff"/>
+<circle cx="95.0481" cy="382.5" r="15" fill="#fff"/>
+<circle cx="95.0481" cy="307.5" r="15" fill="#fff"/>
+<text x="160" y="455" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Ring</text>
+<path d="M554.182 320.897 L480 267"/>
+<path d="M525.847 408.103 L480 267"/>
+<path d="M525.847 408.103 L554.182 320.897"/>
+<path d="M434.153 408.103 L480 267"/>
+<path d="M434.153 408.103 L554.182 320.897"/>
+<path d="M434.153 408.103 L525.847 408.103"/>
+<path d="M405.818 320.897 L480 267"/>
+<path d="M405.818 320.897 L554.182 320.897"/>
+<path d="M405.818 320.897 L525.847 408.103"/>
+<path d="M405.818 320.897 L434.153 408.103"/>
+<circle cx="480" cy="267" r="15" fill="#fff"/>
+<circle cx="554.182" cy="320.897" r="15" fill="#fff"/>
+<circle cx="525.847" cy="408.103" r="15" fill="#fff"/>
+<circle cx="434.153" cy="408.103" r="15" fill="#fff"/>
+<circle cx="405.818" cy="320.897" r="15" fill="#fff"/>
+<text x="480" y="455" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Mesh</text>
+</svg>

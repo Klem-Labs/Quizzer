@@ -1,0 +1,1231 @@
+{
+  "schemaVersion": 1,
+  "subject": "cn",
+  "topic": "network-security",
+  "questions": [
+    {
+      "id": "cn-network-security-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/security-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A user logs in correctly but is not allowed to open a file. Which control stopped them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Authorization"
+        },
+        {
+          "key": "B",
+          "text": "Authentication"
+        },
+        {
+          "key": "C",
+          "text": "Non-repudiation"
+        },
+        {
+          "key": "D",
+          "text": "Identification"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This succeeded when they logged in.",
+        "C": "This stops someone from denying an action.",
+        "D": "This is only stating who they are."
+      },
+      "explanationMarkdown": "Authentication proves identity. Authorization decides what that identity may do.",
+      "trapTag": "authentication-authorization",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/security-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does a worm differ from a virus?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It spreads by itself and needs no host program"
+        },
+        {
+          "key": "B",
+          "text": "It is triggered only on a set date"
+        },
+        {
+          "key": "C",
+          "text": "It needs a host program to run"
+        },
+        {
+          "key": "D",
+          "text": "It never harms a system"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This describes a kind of logic bomb.",
+        "C": "This describes a virus.",
+        "D": "Worms can do serious harm."
+      },
+      "explanationMarkdown": "A virus attaches itself to a program and spreads when that program runs.",
+      "trapTag": "virus-worm",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/security-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which is a **passive** attack?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Changing a message on its way"
+        },
+        {
+          "key": "B",
+          "text": "Pretending to be another user"
+        },
+        {
+          "key": "C",
+          "text": "Flooding a server with requests"
+        },
+        {
+          "key": "D",
+          "text": "Recording packets on a network"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is an active attack.",
+        "B": "This is masquerade, an active attack.",
+        "C": "This is denial of service, an active attack."
+      },
+      "explanationMarkdown": "Passive attacks only watch, so they are very hard to detect. Encryption prevents them from being useful.",
+      "trapTag": "passive-attack",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/security-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which security goal does a denial-of-service attack target?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Integrity"
+        },
+        {
+          "key": "B",
+          "text": "Availability"
+        },
+        {
+          "key": "C",
+          "text": "Confidentiality"
+        },
+        {
+          "key": "D",
+          "text": "Non-repudiation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The attack does not try to alter data.",
+        "C": "The attack does not try to read data.",
+        "D": "The attack does not concern proof of actions."
+      },
+      "explanationMarkdown": "Its aim is to make a system unavailable to its legitimate users.",
+      "trapTag": "dos-goal",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/security-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which of these is a **vulnerability**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The possibility of a power cut"
+        },
+        {
+          "key": "B",
+          "text": "A list of authorized users"
+        },
+        {
+          "key": "C",
+          "text": "A flaw in an operating system that accepts oversized packets"
+        },
+        {
+          "key": "D",
+          "text": "Sending oversized packets to crash a server"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a threat.",
+        "B": "This is part of access control.",
+        "D": "This is an attack."
+      },
+      "explanationMarkdown": "A vulnerability is a weakness. An attack is a technique that exploits it.",
+      "trapTag": "threat-vulnerability-attack",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is characteristic of **symmetric** encryption?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The encryption key is published"
+        },
+        {
+          "key": "B",
+          "text": "No key is needed"
+        },
+        {
+          "key": "C",
+          "text": "It is much slower than RSA"
+        },
+        {
+          "key": "D",
+          "text": "The same key encrypts and decrypts"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is true of public key encryption.",
+        "B": "Every cipher here uses a key.",
+        "C": "It is much faster."
+      },
+      "explanationMarkdown": "Its main difficulty is sharing the key safely.",
+      "trapTag": "symmetric-definition",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-007",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What is the effective key length of DES, in bits?",
+      "answer": {
+        "numericValue": 56,
+        "tolerance": 0,
+        "unit": "bits"
+      },
+      "explanationMarkdown": "The key has 64 bits, but 8 of them are parity bits.",
+      "trapTag": "des-key",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-008",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Ten people want to communicate in private pairs with symmetric encryption. How many secret keys are needed?",
+      "answer": {
+        "numericValue": 45,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "One key for each pair: $10 \\times 9 / 2 = 45$.",
+      "trapTag": "symmetric-key-count",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Asha wants to send Bilal a message that only Bilal can read. Which key does Asha encrypt it with?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asha's private key"
+        },
+        {
+          "key": "B",
+          "text": "Asha's public key"
+        },
+        {
+          "key": "C",
+          "text": "Bilal's private key"
+        },
+        {
+          "key": "D",
+          "text": "Bilal's public key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Anyone with Asha's public key could read it.",
+        "B": "Only Asha could read it.",
+        "C": "Asha does not have it."
+      },
+      "explanationMarkdown": "Only Bilal's private key can decrypt the message.",
+      "trapTag": "confidentiality-key",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why do secure systems often use public key encryption only to share a symmetric key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Public key encryption gives no confidentiality"
+        },
+        {
+          "key": "B",
+          "text": "Public keys can be used only once"
+        },
+        {
+          "key": "C",
+          "text": "Symmetric encryption cannot protect data"
+        },
+        {
+          "key": "D",
+          "text": "Public key algorithms are too slow for large amounts of data"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It does, with the receiver's public key.",
+        "B": "They can be used many times.",
+        "C": "It protects data well."
+      },
+      "explanationMarkdown": "The symmetric session key then encrypts the data itself.",
+      "trapTag": "hybrid-encryption",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "What does cipher block chaining achieve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Blocks of ciphertext are sent in random order"
+        },
+        {
+          "key": "B",
+          "text": "The message needs no key"
+        },
+        {
+          "key": "C",
+          "text": "Equal plaintext blocks give different ciphertext blocks"
+        },
+        {
+          "key": "D",
+          "text": "Each block can use a shorter key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The order stays the same.",
+        "B": "A key is still needed.",
+        "D": "The key does not change."
+      },
+      "explanationMarkdown": "Each plaintext block is XORed with the previous ciphertext block before it is encrypted.",
+      "trapTag": "cbc-purpose",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/traditional-ciphers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does the word `code` become under a Caesar cipher with a shift of 3?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`DPEF`"
+        },
+        {
+          "key": "B",
+          "text": "`FRGH`"
+        },
+        {
+          "key": "C",
+          "text": "`ZLAB`"
+        },
+        {
+          "key": "D",
+          "text": "`EDOC`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a shift of 1.",
+        "C": "This is a shift of 3 in the other direction.",
+        "D": "This reverses the word, which is a transposition."
+      },
+      "explanationMarkdown": "c → F, o → R, d → G and e → H.",
+      "trapTag": "caesar-shift",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/traditional-ciphers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does a **transposition** cipher do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It replaces each letter with one of several others"
+        },
+        {
+          "key": "B",
+          "text": "It changes the order of the letters"
+        },
+        {
+          "key": "C",
+          "text": "It removes the vowels"
+        },
+        {
+          "key": "D",
+          "text": "It replaces each letter with another"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is polyalphabetic substitution.",
+        "C": "The letters are all kept.",
+        "D": "This is substitution."
+      },
+      "explanationMarkdown": "The letter frequencies of the text do not change.",
+      "trapTag": "substitution-transposition",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/traditional-ciphers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A general monoalphabetic cipher has $26!$ keys. Why is it still easy to break?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$26!$ is small enough to try every key"
+        },
+        {
+          "key": "B",
+          "text": "The ciphertext contains the key"
+        },
+        {
+          "key": "C",
+          "text": "The key is always a shift of 3"
+        },
+        {
+          "key": "D",
+          "text": "The frequencies of the letters survive in the ciphertext"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is far too large.",
+        "B": "It does not.",
+        "C": "This is only the Caesar cipher."
+      },
+      "explanationMarkdown": "An attacker matches common ciphertext letters with E, T, A and O.",
+      "trapTag": "frequency-analysis",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/traditional-ciphers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "The plaintext `attackatdawn` is written in rows under the key `CAB` and read out in the alphabetical order of the key's letters. What is the ciphertext?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`nwadtakcatta`"
+        },
+        {
+          "key": "B",
+          "text": "`tkdntctwaaaa`"
+        },
+        {
+          "key": "C",
+          "text": "`aaaatctwtkdn`"
+        },
+        {
+          "key": "D",
+          "text": "`tctwtkdnaaaa`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This only reverses the text.",
+        "B": "Column A must be read before column B.",
+        "C": "This reads the columns from left to right."
+      },
+      "explanationMarkdown": "The rows are `att`, `ack`, `atd` and `awn`. The columns are C = `aaaa`, A = `tctw` and B = `tkdn`. Read A, then B, then C.",
+      "trapTag": "columnar-transposition",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-016",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/public-key-algorithms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "RSA uses $p = 5$ and $q = 11$. What is $\\phi$?",
+      "answer": {
+        "numericValue": 40,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$\\phi = (p-1)(q-1) = 4 \\times 10 = 40$.",
+      "trapTag": "rsa-phi",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-017",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/public-key-algorithms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "RSA uses $p = 5$, $q = 11$ and $e = 3$. What is the smallest positive $d$?",
+      "answer": {
+        "numericValue": 27,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$\\phi = 40$. $3d \\equiv 1 \\pmod{40}$ gives $3 \\times 27 = 81 = 2 \\times 40 + 1$, so $d = 27$.",
+      "trapTag": "rsa-private-key",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-018",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/public-key-algorithms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "Diffie–Hellman uses $n = 11$ and $g = 2$. Ana's secret is 3 and Brat's secret is 4. What key do they share?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$g^{xy} \\bmod n = 2^{12} \\bmod 11 = 4096 \\bmod 11 = 4$.",
+      "trapTag": "diffie-hellman-key",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/public-key-algorithms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "On which hard problem does the security of RSA rest?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Factoring the product of two large primes"
+        },
+        {
+          "key": "B",
+          "text": "Computing discrete logarithms"
+        },
+        {
+          "key": "C",
+          "text": "Sorting very large lists"
+        },
+        {
+          "key": "D",
+          "text": "Finding the shortest path in a graph"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Diffie–Hellman relies on this.",
+        "C": "This is easy to compute.",
+        "D": "This is easy to compute."
+      },
+      "explanationMarkdown": "Anyone who could factor $n$ could compute $\\phi$ and then the private key.",
+      "trapTag": "rsa-hard-problem",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/public-key-algorithms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is a weakness of basic Diffie–Hellman?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both sides end up with different keys"
+        },
+        {
+          "key": "B",
+          "text": "It does not check who the other party is"
+        },
+        {
+          "key": "C",
+          "text": "It works only between machines on one LAN"
+        },
+        {
+          "key": "D",
+          "text": "An eavesdropper can read the secret numbers"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both compute the same key.",
+        "C": "It works over any network.",
+        "D": "The secrets are never transmitted."
+      },
+      "explanationMarkdown": "An attacker in the middle can agree on one key with each side. Signing the exchanged values prevents this.",
+      "trapTag": "dh-man-in-the-middle",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which key does the sender use to **sign** a message?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The sender's private key"
+        },
+        {
+          "key": "B",
+          "text": "The sender's public key"
+        },
+        {
+          "key": "C",
+          "text": "The receiver's private key"
+        },
+        {
+          "key": "D",
+          "text": "The receiver's public key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The receiver uses this to verify.",
+        "C": "The sender does not have it.",
+        "D": "This hides a message from others."
+      },
+      "explanationMarkdown": "Only the sender has the private key, so nobody else could have made the signature.",
+      "trapTag": "signing-key",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-022",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What does a valid digital signature show?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nobody else has read the message"
+        },
+        {
+          "key": "B",
+          "text": "The message is true"
+        },
+        {
+          "key": "C",
+          "text": "The message was signed with the sender's private key"
+        },
+        {
+          "key": "D",
+          "text": "The message was not altered"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Signing does not hide the message.",
+        "B": "A signature says nothing about the content."
+      },
+      "explanationMarkdown": "For secrecy, the message must also be encrypted.",
+      "trapTag": "signature-guarantees",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does a digital certificate prove?",
+      "options": [
+        {
+          "key": "A",
+          "text": "That a public key belongs to a particular person or organization"
+        },
+        {
+          "key": "B",
+          "text": "That a message was delivered"
+        },
+        {
+          "key": "C",
+          "text": "That a website has no viruses"
+        },
+        {
+          "key": "D",
+          "text": "That a private key is long enough"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Certificates do not track messages.",
+        "C": "It confirms identity only.",
+        "D": "The private key is never shown."
+      },
+      "explanationMarkdown": "The certification authority signs it with its own private key.",
+      "trapTag": "certificate-purpose",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/firewalls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What can a simple packet-filtering router **not** do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Block traffic to a particular port"
+        },
+        {
+          "key": "B",
+          "text": "Allow only certain protocols"
+        },
+        {
+          "key": "C",
+          "text": "Block packets from a particular IP address"
+        },
+        {
+          "key": "D",
+          "text": "Inspect the commands inside an application's messages"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Ports are in the headers it reads.",
+        "B": "The protocol is in the IP header.",
+        "C": "Addresses are in the headers it reads."
+      },
+      "explanationMarkdown": "An application-level gateway understands and checks these messages.",
+      "trapTag": "packet-filter-limit",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/vpn-and-ipsec.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A company needs its VPN traffic to be **unreadable** to outsiders. Which IPsec protocol must it use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IKE alone"
+        },
+        {
+          "key": "B",
+          "text": "AH"
+        },
+        {
+          "key": "C",
+          "text": "ESP"
+        },
+        {
+          "key": "D",
+          "text": "ICMP"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This manages keys and does not carry the data.",
+        "B": "This gives authentication and integrity, not confidentiality.",
+        "D": "This is not part of IPsec."
+      },
+      "explanationMarkdown": "ESP encrypts the payload. AH only shows that packets were not changed.",
+      "trapTag": "ah-versus-esp",
+      "tags": [
+        "network-security"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

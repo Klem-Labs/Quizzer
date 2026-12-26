@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="320" viewBox="0 0 680 320" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>IPv4 header</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<text x="20" y="20" text-anchor="start" fill="#231f20" stroke="none" font-size="12">0</text>
+<text x="340" y="20" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">16</text>
+<text x="660" y="20" text-anchor="end" fill="#231f20" stroke="none" font-size="12">31</text>
+<rect x="20" y="28" width="80" height="44" fill="none"/>
+<text x="60" y="46.7" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">Version</text>
+<text x="60" y="61.7" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">4</text>
+<rect x="100" y="28" width="80" height="44" fill="none"/>
+<text x="140" y="46.7" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">HLEN</text>
+<text x="140" y="61.7" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">4</text>
+<rect x="180" y="28" width="160" height="44" fill="none"/>
+<text x="260" y="46.4" text-anchor="middle" fill="#231f20" stroke="none">Service</text>
+<text x="260" y="63.4" text-anchor="middle" fill="#231f20" stroke="none">8</text>
+<rect x="340" y="28" width="320" height="44" fill="none"/>
+<text x="500" y="46.4" text-anchor="middle" fill="#231f20" stroke="none">Total length</text>
+<text x="500" y="63.4" text-anchor="middle" fill="#231f20" stroke="none">16</text>
+<rect x="20" y="72" width="320" height="44" fill="none"/>
+<text x="180" y="90.4" text-anchor="middle" fill="#231f20" stroke="none">Identification</text>
+<text x="180" y="107.4" text-anchor="middle" fill="#231f20" stroke="none">16</text>
+<rect x="340" y="72" width="60" height="44" fill="none"/>
+<text x="370" y="90.7" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">Flags</text>
+<text x="370" y="105.7" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">3</text>
+<rect x="400" y="72" width="260" height="44" fill="none"/>
+<text x="530" y="90.4" text-anchor="middle" fill="#231f20" stroke="none">Fragmentation offset</text>
+<text x="530" y="107.4" text-anchor="middle" fill="#231f20" stroke="none">13</text>
+<rect x="20" y="116" width="160" height="44" fill="none"/>
+<text x="100" y="134.4" text-anchor="middle" fill="#231f20" stroke="none">Time to live</text>
+<text x="100" y="151.4" text-anchor="middle" fill="#231f20" stroke="none">8</text>
+<rect x="180" y="116" width="160" height="44" fill="none"/>
+<text x="260" y="134.4" text-anchor="middle" fill="#231f20" stroke="none">Protocol</text>
+<text x="260" y="151.4" text-anchor="middle" fill="#231f20" stroke="none">8</text>
+<rect x="340" y="116" width="320" height="44" fill="none"/>
+<text x="500" y="134.4" text-anchor="middle" fill="#231f20" stroke="none">Header checksum</text>
+<text x="500" y="151.4" text-anchor="middle" fill="#231f20" stroke="none">16</text>
+<rect x="20" y="160" width="640" height="44" fill="none"/>
+<text x="340" y="186.9" text-anchor="middle" fill="#231f20" stroke="none">Source IP address (32)</text>
+<rect x="20" y="204" width="640" height="44" fill="none"/>
+<text x="340" y="230.9" text-anchor="middle" fill="#231f20" stroke="none">Destination IP address (32)</text>
+<rect x="20" y="248" width="640" height="44" fill="#e6e6e6"/>
+<text x="340" y="274.9" text-anchor="middle" fill="#231f20" stroke="none">Options (0 to 40 bytes)</text>
+</svg>

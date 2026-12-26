@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="325" viewBox="0 0 560 325" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="none" stroke="#231f20">
+<title>Four-way termination</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<text x="150" y="24" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Client</text>
+<text x="410" y="24" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Server</text>
+<path d="M150 36 L150 311" marker-end="url(#a)"/>
+<path d="M410 36 L410 311" marker-end="url(#a)"/>
+<path d="M150 65 L410 99" marker-end="url(#a)"/>
+<text x="280" y="66" text-anchor="middle" fill="#231f20" stroke="none" font-size="14">FIN</text>
+<path d="M410 110 L150 144" marker-end="url(#a)"/>
+<text x="280" y="111" text-anchor="middle" fill="#231f20" stroke="none" font-size="14">ACK</text>
+<path d="M410 165 L150 199" marker-end="url(#a)"/>
+<text x="280" y="166" text-anchor="middle" fill="#231f20" stroke="none" font-size="14">Data (optional)</text>
+<path d="M410 215 L150 249" marker-end="url(#a)"/>
+<text x="280" y="216" text-anchor="middle" fill="#231f20" stroke="none" font-size="14">FIN</text>
+<path d="M150 260 L410 294" marker-end="url(#a)"/>
+<text x="280" y="261" text-anchor="middle" fill="#231f20" stroke="none" font-size="14">ACK</text>
+<text x="140" y="69" text-anchor="end" fill="#231f20" stroke="none" font-size="13">Active close</text>
+<text x="420" y="170" text-anchor="start" fill="#231f20" stroke="none" font-size="13">Can still</text>
+<text x="420" y="187" text-anchor="start" fill="#231f20" stroke="none" font-size="13">send data</text>
+</svg>

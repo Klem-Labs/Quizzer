@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="290" viewBox="0 0 700 290" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Digital signature</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<text x="10" y="24" text-anchor="start" fill="#231f20" stroke="none" font-weight="bold">Sender</text>
+<text x="10" y="170" text-anchor="start" fill="#231f20" stroke="none" font-weight="bold">Receiver</text>
+<rect x="10" y="60" width="90" height="40" fill="none"/>
+<text x="55" y="84.9" text-anchor="middle" fill="#231f20" stroke="none">Message</text>
+<path d="M100 80 L150 80" marker-end="url(#a)"/>
+<rect x="150" y="60" width="70" height="40" fill="#e6e6e6"/>
+<text x="185" y="84.9" text-anchor="middle" fill="#231f20" stroke="none">Hash</text>
+<path d="M220 80 L265 80" marker-end="url(#a)"/>
+<rect x="265" y="60" width="80" height="40" fill="none"/>
+<text x="305" y="84.9" text-anchor="middle" fill="#231f20" stroke="none">Digest</text>
+<path d="M345 80 L395 80" marker-end="url(#a)"/>
+<rect x="395" y="60" width="90" height="40" fill="#e6e6e6"/>
+<text x="440" y="84.9" text-anchor="middle" fill="#231f20" stroke="none">Encrypt</text>
+<path d="M485 80 L535 80" marker-end="url(#a)"/>
+<rect x="535" y="60" width="90" height="40" fill="none"/>
+<text x="580" y="84.9" text-anchor="middle" fill="#231f20" stroke="none">Signature</text>
+<text x="440" y="28" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Sender&#x27;s private key</text>
+<path d="M440 34 L440 60" marker-end="url(#a)"/>
+<rect x="10" y="185" width="90" height="40" fill="none"/>
+<text x="55" y="209.9" text-anchor="middle" fill="#231f20" stroke="none">Message</text>
+<path d="M100 205 L150 205" marker-end="url(#a)"/>
+<rect x="150" y="185" width="70" height="40" fill="#e6e6e6"/>
+<text x="185" y="209.9" text-anchor="middle" fill="#231f20" stroke="none">Hash</text>
+<path d="M220 205 L265 205" marker-end="url(#a)"/>
+<rect x="265" y="185" width="80" height="40" fill="none"/>
+<text x="305" y="209.9" text-anchor="middle" fill="#231f20" stroke="none">Digest</text>
+<path d="M345 205 L400 205" marker-end="url(#a)"/>
+<rect x="400" y="185" width="80" height="40" fill="#e6e6e6"/>
+<text x="440" y="209.9" text-anchor="middle" fill="#231f20" stroke="none">Equal?</text>
+<rect x="535" y="130" width="90" height="40" fill="none"/>
+<text x="580" y="154.9" text-anchor="middle" fill="#231f20" stroke="none">Signature</text>
+<rect x="535" y="195" width="90" height="40" fill="#e6e6e6"/>
+<text x="580" y="219.9" text-anchor="middle" fill="#231f20" stroke="none">Decrypt</text>
+<path d="M580 170 L580 195" marker-end="url(#a)"/>
+<path d="M535 215 L480 215" marker-end="url(#a)"/>
+<text x="507" y="206" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">Digest</text>
+<text x="580" y="270" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Sender&#x27;s public key</text>
+<path d="M580 256 L580 235" marker-end="url(#a)"/>
+<path d="M580 100 L580 130" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M55 100 L55 150" stroke-dasharray="5 4"/>
+<path d="M55 176 L55 185" marker-end="url(#a)" stroke-dasharray="5 4"/>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "slug": "cn",
+  "name": "Computer Networks",
+  "description": "Computer network concepts for placement and GATE preparation.",
+  "source": "CN notes.pdf",
+  "topics": [
+    { "slug": "network-fundamentals", "name": "Network Fundamentals" },
+    { "slug": "physical-layer", "name": "Physical Layer" },
+    { "slug": "data-link-layer", "name": "Data Link Layer" },
+    { "slug": "medium-access-control", "name": "Medium Access Control" },
+    { "slug": "ip-addressing", "name": "IP Addressing" },
+    { "slug": "ipv4", "name": "IPv4 and ICMP" },
+    { "slug": "routing", "name": "Routing and Congestion Control" },
+    { "slug": "transport-layer", "name": "Transport Layer" },
+    { "slug": "application-layer", "name": "Application Layer" },
+    { "slug": "network-security", "name": "Network Security" }
+  ]
+}

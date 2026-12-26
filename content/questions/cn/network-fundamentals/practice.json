@@ -1,0 +1,1287 @@
+{
+  "schemaVersion": 1,
+  "subject": "cn",
+  "topic": "network-fundamentals",
+  "questions": [
+    {
+      "id": "cn-network-fundamentals-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which OSI layer lies directly **above** the network layer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Session"
+        },
+        {
+          "key": "B",
+          "text": "Data link"
+        },
+        {
+          "key": "C",
+          "text": "Transport"
+        },
+        {
+          "key": "D",
+          "text": "Physical"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This lies above the transport layer.",
+        "B": "This lies directly below the network layer.",
+        "D": "This is the lowest layer."
+      },
+      "explanationMarkdown": "From layer 1 up: physical, data link, network, transport, session, presentation, application.",
+      "trapTag": "layer-order",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the unit of data at the data link layer called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frame"
+        },
+        {
+          "key": "B",
+          "text": "Bit"
+        },
+        {
+          "key": "C",
+          "text": "Packet"
+        },
+        {
+          "key": "D",
+          "text": "Segment"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is the physical layer's unit.",
+        "C": "This is the network layer's unit.",
+        "D": "This is the transport layer's unit."
+      },
+      "explanationMarkdown": "Layers 1 to 4 use bits, frames, packets and segments.",
+      "trapTag": "pdu-names",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which kind of address does the **transport** layer use to reach the right process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Port number"
+        },
+        {
+          "key": "B",
+          "text": "MAC address"
+        },
+        {
+          "key": "C",
+          "text": "Domain name"
+        },
+        {
+          "key": "D",
+          "text": "IP address"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is used at the data link layer.",
+        "C": "This is used by people and applications.",
+        "D": "This is used at the network layer."
+      },
+      "explanationMarkdown": "A port number identifies a process. An IP address identifies a host.",
+      "trapTag": "address-by-layer",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which OSI layer is implemented in both hardware and software?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Session"
+        },
+        {
+          "key": "B",
+          "text": "Presentation"
+        },
+        {
+          "key": "C",
+          "text": "Data link"
+        },
+        {
+          "key": "D",
+          "text": "Network"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is implemented in software.",
+        "B": "It is implemented in software.",
+        "D": "It is implemented in software."
+      },
+      "explanationMarkdown": "The data link layer runs partly in the network interface card, which holds the MAC address.",
+      "trapTag": "hardware-software-layer",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which layer is concerned with the **format** of the data exchanged between applications?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Session"
+        },
+        {
+          "key": "B",
+          "text": "Presentation"
+        },
+        {
+          "key": "C",
+          "text": "Data link"
+        },
+        {
+          "key": "D",
+          "text": "Transport"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This manages dialogues.",
+        "C": "This moves frames across one link.",
+        "D": "This delivers data between processes."
+      },
+      "explanationMarkdown": "Translation, encryption and compression are normally listed as presentation layer jobs.",
+      "trapTag": "presentation-role",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which layer manages and synchronizes the dialogue between two applications?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Network"
+        },
+        {
+          "key": "B",
+          "text": "Session"
+        },
+        {
+          "key": "C",
+          "text": "Application"
+        },
+        {
+          "key": "D",
+          "text": "Presentation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This routes packets.",
+        "C": "This holds the protocols that programs use directly.",
+        "D": "This deals with data formats."
+      },
+      "explanationMarkdown": "The session layer sets up, manages and synchronizes dialogues.",
+      "trapTag": "session-role",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In which order are headers **added** when a web request is sent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transport, network, data link"
+        },
+        {
+          "key": "B",
+          "text": "Data link, network, transport"
+        },
+        {
+          "key": "C",
+          "text": "Transport, data link, network"
+        },
+        {
+          "key": "D",
+          "text": "Network, transport, data link"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is the order in which the receiver removes them.",
+        "C": "The network layer comes before the data link layer on the way down.",
+        "D": "The transport header is added before the network header."
+      },
+      "explanationMarkdown": "Data moves down through the layers at the sender, and each layer wraps what it receives.",
+      "trapTag": "encapsulation-order",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which statement about the OSI model is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is a protocol that computers must run"
+        },
+        {
+          "key": "B",
+          "text": "It is a guideline for creating network standards"
+        },
+        {
+          "key": "C",
+          "text": "It describes only the lowest three layers"
+        },
+        {
+          "key": "D",
+          "text": "It replaced TCP/IP on the Internet"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is a model, not a protocol.",
+        "C": "It describes seven layers.",
+        "D": "The Internet runs on TCP/IP."
+      },
+      "explanationMarkdown": "OSI divides the work of a network into seven layers so that protocols can be designed for each.",
+      "trapTag": "osi-nature",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/osi-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the physical layer do with the bits it is given?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chooses a route for them"
+        },
+        {
+          "key": "B",
+          "text": "Checks them for errors"
+        },
+        {
+          "key": "C",
+          "text": "Transmits them as signals without examining them"
+        },
+        {
+          "key": "D",
+          "text": "Groups them into frames"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The network layer does this.",
+        "B": "This is a job of higher layers.",
+        "D": "The data link layer does this."
+      },
+      "explanationMarkdown": "The physical layer turns bits into signals and back. It does not validate or change them.",
+      "trapTag": "physical-layer-role",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In an office network, the central device fails and every computer loses its connection. Which topology is this most likely to be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ring"
+        },
+        {
+          "key": "B",
+          "text": "Mesh"
+        },
+        {
+          "key": "C",
+          "text": "Star"
+        },
+        {
+          "key": "D",
+          "text": "Bus"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In a ring, each device connects to its two neighbours.",
+        "B": "A mesh has no central device.",
+        "D": "A bus has a shared cable, not a central device."
+      },
+      "explanationMarkdown": "The hub is a star network's single point of failure.",
+      "trapTag": "star-failure",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "How many duplex links does a full mesh of 8 devices need?",
+      "answer": {
+        "numericValue": 28,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$n(n-1)/2 = 8 \\times 7 / 2 = 28$.",
+      "trapTag": "mesh-links",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-012",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A full mesh network has 45 duplex links. How many devices does it have?",
+      "answer": {
+        "numericValue": 10,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$n(n-1)/2 = 45$ gives $n(n-1) = 90$, so $n = 10$.",
+      "trapTag": "mesh-from-links",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How many ports does each device need in a full mesh of $n$ devices?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$n$"
+        },
+        {
+          "key": "B",
+          "text": "$n - 1$"
+        },
+        {
+          "key": "C",
+          "text": "$n(n-1)/2$"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A device does not connect to itself.",
+        "C": "This is the number of links in the whole network.",
+        "D": "This is true of a ring."
+      },
+      "explanationMarkdown": "Every device has a link to each of the other $n-1$ devices.",
+      "trapTag": "mesh-ports",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why does each device in a ring contain a repeater?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To detect collisions"
+        },
+        {
+          "key": "B",
+          "text": "To store the routing table"
+        },
+        {
+          "key": "C",
+          "text": "To connect the ring to the Internet"
+        },
+        {
+          "key": "D",
+          "text": "To regenerate a signal meant for another device and pass it on"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A repeater only regenerates signals.",
+        "B": "Repeaters do not route.",
+        "C": "A router does this."
+      },
+      "explanationMarkdown": "Signals travel from device to device around the ring.",
+      "trapTag": "ring-repeater",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In which topology do all devices share one backbone cable through drop lines and taps?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ring"
+        },
+        {
+          "key": "B",
+          "text": "Star"
+        },
+        {
+          "key": "C",
+          "text": "Bus"
+        },
+        {
+          "key": "D",
+          "text": "Mesh"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Each device links only to its two neighbours.",
+        "B": "Each device has its own link to the hub.",
+        "D": "Each pair of devices has its own link."
+      },
+      "explanationMarkdown": "A bus is a multipoint topology. A break in its cable stops all transmission.",
+      "trapTag": "bus-access",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-016",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which topologies use **point-to-point** links?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mesh"
+        },
+        {
+          "key": "B",
+          "text": "Ring"
+        },
+        {
+          "key": "C",
+          "text": "Star"
+        },
+        {
+          "key": "D",
+          "text": "Bus"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "D": "All devices share one multipoint cable."
+      },
+      "explanationMarkdown": "In a star, ring or mesh, each link joins exactly two devices.",
+      "trapTag": "point-to-point-topologies",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/network-types-and-topologies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the largest WAN?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A city's cable network"
+        },
+        {
+          "key": "B",
+          "text": "The Internet"
+        },
+        {
+          "key": "C",
+          "text": "A home Wi-Fi network"
+        },
+        {
+          "key": "D",
+          "text": "A university campus network"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a MAN.",
+        "C": "This is a LAN.",
+        "D": "This is a LAN or MAN."
+      },
+      "explanationMarkdown": "A WAN is a geographically dispersed collection of LANs.",
+      "trapTag": "wan-definition",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/networking-devices.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which address does an ordinary switch use to forward a frame?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Destination IP address"
+        },
+        {
+          "key": "B",
+          "text": "Destination MAC address"
+        },
+        {
+          "key": "C",
+          "text": "Destination port number"
+        },
+        {
+          "key": "D",
+          "text": "Domain name"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A router uses this.",
+        "C": "This is used by the transport layer.",
+        "D": "This must first be resolved to an address."
+      },
+      "explanationMarkdown": "A switch is a layer 2 device.",
+      "trapTag": "switch-layer",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/networking-devices.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does a hub do with a frame that arrives on one port?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeats it on all the other ports"
+        },
+        {
+          "key": "B",
+          "text": "Looks up its IP address in a routing table"
+        },
+        {
+          "key": "C",
+          "text": "Drops it if the address is unknown"
+        },
+        {
+          "key": "D",
+          "text": "Sends it only to the destination's port"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A router does this.",
+        "C": "A hub does not read addresses.",
+        "D": "A switch does this."
+      },
+      "explanationMarkdown": "A plain hub is a multiport repeater working at the physical layer.",
+      "trapTag": "hub-behaviour",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/networking-devices.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A LAN suffers from too much broadcast traffic. Which device can divide it into separate **broadcast** domains?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Router"
+        },
+        {
+          "key": "B",
+          "text": "Hub"
+        },
+        {
+          "key": "C",
+          "text": "Switch without VLANs"
+        },
+        {
+          "key": "D",
+          "text": "Repeater"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A hub repeats everything.",
+        "C": "It separates collision domains but forwards broadcasts.",
+        "D": "It only regenerates signals."
+      },
+      "explanationMarkdown": "Routers do not forward broadcast frames, so each side is its own broadcast domain.",
+      "trapTag": "broadcast-domain",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-021",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/networking-devices.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An 8-port switch has one computer on each port. How many collision domains are there?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Each switch port is its own collision domain, so there are 8. They all share one broadcast domain.",
+      "trapTag": "collision-domains",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/networking-devices.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A bridge receives a frame for an address that it has not learned yet. What does it do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asks the DNS server for the address"
+        },
+        {
+          "key": "B",
+          "text": "Discards the frame"
+        },
+        {
+          "key": "C",
+          "text": "Returns the frame to the sender"
+        },
+        {
+          "key": "D",
+          "text": "Forwards the frame to every other segment"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "DNS maps names to IP addresses.",
+        "B": "The destination would never be reached.",
+        "C": "Bridges do not return frames."
+      },
+      "explanationMarkdown": "The bridge learns the address when that device later sends a frame of its own.",
+      "trapTag": "bridge-learning",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/networking-devices.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does a repeater differ from an amplifier?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It strengthens the signal and the noise equally"
+        },
+        {
+          "key": "B",
+          "text": "It chooses the best path for the signal"
+        },
+        {
+          "key": "C",
+          "text": "It works at the network layer"
+        },
+        {
+          "key": "D",
+          "text": "It regenerates the digital signal without the noise"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is what an amplifier does.",
+        "B": "A router does this.",
+        "C": "It works at the physical layer."
+      },
+      "explanationMarkdown": "A digital signal can be recognised and rebuilt even when it is weak or distorted.",
+      "trapTag": "repeater-amplifier",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/tcp-ip-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which OSI layers does the TCP/IP **application** layer cover?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Application, presentation and session"
+        },
+        {
+          "key": "B",
+          "text": "Session and transport"
+        },
+        {
+          "key": "C",
+          "text": "Application and transport"
+        },
+        {
+          "key": "D",
+          "text": "Application only"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Transport is a separate layer in TCP/IP.",
+        "C": "Transport is a separate layer in TCP/IP.",
+        "D": "TCP/IP has no separate presentation or session layer."
+      },
+      "explanationMarkdown": "The jobs of the top three OSI layers belong to the application in TCP/IP.",
+      "trapTag": "osi-mapping",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-fundamentals-prac-025",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-fundamentals/tcp-ip-model.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which protocols belong to the **network** layer of the TCP/IP model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IP"
+        },
+        {
+          "key": "B",
+          "text": "UDP"
+        },
+        {
+          "key": "C",
+          "text": "ICMP"
+        },
+        {
+          "key": "D",
+          "text": "TCP"
+        },
+        {
+          "key": "E",
+          "text": "HTTP"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is a transport protocol.",
+        "D": "This is a transport protocol.",
+        "E": "This is an application protocol."
+      },
+      "explanationMarkdown": "ICMP messages are carried inside IP datagrams, but ICMP is still a network layer protocol.",
+      "trapTag": "network-layer-protocols",
+      "tags": [
+        "network-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

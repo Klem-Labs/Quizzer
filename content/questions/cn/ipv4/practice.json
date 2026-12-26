@@ -1,0 +1,1184 @@
+{
+  "schemaVersion": 1,
+  "subject": "cn",
+  "topic": "ipv4",
+  "questions": [
+    {
+      "id": "cn-ipv4-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does it mean that IPv4 is **connectionless**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It resends lost datagrams"
+        },
+        {
+          "key": "B",
+          "text": "Each datagram is handled independently and may take its own route"
+        },
+        {
+          "key": "C",
+          "text": "It works only without cables"
+        },
+        {
+          "key": "D",
+          "text": "A path is reserved before data is sent"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "IP does not recover lost datagrams.",
+        "C": "The medium does not matter.",
+        "D": "This describes a connection-oriented service."
+      },
+      "explanationMarkdown": "Datagrams can arrive out of order. IP leaves order and reliability to higher layers.",
+      "trapTag": "connectionless-meaning",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-002",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "The HLEN field of an IPv4 header has the value 8. How long is the header in bytes?",
+      "answer": {
+        "numericValue": 32,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "HLEN counts 4-byte words: $8 \\times 4 = 32$.",
+      "trapTag": "hlen-to-bytes",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-003",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An IPv4 header has HLEN = `1001` in binary. How many bytes of options does it carry?",
+      "answer": {
+        "numericValue": 16,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "The header is $9 \\times 4 = 36$ bytes long. The fixed part takes 20, which leaves 16.",
+      "trapTag": "options-length",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-004",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An IPv4 datagram has HLEN = 7 and a total length of 128 bytes. How many bytes of data does it carry?",
+      "answer": {
+        "numericValue": 100,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "The header takes $7 \\times 4 = 28$ bytes, so the data takes $128 - 28 = 100$.",
+      "trapTag": "data-length",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A packet arrives whose first byte is `01000011`. What does an IPv4 receiver do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fragments it"
+        },
+        {
+          "key": "B",
+          "text": "Accepts it, with a 12-byte header"
+        },
+        {
+          "key": "C",
+          "text": "Discards it, because the version is wrong"
+        },
+        {
+          "key": "D",
+          "text": "Discards it, because the header length is too small"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Receivers do not fragment packets.",
+        "B": "The minimum is 20 bytes.",
+        "C": "The version is `0100` = 4, which is right."
+      },
+      "explanationMarkdown": "HLEN is `0011` = 3, which means 12 bytes.",
+      "trapTag": "invalid-hlen",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the time to live (TTL) field prevent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Datagrams arriving out of order"
+        },
+        {
+          "key": "B",
+          "text": "Errors in the data"
+        },
+        {
+          "key": "C",
+          "text": "Unauthorized access"
+        },
+        {
+          "key": "D",
+          "text": "Datagrams circling forever in a routing loop"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "IP does not guarantee order.",
+        "B": "The TTL has nothing to do with errors.",
+        "C": "The TTL is not a security feature."
+      },
+      "explanationMarkdown": "Each router reduces the TTL by 1 and discards the datagram when it reaches 0.",
+      "trapTag": "ttl-purpose",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why must a router recompute the IPv4 header checksum?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The sender leaves the checksum empty"
+        },
+        {
+          "key": "B",
+          "text": "It changes the TTL, which is part of the header"
+        },
+        {
+          "key": "C",
+          "text": "It changes the source address"
+        },
+        {
+          "key": "D",
+          "text": "It changes the data"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The sender fills it in.",
+        "C": "An ordinary router leaves the addresses unchanged.",
+        "D": "The checksum does not cover the data."
+      },
+      "explanationMarkdown": "The TTL falls by 1 at every router, so the old checksum would no longer match.",
+      "trapTag": "checksum-recompute",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the IPv4 header checksum protect?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The header only"
+        },
+        {
+          "key": "B",
+          "text": "The data only"
+        },
+        {
+          "key": "C",
+          "text": "The header and the data"
+        },
+        {
+          "key": "D",
+          "text": "The whole Ethernet frame"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The data is not covered.",
+        "C": "The data is left to higher layers.",
+        "D": "The frame's own CRC covers it."
+      },
+      "explanationMarkdown": "TCP and UDP have checksums that cover the data.",
+      "trapTag": "checksum-scope",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "The protocol field of an IPv4 header is 6. What does the datagram carry?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A UDP datagram"
+        },
+        {
+          "key": "B",
+          "text": "An ICMP message"
+        },
+        {
+          "key": "C",
+          "text": "A TCP segment"
+        },
+        {
+          "key": "D",
+          "text": "An IPv6 packet"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Its number is 17.",
+        "B": "Its number is 1.",
+        "D": "Its number is 41."
+      },
+      "explanationMarkdown": "The protocol field tells the destination which protocol should receive the data.",
+      "trapTag": "protocol-field",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-010",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/ipv4-header.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statements about units in the IPv4 header are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Total length counts bytes"
+        },
+        {
+          "key": "B",
+          "text": "The fragmentation offset counts 8-byte units"
+        },
+        {
+          "key": "C",
+          "text": "The TTL counts seconds in practice"
+        },
+        {
+          "key": "D",
+          "text": "HLEN counts 4-byte words"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "It counts hops."
+      },
+      "explanationMarkdown": "Mixing up these units is a common mistake in numerical questions.",
+      "trapTag": "units-of-fields",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Where are the fragments of an IPv4 datagram reassembled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At the router that made the fragments"
+        },
+        {
+          "key": "B",
+          "text": "At the destination host"
+        },
+        {
+          "key": "C",
+          "text": "At the next router"
+        },
+        {
+          "key": "D",
+          "text": "At the last router before the destination"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The fragments leave that router separately.",
+        "C": "Routers do not reassemble fragments.",
+        "D": "Fragments may arrive by different routes."
+      },
+      "explanationMarkdown": "The fragments may take different paths, so only the destination is sure to see them all.",
+      "trapTag": "reassembly-place",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-012",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A datagram with a 20-byte header and 3000 bytes of data crosses a link with an MTU of 1500 bytes. How many fragments are needed?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Each fragment carries at most 1480 bytes: 1480 + 1480 + 40. That makes 3.",
+      "trapTag": "number-of-fragments",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-013",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A datagram is fragmented for an MTU of 1500 bytes, with 20-byte headers. What is the value of the offset field in the **second** fragment?",
+      "answer": {
+        "numericValue": 185,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The first fragment carries 1480 bytes. $1480 / 8 = 185$.",
+      "trapTag": "offset-value",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-014",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A fragment has an offset field of 300. What is the number of its first data byte in the original data, counting from 0?",
+      "answer": {
+        "numericValue": 2400,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The offset is in units of 8 bytes: $300 \\times 8 = 2400$.",
+      "trapTag": "first-byte-from-offset",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-015",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A fragment has HLEN = 5, a total length of 380 bytes and an offset field of 177. Counting from 0, what is the number of its last data byte in the original data?",
+      "answer": {
+        "numericValue": 1775,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The first byte is number $177 \\times 8 = 1416$. The data is $380 - 20 = 360$ bytes long, so the last byte is $1416 + 360 - 1 = 1775$.",
+      "trapTag": "last-byte",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A fragment has M = 0 and a nonzero offset. Which fragment is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A middle fragment"
+        },
+        {
+          "key": "B",
+          "text": "The first fragment"
+        },
+        {
+          "key": "C",
+          "text": "The last fragment"
+        },
+        {
+          "key": "D",
+          "text": "The only fragment"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A middle fragment has M = 1.",
+        "B": "The first has offset 0.",
+        "D": "An unfragmented datagram has offset 0."
+      },
+      "explanationMarkdown": "M = 0 means that no fragments follow. A nonzero offset means that others came before.",
+      "trapTag": "identify-last-fragment",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A datagram with D = 1 is larger than the MTU of the next network. What does the router do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Discards it and sends an ICMP error to the source"
+        },
+        {
+          "key": "B",
+          "text": "Fragments it anyway"
+        },
+        {
+          "key": "C",
+          "text": "Holds it until the MTU grows"
+        },
+        {
+          "key": "D",
+          "text": "Sends it whole over the network"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "D = 1 forbids this.",
+        "C": "Routers do not wait for this.",
+        "D": "The network cannot carry it."
+      },
+      "explanationMarkdown": "The source can then send smaller datagrams.",
+      "trapTag": "df-bit",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A link has an MTU of 1006 bytes, and the IP header is 20 bytes. What is the most data that a fragment other than the last can carry?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1006 bytes"
+        },
+        {
+          "key": "B",
+          "text": "992 bytes"
+        },
+        {
+          "key": "C",
+          "text": "986 bytes"
+        },
+        {
+          "key": "D",
+          "text": "984 bytes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The MTU includes the header.",
+        "B": "With the header, this would exceed the MTU.",
+        "C": "986 is not a multiple of 8."
+      },
+      "explanationMarkdown": "$1006 - 20 = 986$. The largest multiple of 8 up to 986 is 984.",
+      "trapTag": "multiple-of-eight",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-019",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/fragmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which fields can change when a router fragments a datagram?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fragmentation offset"
+        },
+        {
+          "key": "B",
+          "text": "Flags"
+        },
+        {
+          "key": "C",
+          "text": "Total length"
+        },
+        {
+          "key": "D",
+          "text": "Identification"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "D": "All fragments keep the original value."
+      },
+      "explanationMarkdown": "The checksum is also recomputed for each fragment.",
+      "trapTag": "changed-fields",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/icmp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which ICMP messages does `ping` use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Time exceeded and redirect"
+        },
+        {
+          "key": "B",
+          "text": "Router solicitation and advertisement"
+        },
+        {
+          "key": "C",
+          "text": "Source quench and parameter problem"
+        },
+        {
+          "key": "D",
+          "text": "Echo request and echo reply"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "These are error messages.",
+        "B": "These help hosts find routers.",
+        "C": "These are error messages."
+      },
+      "explanationMarkdown": "`ping` checks whether a host can be reached.",
+      "trapTag": "ping-messages",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/icmp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which ICMP message is sent when a router discards a datagram because its TTL has reached 0?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Redirect"
+        },
+        {
+          "key": "B",
+          "text": "Parameter problem"
+        },
+        {
+          "key": "C",
+          "text": "Time exceeded"
+        },
+        {
+          "key": "D",
+          "text": "Destination unreachable"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This reports a better route.",
+        "B": "This reports an invalid header field.",
+        "D": "This means that the datagram could not be delivered."
+      },
+      "explanationMarkdown": "`traceroute` uses this message to discover the routers on a path.",
+      "trapTag": "time-exceeded-cause",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/icmp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "How are ICMP messages carried?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inside UDP datagrams on port 53"
+        },
+        {
+          "key": "B",
+          "text": "Inside TCP segments on port 7"
+        },
+        {
+          "key": "C",
+          "text": "Directly inside Ethernet frames, without IP"
+        },
+        {
+          "key": "D",
+          "text": "Directly inside IP datagrams, with protocol number 1"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This port belongs to DNS.",
+        "B": "ICMP has no ports and does not use TCP.",
+        "C": "ICMP needs an IP header."
+      },
+      "explanationMarkdown": "ICMP is a network layer protocol, although IP carries it like a transport protocol.",
+      "trapTag": "icmp-encapsulation",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/icmp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is special about the ICMP **redirect** message?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is sent because of congestion"
+        },
+        {
+          "key": "B",
+          "text": "It repairs a damaged datagram"
+        },
+        {
+          "key": "C",
+          "text": "The datagram that caused it is still forwarded"
+        },
+        {
+          "key": "D",
+          "text": "It is sent to the destination"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That was the purpose of source quench.",
+        "B": "ICMP does not repair anything.",
+        "D": "It is sent to the source."
+      },
+      "explanationMarkdown": "It tells the source that a better route exists for later datagrams.",
+      "trapTag": "redirect-behaviour",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/tunneling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Two IPv6 hosts communicate across an IPv4 region by tunneling. What happens at the start of the tunnel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The packet is split into 8-byte fragments"
+        },
+        {
+          "key": "B",
+          "text": "The IPv6 address is converted into an IPv4 address"
+        },
+        {
+          "key": "C",
+          "text": "The IPv6 header is replaced with an IPv4 header"
+        },
+        {
+          "key": "D",
+          "text": "The whole IPv6 packet becomes the data of an IPv4 packet"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is not part of tunneling.",
+        "B": "Tunneling does not translate addresses.",
+        "C": "This is header translation."
+      },
+      "explanationMarkdown": "The IPv4 header is removed at the far end, and the IPv6 packet continues.",
+      "trapTag": "ipv6-over-ipv4",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ipv4-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ipv4/tunneling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does a **layer 3** tunneling protocol add to each packet?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A new IP header"
+        },
+        {
+          "key": "B",
+          "text": "A new port number only"
+        },
+        {
+          "key": "C",
+          "text": "A new Ethernet switch port"
+        },
+        {
+          "key": "D",
+          "text": "A new domain name"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Port numbers belong to layer 4.",
+        "C": "This is not something a packet carries.",
+        "D": "Domain names belong to the application layer."
+      },
+      "explanationMarkdown": "Layer 2 tunneling encapsulates frames instead.",
+      "trapTag": "layer-3-tunnel",
+      "tags": [
+        "ipv4"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

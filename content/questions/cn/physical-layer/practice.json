@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "subject": "cn",
+  "topic": "physical-layer",
+  "questions": [
+    {
+      "id": "cn-physical-layer-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Two people use walkie-talkies. Either can speak, but not at the same time. Which mode is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multiplex"
+        },
+        {
+          "key": "B",
+          "text": "Simplex"
+        },
+        {
+          "key": "C",
+          "text": "Full duplex"
+        },
+        {
+          "key": "D",
+          "text": "Half duplex"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This means combining signals on one link.",
+        "B": "Simplex allows only one direction ever.",
+        "C": "Full duplex allows both directions at once."
+      },
+      "explanationMarkdown": "Half duplex allows both directions, one at a time.",
+      "trapTag": "half-duplex",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which is an example of **simplex** communication?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A video call"
+        },
+        {
+          "key": "B",
+          "text": "A walkie-talkie"
+        },
+        {
+          "key": "C",
+          "text": "A telephone call"
+        },
+        {
+          "key": "D",
+          "text": "TV broadcasting"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is full duplex.",
+        "B": "This is half duplex.",
+        "C": "Both people can speak at once, so this is full duplex."
+      },
+      "explanationMarkdown": "In simplex communication, data moves in one direction only.",
+      "trapTag": "simplex-example",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In asynchronous transmission, what are the values of the idle line, the start bit and the stop bit?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0, 1, 0"
+        },
+        {
+          "key": "B",
+          "text": "1, 0, 1"
+        },
+        {
+          "key": "C",
+          "text": "0, 0, 1"
+        },
+        {
+          "key": "D",
+          "text": "1, 1, 0"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "All three values are reversed.",
+        "C": "The idle line is held at 1.",
+        "D": "A start bit of 1 would look the same as an idle line."
+      },
+      "explanationMarkdown": "The change from idle (1) to start (0) tells the receiver that a byte is beginning.",
+      "trapTag": "start-bit-value",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-004",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Each character has 7 data bits, 1 parity bit, 1 start bit and 1 stop bit. What percentage of the transmitted bits is overhead?",
+      "answer": {
+        "numericValue": 30,
+        "tolerance": 0,
+        "unit": "%"
+      },
+      "explanationMarkdown": "3 of the 10 bits are not data: $3/10 = 30\\%$.",
+      "trapTag": "async-overhead",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-005",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An asynchronous line runs at 9600 bps. Each character is sent with 8 data bits, 1 start bit and 1 stop bit, and no parity. How many characters per second can it carry?",
+      "answer": {
+        "numericValue": 960,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Each character takes 10 bits, so the rate is $9600 / 10 = 960$ characters per second.",
+      "trapTag": "async-character-rate",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is a stop bit needed when bytes follow one another immediately?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It gives the length of the next byte"
+        },
+        {
+          "key": "B",
+          "text": "It guarantees a change from 1 to 0 at the next start bit"
+        },
+        {
+          "key": "C",
+          "text": "It tells the receiver whether the byte has an error"
+        },
+        {
+          "key": "D",
+          "text": "It ends the whole transmission"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The stop bit carries no length.",
+        "C": "The parity bit does this.",
+        "D": "Every byte has a stop bit."
+      },
+      "explanationMarkdown": "If the last data bit were 0 and there were no stop bit, the start bit of 0 would cause no change.",
+      "trapTag": "stop-bit-purpose",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is serial transmission preferred to parallel transmission over long distances?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serial transmission sends all bits at once"
+        },
+        {
+          "key": "B",
+          "text": "Serial transmission needs no timing agreement"
+        },
+        {
+          "key": "C",
+          "text": "Keeping many parallel wires in step is difficult and expensive"
+        },
+        {
+          "key": "D",
+          "text": "Parallel transmission can only carry one bit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Parallel transmission does this.",
+        "B": "Both sides must agree on the timing.",
+        "D": "It carries several bits at once."
+      },
+      "explanationMarkdown": "Parallel links suit devices that are close together.",
+      "trapTag": "serial-long-distance",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In synchronous transmission, how does the receiver find where a block begins and ends?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A special bit pattern called a flag marks both"
+        },
+        {
+          "key": "B",
+          "text": "The first byte gives the length of the whole transmission"
+        },
+        {
+          "key": "C",
+          "text": "Each byte has a start and a stop bit"
+        },
+        {
+          "key": "D",
+          "text": "The line goes silent between bits"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is not how synchronous blocks are marked.",
+        "C": "Asynchronous transmission does this.",
+        "D": "The bits are sent without gaps."
+      },
+      "explanationMarkdown": "Because the flag pattern might occur in the data, stuffing is also needed.",
+      "trapTag": "synchronous-flag",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/transmission-media.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which principle keeps light inside the core of an optical fibre?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diffraction"
+        },
+        {
+          "key": "B",
+          "text": "Electromagnetic induction"
+        },
+        {
+          "key": "C",
+          "text": "Crosstalk"
+        },
+        {
+          "key": "D",
+          "text": "Total internal reflection"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is the bending of light around obstacles.",
+        "B": "This concerns changing magnetic fields.",
+        "C": "This is interference between neighbouring wires."
+      },
+      "explanationMarkdown": "The core and cladding have different refractive indices. The core's is higher.",
+      "trapTag": "fibre-principle",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/transmission-media.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why are the wires in a twisted pair cable twisted?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To reduce crosstalk between pairs"
+        },
+        {
+          "key": "B",
+          "text": "To make the cable longer"
+        },
+        {
+          "key": "C",
+          "text": "To carry light more easily"
+        },
+        {
+          "key": "D",
+          "text": "To double the bandwidth"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Extra length would only add attenuation.",
+        "C": "Twisted pair carries electrical signals.",
+        "D": "Twisting reduces interference."
+      },
+      "explanationMarkdown": "Twisted pair is cheap but still suffers more from noise than coaxial cable or fibre.",
+      "trapTag": "twisting-purpose",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-011",
+      "type": "MSQ_MULTI",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/transmission-media.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which of these are **guided** media?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radio waves"
+        },
+        {
+          "key": "B",
+          "text": "Twisted pair"
+        },
+        {
+          "key": "C",
+          "text": "Optical fibre"
+        },
+        {
+          "key": "D",
+          "text": "Coaxial cable"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "They have no physical path, so they are unguided."
+      },
+      "explanationMarkdown": "Guided media carry the signal along a physical path.",
+      "trapTag": "guided-media",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/transmission-media.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A cable must run for several kilometres past heavy electrical machinery and carry a high data rate. Which medium suits it best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Coaxial cable"
+        },
+        {
+          "key": "B",
+          "text": "Two parallel copper wires"
+        },
+        {
+          "key": "C",
+          "text": "Optical fibre"
+        },
+        {
+          "key": "D",
+          "text": "Unshielded twisted pair"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is better than twisted pair but still carries electrical signals.",
+        "B": "Without twisting, crosstalk is even worse.",
+        "D": "It suffers from interference and high attenuation."
+      },
+      "explanationMarkdown": "Fibre is immune to electromagnetic interference and has very low attenuation.",
+      "trapTag": "fibre-choice",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/transmission-media.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the main disadvantage of optical fibre named in the notes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its bandwidth is lower than copper's"
+        },
+        {
+          "key": "B",
+          "text": "It is affected by nearby electric motors"
+        },
+        {
+          "key": "C",
+          "text": "Signals must be regenerated more often"
+        },
+        {
+          "key": "D",
+          "text": "The equipment at each end is expensive"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Its bandwidth is much higher.",
+        "B": "It is immune to such interference.",
+        "C": "They need it less often."
+      },
+      "explanationMarkdown": "The cost lies mainly in the end points.",
+      "trapTag": "fibre-drawback",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/line-encoding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Where does Manchester encoding guarantee a transition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At the end of every frame"
+        },
+        {
+          "key": "B",
+          "text": "Only when the data changes"
+        },
+        {
+          "key": "C",
+          "text": "In the middle of every bit"
+        },
+        {
+          "key": "D",
+          "text": "Only at the start of a 1 bit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The guarantee is for every bit.",
+        "B": "This describes NRZ-L.",
+        "D": "This describes NRZ-I."
+      },
+      "explanationMarkdown": "The guaranteed transition lets the receiver recover the clock.",
+      "trapTag": "manchester-transition",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/line-encoding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the main weakness of NRZ-L encoding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It needs two transitions for every bit"
+        },
+        {
+          "key": "B",
+          "text": "It works only on optical fibre"
+        },
+        {
+          "key": "C",
+          "text": "Long runs of the same bit give no transitions for synchronization"
+        },
+        {
+          "key": "D",
+          "text": "It cannot represent the bit 0"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It has at most one per bit.",
+        "B": "It is a general line code.",
+        "D": "It uses a different level for 0."
+      },
+      "explanationMarkdown": "Without transitions, the receiver's clock can drift and it can lose count of the bits.",
+      "trapTag": "nrz-weakness",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/line-encoding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "NRZ-I represents a 1 by a transition at the start of the bit. How many transitions does the data `10110` produce?",
+      "options": [
+        {
+          "key": "A",
+          "text": "4"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The two 0s produce none.",
+        "C": "Only 1s produce transitions.",
+        "D": "Each of the three 1s produces a transition."
+      },
+      "explanationMarkdown": "Count the 1s: there are three.",
+      "trapTag": "nrzi-transitions",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/line-encoding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which data is most likely to make an NRZ-I receiver lose synchronization?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Alternating 1s and 0s"
+        },
+        {
+          "key": "B",
+          "text": "A single 1 followed by the end of the frame"
+        },
+        {
+          "key": "C",
+          "text": "A long run of 1s"
+        },
+        {
+          "key": "D",
+          "text": "A long run of 0s"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Every 1 causes a transition.",
+        "B": "The signal ends before drift matters.",
+        "C": "Each 1 causes a transition."
+      },
+      "explanationMarkdown": "In NRZ-I, a 0 causes no transition.",
+      "trapTag": "nrzi-weak-run",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-018",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/line-encoding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A Manchester-encoded signal carries 10 Mbps. What is its highest possible signal rate in Mbaud?",
+      "answer": {
+        "numericValue": 20,
+        "tolerance": 0,
+        "unit": "Mbaud"
+      },
+      "explanationMarkdown": "There can be two signal changes per bit, so the signal rate can reach $2 \\times 10 = 20$ Mbaud.",
+      "trapTag": "manchester-baud",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/line-encoding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What makes an encoding **differential**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The information is in the change of the signal, not in its level"
+        },
+        {
+          "key": "B",
+          "text": "It uses two wires instead of one"
+        },
+        {
+          "key": "C",
+          "text": "It sends only the difference between two files"
+        },
+        {
+          "key": "D",
+          "text": "It uses a different voltage in each frame"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The number of wires does not matter here.",
+        "C": "This is a form of compression.",
+        "D": "Levels do not vary by frame."
+      },
+      "explanationMarkdown": "NRZ-I and differential Manchester are both differential.",
+      "trapTag": "differential-idea",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/multiplexing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does frequency division multiplexing give to each source?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its own range of frequencies, all the time"
+        },
+        {
+          "key": "B",
+          "text": "A separate cable"
+        },
+        {
+          "key": "C",
+          "text": "The whole bandwidth for a short time"
+        },
+        {
+          "key": "D",
+          "text": "A token that allows it to transmit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Multiplexing shares one link.",
+        "C": "This is time division multiplexing.",
+        "D": "This is token passing."
+      },
+      "explanationMarkdown": "In FDM, sources transmit at the same time on different frequencies. Cable TV works this way.",
+      "trapTag": "fdm-tdm-difference",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-021",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/multiplexing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Five channels of 80 kHz each are multiplexed with FDM. Neighbouring channels are separated by guard bands of 7.5 kHz. What is the minimum bandwidth of the link in kHz?",
+      "answer": {
+        "numericValue": 430,
+        "tolerance": 0,
+        "unit": "kHz"
+      },
+      "explanationMarkdown": "There are 4 guard bands: $5 \\times 80 + 4 \\times 7.5 = 430$ kHz.",
+      "trapTag": "guard-bands",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/multiplexing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In synchronous TDM, what happens to the slot of a source that has nothing to send?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is removed, which shortens the frame"
+        },
+        {
+          "key": "B",
+          "text": "It is sent empty"
+        },
+        {
+          "key": "C",
+          "text": "It is given to another source"
+        },
+        {
+          "key": "D",
+          "text": "It is filled with a copy of the previous data"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The frame has a fixed number of slots.",
+        "C": "Asynchronous TDM can do this.",
+        "D": "No data is repeated."
+      },
+      "explanationMarkdown": "Slots are assigned in advance, so capacity can be wasted.",
+      "trapTag": "sync-tdm-waste",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/multiplexing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why must each slot in **asynchronous** TDM carry an address?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A slot's position no longer shows which source it belongs to"
+        },
+        {
+          "key": "B",
+          "text": "Every slot is broadcast to the Internet"
+        },
+        {
+          "key": "C",
+          "text": "The slots travel by different routes"
+        },
+        {
+          "key": "D",
+          "text": "The receiver must check the slot for errors"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Multiplexing concerns one link.",
+        "C": "They all use the same link.",
+        "D": "An address does not detect errors."
+      },
+      "explanationMarkdown": "Slots are given to whichever sources have data, so the receiver needs to be told the source.",
+      "trapTag": "statistical-address",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/multiplexing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Four sources each produce 64 kbps and are combined with synchronous TDM. Ignoring framing bits, what link rate is needed in kbps?",
+      "answer": {
+        "numericValue": 256,
+        "tolerance": 0,
+        "unit": "kbps"
+      },
+      "explanationMarkdown": "The link must carry all of them: $4 \\times 64 = 256$ kbps.",
+      "trapTag": "tdm-rate",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-physical-layer-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/physical-layer/links-and-transmission-modes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Several stations share one link, and each of them can receive every signal. What kind of link is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multipoint"
+        },
+        {
+          "key": "B",
+          "text": "Point-to-point"
+        },
+        {
+          "key": "C",
+          "text": "Parallel"
+        },
+        {
+          "key": "D",
+          "text": "Simplex"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Such a link joins exactly two nodes.",
+        "C": "This describes how the bits of a byte are sent.",
+        "D": "This describes the direction of data, not the number of receivers."
+      },
+      "explanationMarkdown": "A multipoint link is also called a broadcast link.",
+      "trapTag": "multipoint-link",
+      "tags": [
+        "physical-layer"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

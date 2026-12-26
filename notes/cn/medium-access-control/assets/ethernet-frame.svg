@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="120" viewBox="0 0 720 120" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>IEEE 802.3 frame</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="10" y="14" width="90" height="50" fill="#e6e6e6"/>
+<text x="55" y="43.9" text-anchor="middle" fill="#231f20" stroke="none">Preamble</text>
+<text x="55" y="84" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">7 bytes</text>
+<rect x="100" y="14" width="60" height="50" fill="#e6e6e6"/>
+<text x="130" y="43.9" text-anchor="middle" fill="#231f20" stroke="none">SFD</text>
+<text x="130" y="84" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1 byte</text>
+<rect x="160" y="14" width="100" height="50" fill="none"/>
+<text x="210" y="35.4" text-anchor="middle" fill="#231f20" stroke="none">Destination</text>
+<text x="210" y="52.4" text-anchor="middle" fill="#231f20" stroke="none">address</text>
+<text x="210" y="84" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">6 bytes</text>
+<rect x="260" y="14" width="90" height="50" fill="none"/>
+<text x="305" y="35.4" text-anchor="middle" fill="#231f20" stroke="none">Source</text>
+<text x="305" y="52.4" text-anchor="middle" fill="#231f20" stroke="none">address</text>
+<text x="305" y="84" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">6 bytes</text>
+<rect x="350" y="14" width="75" height="50" fill="none"/>
+<text x="387.5" y="35.4" text-anchor="middle" fill="#231f20" stroke="none">Length</text>
+<text x="387.5" y="52.4" text-anchor="middle" fill="#231f20" stroke="none">or type</text>
+<text x="387.5" y="84" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2 bytes</text>
+<rect x="425" y="14" width="200" height="50" fill="none"/>
+<text x="525" y="35.4" text-anchor="middle" fill="#231f20" stroke="none">Data and</text>
+<text x="525" y="52.4" text-anchor="middle" fill="#231f20" stroke="none">padding</text>
+<text x="525" y="84" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">46 to 1500 bytes</text>
+<rect x="625" y="14" width="85" height="50" fill="none"/>
+<text x="667.5" y="43.9" text-anchor="middle" fill="#231f20" stroke="none">CRC</text>
+<text x="667.5" y="84" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">4 bytes</text>
+<path d="M160 98 L710 98" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="435" y="114" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">64 to 1518 bytes</text>
+</svg>

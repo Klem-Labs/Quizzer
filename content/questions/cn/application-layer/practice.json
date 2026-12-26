@@ -1,0 +1,1309 @@
+{
+  "schemaVersion": 1,
+  "subject": "cn",
+  "topic": "application-layer",
+  "questions": [
+    {
+      "id": "cn-application-layer-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/application-layer-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which port does HTTP use by default?",
+      "options": [
+        {
+          "key": "A",
+          "text": "21"
+        },
+        {
+          "key": "B",
+          "text": "25"
+        },
+        {
+          "key": "C",
+          "text": "80"
+        },
+        {
+          "key": "D",
+          "text": "53"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "FTP uses this port for control.",
+        "B": "SMTP uses this port.",
+        "D": "DNS uses this port."
+      },
+      "explanationMarkdown": "HTTPS uses port 443.",
+      "trapTag": "port-http",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-002",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/application-layer-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which of these protocols normally run over **UDP**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Telnet"
+        },
+        {
+          "key": "B",
+          "text": "TFTP"
+        },
+        {
+          "key": "C",
+          "text": "DHCP"
+        },
+        {
+          "key": "D",
+          "text": "SMTP"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This runs over TCP port 23.",
+        "D": "This runs over TCP port 25."
+      },
+      "explanationMarkdown": "TFTP uses port 69, and DHCP uses ports 67 and 68.",
+      "trapTag": "udp-applications",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/application-layer-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why has SSH replaced Telnet for remote administration?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSH needs no password or key"
+        },
+        {
+          "key": "B",
+          "text": "Telnet works only over UDP"
+        },
+        {
+          "key": "C",
+          "text": "Telnet sends everything, including passwords, as plain text"
+        },
+        {
+          "key": "D",
+          "text": "Telnet cannot run commands on another machine"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "SSH does authenticate users.",
+        "B": "It uses TCP port 23.",
+        "D": "This is exactly what it does."
+      },
+      "explanationMarkdown": "SSH encrypts the whole session.",
+      "trapTag": "telnet-security",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/application-layer-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "\"The browser is a program, and HTTP is a set of rules.\" What does this contrast?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A client and a server"
+        },
+        {
+          "key": "B",
+          "text": "A port and an address"
+        },
+        {
+          "key": "C",
+          "text": "A segment and a packet"
+        },
+        {
+          "key": "D",
+          "text": "An application and an application layer protocol"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both sides follow the same protocol.",
+        "B": "Neither is mentioned.",
+        "C": "These are units of lower layers."
+      },
+      "explanationMarkdown": "The protocol defines message types, formats and the order of the dialogue.",
+      "trapTag": "three-meanings",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/dns.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does DNS do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Maps domain names to IP addresses"
+        },
+        {
+          "key": "B",
+          "text": "Gives IP addresses to hosts automatically"
+        },
+        {
+          "key": "C",
+          "text": "Encrypts web traffic"
+        },
+        {
+          "key": "D",
+          "text": "Maps IP addresses to MAC addresses"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "DHCP does this.",
+        "C": "TLS does this.",
+        "D": "This is the job of ARP."
+      },
+      "explanationMarkdown": "People use names. The network needs addresses.",
+      "trapTag": "dns-purpose",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/dns.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In which order does a local DNS server ask other servers when nothing is cached?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Root, top-level domain, authoritative"
+        },
+        {
+          "key": "B",
+          "text": "Root, authoritative, top-level domain"
+        },
+        {
+          "key": "C",
+          "text": "Top-level domain, root, authoritative"
+        },
+        {
+          "key": "D",
+          "text": "Authoritative, top-level domain, root"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The TLD server names the authoritative server.",
+        "C": "The root server names the TLD server.",
+        "D": "The local server does not know the authoritative server yet."
+      },
+      "explanationMarkdown": "Each reply names the next server to ask, until the authoritative server gives the address.",
+      "trapTag": "dns-resolution-order",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/dns.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "When does DNS use TCP instead of UDP, according to the traditional rule?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the response is larger than 512 bytes"
+        },
+        {
+          "key": "B",
+          "text": "When the name ends in `.com`"
+        },
+        {
+          "key": "C",
+          "text": "For every query"
+        },
+        {
+          "key": "D",
+          "text": "When the client is on another network"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The name does not matter.",
+        "C": "Small responses use UDP.",
+        "D": "The distance does not matter."
+      },
+      "explanationMarkdown": "The UDP server sends a shortened response, and the client asks again over TCP.",
+      "trapTag": "dns-tcp",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/dns.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A host asks its local DNS server for an address and expects the final answer. What kind of query is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recursive"
+        },
+        {
+          "key": "B",
+          "text": "Reverse"
+        },
+        {
+          "key": "C",
+          "text": "Authoritative"
+        },
+        {
+          "key": "D",
+          "text": "Iterative"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This finds the name for an address.",
+        "C": "This describes a server or an answer.",
+        "D": "In an iterative query, the reply may only name the next server."
+      },
+      "explanationMarkdown": "The local server then usually makes iterative queries to the other servers.",
+      "trapTag": "recursive-iterative",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/dns.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Mail to `user@example.org` must be delivered. Which record gives the mail server of `example.org`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CNAME"
+        },
+        {
+          "key": "B",
+          "text": "MX"
+        },
+        {
+          "key": "C",
+          "text": "A"
+        },
+        {
+          "key": "D",
+          "text": "NS"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This gives the real name for an alias.",
+        "C": "This gives an IPv4 address.",
+        "D": "This gives an authoritative name server."
+      },
+      "explanationMarkdown": "The sender's server looks up the MX record and then the address of the server it names.",
+      "trapTag": "mx-record",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/dns.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the time to live of a DNS record control?",
+      "options": [
+        {
+          "key": "A",
+          "text": "How fast the server must answer"
+        },
+        {
+          "key": "B",
+          "text": "How many routers a query may cross"
+        },
+        {
+          "key": "C",
+          "text": "How long the domain name is registered"
+        },
+        {
+          "key": "D",
+          "text": "How long the record may be cached"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It does not set a response time.",
+        "B": "This is the TTL in the IP header.",
+        "C": "Registration is separate."
+      },
+      "explanationMarkdown": "It is measured in seconds.",
+      "trapTag": "dns-ttl",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/http.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does it mean that HTTP is **stateless**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The client cannot send data"
+        },
+        {
+          "key": "B",
+          "text": "Pages cannot change over time"
+        },
+        {
+          "key": "C",
+          "text": "The server keeps no memory of earlier requests"
+        },
+        {
+          "key": "D",
+          "text": "The server does not use TCP"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "POST and PUT send data.",
+        "B": "Content may change.",
+        "D": "HTTP runs over TCP."
+      },
+      "explanationMarkdown": "Cookies are used to add state on top of HTTP.",
+      "trapTag": "http-stateless",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-012",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/http.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A page has one HTML file and 5 small images. With non-persistent HTTP and no parallel connections, how many RTTs are needed, ignoring transmission time?",
+      "answer": {
+        "numericValue": 12,
+        "tolerance": 0,
+        "unit": "RTT"
+      },
+      "explanationMarkdown": "There are 6 objects with 2 RTTs each: 12 RTTs.",
+      "trapTag": "nonpersistent-rtts",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-013",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/http.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A page has one HTML file and 5 small images. With one persistent connection and no pipelining, how many RTTs are needed, ignoring transmission time?",
+      "answer": {
+        "numericValue": 7,
+        "tolerance": 0,
+        "unit": "RTT"
+      },
+      "explanationMarkdown": "1 RTT opens the connection, and each of the 6 objects takes 1 RTT: 7 RTTs.",
+      "trapTag": "persistent-rtts",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/http.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which HTTP method asks for information about a document but not for the document itself?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TRACE"
+        },
+        {
+          "key": "B",
+          "text": "GET"
+        },
+        {
+          "key": "C",
+          "text": "OPTIONS"
+        },
+        {
+          "key": "D",
+          "text": "HEAD"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This echoes the request.",
+        "B": "This returns the document.",
+        "C": "This asks which options are available."
+      },
+      "explanationMarkdown": "HEAD can check whether a document exists or has changed.",
+      "trapTag": "head-method",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/http.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In which version did persistent connections become the default?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HTTP/1.0"
+        },
+        {
+          "key": "B",
+          "text": "HTTP/2"
+        },
+        {
+          "key": "C",
+          "text": "They have never been the default"
+        },
+        {
+          "key": "D",
+          "text": "HTTP/1.1"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It opened a new connection for each object by default.",
+        "B": "They were already the default before it.",
+        "C": "They have been since HTTP/1.1."
+      },
+      "explanationMarkdown": "A persistent connection avoids a new handshake and slow start for every object.",
+      "trapTag": "persistent-default",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/http.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A college installs a web proxy that keeps copies of recent responses. What happens when a second student asks for the same page?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The student must wait for the first to finish reading"
+        },
+        {
+          "key": "B",
+          "text": "DNS returns a different page"
+        },
+        {
+          "key": "C",
+          "text": "The proxy can answer without contacting the original server"
+        },
+        {
+          "key": "D",
+          "text": "The page is downloaded twice from the original server"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Copies can be served at any time.",
+        "B": "DNS returns addresses, not pages.",
+        "D": "Avoiding this is the point of the proxy."
+      },
+      "explanationMarkdown": "This reduces the server's load, the traffic and the delay.",
+      "trapTag": "proxy-benefit",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/email-protocols.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which protocol **pushes** mail towards the receiver's mail server?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MIME"
+        },
+        {
+          "key": "B",
+          "text": "POP3"
+        },
+        {
+          "key": "C",
+          "text": "SMTP"
+        },
+        {
+          "key": "D",
+          "text": "IMAP4"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This converts data and does not transfer it.",
+        "B": "This pulls mail from the server.",
+        "D": "This reads and manages mail on the server."
+      },
+      "explanationMarkdown": "SMTP uses TCP port 25.",
+      "trapTag": "push-pull",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/email-protocols.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Riya sends an email to Karan. Which protocol moves it from Riya's mail server to Karan's mail server?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FTP"
+        },
+        {
+          "key": "B",
+          "text": "POP3"
+        },
+        {
+          "key": "C",
+          "text": "SMTP"
+        },
+        {
+          "key": "D",
+          "text": "IMAP4"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This transfers files, not mail.",
+        "B": "This is used only between Karan and Karan's own server.",
+        "D": "This is used only between Karan and Karan's own server."
+      },
+      "explanationMarkdown": "SMTP is used from user agent to server and from server to server.",
+      "trapTag": "email-path",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/email-protocols.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why is MIME needed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "POP3 deletes messages"
+        },
+        {
+          "key": "B",
+          "text": "SMTP cannot reach other countries"
+        },
+        {
+          "key": "C",
+          "text": "SMTP carries only ASCII text"
+        },
+        {
+          "key": "D",
+          "text": "User agents cannot display ASCII"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "MIME does not change this.",
+        "B": "Distance does not matter.",
+        "D": "They can."
+      },
+      "explanationMarkdown": "MIME converts other data to ASCII at the sender and back at the receiver.",
+      "trapTag": "mime-purpose",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/email-protocols.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Someone reads mail on a phone and a laptop and wants both to show the same folders. Which protocol fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "POP3 in delete mode"
+        },
+        {
+          "key": "B",
+          "text": "SMTP"
+        },
+        {
+          "key": "C",
+          "text": "IMAP4"
+        },
+        {
+          "key": "D",
+          "text": "POP3 in copy mode"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Mail moves to the first device that fetches it.",
+        "B": "This sends mail and does not read it.",
+        "D": "Folders on the server are not supported."
+      },
+      "explanationMarkdown": "IMAP4 keeps mail and folders on the server.",
+      "trapTag": "pop-imap-choice",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-021",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/email-protocols.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What can a user do with IMAP4 but not with POP3?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Create folders on the server"
+        },
+        {
+          "key": "B",
+          "text": "Read the header before downloading the message"
+        },
+        {
+          "key": "C",
+          "text": "Receive messages from other people"
+        },
+        {
+          "key": "D",
+          "text": "Search messages on the server"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "POP3 does this too."
+      },
+      "explanationMarkdown": "IMAP4 manages mail on the server. POP3 mainly downloads it.",
+      "trapTag": "imap-features",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/ftp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why does FTP use two TCP connections?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One is for each direction"
+        },
+        {
+          "key": "B",
+          "text": "One carries text and the other images"
+        },
+        {
+          "key": "C",
+          "text": "One is a backup for the other"
+        },
+        {
+          "key": "D",
+          "text": "One carries commands and the other carries data"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A TCP connection already works in both directions.",
+        "B": "The type of file does not matter.",
+        "C": "They have different jobs."
+      },
+      "explanationMarkdown": "Port 21 is used for control and port 20 for data.",
+      "trapTag": "ftp-connections",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/ftp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A user logs in to an FTP server and downloads three files. What happens to the connections?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Three control and three data connections are made"
+        },
+        {
+          "key": "B",
+          "text": "The control connection stays open, and a data connection is made for each file"
+        },
+        {
+          "key": "C",
+          "text": "One data connection stays open, and a control connection is made for each file"
+        },
+        {
+          "key": "D",
+          "text": "A single connection carries everything"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "One control connection serves the session.",
+        "C": "This is reversed.",
+        "D": "FTP separates control from data."
+      },
+      "explanationMarkdown": "FTP therefore keeps state about the user during the session.",
+      "trapTag": "ftp-connection-lifetime",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/ftp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does TFTP differ from FTP?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It uses ports 20 and 21"
+        },
+        {
+          "key": "B",
+          "text": "It can transfer only images"
+        },
+        {
+          "key": "C",
+          "text": "It uses UDP and has no login"
+        },
+        {
+          "key": "D",
+          "text": "It uses TCP and has a stronger login"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "These belong to FTP.",
+        "B": "It can transfer any small file.",
+        "D": "It uses UDP and has none."
+      },
+      "explanationMarkdown": "TFTP uses UDP port 69 and suits small, simple transfers.",
+      "trapTag": "tftp-difference",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-application-layer-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P2",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/application-layer/ftp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Run-length encoding is used in FTP's compressed mode. How could it represent `AAAAABBB`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "As the average of A and B"
+        },
+        {
+          "key": "B",
+          "text": "As the letters A and B only"
+        },
+        {
+          "key": "C",
+          "text": "As A repeated 5 times and B repeated 3 times"
+        },
+        {
+          "key": "D",
+          "text": "As 8 separate characters"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The data could not be restored.",
+        "B": "The counts would be lost.",
+        "D": "This is not compressed."
+      },
+      "explanationMarkdown": "Repeated units are replaced by one unit and a count.",
+      "trapTag": "compressed-mode",
+      "tags": [
+        "application-layer"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

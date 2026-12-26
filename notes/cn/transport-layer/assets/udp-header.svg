@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="144" viewBox="0 0 680 144" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>UDP header</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<text x="20" y="20" text-anchor="start" fill="#231f20" stroke="none" font-size="12">0</text>
+<text x="340" y="20" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">16</text>
+<text x="660" y="20" text-anchor="end" fill="#231f20" stroke="none" font-size="12">31</text>
+<rect x="20" y="28" width="320" height="44" fill="none"/>
+<text x="180" y="46.4" text-anchor="middle" fill="#231f20" stroke="none">Source port number</text>
+<text x="180" y="63.4" text-anchor="middle" fill="#231f20" stroke="none">16</text>
+<rect x="340" y="28" width="320" height="44" fill="none"/>
+<text x="500" y="46.4" text-anchor="middle" fill="#231f20" stroke="none">Destination port number</text>
+<text x="500" y="63.4" text-anchor="middle" fill="#231f20" stroke="none">16</text>
+<rect x="20" y="72" width="320" height="44" fill="none"/>
+<text x="180" y="90.4" text-anchor="middle" fill="#231f20" stroke="none">Total length</text>
+<text x="180" y="107.4" text-anchor="middle" fill="#231f20" stroke="none">16</text>
+<rect x="340" y="72" width="320" height="44" fill="none"/>
+<text x="500" y="90.4" text-anchor="middle" fill="#231f20" stroke="none">Checksum</text>
+<text x="500" y="107.4" text-anchor="middle" fill="#231f20" stroke="none">16</text>
+</svg>
