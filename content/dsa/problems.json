@@ -1,0 +1,1724 @@
+{
+  "schemaVersion": 1,
+  "problems": [
+    {
+      "slug": "longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit",
+      "number": 1438,
+      "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+      "difficulty": "Medium",
+      "concept": "Sliding Window",
+      "estimatedMinutes": 35,
+      "why": "You need the window's minimum and maximum at every step, which takes two monotonic deques.",
+      "hints": [
+        "Keep one deque with decreasing values for the maximum and one with increasing values for the minimum.",
+        "When max − min exceeds the limit, move the left end and drop deque fronts that fall out of the window."
+      ]
+    },
+    {
+      "slug": "subarrays-with-k-different-integers",
+      "number": 992,
+      "title": "Subarrays with K Different Integers",
+      "difficulty": "Hard",
+      "concept": "Sliding Window",
+      "estimatedMinutes": 40,
+      "why": "Counting \"exactly k\" directly is awkward. It teaches the switch to atMost(k) − atMost(k − 1).",
+      "hints": [
+        "Write a function that counts subarrays with at most k distinct values.",
+        "For each right end, the number of valid subarrays is right − left + 1."
+      ]
+    },
+    {
+      "slug": "count-subarrays-with-fixed-bounds",
+      "number": 2444,
+      "title": "Count Subarrays With Fixed Bounds",
+      "difficulty": "Hard",
+      "concept": "Sliding Window",
+      "estimatedMinutes": 35,
+      "why": "A one-pass count that tracks three positions instead of keeping a window valid.",
+      "hints": [
+        "Track the last index of minK, of maxK, and of any value outside the range.",
+        "Each right end adds max(0, min(lastMin, lastMax) − lastBad)."
+      ]
+    },
+    {
+      "slug": "frequency-of-the-most-frequent-element",
+      "number": 1838,
+      "title": "Frequency of the Most Frequent Element",
+      "difficulty": "Medium",
+      "concept": "Sliding Window",
+      "estimatedMinutes": 30,
+      "why": "Sorting first turns a counting problem into a window with a cost check.",
+      "hints": [
+        "After sorting, it is best to raise every element of a window to its largest value.",
+        "The cost of a window is nums[right] × size − sum. Shrink while it exceeds k."
+      ]
+    },
+    {
+      "slug": "get-equal-substrings-within-budget",
+      "number": 1208,
+      "title": "Get Equal Substrings Within Budget",
+      "difficulty": "Medium",
+      "concept": "Sliding Window",
+      "estimatedMinutes": 20,
+      "why": "A clean budgeted window once you replace the two strings with an array of costs.",
+      "hints": [
+        "Build cost[i] = |s[i] − t[i]|.",
+        "Find the longest window whose cost sum stays within maxCost."
+      ]
+    },
+    {
+      "slug": "minimum-operations-to-reduce-x-to-zero",
+      "number": 1658,
+      "title": "Minimum Operations to Reduce X to Zero",
+      "difficulty": "Medium",
+      "concept": "Sliding Window",
+      "estimatedMinutes": 25,
+      "why": "Taking from both ends looks like a search, but its complement is one middle window.",
+      "hints": [
+        "What is left after the operations is a contiguous subarray.",
+        "Find the longest subarray with sum total − x."
+      ]
+    },
+    {
+      "slug": "sum-of-subarray-minimums",
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "difficulty": "Medium",
+      "concept": "Monotonic Stack",
+      "estimatedMinutes": 35,
+      "why": "Teaches contribution counting: ask how many subarrays each element is the minimum of.",
+      "hints": [
+        "For each element find the previous smaller and the next smaller element.",
+        "Use a strict comparison on one side only, so equal values are not counted twice."
+      ]
+    },
+    {
+      "slug": "maximal-rectangle",
+      "number": 85,
+      "title": "Maximal Rectangle",
+      "difficulty": "Hard",
+      "concept": "Monotonic Stack",
+      "estimatedMinutes": 45,
+      "why": "Turns a 2D grid into one histogram per row and reuses the largest-rectangle stack.",
+      "hints": [
+        "Keep, for each column, the number of consecutive 1s ending at the current row.",
+        "Run the largest rectangle in a histogram algorithm on every row."
+      ]
+    },
+    {
+      "slug": "132-pattern",
+      "number": 456,
+      "title": "132 Pattern",
+      "difficulty": "Medium",
+      "concept": "Monotonic Stack",
+      "estimatedMinutes": 30,
+      "why": "The scan direction decides whether this is easy or painful.",
+      "hints": [
+        "Scan from the right and keep the best candidate for the middle value \"2\".",
+        "Values popped from a decreasing stack are the candidates for \"2\"."
+      ]
+    },
+    {
+      "slug": "sum-of-subarray-ranges",
+      "number": 2104,
+      "title": "Sum of Subarray Ranges",
+      "difficulty": "Medium",
+      "concept": "Monotonic Stack",
+      "estimatedMinutes": 30,
+      "why": "Extends contribution counting to a difference of two sums.",
+      "hints": [
+        "The sum of ranges is the sum of maximums minus the sum of minimums.",
+        "Compute each sum with one monotonic stack pass."
+      ]
+    },
+    {
+      "slug": "maximum-width-ramp",
+      "number": 962,
+      "title": "Maximum Width Ramp",
+      "difficulty": "Medium",
+      "concept": "Monotonic Stack",
+      "estimatedMinutes": 30,
+      "why": "Uses a stack that is built in one pass and consumed in another.",
+      "hints": [
+        "Only indexes with a new prefix minimum can be the left end.",
+        "Scan right ends from the end of the array and pop while the ramp is valid."
+      ]
+    },
+    {
+      "slug": "minimum-cost-tree-from-leaf-values",
+      "number": 1130,
+      "title": "Minimum Cost Tree From Leaf Values",
+      "difficulty": "Medium",
+      "concept": "Monotonic Stack",
+      "estimatedMinutes": 35,
+      "why": "Looks like interval DP, and an O(n) greedy stack solves it.",
+      "hints": [
+        "Each leaf except the largest is removed once, paired with a larger neighbour.",
+        "Keep a decreasing stack. On a pop, multiply by the smaller of the two neighbours."
+      ]
+    },
+    {
+      "slug": "capacity-to-ship-packages-within-d-days",
+      "number": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "difficulty": "Medium",
+      "concept": "Binary Search on Answer",
+      "estimatedMinutes": 25,
+      "why": "A clean template for searching over a feasible capacity.",
+      "hints": [
+        "If capacity c works, every larger capacity works too.",
+        "Search between the heaviest package and the total weight."
+      ]
+    },
+    {
+      "slug": "minimum-number-of-days-to-make-m-bouquets",
+      "number": 1482,
+      "title": "Minimum Number of Days to Make m Bouquets",
+      "difficulty": "Medium",
+      "concept": "Binary Search on Answer",
+      "estimatedMinutes": 25,
+      "why": "The answer is a day, and the check is a simple greedy scan.",
+      "hints": [
+        "For a given day, count runs of k adjacent bloomed flowers.",
+        "Rule out the impossible case first: m × k flowers may not exist."
+      ]
+    },
+    {
+      "slug": "magnetic-force-between-two-balls",
+      "number": 1552,
+      "title": "Magnetic Force Between Two Balls",
+      "difficulty": "Medium",
+      "concept": "Binary Search on Answer",
+      "estimatedMinutes": 25,
+      "why": "A maximise-the-minimum problem, the mirror image of the usual template.",
+      "hints": [
+        "Sort the positions and test whether a minimum gap g is achievable.",
+        "Place balls greedily from the left. Search for the largest g that works."
+      ]
+    },
+    {
+      "slug": "minimized-maximum-of-products-distributed-to-any-store",
+      "number": 2064,
+      "title": "Minimized Maximum of Products Distributed to Any Store",
+      "difficulty": "Medium",
+      "concept": "Binary Search on Answer",
+      "estimatedMinutes": 25,
+      "why": "Good practice in turning a distribution problem into a per-item count.",
+      "hints": [
+        "Fix the maximum x and count the stores that are needed.",
+        "Each product needs ceil(quantity / x) stores."
+      ]
+    },
+    {
+      "slug": "maximum-running-time-of-n-computers",
+      "number": 2141,
+      "title": "Maximum Running Time of N Computers",
+      "difficulty": "Hard",
+      "concept": "Binary Search on Answer",
+      "estimatedMinutes": 40,
+      "why": "A preemptive scheduling question in disguise: batteries can be swapped at any time.",
+      "hints": [
+        "Ask whether all n computers can run for t minutes.",
+        "A battery contributes at most min(capacity, t). Compare the sum with n × t."
+      ],
+      "note": "notes/os/cpu-scheduling/preemptive-and-non-preemptive-scheduling.md"
+    },
+    {
+      "slug": "kth-smallest-number-in-multiplication-table",
+      "number": 668,
+      "title": "Kth Smallest Number in Multiplication Table",
+      "difficulty": "Hard",
+      "concept": "Binary Search on Answer",
+      "estimatedMinutes": 35,
+      "why": "Searches on a value and counts, instead of generating the table.",
+      "hints": [
+        "Count how many entries are at most x, one row at a time.",
+        "Row i contributes min(x / i, n) entries."
+      ]
+    },
+    {
+      "slug": "swim-in-rising-water",
+      "number": 778,
+      "title": "Swim in Rising Water",
+      "difficulty": "Hard",
+      "concept": "Binary Search + Graph",
+      "estimatedMinutes": 40,
+      "why": "Can be solved by binary search with BFS, by Dijkstra, or by union-find. Try two of them.",
+      "hints": [
+        "You need the path whose largest cell is as small as possible.",
+        "With a heap, always expand the lowest reachable cell and track the maximum seen."
+      ]
+    },
+    {
+      "slug": "path-with-minimum-effort",
+      "number": 1631,
+      "title": "Path With Minimum Effort",
+      "difficulty": "Medium",
+      "concept": "Binary Search + Graph",
+      "estimatedMinutes": 35,
+      "why": "Changes what the length of a path means, and Dijkstra still works.",
+      "hints": [
+        "The cost of a path is its largest single step.",
+        "Relax with max(current effort, height difference) instead of a sum."
+      ]
+    },
+    {
+      "slug": "find-the-safest-path-in-a-grid",
+      "number": 2812,
+      "title": "Find the Safest Path in a Grid",
+      "difficulty": "Medium",
+      "concept": "Binary Search + Graph",
+      "estimatedMinutes": 40,
+      "why": "Combines a multi-source BFS with a maximise-the-minimum path.",
+      "hints": [
+        "First compute every cell's distance to the nearest thief with one BFS.",
+        "Then find the path whose smallest distance is as large as possible."
+      ]
+    },
+    {
+      "slug": "longest-univalue-path",
+      "number": 687,
+      "title": "Longest Univalue Path",
+      "difficulty": "Medium",
+      "concept": "Trees",
+      "estimatedMinutes": 25,
+      "why": "Separates the value a node returns from the value it records.",
+      "hints": [
+        "Return the longest arm that goes down with the same value.",
+        "Update the answer with the left arm plus the right arm."
+      ]
+    },
+    {
+      "slug": "distribute-coins-in-binary-tree",
+      "number": 979,
+      "title": "Distribute Coins in Binary Tree",
+      "difficulty": "Medium",
+      "concept": "Trees",
+      "estimatedMinutes": 25,
+      "why": "A short postorder solution once you count flow over edges and not coins.",
+      "hints": [
+        "Each subtree has a surplus or a shortage of coins.",
+        "Every edge is crossed |surplus| times. Add those up."
+      ]
+    },
+    {
+      "slug": "binary-tree-cameras",
+      "number": 968,
+      "title": "Binary Tree Cameras",
+      "difficulty": "Hard",
+      "concept": "Trees",
+      "estimatedMinutes": 40,
+      "why": "Greedy on a tree with three node states, or tree DP with the same states.",
+      "hints": [
+        "Placing a camera on a leaf is never better than placing it on its parent.",
+        "Return one of: needs cover, has camera, covered."
+      ]
+    },
+    {
+      "slug": "number-of-good-leaf-nodes-pairs",
+      "number": 1530,
+      "title": "Number of Good Leaf Nodes Pairs",
+      "difficulty": "Medium",
+      "concept": "Trees",
+      "estimatedMinutes": 30,
+      "why": "Merges small distance tables from the two subtrees at each node.",
+      "hints": [
+        "Return how many leaves lie at each distance from the node.",
+        "Combine left and right counts whose distances sum to at most the limit."
+      ]
+    },
+    {
+      "slug": "step-by-step-directions-from-a-binary-tree-node-to-another",
+      "number": 2096,
+      "title": "Step-By-Step Directions From a Binary Tree Node to Another",
+      "difficulty": "Medium",
+      "concept": "Trees",
+      "estimatedMinutes": 30,
+      "why": "The answer is a relative path, the same idea as moving through a directory tree.",
+      "hints": [
+        "Find the paths from the root to both nodes.",
+        "Drop the common prefix, then turn the rest of the start path into U moves."
+      ],
+      "note": "notes/os/file-systems/directories.md"
+    },
+    {
+      "slug": "maximum-sum-bst-in-binary-tree",
+      "number": 1373,
+      "title": "Maximum Sum BST in Binary Tree",
+      "difficulty": "Hard",
+      "concept": "Trees",
+      "estimatedMinutes": 40,
+      "why": "Each subtree must report four facts at once: valid, minimum, maximum and sum.",
+      "hints": [
+        "Use postorder, so both children are known first.",
+        "A node is a BST root if left max < value < right min and both children are BSTs."
+      ],
+      "note": "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+    },
+    {
+      "slug": "delete-nodes-and-return-forest",
+      "number": 1110,
+      "title": "Delete Nodes And Return Forest",
+      "difficulty": "Medium",
+      "concept": "Trees",
+      "estimatedMinutes": 25,
+      "why": "Tests whether you can edit a tree safely during recursion.",
+      "hints": [
+        "A node becomes a root if its parent was deleted and it stays.",
+        "Return null for a deleted node so the parent link is cleared."
+      ]
+    },
+    {
+      "slug": "validate-binary-tree-nodes",
+      "number": 1361,
+      "title": "Validate Binary Tree Nodes",
+      "difficulty": "Medium",
+      "concept": "Graphs",
+      "estimatedMinutes": 25,
+      "why": "A tree check needs three separate conditions, and skipping any one fails a test.",
+      "hints": [
+        "Exactly one node has in-degree 0, and no node has in-degree above 1.",
+        "Also confirm that all n nodes are reachable from the root."
+      ]
+    },
+    {
+      "slug": "find-eventual-safe-states",
+      "number": 802,
+      "title": "Find Eventual Safe States",
+      "difficulty": "Medium",
+      "concept": "Graphs",
+      "estimatedMinutes": 30,
+      "why": "Cycle detection in a directed graph, the idea behind spotting deadlock.",
+      "hints": [
+        "A node is unsafe if it can reach a cycle.",
+        "Use three colours in DFS, or a topological sort on the reversed graph."
+      ],
+      "note": "notes/os/deadlocks/resource-allocation-graph.md"
+    },
+    {
+      "slug": "minimum-number-of-vertices-to-reach-all-nodes",
+      "number": 1557,
+      "title": "Minimum Number of Vertices to Reach All Nodes",
+      "difficulty": "Medium",
+      "concept": "Graphs",
+      "estimatedMinutes": 15,
+      "why": "A one-line insight replaces what looks like a search problem.",
+      "hints": [
+        "Which nodes can never be reached from another node?",
+        "Collect the nodes with in-degree 0."
+      ]
+    },
+    {
+      "slug": "shortest-bridge",
+      "number": 934,
+      "title": "Shortest Bridge",
+      "difficulty": "Medium",
+      "concept": "Graphs",
+      "estimatedMinutes": 30,
+      "why": "Joins DFS and BFS: one finds an island, the other expands it.",
+      "hints": [
+        "Mark the first island with DFS and put its cells in a queue.",
+        "Run a multi-source BFS until you touch the second island."
+      ]
+    },
+    {
+      "slug": "as-far-from-land-as-possible",
+      "number": 1162,
+      "title": "As Far from Land as Possible",
+      "difficulty": "Medium",
+      "concept": "Graphs",
+      "estimatedMinutes": 25,
+      "why": "Running BFS from every land cell at once avoids a slow solution.",
+      "hints": [
+        "Start the queue with all land cells.",
+        "The last level reached is the answer."
+      ]
+    },
+    {
+      "slug": "minimum-number-of-days-to-disconnect-island",
+      "number": 1568,
+      "title": "Minimum Number of Days to Disconnect Island",
+      "difficulty": "Hard",
+      "concept": "Graphs",
+      "estimatedMinutes": 40,
+      "why": "The answer is always 0, 1 or 2, and proving that is the whole problem.",
+      "hints": [
+        "A corner land cell can be cut off by removing at most two cells.",
+        "Check for 0, then try removing each cell for 1, otherwise return 2."
+      ]
+    },
+    {
+      "slug": "critical-connections-in-a-network",
+      "number": 1192,
+      "title": "Critical Connections in a Network",
+      "difficulty": "Hard",
+      "concept": "Graphs",
+      "estimatedMinutes": 45,
+      "why": "The standard way to learn Tarjan's bridge-finding algorithm.",
+      "hints": [
+        "Track discovery time and the lowest time reachable from each subtree.",
+        "Edge u–v is a bridge if low[v] > disc[u]."
+      ]
+    },
+    {
+      "slug": "number-of-ways-to-arrive-at-destination",
+      "number": 1976,
+      "title": "Number of Ways to Arrive at Destination",
+      "difficulty": "Medium",
+      "concept": "Shortest Path",
+      "estimatedMinutes": 35,
+      "why": "Extends Dijkstra to count shortest paths as well as find them.",
+      "hints": [
+        "Keep ways[v] next to dist[v].",
+        "Reset ways on a shorter path and add to it on an equal path, modulo 10^9 + 7."
+      ]
+    },
+    {
+      "slug": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+      "number": 1334,
+      "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+      "difficulty": "Medium",
+      "concept": "Shortest Path",
+      "estimatedMinutes": 25,
+      "why": "A natural use for all-pairs shortest paths on a small graph.",
+      "hints": [
+        "n is at most 100, so O(n³) is fine.",
+        "Run Floyd–Warshall, then break ties by the larger city number."
+      ]
+    },
+    {
+      "slug": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+      "number": 1368,
+      "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+      "difficulty": "Hard",
+      "concept": "Shortest Path",
+      "estimatedMinutes": 40,
+      "why": "Introduces 0–1 BFS, which replaces the heap with a deque.",
+      "hints": [
+        "Following the arrow costs 0 and any other direction costs 1.",
+        "Push cost-0 moves to the front of the deque and cost-1 moves to the back."
+      ]
+    },
+    {
+      "slug": "reachable-nodes-in-subdivided-graph",
+      "number": 882,
+      "title": "Reachable Nodes In Subdivided Graph",
+      "difficulty": "Hard",
+      "concept": "Shortest Path",
+      "estimatedMinutes": 45,
+      "why": "Run Dijkstra on the original graph and count the hidden nodes afterwards.",
+      "hints": [
+        "Do not build the subdivided graph.",
+        "Each edge contributes min(count, movesLeft[u] + movesLeft[v])."
+      ]
+    },
+    {
+      "slug": "maximum-profit-in-job-scheduling",
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "difficulty": "Hard",
+      "concept": "DP + Binary Search",
+      "estimatedMinutes": 40,
+      "why": "Weighted interval scheduling: sorting, binary search and DP in one problem.",
+      "hints": [
+        "Sort by end time and decide whether to take each job.",
+        "Binary search for the last job that ends by the current start."
+      ],
+      "note": "notes/os/cpu-scheduling/scheduling-basics.md"
+    },
+    {
+      "slug": "russian-doll-envelopes",
+      "number": 354,
+      "title": "Russian Doll Envelopes",
+      "difficulty": "Hard",
+      "concept": "DP + Binary Search",
+      "estimatedMinutes": 40,
+      "why": "The sort order is the trick that reduces two dimensions to one.",
+      "hints": [
+        "Sort by width ascending, and by height descending when widths are equal.",
+        "Then find the longest strictly increasing subsequence of heights."
+      ]
+    },
+    {
+      "slug": "find-the-longest-valid-obstacle-course-at-each-position",
+      "number": 1964,
+      "title": "Find the Longest Valid Obstacle Course at Each Position",
+      "difficulty": "Hard",
+      "concept": "DP + Binary Search",
+      "estimatedMinutes": 35,
+      "why": "A longest non-decreasing subsequence that needs an answer at every index.",
+      "hints": [
+        "Use the patience sorting tails array.",
+        "Use the upper bound, because equal heights are allowed."
+      ]
+    },
+    {
+      "slug": "maximum-number-of-events-that-can-be-attended-ii",
+      "number": 1751,
+      "title": "Maximum Number of Events That Can Be Attended II",
+      "difficulty": "Hard",
+      "concept": "DP + Binary Search",
+      "estimatedMinutes": 40,
+      "why": "Adds a limit on the number of picks to weighted interval scheduling.",
+      "hints": [
+        "Define the state as (event index, picks left).",
+        "Skip the event, or take it and jump to the first event that starts later."
+      ]
+    },
+    {
+      "slug": "strange-printer",
+      "number": 664,
+      "title": "Strange Printer",
+      "difficulty": "Hard",
+      "concept": "Interval DP",
+      "estimatedMinutes": 45,
+      "why": "A sharp lesson in choosing what an interval state should mean.",
+      "hints": [
+        "Let dp[i][j] be the fewest turns for the substring i..j.",
+        "If s[i] = s[k], the print of s[i] can extend to k for free."
+      ]
+    },
+    {
+      "slug": "minimum-cost-to-merge-stones",
+      "number": 1000,
+      "title": "Minimum Cost to Merge Stones",
+      "difficulty": "Hard",
+      "concept": "Interval DP",
+      "estimatedMinutes": 50,
+      "why": "The divisibility condition decides which states are reachable.",
+      "hints": [
+        "A solution exists only if (n − 1) mod (k − 1) = 0.",
+        "Split intervals in steps of k − 1 and add the interval sum when a full merge is possible."
+      ]
+    },
+    {
+      "slug": "palindrome-partitioning-ii",
+      "number": 132,
+      "title": "Palindrome Partitioning II",
+      "difficulty": "Hard",
+      "concept": "Interval DP",
+      "estimatedMinutes": 35,
+      "why": "Combines a palindrome table with a one-dimensional DP.",
+      "hints": [
+        "Let cuts[i] be the fewest cuts for the prefix that ends at i.",
+        "Expand around centres and update cuts[right] from cuts[left − 1] + 1."
+      ]
+    },
+    {
+      "slug": "minimum-score-triangulation-of-polygon",
+      "number": 1039,
+      "title": "Minimum Score Triangulation of Polygon",
+      "difficulty": "Medium",
+      "concept": "Interval DP",
+      "estimatedMinutes": 30,
+      "why": "A small, clean version of matrix-chain multiplication.",
+      "hints": [
+        "Fix the edge between i and j and choose the third vertex.",
+        "dp[i][j] = min over k of dp[i][k] + dp[k][j] + v[i] × v[k] × v[j]."
+      ]
+    },
+    {
+      "slug": "minimum-cost-to-cut-a-stick",
+      "number": 1547,
+      "title": "Minimum Cost to Cut a Stick",
+      "difficulty": "Hard",
+      "concept": "Interval DP",
+      "estimatedMinutes": 35,
+      "why": "Thinking about the first cut works, thinking about positions one by one does not.",
+      "hints": [
+        "Add 0 and n to the sorted cuts.",
+        "dp[i][j] is the best k strictly between plus the stick length cuts[j] − cuts[i]."
+      ]
+    },
+    {
+      "slug": "number-of-dice-rolls-with-target-sum",
+      "number": 1155,
+      "title": "Number of Dice Rolls With Target Sum",
+      "difficulty": "Medium",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 20,
+      "why": "A counting DP that is easy to state and good for practising space reduction.",
+      "hints": [
+        "Let the state be (dice left, sum left).",
+        "Only the previous row is needed."
+      ]
+    },
+    {
+      "slug": "out-of-boundary-paths",
+      "number": 576,
+      "title": "Out of Boundary Paths",
+      "difficulty": "Medium",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 25,
+      "why": "Counts paths by layers of moves on a grid.",
+      "hints": [
+        "Track how many ways each cell can be reached after m moves.",
+        "Every step outside the grid adds to the answer."
+      ]
+    },
+    {
+      "slug": "delete-and-earn",
+      "number": 740,
+      "title": "Delete and Earn",
+      "difficulty": "Medium",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 20,
+      "why": "House Robber in disguise. The mapping is the exercise.",
+      "hints": [
+        "Group equal numbers and sum them by value.",
+        "Taking value v rules out v − 1 and v + 1."
+      ]
+    },
+    {
+      "slug": "knight-probability-in-chessboard",
+      "number": 688,
+      "title": "Knight Probability in Chessboard",
+      "difficulty": "Medium",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 25,
+      "why": "Probability DP with a small, regular state.",
+      "hints": [
+        "Spread the probability of each cell over eight moves.",
+        "Add up what is left on the board after k moves."
+      ]
+    },
+    {
+      "slug": "count-square-submatrices-with-all-ones",
+      "number": 1277,
+      "title": "Count Square Submatrices with All Ones",
+      "difficulty": "Medium",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 20,
+      "why": "One recurrence counts squares of every size.",
+      "hints": [
+        "Let dp[i][j] be the largest square that ends at (i, j).",
+        "That value is also the number of squares that end there."
+      ]
+    },
+    {
+      "slug": "minimum-falling-path-sum-ii",
+      "number": 1289,
+      "title": "Minimum Falling Path Sum II",
+      "difficulty": "Hard",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 25,
+      "why": "Shows how to drop a factor of n by keeping only two values per row.",
+      "hints": [
+        "From the previous row, only the smallest and second smallest sums matter.",
+        "Use the second smallest when the smallest is in the same column."
+      ]
+    },
+    {
+      "slug": "number-of-longest-increasing-subsequence",
+      "number": 673,
+      "title": "Number of Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 30,
+      "why": "Forces you to maintain a length and a count together.",
+      "hints": [
+        "Store both the best length and the number of ways for each index.",
+        "Add counts on a tie and replace them on an improvement."
+      ]
+    },
+    {
+      "slug": "stone-game-iii",
+      "number": 1406,
+      "title": "Stone Game III",
+      "difficulty": "Hard",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 30,
+      "why": "A game DP where the state is a score difference.",
+      "hints": [
+        "Let dp[i] be the best lead for the player to move at i.",
+        "Try taking 1, 2 or 3 stones and subtract dp of the rest."
+      ]
+    },
+    {
+      "slug": "shortest-common-supersequence",
+      "number": 1092,
+      "title": "Shortest Common Supersequence ",
+      "difficulty": "Hard",
+      "concept": "Dynamic Programming",
+      "estimatedMinutes": 40,
+      "why": "Rebuilds an actual answer from a DP table, a step many people skip.",
+      "hints": [
+        "Build the longest common subsequence table first.",
+        "Walk back through the table and write shared characters once."
+      ]
+    },
+    {
+      "slug": "continuous-subarray-sum",
+      "number": 523,
+      "title": "Continuous Subarray Sum",
+      "difficulty": "Medium",
+      "concept": "Prefix Sums + Hash Map",
+      "estimatedMinutes": 25,
+      "why": "Remainders turn a sum condition into an equality check.",
+      "hints": [
+        "Two prefix sums with the same remainder have a difference divisible by k.",
+        "Store the first index for each remainder and require a length of at least 2."
+      ]
+    },
+    {
+      "slug": "subarray-sums-divisible-by-k",
+      "number": 974,
+      "title": "Subarray Sums Divisible by K",
+      "difficulty": "Medium",
+      "concept": "Prefix Sums + Hash Map",
+      "estimatedMinutes": 25,
+      "why": "A counting version of the remainder idea with a negative-number trap.",
+      "hints": [
+        "Count how often each remainder has appeared.",
+        "Normalise negative remainders by adding k."
+      ]
+    },
+    {
+      "slug": "number-of-submatrices-that-sum-to-target",
+      "number": 1074,
+      "title": "Number of Submatrices That Sum to Target",
+      "difficulty": "Hard",
+      "concept": "Prefix Sums + Hash Map",
+      "estimatedMinutes": 40,
+      "why": "Lifts the subarray-sum technique into two dimensions.",
+      "hints": [
+        "Fix a pair of rows and collapse the columns between them.",
+        "Then count subarrays with the target sum in one dimension."
+      ]
+    },
+    {
+      "slug": "brick-wall",
+      "number": 554,
+      "title": "Brick Wall",
+      "difficulty": "Medium",
+      "concept": "Hash Map",
+      "estimatedMinutes": 20,
+      "why": "Counting gaps is much easier than counting bricks.",
+      "hints": [
+        "A line through a gap crosses one brick fewer.",
+        "Count prefix widths and ignore the right edge of the wall."
+      ]
+    },
+    {
+      "slug": "find-duplicate-subtrees",
+      "number": 652,
+      "title": "Find Duplicate Subtrees",
+      "difficulty": "Medium",
+      "concept": "Hash Map",
+      "estimatedMinutes": 30,
+      "why": "Shows how to turn a structure into a key that can be hashed.",
+      "hints": [
+        "Serialise each subtree in postorder.",
+        "Replace long strings with numeric IDs to keep it O(n)."
+      ]
+    },
+    {
+      "slug": "number-of-boomerangs",
+      "number": 447,
+      "title": "Number of Boomerangs",
+      "difficulty": "Medium",
+      "concept": "Hash Map",
+      "estimatedMinutes": 20,
+      "why": "Choosing the right point to group around removes a loop.",
+      "hints": [
+        "Fix the middle point and group the others by distance.",
+        "A group of size m gives m × (m − 1) ordered pairs."
+      ]
+    },
+    {
+      "slug": "length-of-longest-fibonacci-subsequence",
+      "number": 873,
+      "title": "Length of Longest Fibonacci Subsequence",
+      "difficulty": "Medium",
+      "concept": "Hash Map",
+      "estimatedMinutes": 30,
+      "why": "Two values determine the whole sequence, so pairs are the right state.",
+      "hints": [
+        "Try each pair as the first two terms.",
+        "Look up the next term in a set, or store lengths by index pair."
+      ]
+    },
+    {
+      "slug": "insert-delete-getrandom-o1-duplicates-allowed",
+      "number": 381,
+      "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+      "difficulty": "Hard",
+      "concept": "Hash Map",
+      "estimatedMinutes": 35,
+      "why": "Combines an array and a hash index, and duplicates make the bookkeeping harder.",
+      "hints": [
+        "Store a set of positions for every value.",
+        "Swap the removed item with the last one and update both position sets."
+      ],
+      "note": "notes/dbms/file-organization/hashing.md"
+    },
+    {
+      "slug": "number-of-subsequences-that-satisfy-the-given-sum-condition",
+      "number": 1498,
+      "title": "Number of Subsequences That Satisfy the Given Sum Condition",
+      "difficulty": "Medium",
+      "concept": "Two Pointers",
+      "estimatedMinutes": 30,
+      "why": "Order does not matter for subsequences, so sorting is allowed.",
+      "hints": [
+        "Only the minimum and maximum of a subsequence matter.",
+        "If nums[l] + nums[r] ≤ target, add 2^(r − l) and move l."
+      ]
+    },
+    {
+      "slug": "boats-to-save-people",
+      "number": 881,
+      "title": "Boats to Save People",
+      "difficulty": "Medium",
+      "concept": "Two Pointers",
+      "estimatedMinutes": 20,
+      "why": "A short greedy with a proof worth writing down.",
+      "hints": [
+        "Pair the heaviest person with the lightest one if they fit.",
+        "If they do not fit, the heaviest goes alone."
+      ]
+    },
+    {
+      "slug": "minimum-number-of-swaps-to-make-the-string-balanced",
+      "number": 1963,
+      "title": "Minimum Number of Swaps to Make the String Balanced",
+      "difficulty": "Medium",
+      "concept": "Two Pointers",
+      "estimatedMinutes": 25,
+      "why": "Replaces simulation with a formula you can derive.",
+      "hints": [
+        "Cancel matched pairs and see what shape remains.",
+        "Each swap fixes two unmatched pairs."
+      ]
+    },
+    {
+      "slug": "number-of-subarrays-with-bounded-maximum",
+      "number": 795,
+      "title": "Number of Subarrays with Bounded Maximum",
+      "difficulty": "Medium",
+      "concept": "Two Pointers",
+      "estimatedMinutes": 25,
+      "why": "Counting by subtraction or by last positions, both in one pass.",
+      "hints": [
+        "Count subarrays whose maximum is at most right, then at most left − 1.",
+        "Subtract the two counts."
+      ]
+    },
+    {
+      "slug": "split-linked-list-in-parts",
+      "number": 725,
+      "title": "Split Linked List in Parts",
+      "difficulty": "Medium",
+      "concept": "Linked Lists",
+      "estimatedMinutes": 20,
+      "why": "Careful pointer work with sizes that differ by at most one.",
+      "hints": [
+        "Compute the length, the base size and the number of longer parts.",
+        "Cut the list after each part and allow empty parts."
+      ],
+      "note": "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+    },
+    {
+      "slug": "next-greater-node-in-linked-list",
+      "number": 1019,
+      "title": "Next Greater Node In Linked List",
+      "difficulty": "Medium",
+      "concept": "Linked Lists",
+      "estimatedMinutes": 20,
+      "why": "Combines list traversal with a monotonic stack.",
+      "hints": [
+        "Copy the values into an array first.",
+        "Keep a stack of indexes whose next greater value is unknown."
+      ]
+    },
+    {
+      "slug": "remove-zero-sum-consecutive-nodes-from-linked-list",
+      "number": 1171,
+      "title": "Remove Zero Sum Consecutive Nodes from Linked List",
+      "difficulty": "Medium",
+      "concept": "Linked Lists",
+      "estimatedMinutes": 30,
+      "why": "Applies prefix sums to a list, where deletion is a pointer change.",
+      "hints": [
+        "Two nodes with equal prefix sums enclose a zero-sum run.",
+        "Store the last node for each prefix sum, then relink in a second pass."
+      ]
+    },
+    {
+      "slug": "reverse-nodes-in-even-length-groups",
+      "number": 2074,
+      "title": "Reverse Nodes in Even Length Groups",
+      "difficulty": "Medium",
+      "concept": "Linked Lists",
+      "estimatedMinutes": 30,
+      "why": "The last group can be shorter than expected, and that is the trap.",
+      "hints": [
+        "Count how many nodes each group really has.",
+        "Reverse the group only if that count is even."
+      ]
+    },
+    {
+      "slug": "flatten-a-multilevel-doubly-linked-list",
+      "number": 430,
+      "title": "Flatten a Multilevel Doubly Linked List",
+      "difficulty": "Medium",
+      "concept": "Linked Lists",
+      "estimatedMinutes": 25,
+      "why": "A depth-first walk that must keep prev, next and child consistent.",
+      "hints": [
+        "Splice the child list between the node and its next node.",
+        "Remember to set child to null."
+      ],
+      "note": "notes/os/file-systems/directories.md"
+    },
+    {
+      "slug": "maximum-twin-sum-of-a-linked-list",
+      "number": 2130,
+      "title": "Maximum Twin Sum of a Linked List",
+      "difficulty": "Medium",
+      "concept": "Linked Lists",
+      "estimatedMinutes": 20,
+      "why": "Combines three list basics: middle, reverse and paired walk.",
+      "hints": [
+        "Find the middle with slow and fast pointers.",
+        "Reverse the second half and walk both halves together."
+      ]
+    },
+    {
+      "slug": "single-threaded-cpu",
+      "number": 1834,
+      "title": "Single-Threaded CPU",
+      "difficulty": "Medium",
+      "concept": "Heaps",
+      "estimatedMinutes": 30,
+      "why": "This is non-preemptive shortest-job-first scheduling, written as code.",
+      "hints": [
+        "Sort tasks by enqueue time, and keep available tasks in a heap by (time, index).",
+        "If the heap is empty, jump the clock to the next enqueue time."
+      ],
+      "note": "notes/os/cpu-scheduling/shortest-process-next.md"
+    },
+    {
+      "slug": "process-tasks-using-servers",
+      "number": 1882,
+      "title": "Process Tasks Using Servers",
+      "difficulty": "Medium",
+      "concept": "Heaps",
+      "estimatedMinutes": 35,
+      "why": "Two heaps model a pool of free and busy workers.",
+      "hints": [
+        "Order free servers by (weight, index) and busy servers by finish time.",
+        "When nothing is free, move the clock to the earliest finish time."
+      ],
+      "note": "notes/os/cpu-scheduling/priority-scheduling.md"
+    },
+    {
+      "slug": "meeting-rooms-iii",
+      "number": 2402,
+      "title": "Meeting Rooms III",
+      "difficulty": "Hard",
+      "concept": "Heaps",
+      "estimatedMinutes": 40,
+      "why": "A simulation where delayed meetings keep their length.",
+      "hints": [
+        "Keep a heap of free rooms and a heap of (end time, room).",
+        "If no room is free, start the meeting when the earliest one ends."
+      ]
+    },
+    {
+      "slug": "furthest-building-you-can-reach",
+      "number": 1642,
+      "title": "Furthest Building You Can Reach",
+      "difficulty": "Medium",
+      "concept": "Heaps",
+      "estimatedMinutes": 30,
+      "why": "A greedy that corrects its earlier choices with a heap.",
+      "hints": [
+        "Use ladders for the largest climbs seen so far.",
+        "Keep climbs in a min-heap of size ladders and pay bricks for what is popped."
+      ]
+    },
+    {
+      "slug": "reorganize-string",
+      "number": 767,
+      "title": "Reorganize String",
+      "difficulty": "Medium",
+      "concept": "Heaps",
+      "estimatedMinutes": 25,
+      "why": "Spacing equal items apart is the core of many scheduling problems.",
+      "hints": [
+        "Always place the most frequent remaining letter that differs from the last one.",
+        "It is impossible if a letter appears more than (n + 1) / 2 times."
+      ],
+      "note": "notes/os/cpu-scheduling/round-robin.md"
+    },
+    {
+      "slug": "minimum-number-of-refueling-stops",
+      "number": 871,
+      "title": "Minimum Number of Refueling Stops",
+      "difficulty": "Hard",
+      "concept": "Heaps",
+      "estimatedMinutes": 40,
+      "why": "Decide late: take the best station you have already passed.",
+      "hints": [
+        "Drive as far as the fuel allows and collect stations on the way.",
+        "When you run out, take the largest one from a max-heap."
+      ]
+    },
+    {
+      "slug": "minimum-cost-to-hire-k-workers",
+      "number": 857,
+      "title": "Minimum Cost to Hire K Workers",
+      "difficulty": "Hard",
+      "concept": "Heaps",
+      "estimatedMinutes": 40,
+      "why": "A price constraint becomes a sorted sweep with a heap.",
+      "hints": [
+        "The wage rate is set by the largest wage/quality ratio in the group.",
+        "Sort by ratio and keep the k smallest qualities in a max-heap."
+      ]
+    },
+    {
+      "slug": "construct-target-array-with-multiple-sums",
+      "number": 1354,
+      "title": "Construct Target Array With Multiple Sums",
+      "difficulty": "Hard",
+      "concept": "Heaps",
+      "estimatedMinutes": 40,
+      "why": "Working backwards makes the only valid move obvious.",
+      "hints": [
+        "The largest element must be the most recently written one.",
+        "Use the remainder instead of repeated subtraction."
+      ]
+    },
+    {
+      "slug": "maximum-xor-of-two-numbers-in-an-array",
+      "number": 421,
+      "title": "Maximum XOR of Two Numbers in an Array",
+      "difficulty": "Medium",
+      "concept": "Tries",
+      "estimatedMinutes": 35,
+      "why": "Shows that a trie can store bits as well as letters.",
+      "hints": [
+        "Insert numbers from the highest bit to the lowest.",
+        "For each number, try to follow the opposite bit at every level."
+      ]
+    },
+    {
+      "slug": "map-sum-pairs",
+      "number": 677,
+      "title": "Map Sum Pairs",
+      "difficulty": "Medium",
+      "concept": "Tries",
+      "estimatedMinutes": 20,
+      "why": "A small design problem where nodes store totals.",
+      "hints": [
+        "Keep a running sum in every trie node.",
+        "On an update, add the difference between the new and old values."
+      ]
+    },
+    {
+      "slug": "replace-words",
+      "number": 648,
+      "title": "Replace Words",
+      "difficulty": "Medium",
+      "concept": "Tries",
+      "estimatedMinutes": 20,
+      "why": "A direct use of prefix search with early stopping.",
+      "hints": [
+        "Insert the roots into a trie.",
+        "Walk each word and stop at the first complete root."
+      ]
+    },
+    {
+      "slug": "longest-word-in-dictionary",
+      "number": 720,
+      "title": "Longest Word in Dictionary",
+      "difficulty": "Medium",
+      "concept": "Tries",
+      "estimatedMinutes": 25,
+      "why": "Only words whose every prefix is a word can count.",
+      "hints": [
+        "Insert all words and mark where they end.",
+        "Search only through nodes that end a word."
+      ]
+    },
+    {
+      "slug": "prefix-and-suffix-search",
+      "number": 745,
+      "title": "Prefix and Suffix Search",
+      "difficulty": "Hard",
+      "concept": "Tries",
+      "estimatedMinutes": 40,
+      "why": "A trick that turns two conditions into one key.",
+      "hints": [
+        "Combine the suffix and the prefix into one string.",
+        "Insert every suffix + \"#\" + word and store the largest index."
+      ]
+    },
+    {
+      "slug": "palindrome-pairs",
+      "number": 336,
+      "title": "Palindrome Pairs",
+      "difficulty": "Hard",
+      "concept": "Tries",
+      "estimatedMinutes": 45,
+      "why": "Many cases to separate: whole word, prefix and suffix palindromes.",
+      "hints": [
+        "Split each word into two parts, one of which is a palindrome.",
+        "Look up the reverse of the other part. Take care with empty strings."
+      ]
+    },
+    {
+      "slug": "most-stones-removed-with-same-row-or-column",
+      "number": 947,
+      "title": "Most Stones Removed with Same Row or Column",
+      "difficulty": "Medium",
+      "concept": "Union-Find",
+      "estimatedMinutes": 30,
+      "why": "The operation sounds complex, but only the number of components matters.",
+      "hints": [
+        "Connect stones that share a row or a column.",
+        "The answer is the number of stones minus the number of components."
+      ]
+    },
+    {
+      "slug": "satisfiability-of-equality-equations",
+      "number": 990,
+      "title": "Satisfiability of Equality Equations",
+      "difficulty": "Medium",
+      "concept": "Union-Find",
+      "estimatedMinutes": 20,
+      "why": "Two passes in the right order make this short.",
+      "hints": [
+        "Join all variables from == equations first.",
+        "Then check that no != pair shares a root."
+      ]
+    },
+    {
+      "slug": "smallest-string-with-swaps",
+      "number": 1202,
+      "title": "Smallest String With Swaps",
+      "difficulty": "Medium",
+      "concept": "Union-Find",
+      "estimatedMinutes": 30,
+      "why": "Swaps are transitive, so each component can be fully sorted.",
+      "hints": [
+        "Join the indexes of every pair.",
+        "Sort the letters in each component and place them at its sorted indexes."
+      ]
+    },
+    {
+      "slug": "regions-cut-by-slashes",
+      "number": 959,
+      "title": "Regions Cut By Slashes",
+      "difficulty": "Medium",
+      "concept": "Union-Find",
+      "estimatedMinutes": 40,
+      "why": "The modelling is the hard part: each cell becomes four triangles.",
+      "hints": [
+        "Split each cell into four parts and join them according to the character.",
+        "Join touching parts of neighbouring cells, then count components."
+      ]
+    },
+    {
+      "slug": "number-of-operations-to-make-network-connected",
+      "number": 1319,
+      "title": "Number of Operations to Make Network Connected",
+      "difficulty": "Medium",
+      "concept": "Union-Find",
+      "estimatedMinutes": 20,
+      "why": "Counts spare edges and components in the same pass.",
+      "hints": [
+        "With fewer than n − 1 cables it cannot be done.",
+        "Otherwise the answer is the number of components minus 1."
+      ]
+    },
+    {
+      "slug": "remove-max-number-of-edges-to-keep-graph-fully-traversable",
+      "number": 1579,
+      "title": "Remove Max Number of Edges to Keep Graph Fully Traversable",
+      "difficulty": "Hard",
+      "concept": "Union-Find",
+      "estimatedMinutes": 40,
+      "why": "The greedy order, shared edges first, makes it work.",
+      "hints": [
+        "Process type 3 edges before the others.",
+        "Keep one union-find per person and count edges that join nothing."
+      ]
+    },
+    {
+      "slug": "similar-string-groups",
+      "number": 839,
+      "title": "Similar String Groups",
+      "difficulty": "Hard",
+      "concept": "Union-Find",
+      "estimatedMinutes": 30,
+      "why": "Practises building a graph from a similarity rule.",
+      "hints": [
+        "Two strings are similar if they differ in 0 or 2 positions.",
+        "Compare every pair and join the similar ones."
+      ]
+    },
+    {
+      "slug": "minimum-flips-to-make-a-or-b-equal-to-c",
+      "number": 1318,
+      "title": "Minimum Flips to Make a OR b Equal to c",
+      "difficulty": "Medium",
+      "concept": "Bit Manipulation",
+      "estimatedMinutes": 20,
+      "why": "Careful case work, one bit at a time.",
+      "hints": [
+        "Look at the matching bits of a, b and c.",
+        "If the bit of c is 0, every 1 in a and b costs one flip."
+      ]
+    },
+    {
+      "slug": "bitwise-and-of-numbers-range",
+      "number": 201,
+      "title": "Bitwise AND of Numbers Range",
+      "difficulty": "Medium",
+      "concept": "Bit Manipulation",
+      "estimatedMinutes": 20,
+      "why": "The answer is the common binary prefix, an idea also used for address blocks.",
+      "hints": [
+        "Any bit that changes within the range becomes 0.",
+        "Shift both ends right until they are equal, then shift back."
+      ],
+      "note": "notes/os/memory-management/buddy-system.md"
+    },
+    {
+      "slug": "single-number-iii",
+      "number": 260,
+      "title": "Single Number III",
+      "difficulty": "Medium",
+      "concept": "Bit Manipulation",
+      "estimatedMinutes": 25,
+      "why": "One XOR is not enough, so you split the numbers into two groups.",
+      "hints": [
+        "XOR of everything gives a XOR b.",
+        "Pick any set bit of that result to separate a from b."
+      ]
+    },
+    {
+      "slug": "total-hamming-distance",
+      "number": 477,
+      "title": "Total Hamming Distance",
+      "difficulty": "Medium",
+      "concept": "Bit Manipulation",
+      "estimatedMinutes": 20,
+      "why": "Counting per bit replaces comparing every pair.",
+      "hints": [
+        "Handle each bit position separately.",
+        "If c numbers have the bit set, it adds c × (n − c)."
+      ]
+    },
+    {
+      "slug": "find-the-longest-substring-containing-vowels-in-even-counts",
+      "number": 1371,
+      "title": "Find the Longest Substring Containing Vowels in Even Counts",
+      "difficulty": "Medium",
+      "concept": "Bit Manipulation",
+      "estimatedMinutes": 30,
+      "why": "Combines a parity bitmask with a prefix map.",
+      "hints": [
+        "Five bits hold the parity of the five vowels.",
+        "Equal masks at two positions mean every count between them is even."
+      ]
+    },
+    {
+      "slug": "maximum-product-of-word-lengths",
+      "number": 318,
+      "title": "Maximum Product of Word Lengths",
+      "difficulty": "Medium",
+      "concept": "Bit Manipulation",
+      "estimatedMinutes": 25,
+      "why": "A letter set fits into one integer.",
+      "hints": [
+        "Build a 26-bit mask for each word.",
+        "Two words share no letter if the AND of their masks is 0."
+      ]
+    },
+    {
+      "slug": "bag-of-tokens",
+      "number": 948,
+      "title": "Bag of Tokens",
+      "difficulty": "Medium",
+      "concept": "Greedy",
+      "estimatedMinutes": 20,
+      "why": "A two-ended greedy whose correctness is easy to argue.",
+      "hints": [
+        "Gain score with the cheapest token.",
+        "Sell a point for the most expensive token only when you are stuck."
+      ]
+    },
+    {
+      "slug": "score-after-flipping-matrix",
+      "number": 861,
+      "title": "Score After Flipping Matrix",
+      "difficulty": "Medium",
+      "concept": "Greedy",
+      "estimatedMinutes": 25,
+      "why": "The highest bit outweighs all the others together.",
+      "hints": [
+        "Flip rows so that every row starts with 1.",
+        "Then flip a column if it has more 0s than 1s."
+      ]
+    },
+    {
+      "slug": "video-stitching",
+      "number": 1024,
+      "title": "Video Stitching",
+      "difficulty": "Medium",
+      "concept": "Greedy",
+      "estimatedMinutes": 25,
+      "why": "Interval covering, the same idea as Jump Game II.",
+      "hints": [
+        "For each start, keep the clip that reaches furthest.",
+        "Count a new clip when the current reach is used up."
+      ]
+    },
+    {
+      "slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+      "number": 1326,
+      "title": "Minimum Number of Taps to Open to Water a Garden",
+      "difficulty": "Hard",
+      "concept": "Greedy",
+      "estimatedMinutes": 35,
+      "why": "A hard label on an interval covering problem.",
+      "hints": [
+        "Turn each tap into the interval it covers.",
+        "Then use the fewest intervals that cover 0 to n."
+      ]
+    },
+    {
+      "slug": "split-array-into-consecutive-subsequences",
+      "number": 659,
+      "title": "Split Array into Consecutive Subsequences",
+      "difficulty": "Medium",
+      "concept": "Greedy",
+      "estimatedMinutes": 35,
+      "why": "Extending an existing sequence is always at least as good as starting one.",
+      "hints": [
+        "Track how many subsequences end at each value.",
+        "Start a new one only if the next two values are available."
+      ]
+    },
+    {
+      "slug": "maximum-number-of-events-that-can-be-attended",
+      "number": 1353,
+      "title": "Maximum Number of Events That Can Be Attended",
+      "difficulty": "Medium",
+      "concept": "Greedy",
+      "estimatedMinutes": 35,
+      "why": "Earliest deadline first, the same rule real-time schedulers use.",
+      "hints": [
+        "Go day by day and add the events that start.",
+        "Attend the open event that ends soonest and drop expired ones."
+      ],
+      "note": "notes/os/cpu-scheduling/priority-scheduling.md"
+    },
+    {
+      "slug": "queue-reconstruction-by-height",
+      "number": 406,
+      "title": "Queue Reconstruction by Height",
+      "difficulty": "Medium",
+      "concept": "Greedy",
+      "estimatedMinutes": 30,
+      "why": "The right processing order makes each insertion final.",
+      "hints": [
+        "Place the tallest people first.",
+        "Insert each person at index k. Shorter people do not affect it."
+      ]
+    },
+    {
+      "slug": "matchsticks-to-square",
+      "number": 473,
+      "title": "Matchsticks to Square",
+      "difficulty": "Medium",
+      "concept": "Backtracking",
+      "estimatedMinutes": 35,
+      "why": "Pruning decides between a fast answer and a timeout.",
+      "hints": [
+        "Sort the sticks in descending order.",
+        "Skip a side if it has the same length as one you just tried."
+      ]
+    },
+    {
+      "slug": "partition-to-k-equal-sum-subsets",
+      "number": 698,
+      "title": "Partition to K Equal Sum Subsets",
+      "difficulty": "Medium",
+      "concept": "Backtracking",
+      "estimatedMinutes": 40,
+      "why": "Compare plain backtracking with a bitmask over used items.",
+      "hints": [
+        "Fill one subset at a time up to the target sum.",
+        "Skip equal values and stop if the first item of a subset fails."
+      ]
+    },
+    {
+      "slug": "restore-ip-addresses",
+      "number": 93,
+      "title": "Restore IP Addresses",
+      "difficulty": "Medium",
+      "concept": "Backtracking",
+      "estimatedMinutes": 25,
+      "why": "Small search space, but the validity rules need care.",
+      "hints": [
+        "Choose segments of length 1 to 3.",
+        "Reject leading zeros and values above 255."
+      ]
+    },
+    {
+      "slug": "splitting-a-string-into-descending-consecutive-values",
+      "number": 1849,
+      "title": "Splitting a String Into Descending Consecutive Values",
+      "difficulty": "Medium",
+      "concept": "Backtracking",
+      "estimatedMinutes": 30,
+      "why": "After the first number is chosen, the rest is forced.",
+      "hints": [
+        "Try every prefix as the first value.",
+        "Each next value must be exactly one less. Watch for large numbers."
+      ]
+    },
+    {
+      "slug": "unique-paths-iii",
+      "number": 980,
+      "title": "Unique Paths III",
+      "difficulty": "Hard",
+      "concept": "Backtracking",
+      "estimatedMinutes": 30,
+      "why": "An exhaustive walk that must visit every free cell exactly once.",
+      "hints": [
+        "Count the free cells first.",
+        "Mark a cell on entry, restore it on exit, and check the count at the end."
+      ]
+    },
+    {
+      "slug": "letter-tile-possibilities",
+      "number": 1079,
+      "title": "Letter Tile Possibilities",
+      "difficulty": "Medium",
+      "concept": "Backtracking",
+      "estimatedMinutes": 25,
+      "why": "Working with counts removes duplicates without a set.",
+      "hints": [
+        "Keep the count of each letter.",
+        "At each step, use any letter with a count above zero and add 1."
+      ]
+    },
+    {
+      "slug": "course-schedule-iv",
+      "number": 1462,
+      "title": "Course Schedule IV",
+      "difficulty": "Medium",
+      "concept": "Topological Sort",
+      "estimatedMinutes": 30,
+      "why": "Asks about reachability, not only order.",
+      "hints": [
+        "Process the courses in topological order.",
+        "Pass each course's set of prerequisites on to its successors."
+      ],
+      "note": "notes/os/deadlocks/deadlock-detection-and-recovery.md"
+    },
+    {
+      "slug": "parallel-courses-iii",
+      "number": 2050,
+      "title": "Parallel Courses III",
+      "difficulty": "Hard",
+      "concept": "Topological Sort",
+      "estimatedMinutes": 35,
+      "why": "Finds the longest path in a DAG, also known as the critical path.",
+      "hints": [
+        "A course can start when its slowest prerequisite ends.",
+        "Update finish times during Kahn's algorithm and take the maximum."
+      ]
+    },
+    {
+      "slug": "sort-items-by-groups-respecting-dependencies",
+      "number": 1203,
+      "title": "Sort Items by Groups Respecting Dependencies",
+      "difficulty": "Hard",
+      "concept": "Topological Sort",
+      "estimatedMinutes": 45,
+      "why": "Needs two topological sorts, one on groups and one on items.",
+      "hints": [
+        "Give every item without a group its own group.",
+        "Sort the groups, sort the items, then collect items by group."
+      ]
+    },
+    {
+      "slug": "largest-color-value-in-a-directed-graph",
+      "number": 1857,
+      "title": "Largest Color Value in a Directed Graph",
+      "difficulty": "Hard",
+      "concept": "Topological Sort",
+      "estimatedMinutes": 40,
+      "why": "Runs a DP along a topological order and detects cycles for free.",
+      "hints": [
+        "Keep 26 colour counts for each node.",
+        "If fewer than n nodes are processed, there is a cycle."
+      ]
+    },
+    {
+      "slug": "loud-and-rich",
+      "number": 851,
+      "title": "Loud and Rich",
+      "difficulty": "Medium",
+      "concept": "Topological Sort",
+      "estimatedMinutes": 25,
+      "why": "A small DAG problem that memoised DFS solves neatly.",
+      "hints": [
+        "Draw an edge from each person to everyone richer.",
+        "The answer for a person is the quietest among them and their richer neighbours' answers."
+      ]
+    },
+    {
+      "slug": "diagonal-traverse-ii",
+      "number": 1424,
+      "title": "Diagonal Traverse II",
+      "difficulty": "Medium",
+      "concept": "Matrix",
+      "estimatedMinutes": 25,
+      "why": "The input is ragged, so walking the diagonals directly is too slow.",
+      "hints": [
+        "Cells on one diagonal share the same i + j.",
+        "Group by i + j while reading rows from the bottom up, or use BFS."
+      ]
+    },
+    {
+      "slug": "where-will-the-ball-fall",
+      "number": 1706,
+      "title": "Where Will the Ball Fall",
+      "difficulty": "Medium",
+      "concept": "Matrix",
+      "estimatedMinutes": 25,
+      "why": "A clean simulation with one rule for getting stuck.",
+      "hints": [
+        "A ball moves to the column its board points to.",
+        "It is stuck at a wall or if the neighbouring board points the other way."
+      ]
+    },
+    {
+      "slug": "car-fleet",
+      "number": 853,
+      "title": "Car Fleet",
+      "difficulty": "Medium",
+      "concept": "Intervals",
+      "estimatedMinutes": 30,
+      "why": "Arrival times matter, not the meetings on the road.",
+      "hints": [
+        "Sort cars by starting position, nearest to the target first.",
+        "A car starts a new fleet if it arrives later than the fleet ahead."
+      ]
+    },
+    {
+      "slug": "interval-list-intersections",
+      "number": 986,
+      "title": "Interval List Intersections",
+      "difficulty": "Medium",
+      "concept": "Intervals",
+      "estimatedMinutes": 20,
+      "why": "Two pointers over two sorted interval lists, like the merge step of a join.",
+      "hints": [
+        "The intersection runs from the larger start to the smaller end.",
+        "Advance the list whose interval ends first."
+      ]
+    },
+    {
+      "slug": "remove-covered-intervals",
+      "number": 1288,
+      "title": "Remove Covered Intervals",
+      "difficulty": "Medium",
+      "concept": "Intervals",
+      "estimatedMinutes": 20,
+      "why": "The tie-break in the sort does all the work.",
+      "hints": [
+        "Sort by start ascending and end descending.",
+        "An interval is covered if its end is not beyond the largest end so far."
+      ]
+    },
+    {
+      "slug": "design-browser-history",
+      "number": 1472,
+      "title": "Design Browser History",
+      "difficulty": "Medium",
+      "concept": "Design",
+      "estimatedMinutes": 20,
+      "why": "Compare two stacks with one array and a pointer.",
+      "hints": [
+        "Visiting a page clears everything ahead of it.",
+        "With an array, keep the current index and the last valid index."
+      ]
+    },
+    {
+      "slug": "time-based-key-value-store",
+      "number": 981,
+      "title": "Time Based Key-Value Store",
+      "difficulty": "Medium",
+      "concept": "Design",
+      "estimatedMinutes": 25,
+      "why": "Reading the latest value at or before a time is how multiversion storage works.",
+      "hints": [
+        "Timestamps for a key always increase.",
+        "Store a list per key and binary search it."
+      ],
+      "note": "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+    },
+    {
+      "slug": "snapshot-array",
+      "number": 1146,
+      "title": "Snapshot Array",
+      "difficulty": "Medium",
+      "concept": "Design",
+      "estimatedMinutes": 30,
+      "why": "Stores only the changes, the way snapshot reads avoid full copies.",
+      "hints": [
+        "Keep (snapshot id, value) pairs for each index.",
+        "Binary search for the last pair at or before the requested snapshot."
+      ],
+      "note": "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+    },
+    {
+      "slug": "design-underground-system",
+      "number": 1396,
+      "title": "Design Underground System",
+      "difficulty": "Medium",
+      "concept": "Design",
+      "estimatedMinutes": 20,
+      "why": "Choosing two suitable maps is the whole design.",
+      "hints": [
+        "Keep the open check-ins by passenger ID.",
+        "Keep the total time and the trip count by station pair."
+      ]
+    },
+    {
+      "slug": "maximum-frequency-stack",
+      "number": 895,
+      "title": "Maximum Frequency Stack",
+      "difficulty": "Hard",
+      "concept": "Design",
+      "estimatedMinutes": 35,
+      "why": "A stack per frequency gives constant-time operations.",
+      "hints": [
+        "Track the frequency of each value and the highest frequency.",
+        "Push the value onto the stack for its new frequency."
+      ]
+    },
+    {
+      "slug": "all-oone-data-structure",
+      "number": 432,
+      "title": "All O`one Data Structure",
+      "difficulty": "Hard",
+      "concept": "Design",
+      "estimatedMinutes": 45,
+      "why": "A linked list of buckets keeps the minimum and maximum available in O(1).",
+      "hints": [
+        "Each bucket holds all the keys with the same count.",
+        "Create neighbouring buckets when needed and delete empty ones."
+      ]
+    }
+  ]
+}

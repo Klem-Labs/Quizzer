@@ -2,9 +2,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   type CanonicalQuestion,
+  DsaFileSchema,
   normalizeStem,
   OfficialQuizzesFileSchema,
   QuestionBankFileSchema,
+  ScheduleFileSchema,
   SyllabusFileSchema,
   ThirtyDayPlanFileSchema,
 } from "./lib/content-schema";
@@ -16,6 +18,8 @@ const QUESTIONS_ROOT = path.join(CONTENT_ROOT, "questions");
 const SYLLABUS_FILE = path.join(CONTENT_ROOT, "syllabus", "syllabus.json");
 const PLAN_FILE = path.join(CONTENT_ROOT, "syllabus", "30-day-plan.json");
 const QUIZZES_FILE = path.join(CONTENT_ROOT, "quizzes", "official-quizzes.json");
+const DSA_FILE = path.join(CONTENT_ROOT, "dsa", "problems.json");
+const SCHEDULE_FILE = path.join(CONTENT_ROOT, "schedule", "daily.json");
 
 function walkJsonFiles(dir: string, results: string[] = []): string[] {
   if (!existsSync(dir)) return results;
@@ -222,6 +226,61 @@ async function main(): Promise<void> {
     }
   } else {
     warnings.push(`Optional file not present (skipped): ${rel(PLAN_FILE)}`);
+  }
+
+  // Validate the DSA pool and the daily schedule.
+  const dsaSlugs = new Set<string>();
+  if (existsSync(DSA_FILE)) {
+    const parsed = DsaFileSchema.safeParse(readJson(DSA_FILE));
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${rel(DSA_FILE)} [${issue.path.join(".")}]: ${issue.message}`);
+      }
+    } else {
+      for (const p of parsed.data.problems) {
+        if (dsaSlugs.has(p.slug)) errors.push(`${rel(DSA_FILE)}: duplicate problem "${p.slug}"`);
+        dsaSlugs.add(p.slug);
+        if (p.note && !existsSync(path.join(REPO_ROOT, ...p.note.split("/")))) {
+          errors.push(`${rel(DSA_FILE)} (${p.slug}): missing note "${p.note}"`);
+        }
+      }
+    }
+  }
+
+  if (existsSync(SCHEDULE_FILE)) {
+    const parsed = ScheduleFileSchema.safeParse(readJson(SCHEDULE_FILE));
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        errors.push(`${rel(SCHEDULE_FILE)} [${issue.path.join(".")}]: ${issue.message}`);
+      }
+    } else {
+      let previousDate = "";
+      for (const day of parsed.data.days) {
+        const where = `${rel(SCHEDULE_FILE)} (${day.date})`;
+        if (day.date <= previousDate) errors.push(`${where}: days must be unique and in order`);
+        previousDate = day.date;
+        if (day.quizzes[0].subject === day.quizzes[1].subject) {
+          errors.push(`${where}: both quizzes are on ${day.quizzes[0].subject}`);
+        }
+        for (const quiz of day.quizzes) {
+          if (new Set(quiz.questionIds).size !== quiz.questionIds.length) {
+            errors.push(`${where}: repeated question in the ${quiz.subject} quiz`);
+          }
+          for (const id of quiz.questionIds) {
+            const found = questionsById.get(id);
+            const inTopic = quiz.topics.some((t) =>
+              found?.file.includes(`content/questions/${quiz.subject}/${t}/`),
+            );
+            if (!found) errors.push(`${where}: unknown question "${id}"`);
+            else if (!inTopic) errors.push(`${where}: question "${id}" is outside the quiz topics`);
+            else if (!found.question.includeInQuizScore) errors.push(`${where}: "${id}" is not scorable`);
+          }
+        }
+        for (const slug of day.dsa) {
+          if (!dsaSlugs.has(slug)) errors.push(`${where}: unknown DSA problem "${slug}"`);
+        }
+      }
+    }
   }
 
   for (const w of warnings) {

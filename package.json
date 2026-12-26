@@ -23,7 +23,10 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:status": "prisma migrate status",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "test": "tsx --test src/lib/*.test.ts",
+    "dsa:verify": "tsx scripts/verify-dsa.ts",
+    "schedule:extend": "tsx scripts/extend-schedule.ts"
   },
   "dependencies": {
     "@prisma/adapter-neon": "^7.10.1",

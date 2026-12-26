@@ -421,6 +421,51 @@ export const OfficialQuizzesFileSchema = z.object({
 
 export type OfficialQuizzesFile = z.infer<typeof OfficialQuizzesFileSchema>;
 
+export const DsaFileSchema = z.object({
+  schemaVersion: z.literal(1),
+  problems: z.array(
+    z.strictObject({
+      /** LeetCode slug, checked by `npm run dsa:verify`. */
+      slug: KebabIdSchema,
+      number: z.number().int().positive(),
+      title: z.string().min(1),
+      difficulty: z.enum(["Easy", "Medium", "Hard"]),
+      concept: z.string().min(1),
+      estimatedMinutes: z.number().int().positive().max(120),
+      why: z.string().min(1),
+      hints: z.array(z.string().min(1)).min(1),
+      /** Repo path of a related core CS note. */
+      note: z.string().startsWith("notes/").optional(),
+    }),
+  ),
+});
+
+export type DsaFile = z.infer<typeof DsaFileSchema>;
+
+export const DAILY_QUIZ_SIZE = 10;
+
+export const ScheduleFileSchema = z.object({
+  schemaVersion: z.literal(1),
+  days: z.array(
+    z.strictObject({
+      /** UTC day. It starts at 00:00 GMT, which is 5:30 AM IST. */
+      date: z.iso.date(),
+      quizzes: z
+        .array(
+          z.strictObject({
+            subject: KebabIdSchema,
+            topics: z.array(KebabIdSchema).min(1),
+            questionIds: z.array(KebabIdSchema).length(DAILY_QUIZ_SIZE),
+          }),
+        )
+        .length(2),
+      dsa: z.array(KebabIdSchema).length(2),
+    }),
+  ),
+});
+
+export type ScheduleFile = z.infer<typeof ScheduleFileSchema>;
+
 /** Deterministic JSON serialization (sorted object keys) for SHA-256 content hashing. */
 export function canonicalStringify(value: unknown): string {
   if (value === null || typeof value !== "object") {
