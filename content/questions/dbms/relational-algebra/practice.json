@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "relational-algebra",
+  "questions": [
+    {
+      "id": "dbms-relational-algebra-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the operator σ (select) do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It keeps the tuples that satisfy a condition"
+        },
+        {
+          "key": "B",
+          "text": "It keeps the listed attributes"
+        },
+        {
+          "key": "C",
+          "text": "It renames attributes"
+        },
+        {
+          "key": "D",
+          "text": "It combines two relations"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is projection, π.",
+        "C": "This is rename, ρ.",
+        "D": "Select is unary. Joins and products combine relations."
+      },
+      "explanationMarkdown": "Select filters rows. The result has the same attributes as the input.",
+      "trapTag": "select-operator",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which part of an SQL query corresponds to the σ operator?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`FROM`"
+        },
+        {
+          "key": "B",
+          "text": "`WHERE`"
+        },
+        {
+          "key": "C",
+          "text": "`ORDER BY`"
+        },
+        {
+          "key": "D",
+          "text": "`SELECT`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Listing tables in FROM corresponds to the Cartesian product.",
+        "C": "Relations have no order, so basic relational algebra has no such operator.",
+        "D": "The SELECT list corresponds to projection, π."
+      },
+      "explanationMarkdown": "The name is misleading: relational select chooses rows, and SQL `SELECT` lists columns.",
+      "trapTag": "sigma-vs-sql-select",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-003",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A relation has 5 tuples. The values of `city` in them are Delhi, Pune, Delhi, Agra and Pune. How many tuples does $\\pi_{city}(R)$ have?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Projection eliminates duplicates, so only Delhi, Pune and Agra remain.",
+      "trapTag": "projection-duplicates",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-004",
+      "type": "MSQ_MULTI",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which relational algebra operators are **unary**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Join"
+        },
+        {
+          "key": "B",
+          "text": "Cartesian product"
+        },
+        {
+          "key": "C",
+          "text": "Select"
+        },
+        {
+          "key": "D",
+          "text": "Union"
+        },
+        {
+          "key": "E",
+          "text": "Project"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It combines two relations.",
+        "B": "It pairs the tuples of two relations.",
+        "D": "It needs two relations."
+      },
+      "explanationMarkdown": "A unary operator takes one relation as its input.",
+      "trapTag": "unary-operators",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why is relational algebra called **procedural**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It changes the stored data"
+        },
+        {
+          "key": "B",
+          "text": "It describes only what is wanted"
+        },
+        {
+          "key": "C",
+          "text": "It can contain loops and variables"
+        },
+        {
+          "key": "D",
+          "text": "An expression gives the sequence of operations that produces the result"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Its operators return new relations and change nothing.",
+        "B": "This describes relational calculus.",
+        "C": "It has only operators on relations."
+      },
+      "explanationMarkdown": "Because the order of operations is given, algebra is a good basis for query optimisation.",
+      "trapTag": "algebra-procedural",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which expression always gives the same result as $\\sigma_{a > 5}(\\sigma_{b < 3}(R))$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi_{a, b}(R)$"
+        },
+        {
+          "key": "B",
+          "text": "$\\sigma_{a > 5 \\text{ OR } b < 3}(R)$"
+        },
+        {
+          "key": "C",
+          "text": "$\\sigma_{a > 5}(R) \\cup \\sigma_{b < 3}(R)$"
+        },
+        {
+          "key": "D",
+          "text": "$\\sigma_{a > 5 \\text{ AND } b < 3}(R)$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This removes columns and does not test any condition.",
+        "B": "This keeps tuples that satisfy only one of the conditions.",
+        "C": "A union also keeps tuples that satisfy only one condition."
+      },
+      "explanationMarkdown": "A tuple must pass both selections, in any order.",
+      "trapTag": "select-commutes",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "For `Emp(id, name, dept, salary)`, a student writes $\\sigma_{salary > 1000}(\\pi_{id, name}(Emp))$ to get the ids and names of well-paid employees. What is wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing is wrong"
+        },
+        {
+          "key": "B",
+          "text": "Selection cannot follow projection"
+        },
+        {
+          "key": "C",
+          "text": "The projection removes all duplicate names"
+        },
+        {
+          "key": "D",
+          "text": "`salary` is no longer present when the selection is applied"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The condition refers to an attribute that has been removed.",
+        "B": "It can, if the attributes it needs are still there.",
+        "C": "The `id` keeps the tuples different, and this is not an error."
+      },
+      "explanationMarkdown": "Select first and then project: $\\pi_{id, name}(\\sigma_{salary > 1000}(Emp))$.",
+      "trapTag": "project-then-select",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-008",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "R has 6 tuples and 3 attributes. S has 8 tuples and 2 attributes. How many **tuples** does $R \\times S$ have?",
+      "answer": {
+        "numericValue": 48,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Every tuple of R is paired with every tuple of S: $6 \\times 8 = 48$. The result has $3 + 2 = 5$ attributes.",
+      "trapTag": "product-size",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A theta join is the same as",
+      "options": [
+        {
+          "key": "A",
+          "text": "a Cartesian product followed by a selection"
+        },
+        {
+          "key": "B",
+          "text": "a union followed by a projection"
+        },
+        {
+          "key": "C",
+          "text": "a projection followed by a Cartesian product"
+        },
+        {
+          "key": "D",
+          "text": "a selection followed by a difference"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A union needs compatible relations and does not pair tuples.",
+        "C": "No condition would be tested.",
+        "D": "This would not combine the attributes of both relations."
+      },
+      "explanationMarkdown": "$R \\bowtie_\\theta S = \\sigma_\\theta(R \\times S)$.",
+      "trapTag": "theta-join",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "R(A, B) and S(C, D) have no attribute in common. What is their natural join?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The Cartesian product"
+        },
+        {
+          "key": "B",
+          "text": "An empty relation"
+        },
+        {
+          "key": "C",
+          "text": "An error"
+        },
+        {
+          "key": "D",
+          "text": "The union of R and S"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "There is no condition that a pair could fail.",
+        "C": "The operation is defined. It has no attributes to compare.",
+        "D": "The relations are combined side by side, not one below the other."
+      },
+      "explanationMarkdown": "A natural join keeps the pairs that agree on all common attributes. With none, every pair is kept.",
+      "trapTag": "natural-join-no-common",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "R(A, B) = {(1, 2), (3, 2), (4, 5)} and S(B, C) = {(2, 7), (2, 8), (6, 9)}. How many tuples does the natural join $R \\bowtie S$ have?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "B = 2 occurs in two tuples of R and two of S, which gives $2 \\times 2 = 4$. B = 5 and B = 6 have no partners.",
+      "trapTag": "natural-join-count",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "R(A, B) and S(B, C) are joined on equal B values. How do the results of an equijoin and a natural join differ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The natural join keeps unmatched tuples"
+        },
+        {
+          "key": "B",
+          "text": "The equijoin keeps both B columns, and the natural join keeps one"
+        },
+        {
+          "key": "C",
+          "text": "They do not differ"
+        },
+        {
+          "key": "D",
+          "text": "The equijoin returns more tuples"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only outer joins do this.",
+        "C": "The number of columns is different.",
+        "D": "Both contain the same pairs of tuples."
+      },
+      "explanationMarkdown": "A natural join is an equijoin on all attributes with the same name, with the repeated columns removed.",
+      "trapTag": "equijoin-columns",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-013",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "R(A, B) = {(1, 2), (3, 2), (4, 5)} and S(B, C) = {(2, 7), (2, 8), (6, 9)}. How many tuples does the **full outer** natural join have?",
+      "answer": {
+        "numericValue": 6,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The natural join has 4 tuples. The unmatched tuples (4, 5) of R and (6, 9) of S are added with NULLs, which gives 6.",
+      "trapTag": "full-outer-count",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which question needs the **division** operator?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Which students have passed all the compulsory courses?"
+        },
+        {
+          "key": "B",
+          "text": "Which students have not passed any course?"
+        },
+        {
+          "key": "C",
+          "text": "Which students have passed at least one course?"
+        },
+        {
+          "key": "D",
+          "text": "How many courses has each student passed?"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A set difference answers this.",
+        "C": "A projection is enough.",
+        "D": "This needs grouping and counting."
+      },
+      "explanationMarkdown": "Division answers questions with \"for all\".",
+      "trapTag": "division-use",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-015",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Takes(sid, cid) = {(1, a), (1, b), (2, a), (3, a), (3, b), (3, c), (4, b)} and Core(cid) = {(a), (b)}. How many tuples does Takes ÷ Core have?",
+      "answer": {
+        "numericValue": 2,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Students 1 and 3 are paired with both a and b. Students 2 and 4 each miss one. The extra course c of student 3 does no harm.",
+      "trapTag": "division-result",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What do R and S need so that $R \\cup S$ is defined?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The same number of tuples"
+        },
+        {
+          "key": "B",
+          "text": "A foreign key from one to the other"
+        },
+        {
+          "key": "C",
+          "text": "At least one common tuple"
+        },
+        {
+          "key": "D",
+          "text": "The same number of attributes, with matching types"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The number of tuples does not matter.",
+        "B": "No link between the relations is needed.",
+        "C": "The relations may have no tuples in common."
+      },
+      "explanationMarkdown": "The relations must be union compatible, so that the result is again a relation.",
+      "trapTag": "union-compatible",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does $R - S$ contain?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The tuples in both R and S"
+        },
+        {
+          "key": "B",
+          "text": "The tuples in R that are not in S"
+        },
+        {
+          "key": "C",
+          "text": "The tuples in exactly one of R and S"
+        },
+        {
+          "key": "D",
+          "text": "The tuples in S that are not in R"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is the intersection.",
+        "C": "This is $(R - S) \\cup (S - R)$.",
+        "D": "This is $S - R$."
+      },
+      "explanationMarkdown": "Difference has a direction. In general, $R - S \\neq S - R$.",
+      "trapTag": "difference-direction",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which expression gives $R \\cap S$ with the difference operator alone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$(R - S) - R$"
+        },
+        {
+          "key": "B",
+          "text": "$(R - S) - (S - R)$"
+        },
+        {
+          "key": "C",
+          "text": "$R - (R - S)$"
+        },
+        {
+          "key": "D",
+          "text": "$S - (R - S)$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is always empty.",
+        "B": "This gives $R - S$.",
+        "D": "No tuple of $R - S$ is in S, so this gives all of S."
+      },
+      "explanationMarkdown": "$R - S$ contains the tuples of R that are not in S. Removing them from R leaves the common ones.",
+      "trapTag": "intersection-from-difference",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-019",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "R has 9 tuples and S has 5. The two are union compatible. What is the **smallest** possible number of tuples in $R \\cup S$?",
+      "answer": {
+        "numericValue": 9,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The union is smallest when S is a subset of R. It then has 9 tuples.",
+      "trapTag": "max-min-union",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-020",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "For which operators is the result the same when R and S are swapped?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intersection"
+        },
+        {
+          "key": "B",
+          "text": "Difference"
+        },
+        {
+          "key": "C",
+          "text": "Union"
+        },
+        {
+          "key": "D",
+          "text": "Division"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "$R - S$ and $S - R$ are usually different.",
+        "D": "The two relations have different roles."
+      },
+      "explanationMarkdown": "Union and intersection do not depend on the order of their arguments.",
+      "trapTag": "commutative-operators",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two tables, `students_2025` and `students_2026`, have the same columns. You need one list of all students from both, without repeats. Which operator do you use?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Natural join"
+        },
+        {
+          "key": "B",
+          "text": "Union"
+        },
+        {
+          "key": "C",
+          "text": "Difference"
+        },
+        {
+          "key": "D",
+          "text": "Cartesian product"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This returns only the students who appear in both tables.",
+        "C": "This removes students instead of adding them.",
+        "D": "This pairs every student of one year with every student of the other."
+      },
+      "explanationMarkdown": "Union puts the tuples of both relations into one and removes duplicates.",
+      "trapTag": "union-vs-join",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-022",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md",
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Which equivalences are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$R \\cap S = R - (R - S)$"
+        },
+        {
+          "key": "B",
+          "text": "$R \\bowtie_\\theta S = \\sigma_\\theta(R \\times S)$"
+        },
+        {
+          "key": "C",
+          "text": "$\\pi_A(R - S) = \\pi_A(R) - \\pi_A(S)$"
+        },
+        {
+          "key": "D",
+          "text": "$\\sigma_c(R) \\cup \\sigma_d(R) = \\sigma_{c \\text{ AND } d}(R)$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Two different tuples can have the same A value, so projection does not distribute over difference.",
+        "D": "The union corresponds to OR."
+      },
+      "explanationMarkdown": "Join and intersection can be written with fundamental operators. That makes rewriting possible in query optimisation.",
+      "trapTag": "fundamental-equivalences",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is the rename operator ρ needed to compute the product of `Emp(id, name)` with itself?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A relation can be used only once in an expression"
+        },
+        {
+          "key": "B",
+          "text": "Rename removes duplicate tuples"
+        },
+        {
+          "key": "C",
+          "text": "The product of a relation with itself is empty"
+        },
+        {
+          "key": "D",
+          "text": "Both operands have the same attribute names"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It can be used several times.",
+        "B": "It only changes names.",
+        "C": "It has $n^2$ tuples."
+      },
+      "explanationMarkdown": "The attributes of the two copies must be told apart, for example to compare an employee with a manager.",
+      "trapTag": "rename-need",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "Emp has 200 tuples. Its attribute `dept_no` is a foreign key to Dept and is never NULL. Dept has 10 tuples, and `dept_no` is its primary key. How many tuples does the natural join of Emp and Dept have, if `dept_no` is their only common attribute?",
+      "answer": {
+        "numericValue": 200,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Every employee matches exactly one department, so there is one tuple for each employee: 200.",
+      "trapTag": "join-key-bound",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md",
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which rewriting usually makes the query $\\sigma_{city = \\text{'Pune'}}(Emp \\bowtie Dept)$ cheaper, if `city` belongs only to Dept?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\sigma_{city = \\text{'Pune'}}(Emp \\times Dept)$"
+        },
+        {
+          "key": "B",
+          "text": "$Emp \\bowtie \\sigma_{city = \\text{'Pune'}}(Dept)$"
+        },
+        {
+          "key": "C",
+          "text": "$Emp \\bowtie \\pi_{city}(Dept)$"
+        },
+        {
+          "key": "D",
+          "text": "$\\sigma_{city = \\text{'Pune'}}(Emp) \\bowtie Dept$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This drops the join condition and gives a different result.",
+        "C": "This removes the join attribute and the condition.",
+        "D": "`city` is not an attribute of Emp."
+      },
+      "explanationMarkdown": "Applying the selection early makes one input of the join smaller. The result is the same.",
+      "trapTag": "push-selection",
+      "tags": [
+        "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

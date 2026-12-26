@@ -1,0 +1,1281 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "transactions",
+  "questions": [
+    {
+      "id": "dbms-transactions-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is a **transaction**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A copy of the database for recovery"
+        },
+        {
+          "key": "B",
+          "text": "Any single SQL statement"
+        },
+        {
+          "key": "C",
+          "text": "A lock on a data item"
+        },
+        {
+          "key": "D",
+          "text": "A logical unit of work that is either completed entirely or aborted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That is a backup.",
+        "B": "A transaction may have several statements.",
+        "C": "Locks are one way to control transactions."
+      },
+      "explanationMarkdown": "No intermediate state is acceptable. A transaction ends with COMMIT or ROLLBACK.",
+      "trapTag": "transaction-definition",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A transfer takes 500 from one account and crashes before adding it to the other. After the restart, the 500 is back in the first account. Which property is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atomicity"
+        },
+        {
+          "key": "B",
+          "text": "Durability"
+        },
+        {
+          "key": "C",
+          "text": "Consistency of the schema"
+        },
+        {
+          "key": "D",
+          "text": "Isolation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This protects transactions that have committed. This one had not.",
+        "C": "The structure of the database has not changed.",
+        "D": "No other transaction is involved."
+      },
+      "explanationMarkdown": "All operations of a transaction are completed, or none of them has an effect.",
+      "trapTag": "atomicity-example",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A user sees \"Payment complete\". A second later the server loses power. After the restart, the payment is still recorded. Which property is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atomicity"
+        },
+        {
+          "key": "B",
+          "text": "Isolation"
+        },
+        {
+          "key": "C",
+          "text": "Consistency"
+        },
+        {
+          "key": "D",
+          "text": "Durability"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This concerns transactions that fail before they commit.",
+        "B": "This concerns transactions that run at the same time.",
+        "C": "This concerns integrity constraints."
+      },
+      "explanationMarkdown": "The effects of a committed transaction survive a system failure.",
+      "trapTag": "durability-example",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which ACID property demands that transactions running at the same time do not disturb each other?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Consistency"
+        },
+        {
+          "key": "B",
+          "text": "Durability"
+        },
+        {
+          "key": "C",
+          "text": "Atomicity"
+        },
+        {
+          "key": "D",
+          "text": "Isolation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is about moving from one consistent state to another.",
+        "B": "This is about keeping committed results.",
+        "C": "This is about completing all operations or none."
+      },
+      "explanationMarkdown": "Concurrency control is responsible for isolation. Serializability belongs to it.",
+      "trapTag": "isolation-meaning",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which component of a DBMS is mainly responsible for atomicity and durability?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Recovery management"
+        },
+        {
+          "key": "B",
+          "text": "Concurrency control"
+        },
+        {
+          "key": "C",
+          "text": "The query optimiser"
+        },
+        {
+          "key": "D",
+          "text": "The integrity constraints alone"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is responsible for isolation.",
+        "C": "This chooses an efficient plan.",
+        "D": "They help with consistency."
+      },
+      "explanationMarkdown": "Recovery undoes the changes of failed transactions and keeps those of committed ones.",
+      "trapTag": "component-responsibility",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does `ROLLBACK` do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It makes the changes permanent"
+        },
+        {
+          "key": "B",
+          "text": "It aborts the transaction and undoes its changes"
+        },
+        {
+          "key": "C",
+          "text": "It undoes the last committed transaction"
+        },
+        {
+          "key": "D",
+          "text": "It restarts the database server"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is `COMMIT`.",
+        "C": "A committed transaction is not undone by ROLLBACK.",
+        "D": "It affects only the current transaction."
+      },
+      "explanationMarkdown": "After a rollback, the database is as if the transaction had never run.",
+      "trapTag": "rollback-effect",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-007",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which events end an SQL transaction **successfully**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The normal end of a program with embedded SQL"
+        },
+        {
+          "key": "B",
+          "text": "The abnormal end of the program"
+        },
+        {
+          "key": "C",
+          "text": "A `ROLLBACK` statement"
+        },
+        {
+          "key": "D",
+          "text": "A `COMMIT` statement"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This has the same effect as ROLLBACK.",
+        "C": "This aborts the transaction."
+      },
+      "explanationMarkdown": "The changes of the transaction become permanent in both successful cases.",
+      "trapTag": "transaction-end-events",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A program only reads an account balance. Is this a transaction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because it accesses the database"
+        },
+        {
+          "key": "B",
+          "text": "No, because it has only one statement"
+        },
+        {
+          "key": "C",
+          "text": "Yes, but only if it takes a write lock"
+        },
+        {
+          "key": "D",
+          "text": "No, because it changes nothing"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "One statement can be a transaction.",
+        "C": "Reading does not need one.",
+        "D": "A transaction may consist of reads only."
+      },
+      "explanationMarkdown": "A read-only transaction leaves the database in the same consistent state.",
+      "trapTag": "readonly-transaction",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two clerks read a stock of 35 at the same time. One adds 100 and writes 135. The other subtracts 30 and writes 5. What has happened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An inconsistent retrieval"
+        },
+        {
+          "key": "B",
+          "text": "A dirty read"
+        },
+        {
+          "key": "C",
+          "text": "A lost update"
+        },
+        {
+          "key": "D",
+          "text": "A deadlock"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "No summary was calculated.",
+        "B": "Neither clerk read uncommitted data.",
+        "D": "Both finished."
+      },
+      "explanationMarkdown": "The second write is based on the old value and overwrites the first. The correct result is 105.",
+      "trapTag": "lost-update",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-010",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "X is 100. T1 adds 50 and T2 subtracts 30. The order is: T1 reads X, T2 reads X, T1 writes X, T2 writes X. What is the final value of X?",
+      "answer": {
+        "numericValue": 70,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Both read 100. T1 writes 150, and T2 then writes $100 - 30 = 70$. The update of T1 is lost. A serial execution gives 120.",
+      "trapTag": "lost-update-value",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "X is 100. T1 adds 50 and writes X. T2 then reads X, subtracts 30 and writes X. T1 had been rolled back between the read and the write of T2. What value does T2 write?",
+      "answer": {
+        "numericValue": 120,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "T2 read the uncommitted value 150 and writes $150 - 30 = 120$. The correct value without T1 is 70.",
+      "trapTag": "dirty-read-value",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is a **dirty read**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reading the same row twice with different results"
+        },
+        {
+          "key": "B",
+          "text": "Finding new rows when a query is repeated"
+        },
+        {
+          "key": "C",
+          "text": "Reading data that another transaction has written but not committed"
+        },
+        {
+          "key": "D",
+          "text": "Reading a row with a NULL value"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is an unrepeatable read.",
+        "B": "This is a phantom.",
+        "D": "This has nothing to do with concurrency."
+      },
+      "explanationMarkdown": "If the other transaction is rolled back, the value read never officially existed.",
+      "trapTag": "dirty-read-definition",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A transaction runs `SELECT * FROM emp WHERE dept = 5` twice. The second time there is one more row. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An unrepeatable read"
+        },
+        {
+          "key": "B",
+          "text": "A phantom"
+        },
+        {
+          "key": "C",
+          "text": "A lost update"
+        },
+        {
+          "key": "D",
+          "text": "A dirty read"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a change in the value of the same row.",
+        "C": "No update was overwritten.",
+        "D": "The new row may have been committed."
+      },
+      "explanationMarkdown": "Another transaction inserted a row that satisfies the condition.",
+      "trapTag": "phantom-vs-unrepeatable",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "T1 adds up all account balances while T2 moves 30 from account A to account B. T1 reads A before the transfer and B after it. How does the total of T1 compare with the true total?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is 30 too high"
+        },
+        {
+          "key": "B",
+          "text": "It is 60 too high"
+        },
+        {
+          "key": "C",
+          "text": "It is 30 too low"
+        },
+        {
+          "key": "D",
+          "text": "It is correct"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The 30 is counted once too often, not twice.",
+        "C": "This happens if A is read after the transfer and B before it.",
+        "D": "The 30 is counted in both accounts."
+      },
+      "explanationMarkdown": "This is an inconsistent retrieval. T1 saw some data before and some after the change.",
+      "trapTag": "inconsistent-retrieval",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "When does a transaction enter the **partially committed** state?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When it has carried out its last operation"
+        },
+        {
+          "key": "B",
+          "text": "When its effects are recorded in the log and are permanent"
+        },
+        {
+          "key": "C",
+          "text": "As soon as it starts"
+        },
+        {
+          "key": "D",
+          "text": "When it is rolled back"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It is then committed.",
+        "C": "It is then active.",
+        "D": "It has then failed."
+      },
+      "explanationMarkdown": "A partially committed transaction can still fail, for example if the system crashes before the commit is recorded.",
+      "trapTag": "partially-committed",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which change of state is **not** possible?",
+      "options": [
+        {
+          "key": "A",
+          "text": "From active to failed"
+        },
+        {
+          "key": "B",
+          "text": "From partially committed to failed"
+        },
+        {
+          "key": "C",
+          "text": "From active to partially committed"
+        },
+        {
+          "key": "D",
+          "text": "From committed to failed"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "An abort during the execution causes this.",
+        "B": "This is possible until the commit is recorded.",
+        "C": "This happens after the last operation."
+      },
+      "explanationMarkdown": "The effects of a committed transaction are permanent. It can only move on to terminated.",
+      "trapTag": "illegal-state-change",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "`write_item(X)` has changed X in a buffer in main memory. When is the disk updated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Never, only the log is written"
+        },
+        {
+          "key": "B",
+          "text": "Always immediately"
+        },
+        {
+          "key": "C",
+          "text": "When the next transaction reads X"
+        },
+        {
+          "key": "D",
+          "text": "When the recovery manager decides to write the block back"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The block is written at some point.",
+        "B": "The block may stay in the buffer for some time.",
+        "C": "It can read X from the buffer."
+      },
+      "explanationMarkdown": "The recovery manager works together with the operating system. This is why a log is needed for durability.",
+      "trapTag": "write-item-buffer",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does **write-ahead logging** demand?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The log is written after the transaction has ended"
+        },
+        {
+          "key": "B",
+          "text": "All data are written to disk at each commit"
+        },
+        {
+          "key": "C",
+          "text": "The log record is written to disk before the changed data"
+        },
+        {
+          "key": "D",
+          "text": "The data are written to disk before the log record"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It would then be useless for recovery.",
+        "B": "Only the log has to be on disk.",
+        "D": "After a crash, the change could then not be undone."
+      },
+      "explanationMarkdown": "With the log, recovery can undo uncommitted changes and redo committed ones.",
+      "trapTag": "write-ahead-logging",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-019",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "After a crash, the log shows that T1 has committed and T2 has not. Some changes of both had reached the disk. What does recovery do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It undoes the changes of T2"
+        },
+        {
+          "key": "B",
+          "text": "It redoes the changes of both"
+        },
+        {
+          "key": "C",
+          "text": "It undoes the changes of both"
+        },
+        {
+          "key": "D",
+          "text": "It redoes the changes of T1"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "T2 did not commit, so its changes must not survive.",
+        "C": "T1 has committed, so its changes must be kept."
+      },
+      "explanationMarkdown": "Redo is needed for durability and undo for atomicity.",
+      "trapTag": "recovery-undo-redo",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What happens first in `read_item(X)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The block is written back to disk"
+        },
+        {
+          "key": "B",
+          "text": "X is copied into the program variable"
+        },
+        {
+          "key": "C",
+          "text": "The address of the disk block with X is found"
+        },
+        {
+          "key": "D",
+          "text": "The block is copied into a buffer"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Reading does not write the block.",
+        "B": "This is the last step.",
+        "D": "The address must be known first."
+      },
+      "explanationMarkdown": "Find the block, copy it into a buffer if it is not there already, and copy X into the program variable.",
+      "trapTag": "read-item-steps",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statement about **consistency** is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It means that concurrent transactions behave as in a serial order"
+        },
+        {
+          "key": "B",
+          "text": "A transaction takes the database from one consistent state to another"
+        },
+        {
+          "key": "C",
+          "text": "The database is consistent at every moment within a transaction"
+        },
+        {
+          "key": "D",
+          "text": "It is guaranteed by the DBMS even if the program is wrong"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is serializability, which belongs to isolation.",
+        "C": "Constraints may be violated in between, as in the middle of a transfer.",
+        "D": "The DBMS checks the declared constraints, but not the logic of the program."
+      },
+      "explanationMarkdown": "In a consistent state, all integrity constraints are satisfied.",
+      "trapTag": "consistency-vs-isolation",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-022",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "The stock is 35. T1 adds 100 and T2 subtracts 30. The two run one after the other. What is the stock at the end?",
+      "answer": {
+        "numericValue": 105,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$35 + 100 - 30 = 105$, in either order.",
+      "trapTag": "serial-result",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-023",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which descriptions are matched correctly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Phantom: the same row has a different value when it is read again"
+        },
+        {
+          "key": "B",
+          "text": "Dirty read: a transaction uses data of a transaction that later rolls back"
+        },
+        {
+          "key": "C",
+          "text": "Lost update: one write overwrites another that it did not take into account"
+        },
+        {
+          "key": "D",
+          "text": "Unrepeatable read: a total includes a value twice"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is an unrepeatable read.",
+        "D": "This is an inconsistent retrieval."
+      },
+      "explanationMarkdown": "An unrepeatable read concerns a changed row. A phantom concerns a new row.",
+      "trapTag": "problem-matching",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A sale reduces the stock and increases the customer's debt. Why must the two updates be in **one** transaction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One transaction is always faster than two"
+        },
+        {
+          "key": "B",
+          "text": "If only one is carried out, the data no longer match the real sale"
+        },
+        {
+          "key": "C",
+          "text": "Two transactions cannot change two tables"
+        },
+        {
+          "key": "D",
+          "text": "An update is not allowed outside a transaction with two statements"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Speed is not the reason.",
+        "C": "They can, but they could also be separated by a failure.",
+        "D": "A single update can be a transaction."
+      },
+      "explanationMarkdown": "The two changes form one logical unit of work.",
+      "trapTag": "two-updates-one-transaction",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What do transaction processing systems such as banking need most?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Exclusive use by one user at a time"
+        },
+        {
+          "key": "B",
+          "text": "Long queries over historical data"
+        },
+        {
+          "key": "C",
+          "text": "High availability and a fast response with many users at once"
+        },
+        {
+          "key": "D",
+          "text": "Storage in main memory only"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "They serve hundreds of users at the same time.",
+        "B": "This describes analysis systems.",
+        "D": "Committed data must survive a failure."
+      },
+      "explanationMarkdown": "Examples are banking, credit card processing and supermarket checkouts.",
+      "trapTag": "tps-requirements",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

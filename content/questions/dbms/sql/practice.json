@@ -1,0 +1,1367 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "sql",
+  "questions": [
+    {
+      "id": "dbms-sql-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/sql-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which of these is a **DDL** command?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`UPDATE`"
+        },
+        {
+          "key": "B",
+          "text": "`COMMIT`"
+        },
+        {
+          "key": "C",
+          "text": "`ALTER`"
+        },
+        {
+          "key": "D",
+          "text": "`INSERT`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It changes values in rows, so it is DML.",
+        "B": "It ends a transaction, so it is TCL.",
+        "D": "It adds rows, so it is DML."
+      },
+      "explanationMarkdown": "DDL commands define the structure: CREATE, ALTER, DROP, RENAME and TRUNCATE.",
+      "trapTag": "ddl-vs-dml",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/sql-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In which order are these clauses logically evaluated?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FROM, WHERE, SELECT, GROUP BY, HAVING, ORDER BY"
+        },
+        {
+          "key": "B",
+          "text": "FROM, GROUP BY, WHERE, HAVING, SELECT, ORDER BY"
+        },
+        {
+          "key": "C",
+          "text": "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY"
+        },
+        {
+          "key": "D",
+          "text": "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The groups must exist before SELECT computes aggregates.",
+        "B": "WHERE filters rows before they are grouped.",
+        "D": "This is the order in which they are written."
+      },
+      "explanationMarkdown": "Because SELECT comes late, a column alias from it cannot normally be used in WHERE.",
+      "trapTag": "logical-evaluation-order",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-003",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "The column `x` of table `t` has the values 5, 5, 8, NULL and NULL. What does this query return?\n\n```sql\nSELECT COUNT(*), COUNT(x), COUNT(DISTINCT x) FROM t;\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "5, 3, 3"
+        },
+        {
+          "key": "B",
+          "text": "5, 3, 2"
+        },
+        {
+          "key": "C",
+          "text": "3, 3, 2"
+        },
+        {
+          "key": "D",
+          "text": "5, 5, 3"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "DISTINCT counts the value 5 once.",
+        "C": "`COUNT(*)` counts all rows, also those with NULL.",
+        "D": "`COUNT(x)` skips NULLs, and `COUNT(DISTINCT x)` does not count NULL as a value."
+      },
+      "explanationMarkdown": "There are 5 rows, 3 values that are not NULL, and 2 different values.",
+      "trapTag": "count-null-distinct",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-004",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "The column `marks` has the values 10, 20 and NULL. What does this query return?\n\n```sql\nSELECT AVG(marks), SUM(marks) / COUNT(*) FROM t;\n```\n\nAssume that the division gives an exact decimal result.",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "15 and 15"
+        },
+        {
+          "key": "B",
+          "text": "10 and 10"
+        },
+        {
+          "key": "C",
+          "text": "15 and 10"
+        },
+        {
+          "key": "D",
+          "text": "NULL and NULL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`COUNT(*)` counts the row with NULL, so the second value is 30 / 3.",
+        "B": "`AVG` divides by the number of values that are not NULL, which is 2.",
+        "D": "Aggregates skip NULLs. They do not become NULL because of one."
+      },
+      "explanationMarkdown": "`AVG` is 30 / 2 = 15. The second expression is 30 / 3 = 10.",
+      "trapTag": "avg-ignores-null",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which clause removes **groups** after `GROUP BY`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`HAVING`"
+        },
+        {
+          "key": "B",
+          "text": "`DISTINCT`"
+        },
+        {
+          "key": "C",
+          "text": "`ORDER BY`"
+        },
+        {
+          "key": "D",
+          "text": "`WHERE`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It removes duplicate rows from the result.",
+        "C": "It sorts the result.",
+        "D": "It filters rows before they are grouped."
+      },
+      "explanationMarkdown": "Conditions with aggregates, such as `AVG(balance) > 1200`, belong in HAVING.",
+      "trapTag": "where-vs-having",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-006",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "`emp(name, dept)` has the rows (A, HR), (B, IT), (C, IT), (D, HR), (E, IT) and (F, PR). What does this query return?\n\n```sql\nSELECT dept FROM emp\nWHERE name <> 'E'\nGROUP BY dept\nHAVING COUNT(*) >= 2\nORDER BY dept;\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "HR, IT and PR"
+        },
+        {
+          "key": "B",
+          "text": "HR and IT"
+        },
+        {
+          "key": "C",
+          "text": "Only IT"
+        },
+        {
+          "key": "D",
+          "text": "Only HR"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "PR has only one row.",
+        "C": "HR also has two rows, A and D.",
+        "D": "IT still has B and C after E is removed."
+      },
+      "explanationMarkdown": "WHERE removes E first. Then HR has 2 rows, IT has 2 and PR has 1.",
+      "trapTag": "having-count",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-007",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "`c(id)` has the rows 1, 2 and 3. `o(cid)` has the rows 1, 1 and 3. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM c LEFT JOIN o ON c.id = o.cid;\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "3"
+        },
+        {
+          "key": "B",
+          "text": "9"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Customer 1 matches two orders and appears twice.",
+        "B": "This is the size of the Cartesian product.",
+        "D": "A left join also keeps rows without a match."
+      },
+      "explanationMarkdown": "The rows are (1, 1), (1, 1), (2, NULL) and (3, 3).",
+      "trapTag": "left-join-count",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-008",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "`c(id)` has the rows 1, 2 and 3. `o(cid, amt)` has the rows (1, 50) and (2, 5). How many rows does this query return?\n\n```sql\nSELECT * FROM c LEFT JOIN o ON c.id = o.cid\nWHERE o.amt > 10;\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "0"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The row (1, 50) passes.",
+        "C": "This would be the result with `o.amt > 10` in the ON clause.",
+        "D": "The row with 5 does not pass, and neither does the one with NULL."
+      },
+      "explanationMarkdown": "After the join, `amt` is 50, 5 and NULL. WHERE keeps only 50. A condition on the right table in WHERE turns the left join into an inner join.",
+      "trapTag": "left-join-where-trap",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which query needs a **self join** on `emp(id, name, manager_id)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "List each employee with the name of their manager"
+        },
+        {
+          "key": "B",
+          "text": "Delete employees without a manager"
+        },
+        {
+          "key": "C",
+          "text": "List all employees whose name starts with A"
+        },
+        {
+          "key": "D",
+          "text": "Count the employees"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`WHERE manager_id IS NULL` is enough.",
+        "C": "A condition on one row is enough.",
+        "D": "An aggregate on one copy of the table is enough."
+      },
+      "explanationMarkdown": "The manager is another row of the same table, so two copies are joined on `e.manager_id = m.id`.",
+      "trapTag": "self-join-use",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "`emp(id, name, dept_id)` and `dept(dept_id, name)` are combined with `NATURAL JOIN`, and the result is almost empty. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`NATURAL JOIN` removes all rows with NULL"
+        },
+        {
+          "key": "B",
+          "text": "The join also compares the two `name` columns"
+        },
+        {
+          "key": "C",
+          "text": "A natural join returns only one row per department"
+        },
+        {
+          "key": "D",
+          "text": "`NATURAL JOIN` needs an ON clause"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The NULLs are not the reason here.",
+        "C": "It returns every matching pair.",
+        "D": "It never takes one."
+      },
+      "explanationMarkdown": "A natural join compares all columns with the same name. Here an employee's name would have to equal the department's name.",
+      "trapTag": "natural-join-risk",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/select-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "`SELECT * FROM emp WHERE bonus = NULL` returns no rows, although some bonuses are NULL. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A comparison with NULL is never true"
+        },
+        {
+          "key": "B",
+          "text": "NULL is equal only to zero"
+        },
+        {
+          "key": "C",
+          "text": "WHERE cannot be used on columns with NULL"
+        },
+        {
+          "key": "D",
+          "text": "NULL must be written in quotes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "NULL is not equal to anything.",
+        "C": "It can, with `IS NULL`.",
+        "D": "`'NULL'` would be an ordinary string."
+      },
+      "explanationMarkdown": "Write `WHERE bonus IS NULL`.",
+      "trapTag": "null-comparison",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-012",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/select-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "The column `n` has the values 9, 10, 15, 20 and 21. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM t WHERE n BETWEEN 10 AND 20;\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both limits are included, not only the values between them.",
+        "B": "Both 10 and 20 count.",
+        "C": "9 and 21 lie outside the range."
+      },
+      "explanationMarkdown": "BETWEEN includes both limits, so 10, 15 and 20 are counted.",
+      "trapTag": "between-inclusive",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-013",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/select-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which strings match the pattern `'_a%'`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`'da'`"
+        },
+        {
+          "key": "B",
+          "text": "`'Diya'`"
+        },
+        {
+          "key": "C",
+          "text": "`'Asha'`"
+        },
+        {
+          "key": "D",
+          "text": "`'a'`"
+        },
+        {
+          "key": "E",
+          "text": "`'Ravi'`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The a is the fourth character.",
+        "C": "The second character is s.",
+        "D": "The underscore needs exactly one character before the a."
+      },
+      "explanationMarkdown": "`_` stands for exactly one character, and `%` for any sequence, also an empty one.",
+      "trapTag": "like-patterns",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/select-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the default sort order of `ORDER BY marks`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The order of insertion"
+        },
+        {
+          "key": "B",
+          "text": "Descending"
+        },
+        {
+          "key": "C",
+          "text": "Undefined"
+        },
+        {
+          "key": "D",
+          "text": "Ascending"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "ORDER BY sorts by the value.",
+        "B": "This needs the keyword `DESC`.",
+        "C": "Without ORDER BY the order is undefined, but here it is given."
+      },
+      "explanationMarkdown": "`ASC` is the default and can be left out.",
+      "trapTag": "order-by-default",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/altering-and-dropping-tables.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which command removes all rows of a table but keeps the table, and cannot have a WHERE clause?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`DELETE`"
+        },
+        {
+          "key": "B",
+          "text": "`DROP`"
+        },
+        {
+          "key": "C",
+          "text": "`ALTER`"
+        },
+        {
+          "key": "D",
+          "text": "`TRUNCATE`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It keeps the table, but it can have a WHERE clause.",
+        "B": "It removes the structure as well.",
+        "C": "It changes the structure and not the rows as a whole."
+      },
+      "explanationMarkdown": "TRUNCATE is a DDL command. It does not fire row-level delete triggers.",
+      "trapTag": "delete-truncate-drop",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/altering-and-dropping-tables.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which command changes the type of a column from `CHAR(20)` to `VARCHAR(30)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`RENAME TABLE`"
+        },
+        {
+          "key": "B",
+          "text": "`ALTER TABLE`"
+        },
+        {
+          "key": "C",
+          "text": "`INSERT INTO`"
+        },
+        {
+          "key": "D",
+          "text": "`UPDATE`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It changes the name of the table.",
+        "C": "It adds rows.",
+        "D": "It changes the values in rows."
+      },
+      "explanationMarkdown": "The type of a column is part of the structure, so it is changed with DDL.",
+      "trapTag": "alter-vs-update",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/modifying-data.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Someone runs `UPDATE persons SET city = 'Hyd'` and forgets the WHERE clause. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing changes"
+        },
+        {
+          "key": "B",
+          "text": "The statement is rejected as a syntax error"
+        },
+        {
+          "key": "C",
+          "text": "The city of every person becomes Hyd"
+        },
+        {
+          "key": "D",
+          "text": "Only the first row changes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The statement is valid and is carried out.",
+        "B": "WHERE is optional.",
+        "D": "All rows that qualify are changed, and without WHERE all qualify."
+      },
+      "explanationMarkdown": "UPDATE and DELETE affect all rows if there is no WHERE clause.",
+      "trapTag": "update-without-where",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/modifying-data.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A row is inserted with values for only some of the columns. What is stored in the others?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Their default value, or NULL if there is none"
+        },
+        {
+          "key": "B",
+          "text": "Zero"
+        },
+        {
+          "key": "C",
+          "text": "Nothing, because the insert always fails"
+        },
+        {
+          "key": "D",
+          "text": "The value of the previous row"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Zero is stored only if it is the default.",
+        "C": "It fails only if a column without a default does not accept NULL.",
+        "D": "Rows do not inherit values."
+      },
+      "explanationMarkdown": "The columns that get values must be listed after the name of the table.",
+      "trapTag": "insert-partial",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/nested-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What makes a nested query **correlated**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It refers to a table of the outer query"
+        },
+        {
+          "key": "B",
+          "text": "It returns more than one row"
+        },
+        {
+          "key": "C",
+          "text": "It uses an aggregate function"
+        },
+        {
+          "key": "D",
+          "text": "It is written in the FROM clause"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Any nested query may do this.",
+        "C": "Aggregates can be used in any query.",
+        "D": "Its position does not make it correlated."
+      },
+      "explanationMarkdown": "It is logically evaluated again for each row of the outer query.",
+      "trapTag": "correlated-subquery",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-020",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/nested-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "`a(x)` has the rows 1, 2 and 3. `b(y)` has the rows 1 and NULL. How many rows does this query return?\n\n```sql\nSELECT x FROM a WHERE x NOT IN (SELECT y FROM b);\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "1"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "1 is in the list, so it is certainly not returned.",
+        "C": "Neither 2 nor 3 can be shown to be different from NULL.",
+        "D": "This would be the result without the NULL."
+      },
+      "explanationMarkdown": "For 2, the condition is `2 <> 1 AND 2 <> NULL`, which is unknown. `NOT EXISTS` avoids this problem.",
+      "trapTag": "not-in-null",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/nested-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "When is `EXISTS (subquery)` true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When all values returned are not NULL"
+        },
+        {
+          "key": "B",
+          "text": "When the subquery returns the value TRUE"
+        },
+        {
+          "key": "C",
+          "text": "When the subquery returns exactly one row"
+        },
+        {
+          "key": "D",
+          "text": "When the subquery returns at least one row"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Even a row of NULLs counts as a row.",
+        "B": "The values in the rows do not matter.",
+        "C": "More rows are fine too."
+      },
+      "explanationMarkdown": "EXISTS only tests whether there is a row. It is usually used with a correlated subquery.",
+      "trapTag": "exists-meaning",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-022",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/nested-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "`emp(name, dept, sal)` has the rows (A, 1, 30), (B, 1, 50), (C, 2, 40) and (D, 2, 40). What does this query return?\n\n```sql\nSELECT name FROM emp e\nWHERE sal >= ALL (SELECT sal FROM emp f WHERE f.dept = e.dept)\nORDER BY name;\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "All four"
+        },
+        {
+          "key": "B",
+          "text": "Only B"
+        },
+        {
+          "key": "C",
+          "text": "B and C"
+        },
+        {
+          "key": "D",
+          "text": "B, C and D"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A earns less than B in the same department.",
+        "B": "The comparison is made inside each department, not over the whole table.",
+        "C": "D has the same salary as C, so both satisfy `>=`."
+      },
+      "explanationMarkdown": "The query returns the employees with the highest salary in their department, including ties.",
+      "trapTag": "all-any-empty",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/views.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does an ordinary view store?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, not even a definition"
+        },
+        {
+          "key": "B",
+          "text": "An index on the base table"
+        },
+        {
+          "key": "C",
+          "text": "Its query"
+        },
+        {
+          "key": "D",
+          "text": "A copy of the rows it returns"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The definition is kept in the catalog.",
+        "B": "An index is a separate structure.",
+        "D": "Only a materialized view stores the result."
+      },
+      "explanationMarkdown": "The query runs on the base tables each time the view is used, so the data are always current.",
+      "trapTag": "view-storage",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/views.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Through which view can rows of the base table generally **not** be updated directly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A view that selects rows with `city = 'Pune'`"
+        },
+        {
+          "key": "B",
+          "text": "A view that shows the key and two more columns of one table"
+        },
+        {
+          "key": "C",
+          "text": "A view that shows all columns of one table"
+        },
+        {
+          "key": "D",
+          "text": "A view with `GROUP BY dept` and `AVG(salary)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Each row corresponds to one base row.",
+        "B": "Each row can still be traced to one base row.",
+        "C": "Each row corresponds to one base row."
+      },
+      "explanationMarkdown": "A row with an average comes from many base rows, so a change to it has no clear meaning.",
+      "trapTag": "updatable-view",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/triggers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Each change of a salary must be written to an audit table, whichever program makes the change. What fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A stored procedure that every program should call"
+        },
+        {
+          "key": "B",
+          "text": "A `CHECK` constraint"
+        },
+        {
+          "key": "C",
+          "text": "A view on the salary table"
+        },
+        {
+          "key": "D",
+          "text": "An `AFTER UPDATE` trigger"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A program could change the salary without calling it.",
+        "B": "It can accept or reject a value but cannot write to another table.",
+        "C": "A view does not react to changes."
+      },
+      "explanationMarkdown": "A trigger is started by the event itself, so no program can bypass it.",
+      "trapTag": "trigger-choice",
+      "tags": [
+        "sql"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

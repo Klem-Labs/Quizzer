@@ -1,0 +1,1255 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "normalization",
+  "questions": [
+    {
+      "id": "dbms-normalization-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the functional dependency A → B mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "For each value of A there is only one value of B"
+        },
+        {
+          "key": "B",
+          "text": "For each value of B there is only one value of A"
+        },
+        {
+          "key": "C",
+          "text": "B is calculated from A with a formula"
+        },
+        {
+          "key": "D",
+          "text": "A and B always have the same value"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is B → A.",
+        "C": "No formula is needed. The value of B just has to be fixed by A.",
+        "D": "Their values may be quite different."
+      },
+      "explanationMarkdown": "Tuples that agree on A must also agree on B.",
+      "trapTag": "fd-meaning",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-002",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A relation has the rows (1, x, p), (2, x, q) and (3, y, q) for the attributes A, B and C. Which functional dependencies are **contradicted** by these rows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "C → B"
+        },
+        {
+          "key": "B",
+          "text": "B → C"
+        },
+        {
+          "key": "C",
+          "text": "A → C"
+        },
+        {
+          "key": "D",
+          "text": "A → B"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Each value of A occurs once, so there is no contradiction.",
+        "D": "Each value of A occurs once, so there is no contradiction."
+      },
+      "explanationMarkdown": "x occurs with p and q, and q occurs with x and y. Rows can disprove a dependency but cannot prove one.",
+      "trapTag": "fd-from-data",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which functional dependency is **trivial**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AB → A"
+        },
+        {
+          "key": "B",
+          "text": "A → AB"
+        },
+        {
+          "key": "C",
+          "text": "A → B"
+        },
+        {
+          "key": "D",
+          "text": "AB → C"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "B is on the right-hand side but not on the left.",
+        "C": "B is not contained in A.",
+        "D": "C is not contained in AB."
+      },
+      "explanationMarkdown": "X → Y is trivial if Y is a subset of X. It holds in every relation.",
+      "trapTag": "trivial-fd",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-004",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which inferences are always correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "From AB → C it follows that A → C"
+        },
+        {
+          "key": "B",
+          "text": "From A → B and B → C it follows that A → C"
+        },
+        {
+          "key": "C",
+          "text": "From A → B it follows that B → A"
+        },
+        {
+          "key": "D",
+          "text": "From A → BC it follows that A → B"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only the right-hand side can be split.",
+        "C": "A dependency cannot simply be reversed."
+      },
+      "explanationMarkdown": "These are transitivity and decomposition.",
+      "trapTag": "inference-rules",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-005",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "$R(A, B, C, D, E)$ has the dependencies A → B, B → C and C → D. How many attributes are in $A^+$?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$A^+ = \\{A, B, C, D\\}$. E cannot be reached.",
+      "trapTag": "closure-size",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "$R(A, B, C, D)$ has the dependencies A → B, B → C and C → D. What is the candidate key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AD"
+        },
+        {
+          "key": "B",
+          "text": "B"
+        },
+        {
+          "key": "C",
+          "text": "A"
+        },
+        {
+          "key": "D",
+          "text": "AB"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "D can be removed.",
+        "B": "It does not determine A.",
+        "D": "It determines everything, but B can be removed."
+      },
+      "explanationMarkdown": "$A^+ = \\{A, B, C, D\\}$. A does not appear on any right-hand side, so it is part of every key, and it is enough alone.",
+      "trapTag": "find-candidate-key",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-007",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "$R(A, B, C, D)$ has the dependencies AB → C, C → D and D → A. How many candidate keys does R have?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "B appears on no right-hand side, so it is in every key. $AB^+$, $BC^+$ and $BD^+$ all contain every attribute, and $B^+ = \\{B\\}$. The candidate keys are AB, BC and BD.",
+      "trapTag": "count-candidate-keys",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/normalization-and-anomalies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "The last student of a course leaves. When the row is deleted, the name and number of the course are lost too. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An updation anomaly"
+        },
+        {
+          "key": "B",
+          "text": "A deletion anomaly"
+        },
+        {
+          "key": "C",
+          "text": "An insertion anomaly"
+        },
+        {
+          "key": "D",
+          "text": "A referential integrity violation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Here no copy of a value is left unchanged.",
+        "C": "Here nothing is being added.",
+        "D": "No foreign key is mentioned."
+      },
+      "explanationMarkdown": "Facts about two different things are stored in one row, so deleting one deletes the other.",
+      "trapTag": "deletion-anomaly",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/normalization-and-anomalies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A new sales representative cannot be stored until they have a client. What is this called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A deletion anomaly"
+        },
+        {
+          "key": "B",
+          "text": "An insertion anomaly"
+        },
+        {
+          "key": "C",
+          "text": "A multivalued dependency"
+        },
+        {
+          "key": "D",
+          "text": "An updation anomaly"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Nothing is being deleted.",
+        "C": "This is a kind of dependency, not a problem with inserting.",
+        "D": "No existing value is being changed."
+      },
+      "explanationMarkdown": "One fact cannot be stored without another, because both are in the same table.",
+      "trapTag": "insertion-anomaly",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/normalization-and-anomalies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is a typical **cost** of normalisation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More redundant data"
+        },
+        {
+          "key": "B",
+          "text": "More update anomalies"
+        },
+        {
+          "key": "C",
+          "text": "Weaker data integrity"
+        },
+        {
+          "key": "D",
+          "text": "Queries need more joins"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Normalisation removes redundancy.",
+        "B": "It removes the anomalies.",
+        "C": "It improves integrity."
+      },
+      "explanationMarkdown": "The data are divided over several tables, which have to be joined when a query needs them together.",
+      "trapTag": "normalization-cost",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "The column `phones` contains values such as `\"98100, 98200\"`. Which normal form is broken first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1NF"
+        },
+        {
+          "key": "B",
+          "text": "3NF"
+        },
+        {
+          "key": "C",
+          "text": "BCNF"
+        },
+        {
+          "key": "D",
+          "text": "2NF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is about transitive dependencies.",
+        "C": "This is about determinants.",
+        "D": "This is about dependencies on part of the key."
+      },
+      "explanationMarkdown": "In 1NF each field holds a single value and there are no repeating groups.",
+      "trapTag": "first-normal-form",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "R(StudentID, CourseID, StudentName, Grade) has the key (StudentID, CourseID), and StudentID → StudentName. What is the highest normal form of R?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3NF"
+        },
+        {
+          "key": "B",
+          "text": "1NF"
+        },
+        {
+          "key": "C",
+          "text": "BCNF"
+        },
+        {
+          "key": "D",
+          "text": "2NF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A relation in 3NF must also be in 2NF.",
+        "C": "`StudentID` is a determinant but not a super key.",
+        "D": "`StudentName` depends on only part of the key."
+      },
+      "explanationMarkdown": "A partial dependency violates 2NF.",
+      "trapTag": "partial-dependency",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Emp(EmpID, Name, DeptID, DeptName) has the key EmpID, and DeptID → DeptName. What is the highest normal form of Emp?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3NF"
+        },
+        {
+          "key": "B",
+          "text": "2NF"
+        },
+        {
+          "key": "C",
+          "text": "BCNF"
+        },
+        {
+          "key": "D",
+          "text": "1NF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`DeptName` depends on the key through `DeptID`.",
+        "C": "`DeptID` is a determinant but not a super key.",
+        "D": "The key is a single attribute, so there are no partial dependencies."
+      },
+      "explanationMarkdown": "EmpID → DeptID → DeptName is a transitive dependency, which violates 3NF.",
+      "trapTag": "transitive-dependency",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "All candidate keys of a table in 1NF consist of one attribute. What follows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The table is in BCNF"
+        },
+        {
+          "key": "B",
+          "text": "The table is in 3NF"
+        },
+        {
+          "key": "C",
+          "text": "Nothing follows"
+        },
+        {
+          "key": "D",
+          "text": "The table is in 2NF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Another determinant may exist that is not a key.",
+        "B": "There may still be transitive dependencies.",
+        "C": "A partial dependency needs a composite key, so 2NF is guaranteed."
+      },
+      "explanationMarkdown": "A key with one attribute has no smaller part on which something could depend.",
+      "trapTag": "single-attribute-key",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does BCNF demand of every non-trivial dependency X → A?",
+      "options": [
+        {
+          "key": "A",
+          "text": "X must be a single attribute"
+        },
+        {
+          "key": "B",
+          "text": "X must be a super key, or A must be a prime attribute"
+        },
+        {
+          "key": "C",
+          "text": "X must be a super key"
+        },
+        {
+          "key": "D",
+          "text": "A must be part of a candidate key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The number of attributes does not matter.",
+        "B": "This is the condition for 3NF.",
+        "D": "This alone would not remove redundancy."
+      },
+      "explanationMarkdown": "BCNF drops the exception that 3NF makes for prime attributes.",
+      "trapTag": "bcnf-condition",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "R(A, B, C) has the dependencies AB → C and C → B. What is its highest normal form?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3NF"
+        },
+        {
+          "key": "B",
+          "text": "BCNF"
+        },
+        {
+          "key": "C",
+          "text": "2NF"
+        },
+        {
+          "key": "D",
+          "text": "1NF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "In C → B, the determinant C is not a super key.",
+        "C": "B is a prime attribute, so C → B is allowed in 3NF.",
+        "D": "There is no partial dependency of a non-prime attribute."
+      },
+      "explanationMarkdown": "The candidate keys are AB and AC, so every attribute is prime. C → B violates only BCNF.",
+      "trapTag": "3nf-not-bcnf",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-017",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What can always be achieved when a relation is decomposed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A lossless and dependency-preserving decomposition into 3NF"
+        },
+        {
+          "key": "B",
+          "text": "A dependency-preserving decomposition into BCNF"
+        },
+        {
+          "key": "C",
+          "text": "A lossless decomposition into BCNF"
+        },
+        {
+          "key": "D",
+          "text": "A decomposition that needs no joins afterwards"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is not always possible.",
+        "D": "The original data are obtained by joining the parts."
+      },
+      "explanationMarkdown": "This is why designers sometimes stop at 3NF.",
+      "trapTag": "decomposition-guarantees",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "R(A, B, C) has only the dependency A → B. Which decomposition is **lossless**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "R1(A, B) and R2(A, C)"
+        },
+        {
+          "key": "B",
+          "text": "R1(A, B) and R2(B, C)"
+        },
+        {
+          "key": "C",
+          "text": "R1(A) and R2(B, C)"
+        },
+        {
+          "key": "D",
+          "text": "R1(A, C) and R2(B, C)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The common attribute B is not a key of either part.",
+        "C": "There is no common attribute, so the join is a product.",
+        "D": "The common attribute C is not a key of either part."
+      },
+      "explanationMarkdown": "The common attribute A is a key of R1, because A → B.",
+      "trapTag": "lossless-test",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A table stores each teacher with every combination of the subjects they teach and the languages they speak. Subjects and languages are independent. Which normal form does this violate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3NF"
+        },
+        {
+          "key": "B",
+          "text": "BCNF"
+        },
+        {
+          "key": "C",
+          "text": "4NF"
+        },
+        {
+          "key": "D",
+          "text": "2NF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "There is no transitive dependency.",
+        "B": "There is no functional dependency with a determinant that is not a key.",
+        "D": "The key consists of all three attributes, so there is no non-key attribute."
+      },
+      "explanationMarkdown": "There are multivalued dependencies from teacher to subject and from teacher to language. The table should be split into two.",
+      "trapTag": "mvd-meaning",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-020",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A table (Teacher, Subject, Language) must contain every combination for each teacher. One teacher has 4 subjects and 3 languages. How many rows does this teacher need?",
+      "answer": {
+        "numericValue": 12,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Subjects and languages are independent, so all $4 \\times 3 = 12$ combinations are stored. Two separate tables would need only $4 + 3 = 7$ rows.",
+      "trapTag": "mvd-row-count",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the difference between A → B and A →→ B?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A → B is stronger only when A is a key"
+        },
+        {
+          "key": "B",
+          "text": "A → B gives one value of B for each A. A →→ B gives a set of values that is independent of the other attributes"
+        },
+        {
+          "key": "C",
+          "text": "There is no difference"
+        },
+        {
+          "key": "D",
+          "text": "A →→ B is just a chain of two functional dependencies"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Every functional dependency is also a multivalued one, whether or not A is a key.",
+        "C": "A functional dependency allows only one value.",
+        "D": "That is transitivity."
+      },
+      "explanationMarkdown": "The replication rule says that X → Y implies X →→ Y.",
+      "trapTag": "fd-vs-mvd",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which kind of dependency does 5NF deal with?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transitive dependencies"
+        },
+        {
+          "key": "B",
+          "text": "Partial dependencies"
+        },
+        {
+          "key": "C",
+          "text": "Multivalued dependencies"
+        },
+        {
+          "key": "D",
+          "text": "Join dependencies"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "3NF deals with these.",
+        "B": "2NF deals with these.",
+        "C": "4NF deals with these."
+      },
+      "explanationMarkdown": "5NF is also called projection-join normal form. It concerns tables that can only be split into three or more parts without loss.",
+      "trapTag": "fifth-normal-form",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In a set of functional dependencies, attribute E never appears on a right-hand side. What follows?",
+      "options": [
+        {
+          "key": "A",
+          "text": "E is part of no candidate key"
+        },
+        {
+          "key": "B",
+          "text": "E can be removed from the relation"
+        },
+        {
+          "key": "C",
+          "text": "E is a candidate key"
+        },
+        {
+          "key": "D",
+          "text": "E is part of every candidate key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The opposite is true, because nothing else determines E.",
+        "B": "The attribute carries data that cannot be derived.",
+        "C": "E alone may not determine the other attributes."
+      },
+      "explanationMarkdown": "A key must determine E. Since no other attribute does, E itself must be in the key.",
+      "trapTag": "attribute-never-on-right",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "$R(A, B, C, D, E)$ has the dependencies AB → C, C → D and D → E, and no others that do not follow from these. How many super keys does R have?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "A and B appear on no right-hand side, and $AB^+$ contains all attributes. So AB is the only candidate key. C, D and E are each optional: $2^3 = 8$.",
+      "trapTag": "superkeys-from-fds",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md",
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A BCNF decomposition would lose a dependency that must be checked on every insert. What is a reasonable choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go back to 1NF"
+        },
+        {
+          "key": "B",
+          "text": "Keep the relation in 3NF and accept some redundancy"
+        },
+        {
+          "key": "C",
+          "text": "Ignore the dependency"
+        },
+        {
+          "key": "D",
+          "text": "Decompose with loss of information"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This would bring back all the anomalies.",
+        "C": "Wrong data could then be stored.",
+        "D": "The join would then produce wrong rows."
+      },
+      "explanationMarkdown": "3NF can always be reached with a lossless and dependency-preserving decomposition. The dependency can then be checked within one table.",
+      "trapTag": "redundancy-choice",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

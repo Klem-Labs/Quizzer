@@ -1,0 +1,1162 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "file-organization",
+  "questions": [
+    {
+      "id": "dbms-file-organization-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-records-and-blocking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the **blocking factor** of a file?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number of files on a disk block"
+        },
+        {
+          "key": "B",
+          "text": "The number of records in a block"
+        },
+        {
+          "key": "C",
+          "text": "The size of a block divided by the size of the file"
+        },
+        {
+          "key": "D",
+          "text": "The number of blocks in the file"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A block belongs to one file.",
+        "C": "This is not a useful measure.",
+        "D": "This is calculated from the blocking factor."
+      },
+      "explanationMarkdown": "For fixed-length unspanned records, $bfr = \\lfloor B/R \\rfloor$.",
+      "trapTag": "blocking-factor-definition",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-002",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-records-and-blocking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A file has 30,000 records of 100 bytes. Blocks are 1,024 bytes and the records are unspanned. How many blocks does the file need?",
+      "answer": {
+        "numericValue": 3000,
+        "tolerance": 0,
+        "unit": "blocks"
+      },
+      "explanationMarkdown": "$bfr = \\lfloor 1024/100 \\rfloor = 10$, so the file needs $30{,}000/10 = 3{,}000$ blocks.",
+      "trapTag": "blocks-needed",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-003",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-records-and-blocking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Blocks are 4,096 bytes and records are 166 bytes, fixed length and unspanned. How many bytes are unused in each full block?",
+      "answer": {
+        "numericValue": 112,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "$bfr = \\lfloor 4096/166 \\rfloor = 24$. The unused space is $4096 - 24 \\times 166 = 112$ bytes.",
+      "trapTag": "unused-space",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-records-and-blocking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "When is a **spanned** organisation required?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the file is sorted"
+        },
+        {
+          "key": "B",
+          "text": "When a block holds more than one record"
+        },
+        {
+          "key": "C",
+          "text": "When a record can be larger than a block"
+        },
+        {
+          "key": "D",
+          "text": "When all records have the same length"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Sorting does not require records to be split.",
+        "B": "This is the normal case for unspanned files.",
+        "D": "Unspanned records are usual in this case."
+      },
+      "explanationMarkdown": "Part of the record is stored in one block and the rest in another, which is found through a pointer.",
+      "trapTag": "spanned-need",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-005",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-organizations-and-sorted-files.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An ordered file has 4,096 blocks. How many block accesses does a binary search on the ordering key take, using $\\log_2 b$?",
+      "answer": {
+        "numericValue": 12,
+        "tolerance": 0,
+        "unit": "block accesses"
+      },
+      "explanationMarkdown": "$\\log_2 4096 = 12$.",
+      "trapTag": "binary-search-cost",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-006",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-organizations-and-sorted-files.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A heap file has 2,000 blocks. How many block accesses does a linear search take on average, if the record exists and has a unique key?",
+      "answer": {
+        "numericValue": 1000,
+        "tolerance": 0,
+        "unit": "block accesses"
+      },
+      "explanationMarkdown": "On average, half of the blocks are read: $2000/2 = 1000$.",
+      "trapTag": "linear-search-cost",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-organizations-and-sorted-files.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In which order does a **heap file** store its records?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In no particular order, usually as they are inserted"
+        },
+        {
+          "key": "B",
+          "text": "As a binary tree with the largest key at the root"
+        },
+        {
+          "key": "C",
+          "text": "Sorted by the primary key"
+        },
+        {
+          "key": "D",
+          "text": "By the value of a hash function"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is the heap data structure, which only shares the name.",
+        "C": "This is an ordered file.",
+        "D": "This is a hashed file."
+      },
+      "explanationMarkdown": "Insertion is cheap, but a search has to read the file from the beginning.",
+      "trapTag": "heap-file",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-008",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-organizations-and-sorted-files.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What are advantages of a file ordered on its key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reading the records in key order needs no sorting"
+        },
+        {
+          "key": "B",
+          "text": "Insertions are cheap"
+        },
+        {
+          "key": "C",
+          "text": "A search on the key can use binary search"
+        },
+        {
+          "key": "D",
+          "text": "Searches on any other field are fast"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Records may have to be moved to keep the order.",
+        "D": "The order helps only for the ordering field."
+      },
+      "explanationMarkdown": "The next record in order is usually in the same block.",
+      "trapTag": "sorted-file-advantages",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-organizations-and-sorted-files.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A file is ordered by `city`, and many records have the same city. What is `city`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An ordering key"
+        },
+        {
+          "key": "B",
+          "text": "A primary key"
+        },
+        {
+          "key": "C",
+          "text": "An ordering field, but not an ordering key"
+        },
+        {
+          "key": "D",
+          "text": "A hash key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Its values would have to be unique.",
+        "B": "A primary key has no repeated values.",
+        "D": "The records are ordered and not hashed."
+      },
+      "explanationMarkdown": "An ordering key is an ordering field that is also a key.",
+      "trapTag": "ordering-field-vs-key",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is a **collision** in hashing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two transactions lock the same record"
+        },
+        {
+          "key": "B",
+          "text": "A key is not found in the file"
+        },
+        {
+          "key": "C",
+          "text": "Two different keys are mapped to the same address"
+        },
+        {
+          "key": "D",
+          "text": "One key is mapped to two addresses"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a lock conflict.",
+        "B": "This is an unsuccessful search.",
+        "D": "A hash function gives one address for each key."
+      },
+      "explanationMarkdown": "Collisions are resolved with open addressing, chaining or multiple hashing.",
+      "trapTag": "collision-definition",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A hash table has 7 slots, numbered 0 to 6, and uses $h(K) = K \\bmod 7$ with open addressing that checks the following slots in order. The keys 10, 17, 24 are inserted in this order. In which slot is 24 stored?",
+      "answer": {
+        "numericValue": 5,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "All three keys give 3. The key 10 goes to slot 3, 17 to slot 4 and 24 to slot 5.",
+      "trapTag": "linear-probing",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "For which query is a hashed file on `age` **not** helpful?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`age = 20 AND name = 'Anu'`"
+        },
+        {
+          "key": "B",
+          "text": "`age = 20`"
+        },
+        {
+          "key": "C",
+          "text": "`age IN (20, 30)`"
+        },
+        {
+          "key": "D",
+          "text": "`age > 20`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Hashing finds the records with age 20, and the name is checked afterwards.",
+        "B": "Equality on the hash field is what hashing is for.",
+        "C": "Each value can be hashed separately."
+      },
+      "explanationMarkdown": "Neighbouring values are stored in unrelated buckets, so a range query has to read the whole file.",
+      "trapTag": "hash-range-query",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is a prime number often chosen for M in $h(K) = K \\bmod M$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It spreads the addresses more evenly"
+        },
+        {
+          "key": "B",
+          "text": "The remainder can be computed only for primes"
+        },
+        {
+          "key": "C",
+          "text": "It makes the table smaller"
+        },
+        {
+          "key": "D",
+          "text": "It makes collisions impossible"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It is defined for any positive M.",
+        "C": "The size is chosen from the number of records.",
+        "D": "Different keys can still have the same remainder."
+      },
+      "explanationMarkdown": "With a value such as 10 or 16, patterns in the keys lead to patterns in the addresses.",
+      "trapTag": "prime-table-size",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-014",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A file uses $h(K) = K \\bmod 5$, and each bucket holds 2 records. The keys 5, 10, 11, 15, 20, 22, 31 are inserted. How many records go to overflow lists?",
+      "answer": {
+        "numericValue": 2,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Bucket 0 gets 5, 10, 15 and 20, so two of them overflow. Bucket 1 gets 11 and 31, and bucket 2 gets 22. Both have room.",
+      "trapTag": "overflow-records",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the main weakness of **static** hashing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The number of buckets is fixed, although the file grows or shrinks"
+        },
+        {
+          "key": "B",
+          "text": "It cannot store records on disk"
+        },
+        {
+          "key": "C",
+          "text": "It needs a directory"
+        },
+        {
+          "key": "D",
+          "text": "Every search needs two block accesses"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It is used for disk files.",
+        "C": "Extendible hashing needs one.",
+        "D": "One is usually enough while there is no overflow."
+      },
+      "explanationMarkdown": "Too few records waste space, and too many lead to long overflow lists. A change of M means redistributing all records.",
+      "trapTag": "static-hashing-problem",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-016",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "In extendible hashing, the global depth is 5 and a bucket has the local depth 3. How many directory entries point to this bucket?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$2^{d - d'} = 2^{5 - 3} = 4$.",
+      "trapTag": "extendible-pointers",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In extendible hashing, when must the directory be **doubled**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the local depth of a bucket is greater than the global depth"
+        },
+        {
+          "key": "B",
+          "text": "Whenever a bucket overflows"
+        },
+        {
+          "key": "C",
+          "text": "When a bucket overflows whose local depth equals the global depth"
+        },
+        {
+          "key": "D",
+          "text": "When all buckets are half full"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is never the case.",
+        "B": "If the local depth is smaller, only the bucket is split.",
+        "D": "No overflow has occurred."
+      },
+      "explanationMarkdown": "The directory has no further bit with which to tell the two halves apart, so it needs one more.",
+      "trapTag": "directory-doubling",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "How does linear hashing differ from extendible hashing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It has a fixed number of buckets"
+        },
+        {
+          "key": "B",
+          "text": "It stores records in sorted order"
+        },
+        {
+          "key": "C",
+          "text": "It supports range queries"
+        },
+        {
+          "key": "D",
+          "text": "It needs no directory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both let the number of buckets change.",
+        "B": "Records are placed by their hash value.",
+        "C": "Neither of them does."
+      },
+      "explanationMarkdown": "Linear hashing splits the buckets one at a time in a fixed order.",
+      "trapTag": "extendible-vs-linear",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-019",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statements about extendible hashing are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Space must be reserved for future growth"
+        },
+        {
+          "key": "B",
+          "text": "Its performance does not degrade as the file grows"
+        },
+        {
+          "key": "C",
+          "text": "A split usually affects only one bucket"
+        },
+        {
+          "key": "D",
+          "text": "A retrieval never needs more than one block access"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Avoiding this is one of its advantages.",
+        "D": "The directory must be searched too, so it takes two."
+      },
+      "explanationMarkdown": "The costs are the extra access to the directory and the work of doubling it.",
+      "trapTag": "extendible-tradeoffs",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/storage-and-disks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which part of the time to access a block is the time to move the head to the right track?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rotational delay"
+        },
+        {
+          "key": "B",
+          "text": "Inter-block gap"
+        },
+        {
+          "key": "C",
+          "text": "Block transfer time"
+        },
+        {
+          "key": "D",
+          "text": "Seek time"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is the wait until the block is under the head.",
+        "B": "This is a space between blocks on the track.",
+        "C": "This is the time to read or write the data."
+      },
+      "explanationMarkdown": "Seek time and rotational delay are usually much larger than the transfer time.",
+      "trapTag": "block-access-components",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/storage-and-disks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is it good to store a large file on **one cylinder** or on neighbouring ones?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A cylinder holds only one file"
+        },
+        {
+          "key": "B",
+          "text": "The disk rotates faster on a cylinder"
+        },
+        {
+          "key": "C",
+          "text": "Blocks in a cylinder need no gaps"
+        },
+        {
+          "key": "D",
+          "text": "The head has to move little between blocks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It can hold blocks of many files.",
+        "B": "The speed of rotation is constant.",
+        "C": "Gaps separate all blocks on a track."
+      },
+      "explanationMarkdown": "A cylinder consists of the tracks with the same diameter. They can be read without another seek.",
+      "trapTag": "cylinder-benefit",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/storage-and-disks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is the cost of database algorithms measured in **block accesses**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The CPU cannot compare records"
+        },
+        {
+          "key": "B",
+          "text": "Reading a block from disk takes much longer than processing it in memory"
+        },
+        {
+          "key": "C",
+          "text": "Each record is stored in its own block"
+        },
+        {
+          "key": "D",
+          "text": "Blocks have different sizes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It does so all the time, and very quickly.",
+        "C": "A block usually holds many records.",
+        "D": "All blocks of a file system have the same size."
+      },
+      "explanationMarkdown": "A block is also the unit of transfer between disk and main memory.",
+      "trapTag": "why-count-block-accesses",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/storage-and-disks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which kind of storage must hold the data so that the CPU can operate on them directly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Primary storage"
+        },
+        {
+          "key": "B",
+          "text": "Tape"
+        },
+        {
+          "key": "C",
+          "text": "Secondary storage"
+        },
+        {
+          "key": "D",
+          "text": "Optical disk"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Tapes are used for archives and backups.",
+        "C": "The data must first be copied from there.",
+        "D": "This is secondary storage too."
+      },
+      "explanationMarkdown": "Main memory and cache are primary storage. They are fast, but limited in size and more expensive.",
+      "trapTag": "volatile-storage",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/storage-and-disks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A disk has an average seek time of 8 ms and rotates at 6,000 rpm. Transferring one block takes 0.5 ms. What is the average time to access a block, in milliseconds?",
+      "answer": {
+        "numericValue": 13.5,
+        "tolerance": 0.01,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "One revolution takes $60{,}000/6{,}000 = 10$ ms, so the average rotational delay is 5 ms. The total is $8 + 5 + 0.5 = 13.5$ ms.",
+      "trapTag": "block-access-time",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-file-organization-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/file-organization/file-organizations-and-sorted-files.md",
+        "notes/dbms/file-organization/hashing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A table is searched almost only with `WHERE id = ?`, and new rows arrive all the time. Reports in order of `id` are never needed. Which organisation fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A file sorted on `id`"
+        },
+        {
+          "key": "B",
+          "text": "A file sorted on another field"
+        },
+        {
+          "key": "C",
+          "text": "A file hashed on `id`"
+        },
+        {
+          "key": "D",
+          "text": "A heap file"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Each insertion would have to keep the order, which no query needs.",
+        "B": "This does not help the search on `id`.",
+        "D": "Each search would read half of the file on average."
+      },
+      "explanationMarkdown": "Hashing finds a record for an equality condition with about one block access.",
+      "trapTag": "organization-choice",
+      "tags": [
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

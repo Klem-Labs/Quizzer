@@ -1,0 +1,1209 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "indexing",
+  "questions": [
+    {
+      "id": "dbms-indexing-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/index-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the purpose of an index?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To change the physical order of all records"
+        },
+        {
+          "key": "B",
+          "text": "To find records faster for certain search conditions"
+        },
+        {
+          "key": "C",
+          "text": "To make sure that no value is repeated"
+        },
+        {
+          "key": "D",
+          "text": "To keep a second copy of the table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "An index leaves the placement of records unchanged.",
+        "C": "This is the purpose of a UNIQUE constraint.",
+        "D": "An index holds only search keys and pointers."
+      },
+      "explanationMarkdown": "An index entry consists of a search key and a pointer.",
+      "trapTag": "index-purpose",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/index-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is a **dense** index?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It has an entry for every search key value in the file"
+        },
+        {
+          "key": "B",
+          "text": "It has one entry for each block"
+        },
+        {
+          "key": "C",
+          "text": "It fits into one block"
+        },
+        {
+          "key": "D",
+          "text": "It is kept in main memory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is typical of a sparse index.",
+        "C": "Density has nothing to do with the size.",
+        "D": "Its place does not matter."
+      },
+      "explanationMarkdown": "A sparse index has entries for only some of the values.",
+      "trapTag": "dense-vs-sparse",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/index-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does a file need so that it can have a **sparse** index on a field?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The field must have a dense index already"
+        },
+        {
+          "key": "B",
+          "text": "The field must be the primary key"
+        },
+        {
+          "key": "C",
+          "text": "The file must be hashed on this field"
+        },
+        {
+          "key": "D",
+          "text": "Its records must be ordered on this field"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The two are alternatives.",
+        "B": "The field may have repeated values.",
+        "C": "Hashing destroys the order."
+      },
+      "explanationMarkdown": "The index leads to a place near the record, and the file is then scanned in order.",
+      "trapTag": "sparse-requirement",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-004",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/index-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "How does a sparse index compare with a dense one?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It locates a record faster"
+        },
+        {
+          "key": "B",
+          "text": "It needs less maintenance on insertions and deletions"
+        },
+        {
+          "key": "C",
+          "text": "It can be used on an unordered file"
+        },
+        {
+          "key": "D",
+          "text": "It needs less space"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It must also scan part of the file.",
+        "C": "Only a dense index can."
+      },
+      "explanationMarkdown": "A sparse index is smaller, and a dense one is faster for a single record.",
+      "trapTag": "dense-sparse-tradeoff",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "On which kind of field is a **primary index** built?",
+      "options": [
+        {
+          "key": "A",
+          "text": "On the ordering key of the data file"
+        },
+        {
+          "key": "B",
+          "text": "On an ordering field with repeated values"
+        },
+        {
+          "key": "C",
+          "text": "On any field with an integer type"
+        },
+        {
+          "key": "D",
+          "text": "On a field by which the file is not ordered"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is a clustering index.",
+        "C": "The type does not matter.",
+        "D": "This is a secondary index."
+      },
+      "explanationMarkdown": "A primary index has one entry for each block, so it is sparse.",
+      "trapTag": "primary-index-definition",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A file is physically ordered by `dept_no`, which has repeated values. What is an index on `dept_no` called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A secondary index"
+        },
+        {
+          "key": "B",
+          "text": "A hash index"
+        },
+        {
+          "key": "C",
+          "text": "A clustering index"
+        },
+        {
+          "key": "D",
+          "text": "A primary index"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The file is ordered by this field.",
+        "B": "The entries here are ordered.",
+        "D": "The ordering field would have to be a key."
+      },
+      "explanationMarkdown": "A clustering index has one entry for each distinct value.",
+      "trapTag": "clustering-index",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why must a secondary index on a key field be **dense**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Secondary indexes are always smaller than primary ones"
+        },
+        {
+          "key": "B",
+          "text": "The file is not ordered by this field, so every record needs its own entry"
+        },
+        {
+          "key": "C",
+          "text": "A key field cannot be sorted"
+        },
+        {
+          "key": "D",
+          "text": "The field may contain NULL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "They are larger, because they have more entries.",
+        "C": "The entries of the index are sorted.",
+        "D": "This is not the reason."
+      },
+      "explanationMarkdown": "With only one entry for each block, there would be no way to find the other records of the block.",
+      "trapTag": "secondary-dense",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "How many **clustering** indexes and **secondary** indexes can a file have?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At most one clustering index and many secondary ones"
+        },
+        {
+          "key": "B",
+          "text": "At most one of each"
+        },
+        {
+          "key": "C",
+          "text": "Many of both"
+        },
+        {
+          "key": "D",
+          "text": "Many clustering indexes and at most one secondary index"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Secondary indexes do not depend on the physical order.",
+        "C": "A file can be physically ordered in only one way.",
+        "D": "This is the wrong way round."
+      },
+      "explanationMarkdown": "A file has either a primary or a clustering index, because both depend on the physical order.",
+      "trapTag": "number-of-indexes",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-009",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "An ordered file has 3,000 blocks. Its primary index has entries of 15 bytes, and blocks are 1,024 bytes. How many blocks does the index need?",
+      "answer": {
+        "numericValue": 45,
+        "tolerance": 0,
+        "unit": "blocks"
+      },
+      "explanationMarkdown": "There is one entry for each data block, so there are 3,000 entries. A block holds $\\lfloor 1024/15 \\rfloor = 68$ of them. $\\lceil 3000/68 \\rceil = 45$.",
+      "trapTag": "primary-index-blocks",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-010",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A primary index has 45 blocks. How many block accesses are needed to get a data record with a binary search on the index?",
+      "answer": {
+        "numericValue": 7,
+        "tolerance": 0,
+        "unit": "block accesses"
+      },
+      "explanationMarkdown": "The binary search takes $\\lceil \\log_2 45 \\rceil = 6$ accesses, and the data block takes one more: 7.",
+      "trapTag": "primary-index-cost",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-011",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A file has 30,000 records. A dense secondary index on a key field has entries of 15 bytes, and blocks are 1,024 bytes. How many blocks does this index need?",
+      "answer": {
+        "numericValue": 442,
+        "tolerance": 0,
+        "unit": "blocks"
+      },
+      "explanationMarkdown": "There is one entry for each record. A block holds 68 entries, so $\\lceil 30{,}000/68 \\rceil = 442$ blocks are needed.",
+      "trapTag": "secondary-index-blocks",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Where does a **B+ tree** keep the pointers to the data?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only in the inner nodes"
+        },
+        {
+          "key": "B",
+          "text": "In all nodes"
+        },
+        {
+          "key": "C",
+          "text": "Only in the leaves"
+        },
+        {
+          "key": "D",
+          "text": "Only in the root"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Inner nodes hold keys and pointers to child nodes.",
+        "B": "This is a B-tree.",
+        "D": "The root guides the search and has few entries."
+      },
+      "explanationMarkdown": "The keys of inner nodes are repeated in the leaves.",
+      "trapTag": "data-in-leaves",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is a B+ tree better than a B-tree for range queries?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its leaves are linked in sorted order"
+        },
+        {
+          "key": "B",
+          "text": "It has no inner nodes"
+        },
+        {
+          "key": "C",
+          "text": "It stores each key only once"
+        },
+        {
+          "key": "D",
+          "text": "Its leaves are at different levels"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It has them, and they guide the search.",
+        "C": "Keys of inner nodes are repeated in the leaves.",
+        "D": "All leaves are at the same level."
+      },
+      "explanationMarkdown": "The search finds the first leaf and then follows the links.",
+      "trapTag": "range-query-bplus",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why is a B+ tree usually no higher than a B-tree with the same data?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its leaves are larger than a block"
+        },
+        {
+          "key": "B",
+          "text": "Its inner nodes have no data pointers, so they hold more keys"
+        },
+        {
+          "key": "C",
+          "text": "It does not need to be balanced"
+        },
+        {
+          "key": "D",
+          "text": "It leaves out some of the records"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A node corresponds to one block in both trees.",
+        "C": "Both are balanced.",
+        "D": "Every record can be reached from a leaf."
+      },
+      "explanationMarkdown": "More keys in a node mean a higher branching factor and fewer levels.",
+      "trapTag": "bplus-lower-height",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-015",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "In a B+ tree, a block has 1,024 bytes, a key takes 8 bytes and a block pointer takes 6 bytes. What is the largest number of pointers $p$ in an inner node?",
+      "answer": {
+        "numericValue": 73,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "$6p + 8(p - 1) \\leq 1024$ gives $14p \\leq 1032$, so $p = 73$.",
+      "trapTag": "bplus-order",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "When a **leaf** of a B+ tree is split, what happens to the middle key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It becomes a new root in every case"
+        },
+        {
+          "key": "B",
+          "text": "It is moved to the parent and removed from the leaf"
+        },
+        {
+          "key": "C",
+          "text": "It is copied to the parent and also stays in a leaf"
+        },
+        {
+          "key": "D",
+          "text": "It is deleted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A new root appears only when the old root is split.",
+        "B": "This happens when an inner node is split.",
+        "D": "All data must stay in the leaves."
+      },
+      "explanationMarkdown": "The leaves must contain all keys, so the key cannot be taken away from them.",
+      "trapTag": "leaf-split-copy",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A B+ tree has leaves with at most 2 entries and one leaf [5, 8] as its root. A key equal to a separator is in the left subtree. The key 1 is inserted. What does the tree look like?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Root [5], leaves [1] and [8]"
+        },
+        {
+          "key": "B",
+          "text": "Root [5], leaves [1, 5] and [8]"
+        },
+        {
+          "key": "C",
+          "text": "One leaf [1, 5, 8]"
+        },
+        {
+          "key": "D",
+          "text": "Root [8], leaves [1, 5] and [8]"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The key 5 must stay in a leaf.",
+        "C": "A leaf holds at most 2 entries.",
+        "D": "The separator is the last key of the left leaf, 5."
+      },
+      "explanationMarkdown": "The first $\\lceil 3/2 \\rceil = 2$ entries stay in the left leaf, and 5 is copied to the new root.",
+      "trapTag": "bplus-insert-result",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does the height of a B-tree or B+ tree increase?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every insertion adds a level"
+        },
+        {
+          "key": "B",
+          "text": "The height is fixed when the tree is created"
+        },
+        {
+          "key": "C",
+          "text": "The root is split and gets a new root above it"
+        },
+        {
+          "key": "D",
+          "text": "A leaf gets children of its own"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Most insertions change only one leaf.",
+        "B": "It grows with the number of entries.",
+        "D": "All leaves would then no longer be at the same level."
+      },
+      "explanationMarkdown": "The tree grows at the top, so all leaves stay at the same level.",
+      "trapTag": "height-growth",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-019",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Each inner node of a B+ tree has at most 100 pointers, and each leaf has at most 100 entries. What is the largest number of entries in a tree with **two** levels, the root and the leaves?",
+      "answer": {
+        "numericValue": 10000,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The root points to at most 100 leaves, and each has 100 entries: $100 \\times 100 = 10{,}000$.",
+      "trapTag": "max-entries-height",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A leaf of a B+ tree has too few entries after a deletion. What is tried first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Splitting the leaf"
+        },
+        {
+          "key": "B",
+          "text": "Taking entries from a sibling"
+        },
+        {
+          "key": "C",
+          "text": "Building the whole tree again"
+        },
+        {
+          "key": "D",
+          "text": "Adding a new level"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is done when a node has too many entries.",
+        "C": "The changes are local.",
+        "D": "The tree may lose a level, but it does not gain one."
+      },
+      "explanationMarkdown": "If the sibling has no entries to spare, the two leaves are merged, and the parent may then have too few.",
+      "trapTag": "underflow-handling",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why are B-trees better than binary search trees for data on disk?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They need fewer comparisons in each node"
+        },
+        {
+          "key": "B",
+          "text": "They have fewer levels, so fewer blocks are read"
+        },
+        {
+          "key": "C",
+          "text": "A binary search tree cannot be searched"
+        },
+        {
+          "key": "D",
+          "text": "They do not have to be ordered"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "They need more, but comparisons in memory are cheap.",
+        "C": "It can, but it may need a disk access at each of many levels.",
+        "D": "The keys in each node are ordered."
+      },
+      "explanationMarkdown": "A node with hundreds of keys fills one block. A binary node has only two children.",
+      "trapTag": "btree-vs-bst",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/index-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why not create an index on every column of a table?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Indexes can be created only on key columns"
+        },
+        {
+          "key": "B",
+          "text": "An index makes all queries slower"
+        },
+        {
+          "key": "C",
+          "text": "Each insertion, deletion and update must also change the indexes"
+        },
+        {
+          "key": "D",
+          "text": "A table can have only one index"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "They can be created on any field.",
+        "B": "It makes suitable queries faster.",
+        "D": "It can have many secondary indexes."
+      },
+      "explanationMarkdown": "Indexes also take up space. They are worthwhile for columns that are searched often.",
+      "trapTag": "index-cost",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/index-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A sparse index has the entries Brighton, Mianus and Redwood. How is a record with the branch Perryridge found?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Follow the entry Brighton only"
+        },
+        {
+          "key": "B",
+          "text": "It cannot be found"
+        },
+        {
+          "key": "C",
+          "text": "Follow the entry Mianus and scan the file from there"
+        },
+        {
+          "key": "D",
+          "text": "Follow the entry Redwood and scan from there"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This would work, but it reads more of the file than necessary.",
+        "B": "A sparse index leads to a place near the record.",
+        "D": "Perryridge comes before Redwood in the file."
+      },
+      "explanationMarkdown": "Use the largest entry that is not greater than the value searched for.",
+      "trapTag": "sparse-lookup",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/single-level-ordered-indexes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A file with 10,000 records in 1,000 blocks is ordered by `dept_no`, which has 50 different values. How many entries does the clustering index on `dept_no` have?",
+      "answer": {
+        "numericValue": 50,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "There is one entry for each distinct value, so the index has 50 entries.",
+      "trapTag": "clustering-entries",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-indexing-prac-025",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/indexing/b-trees-and-b-plus-trees.md",
+        "notes/dbms/indexing/index-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "For which conditions on `price` can a B+ tree index help, but **not** a hash index?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`price = 150`"
+        },
+        {
+          "key": "B",
+          "text": "`ORDER BY price`"
+        },
+        {
+          "key": "C",
+          "text": "`price BETWEEN 100 AND 200`"
+        },
+        {
+          "key": "D",
+          "text": "`price IN (100, 200)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both kinds of index can find an exact value.",
+        "D": "Both can look up each value."
+      },
+      "explanationMarkdown": "A B+ tree keeps the keys in order. Hashing keeps no order.",
+      "trapTag": "index-choice-hash-vs-tree",
+      "tags": [
+        "indexing"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

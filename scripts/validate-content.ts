@@ -3,6 +3,7 @@ import path from "node:path";
 import {
   type CanonicalQuestion,
   DsaFileSchema,
+  MIN_QUESTIONS_PER_TOPIC,
   normalizeStem,
   OfficialQuizzesFileSchema,
   QuestionBankFileSchema,
@@ -18,6 +19,7 @@ const QUESTIONS_ROOT = path.join(CONTENT_ROOT, "questions");
 const SYLLABUS_FILE = path.join(CONTENT_ROOT, "syllabus", "syllabus.json");
 const PLAN_FILE = path.join(CONTENT_ROOT, "syllabus", "30-day-plan.json");
 const QUIZZES_FILE = path.join(CONTENT_ROOT, "quizzes", "official-quizzes.json");
+const NOTES_ROOT = path.join(REPO_ROOT, "notes");
 const DSA_FILE = path.join(CONTENT_ROOT, "dsa", "problems.json");
 const SCHEDULE_FILE = path.join(CONTENT_ROOT, "schedule", "daily.json");
 
@@ -126,6 +128,27 @@ async function main(): Promise<void> {
         for (const f of failures) {
           errors.push(`${fileRel} (${q.id}) SQL testCase "${f.testCase}": ${f.reason}`);
         }
+      }
+    }
+  }
+
+  // Every topic with notes needs a full question bank.
+  const scoredByTopic = new Map<string, number>();
+  for (const { file, question } of questionsById.values()) {
+    if (!question.includeInQuizScore) continue;
+    const topicKey = file.split("/").slice(2, 4).join("/");
+    scoredByTopic.set(topicKey, (scoredByTopic.get(topicKey) ?? 0) + 1);
+  }
+  for (const entry of readdirSync(NOTES_ROOT, { withFileTypes: true })) {
+    const subjectFile = path.join(NOTES_ROOT, entry.name, "_subject.json");
+    if (!entry.isDirectory() || !existsSync(subjectFile)) continue;
+    const { topics } = readJson(subjectFile) as { topics: { slug: string }[] };
+    for (const { slug } of topics) {
+      const count = scoredByTopic.get(`${entry.name}/${slug}`) ?? 0;
+      if (count < MIN_QUESTIONS_PER_TOPIC) {
+        errors.push(
+          `content/questions/${entry.name}/${slug}: ${count} scorable question(s), at least ${MIN_QUESTIONS_PER_TOPIC} needed`,
+        );
       }
     }
   }

@@ -444,6 +444,9 @@ export type DsaFile = z.infer<typeof DsaFileSchema>;
 
 export const DAILY_QUIZ_SIZE = 10;
 
+/** Every topic needs this many scorable questions. INTERVIEW_ORAL does not count. */
+export const MIN_QUESTIONS_PER_TOPIC = 25;
+
 export const ScheduleFileSchema = z.object({
   schemaVersion: z.literal(1),
   days: z.array(

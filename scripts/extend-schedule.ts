@@ -14,6 +14,7 @@ import {
   DsaFileSchema,
   QuestionBankFileSchema,
   ScheduleFileSchema,
+  MIN_QUESTIONS_PER_TOPIC,
   sha256Hex,
   type ScheduleFile,
 } from "./lib/content-schema";
@@ -22,7 +23,6 @@ const ROOT = process.cwd();
 const SCHEDULE_FILE = path.join(ROOT, "content", "schedule", "daily.json");
 /** Rotation order. A subject joins once every topic has enough questions. */
 const SUBJECTS = ["os", "dbms", "cn", "oops"];
-const MIN_QUESTIONS_PER_TOPIC = 25;
 const TOPICS_PER_QUIZ = 2;
 /** Types the quiz screen can show. */
 const QUIZ_TYPES = new Set(["MCQ_SINGLE", "MSQ_MULTI", "NUMERICAL", "CODE_OUTPUT"]);

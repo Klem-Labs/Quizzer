@@ -1,0 +1,1307 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "concurrency-control",
+  "questions": [
+    {
+      "id": "dbms-concurrency-control-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "T1 holds a **shared** lock on X. Which request by T2 is granted at once?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Any lock on X"
+        },
+        {
+          "key": "B",
+          "text": "An exclusive lock on X"
+        },
+        {
+          "key": "C",
+          "text": "A shared lock on X"
+        },
+        {
+          "key": "D",
+          "text": "No lock on X"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only shared locks are compatible with each other.",
+        "B": "It conflicts with the shared lock of T1.",
+        "D": "Several transactions may read at the same time."
+      },
+      "explanationMarkdown": "Shared locks are for reading. An exclusive lock is compatible with no other lock.",
+      "trapTag": "shared-lock-compatibility",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why are binary locks considered too restrictive?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They allow two writers at the same time"
+        },
+        {
+          "key": "B",
+          "text": "They cannot be released"
+        },
+        {
+          "key": "C",
+          "text": "They can be used only on whole tables"
+        },
+        {
+          "key": "D",
+          "text": "Two transactions that only read the same item cannot do so together"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "They allow only one user of the item.",
+        "B": "They are released when the transaction ends.",
+        "C": "They can be used at any granularity."
+      },
+      "explanationMarkdown": "A binary lock does not distinguish reading from writing. Shared and exclusive locks solve this.",
+      "trapTag": "binary-lock-drawback",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the effect of locking single rows instead of whole tables?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More concurrency, but more locking overhead"
+        },
+        {
+          "key": "B",
+          "text": "Less concurrency and less overhead"
+        },
+        {
+          "key": "C",
+          "text": "No effect on concurrency"
+        },
+        {
+          "key": "D",
+          "text": "More concurrency and less overhead"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is the effect of coarser locks.",
+        "C": "Transactions can now use different rows of a table at the same time.",
+        "D": "Many more locks have to be managed."
+      },
+      "explanationMarkdown": "Finer granularity lets more transactions work side by side.",
+      "trapTag": "granularity-tradeoff",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two transactions update different rows that lie on the same disk page. With which lock granularity must one of them wait?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Row"
+        },
+        {
+          "key": "B",
+          "text": "Neither page nor table"
+        },
+        {
+          "key": "C",
+          "text": "Page"
+        },
+        {
+          "key": "D",
+          "text": "Field"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The rows are different, so there is no conflict.",
+        "B": "Both of these levels would block one of them.",
+        "D": "The fields belong to different rows."
+      },
+      "explanationMarkdown": "A page lock covers all rows on the page.",
+      "trapTag": "page-level-locking",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does the two-phase locking rule forbid?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Releasing a lock before the commit"
+        },
+        {
+          "key": "B",
+          "text": "Holding two locks at the same time"
+        },
+        {
+          "key": "C",
+          "text": "Getting a new lock after a lock has been released"
+        },
+        {
+          "key": "D",
+          "text": "Using shared locks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only strict and rigorous variants forbid this.",
+        "B": "A transaction usually holds several.",
+        "D": "Both kinds of lock are allowed."
+      },
+      "explanationMarkdown": "The growing phase only acquires locks, and the shrinking phase only releases them.",
+      "trapTag": "two-phases",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-006",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "What is true of **basic** two-phase locking?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every serializable schedule can be produced by it"
+        },
+        {
+          "key": "B",
+          "text": "Cascading rollbacks are possible"
+        },
+        {
+          "key": "C",
+          "text": "Deadlocks are possible"
+        },
+        {
+          "key": "D",
+          "text": "It guarantees conflict serializable schedules"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Some serializable schedules do not follow the protocol."
+      },
+      "explanationMarkdown": "Basic 2PL ensures a serial order, but not freedom from deadlocks or cascading rollbacks.",
+      "trapTag": "2pl-guarantees",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which sequence of one transaction follows two-phase locking?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`lock X; unlock X; lock X; unlock X`"
+        },
+        {
+          "key": "B",
+          "text": "`lock X; unlock X; lock Y; unlock Y`"
+        },
+        {
+          "key": "C",
+          "text": "`lock X; lock Y; unlock X; unlock Y`"
+        },
+        {
+          "key": "D",
+          "text": "`lock X; lock Y; unlock Y; lock Z; unlock X; unlock Z`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "X is locked again after an unlock.",
+        "B": "Y is locked after X was unlocked.",
+        "D": "Z is locked after Y was unlocked."
+      },
+      "explanationMarkdown": "The lock point is after `lock Y`. From then on, locks are only released.",
+      "trapTag": "check-2pl",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-008",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What does **strict** two-phase locking add to the basic protocol?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Exclusive locks are held until the transaction commits or aborts"
+        },
+        {
+          "key": "B",
+          "text": "Shared locks are not allowed"
+        },
+        {
+          "key": "C",
+          "text": "Locks are released in the order in which they were taken"
+        },
+        {
+          "key": "D",
+          "text": "All locks are taken before the transaction starts"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "They are allowed and may be released earlier.",
+        "C": "No such order is required.",
+        "D": "This is conservative 2PL."
+      },
+      "explanationMarkdown": "No other transaction can read or overwrite uncommitted data, so there are no cascading rollbacks.",
+      "trapTag": "strict-2pl",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which variant of two-phase locking is free of deadlocks?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Basic 2PL"
+        },
+        {
+          "key": "B",
+          "text": "Strict 2PL"
+        },
+        {
+          "key": "C",
+          "text": "Rigorous 2PL"
+        },
+        {
+          "key": "D",
+          "text": "Conservative 2PL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Transactions can wait for each other in the growing phase.",
+        "B": "Locks are still acquired step by step.",
+        "C": "It only changes when locks are released."
+      },
+      "explanationMarkdown": "A conservative transaction gets all its locks before it starts, so it never holds one lock while waiting for another.",
+      "trapTag": "conservative-2pl",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In which order does 2PL serialize the transactions?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In the order of their transaction numbers"
+        },
+        {
+          "key": "B",
+          "text": "In the order of their first unlock of a shared lock"
+        },
+        {
+          "key": "C",
+          "text": "In the order in which they start"
+        },
+        {
+          "key": "D",
+          "text": "In the order of their lock points"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "These have no influence.",
+        "B": "The moment when the last lock is acquired counts.",
+        "C": "This is the order in timestamp methods."
+      },
+      "explanationMarkdown": "The lock point is reached when a transaction holds all its locks.",
+      "trapTag": "lock-point-order",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does a DBMS detect a deadlock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It looks for a cycle in the precedence graph"
+        },
+        {
+          "key": "B",
+          "text": "It looks for a cycle in the wait-for graph"
+        },
+        {
+          "key": "C",
+          "text": "It counts the locks of each transaction"
+        },
+        {
+          "key": "D",
+          "text": "It checks whether two transactions hold shared locks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This tests conflict serializability.",
+        "C": "The number of locks does not show who waits for whom.",
+        "D": "Shared locks alone cannot cause a deadlock."
+      },
+      "explanationMarkdown": "An edge Ti → Tj means that Ti waits for an item locked by Tj.",
+      "trapTag": "waitfor-graph-cycle",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Under **wait-die**, T5 (older, timestamp 5) requests an item locked by T9 (younger, timestamp 9). What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both are aborted"
+        },
+        {
+          "key": "B",
+          "text": "T5 waits"
+        },
+        {
+          "key": "C",
+          "text": "T5 is aborted"
+        },
+        {
+          "key": "D",
+          "text": "T9 is aborted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "At most one transaction is aborted.",
+        "C": "This happens when the requester is younger.",
+        "D": "This happens under wound-wait."
+      },
+      "explanationMarkdown": "In wait-die, an older transaction may wait for a younger one. A younger one dies.",
+      "trapTag": "wait-die",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Under **wound-wait**, T5 (older, timestamp 5) requests an item locked by T9 (younger, timestamp 9). What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T5 is aborted"
+        },
+        {
+          "key": "B",
+          "text": "Both wait"
+        },
+        {
+          "key": "C",
+          "text": "T5 waits"
+        },
+        {
+          "key": "D",
+          "text": "T9 is aborted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The older of the two is never aborted.",
+        "B": "This would be a deadlock.",
+        "C": "This happens under wait-die."
+      },
+      "explanationMarkdown": "The older transaction \"wounds\" the younger one that holds the lock.",
+      "trapTag": "wound-wait",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Under **wound-wait**, T9 (younger) requests an item locked by T5 (older). What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T9 waits"
+        },
+        {
+          "key": "B",
+          "text": "T5 is aborted"
+        },
+        {
+          "key": "C",
+          "text": "T9 gets the lock at once"
+        },
+        {
+          "key": "D",
+          "text": "T9 is aborted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "An older lock holder is not aborted by a younger transaction.",
+        "C": "The item is still locked.",
+        "D": "This happens under wait-die."
+      },
+      "explanationMarkdown": "In wound-wait, only a younger transaction waits for an older one, so no cycle can form.",
+      "trapTag": "wound-wait-younger",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why does a transaction aborted by wait-die or wound-wait keep its **old** timestamp when it restarts?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Two transactions may never have different timestamps"
+        },
+        {
+          "key": "B",
+          "text": "It must be serialized before all other transactions"
+        },
+        {
+          "key": "C",
+          "text": "The DBMS cannot create new timestamps"
+        },
+        {
+          "key": "D",
+          "text": "It gets older compared with the others and will not starve"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Timestamps are unique.",
+        "B": "The timestamp is used here only to resolve lock conflicts.",
+        "C": "It can and does for new transactions."
+      },
+      "explanationMarkdown": "The younger transaction is always the one that is aborted. In time, the restarted one is the oldest.",
+      "trapTag": "restart-same-timestamp",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-016",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which recommendations fit the situation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Response time is critical: get all locks before the start"
+        },
+        {
+          "key": "B",
+          "text": "Deadlocks are likely: prevent them"
+        },
+        {
+          "key": "C",
+          "text": "Only shared locks are used: check for deadlocks often"
+        },
+        {
+          "key": "D",
+          "text": "Deadlocks are rare: detect them when they occur"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Waiting for all locks makes responses slower.",
+        "C": "Shared locks alone never cause a deadlock."
+      },
+      "explanationMarkdown": "Detection has little cost when deadlocks are rare. Getting all locks in advance suits systems in which response time matters less.",
+      "trapTag": "deadlock-strategies",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "TS(T) = 10, read_TS(X) = 8 and write_TS(X) = 12. T wants to read X under basic timestamp ordering. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T waits until transaction 12 ends"
+        },
+        {
+          "key": "B",
+          "text": "T is aborted"
+        },
+        {
+          "key": "C",
+          "text": "T reads X, and read_TS(X) becomes 10"
+        },
+        {
+          "key": "D",
+          "text": "The write of transaction 12 is undone"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Timestamp ordering does not wait.",
+        "C": "A younger transaction has already written X.",
+        "D": "Only T is affected."
+      },
+      "explanationMarkdown": "10 < 12, so T is too late: it should have read the value before the write.",
+      "trapTag": "read-too-late",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "TS(T) = 15, read_TS(X) = 12 and write_TS(X) = 9. T wants to write X under basic timestamp ordering. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The write is ignored"
+        },
+        {
+          "key": "B",
+          "text": "T is aborted because X has been read"
+        },
+        {
+          "key": "C",
+          "text": "X is written, and write_TS(X) becomes 15"
+        },
+        {
+          "key": "D",
+          "text": "X is written, and read_TS(X) becomes 15"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This happens only for obsolete writes under Thomas' rule.",
+        "B": "The reader is older than T, so there is no problem.",
+        "D": "A write changes write_TS."
+      },
+      "explanationMarkdown": "15 is not smaller than either timestamp.",
+      "trapTag": "write-allowed",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "TS(T) = 10, read_TS(X) = 7 and write_TS(X) = 14. T wants to write X. What does **Thomas' write rule** do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It ignores the write and lets T continue"
+        },
+        {
+          "key": "B",
+          "text": "It aborts the transaction with timestamp 14"
+        },
+        {
+          "key": "C",
+          "text": "It aborts T"
+        },
+        {
+          "key": "D",
+          "text": "It writes X and sets write_TS(X) to 10"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The younger transaction is not affected.",
+        "C": "Basic timestamp ordering does this.",
+        "D": "This would overwrite a newer value with an older one."
+      },
+      "explanationMarkdown": "No one has read X too late, and the value of T has already been replaced by a newer one.",
+      "trapTag": "thomas-write-rule",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Why can deadlocks not occur with timestamp ordering?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only one transaction runs at a time"
+        },
+        {
+          "key": "B",
+          "text": "A transaction can access only one item"
+        },
+        {
+          "key": "C",
+          "text": "Transactions are aborted and do not wait for locks"
+        },
+        {
+          "key": "D",
+          "text": "All locks are acquired in the same order"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Transactions run at the same time.",
+        "B": "There is no such limit.",
+        "D": "No locks are used."
+      },
+      "explanationMarkdown": "On a conflict, a transaction is aborted and restarted with a new timestamp.",
+      "trapTag": "timestamp-no-deadlock",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the correct order of the phases in an optimistic method?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Validation, read, write"
+        },
+        {
+          "key": "B",
+          "text": "Read, write, validation"
+        },
+        {
+          "key": "C",
+          "text": "Lock, read, unlock"
+        },
+        {
+          "key": "D",
+          "text": "Read, validation, write"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "There is nothing to validate before the read phase.",
+        "B": "The changes would be permanent before they are checked.",
+        "C": "Optimistic methods do not use locks."
+      },
+      "explanationMarkdown": "The transaction works on a private copy. It is applied to the database only after a successful validation.",
+      "trapTag": "optimistic-phases",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "For which workload is an optimistic method the best choice?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Long transactions with many writes to shared items"
+        },
+        {
+          "key": "B",
+          "text": "A workload that must never restart a transaction"
+        },
+        {
+          "key": "C",
+          "text": "Many updates of the same few rows"
+        },
+        {
+          "key": "D",
+          "text": "Mostly reads, with few conflicts"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Each failure would waste a lot of work.",
+        "B": "Restarts are how the method deals with conflicts.",
+        "C": "Validation would often fail, and the work would be repeated."
+      },
+      "explanationMarkdown": "The method assumes that conflicts are rare. If so, it saves the cost of locking.",
+      "trapTag": "optimistic-use-case",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-023",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which properties must timestamps have?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No two are equal"
+        },
+        {
+          "key": "B",
+          "text": "They must equal the time of day in seconds"
+        },
+        {
+          "key": "C",
+          "text": "They change with every operation of a transaction"
+        },
+        {
+          "key": "D",
+          "text": "They always increase"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A counter can be used as well.",
+        "C": "All operations of a transaction have the same timestamp."
+      },
+      "explanationMarkdown": "These properties are called uniqueness and monotonicity.",
+      "trapTag": "timestamp-properties",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md",
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "T1, T2 and T3 hold shared locks on X. T4 requests an exclusive lock on X. How many transactions must release their lock before T4 can get it?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "An exclusive lock is not compatible with any lock held by another transaction, so all 3 must release theirs.",
+      "trapTag": "lock-request-queue",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-025",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A wait-for graph has the edges T1 → T2, T2 → T3, T3 → T1, T4 → T1 and T5 → T4. How many transactions are **part of the cycle**?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "T1, T2 and T3 form the cycle. T4 and T5 also wait, but they can go on after the cycle has been broken.",
+      "trapTag": "deadlocked-count",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}
