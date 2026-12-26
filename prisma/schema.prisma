@@ -100,6 +100,25 @@ enum ActivityKind {
   DSA_SOLVED
 }
 
+enum InterviewType {
+  technical
+  system_design
+  dsa
+  behavioral
+  mixed
+}
+
+enum InterviewStatus {
+  ACTIVE
+  COMPLETED
+  ABANDONED
+}
+
+enum InterviewSpeaker {
+  interviewer
+  candidate
+}
+
 model User {
   id               String   @id @default(uuid(7)) @db.Uuid
   /// Stored in lowercase, enforced by a check constraint.
@@ -112,11 +131,12 @@ model User {
   createdAt        DateTime @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime @updatedAt @db.Timestamptz(3)
 
-  ownedQuestions Question[]       @relation("OwnedQuestions")
-  ownedQuizzes   QuizDefinition[] @relation("OwnedQuizzes")
-  sessions       Session[]
-  quizAttempts   QuizAttempt[]
-  activities     StudyActivity[]
+  ownedQuestions    Question[]         @relation("OwnedQuestions")
+  ownedQuizzes      QuizDefinition[]   @relation("OwnedQuizzes")
+  sessions          Session[]
+  quizAttempts      QuizAttempt[]
+  activities        StudyActivity[]
+  interviewSessions InterviewSession[]
 }
 
 model Session {
@@ -393,4 +413,75 @@ model SyllabusPlanDay {
 
   @@unique([syllabusPlanId, dayNumber])
   @@index([quizDefinitionId])
+}
+
+/// One AI audio-only mock interview sitting, with full ledger and report JSON.
+model InterviewSession {
+  id               String          @id @default(uuid(7)) @db.Uuid
+  userId           String          @db.Uuid
+  roleTitle        String
+  level            String
+  interviewType    InterviewType
+  targetMinutes    Int
+  persona          String
+  /// Capped and PII-redacted resume text summary for free-tier replay.
+  resumeSummary    String?
+  /// Capped and PII-redacted job description or skill list.
+  jobDescription   String?
+  status           InterviewStatus @default(ACTIVE)
+  /// Compact InterviewLedger: topicsPlanned, topicsCovered, currentTopic, followUpDepth, currentDifficulty, weakSpots, strongSpots.
+  ledger           Json
+  avgWpm           Float?
+  fillerCounts     Json?
+  totalDurationSec Int?
+  overallScore     Float?
+  categoryScores   Json?
+  report           Json?
+  providerUsed     String?
+  turnModel        String?
+  reportModel      String?
+  /// UTC day (00:00 GMT / 5:30 AM IST boundary) used for daily soft rate guards and grouping.
+  day              DateTime        @db.Date
+  createdAt        DateTime        @default(now()) @db.Timestamptz(3)
+  completedAt      DateTime?       @db.Timestamptz(3)
+
+  user  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  turns InterviewTurn[]
+  share SharedInterview?
+
+  @@index([userId, createdAt])
+  @@index([userId, day])
+}
+
+/// Ordered transcript turn belonging to an interview session.
+model InterviewTurn {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  sessionId    String           @db.Uuid
+  index        Int
+  speaker      InterviewSpeaker
+  text         String
+  /// Adaptive routing decision on interviewer turns (follow_up, probe_deeper, clarify, pivot_topic, wrap_up).
+  decision     String?
+  topic        String?
+  durationSec  Float?
+  wpm          Float?
+  fillerCounts Json?
+  createdAt    DateTime         @default(now()) @db.Timestamptz(3)
+
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, index])
+  @@index([sessionId, index])
+}
+
+/// Sanitized read-only snapshot shared via an unguessable slug.
+model SharedInterview {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  slug         String   @unique
+  sessionId    String   @unique @db.Uuid
+  includeBrief Boolean  @default(false)
+  snapshot     Json
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  session InterviewSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 }
