@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import type { SubjectInfo, TocHeading } from "@/lib/types";
-import { useLocalProgress } from "@/lib/progress";
+import { useProgress } from "@/lib/progress";
 
 interface NoteReaderSidebarProps {
   subject: SubjectInfo;
@@ -23,7 +23,7 @@ export function NoteReaderSidebar({
   subject,
   activeHref,
 }: NoteReaderSidebarProps) {
-  const { progress } = useLocalProgress();
+  const { progress } = useProgress();
 
   return (
     <nav aria-label={`${subject.name} topics`}>
@@ -161,7 +161,7 @@ interface NoteMarkReadButtonProps {
 }
 
 export function NoteMarkReadButton({ repoPath }: NoteMarkReadButtonProps) {
-  const { progress, markNoteRead } = useLocalProgress();
+  const { progress, markNoteRead } = useProgress();
   const isRead = progress.readNotes.includes(repoPath);
 
   return (

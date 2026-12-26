@@ -2,11 +2,9 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, Layers, ListChecks } from "lucide-react";
-import {
-  getAllQuizzes,
-  getNoteDocument,
-  getSubjects,
-} from "@/lib/content";
+import { requireUser } from "@/lib/auth";
+import { getNoteDocument, getSubjects } from "@/lib/content";
+import { SUBJECT_META } from "@/lib/subjects";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import {
   NoteMarkReadButton,
@@ -27,6 +25,7 @@ function formatStatusLabel(status: string): string {
 }
 
 export default async function NoteDetailPage({ params }: NotePageProps) {
+  await requireUser();
   const { subject, topic, slug } = await params;
   const note = getNoteDocument(subject, topic, slug);
   if (!note) notFound();
@@ -34,10 +33,8 @@ export default async function NoteDetailPage({ params }: NotePageProps) {
   const subjectInfo = getSubjects().find((s) => s.slug === subject);
   if (!subjectInfo) notFound();
 
-  const topicQuiz = getAllQuizzes().find(
-    (q) => q.id === `${subject}-${topic}`,
-  );
-  const quizHref = topicQuiz ? `/quiz/${topicQuiz.id}` : null;
+  const topicInfo = subjectInfo.topics.find((t) => t.slug === topic);
+  const quizHref = topicInfo?.questionCount ? `/quiz/${subject}-${topic}` : null;
   const revisionHref = `/revision?subject=${subject}&topic=${topic}`;
 
   return (
@@ -80,7 +77,7 @@ export default async function NoteDetailPage({ params }: NotePageProps) {
                 href={`/notes?subject=${note.subject}`}
                 style={{ color: "var(--text-muted)" }}
               >
-                {note.subject === "os" ? "OS" : "DBMS"}
+                {SUBJECT_META[note.subject].short}
               </Link>
               <span>/</span>
               <span style={{ color: "var(--text-primary)", fontWeight: 500 }}>

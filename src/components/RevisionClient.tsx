@@ -10,8 +10,9 @@ import {
   CheckCircle2,
   RotateCw,
 } from "lucide-react";
+import { SUBJECT_META, SUBJECT_SLUGS, isSubjectSlug } from "@/lib/subjects";
 import type { RevisionCard, SubjectSlug } from "@/lib/types";
-import { useLocalProgress } from "@/lib/progress";
+import { useProgress } from "@/lib/progress";
 
 interface RevisionClientProps {
   cards: RevisionCard[];
@@ -23,12 +24,12 @@ export function RevisionClient({ cards }: RevisionClientProps) {
   const initialTopic = searchParams.get("topic");
 
   const [subjectFilter, setSubjectFilter] = useState<"all" | SubjectSlug>(
-    initialSubject === "os" || initialSubject === "dbms" ? initialSubject : "all",
+    isSubjectSlug(initialSubject) ? initialSubject : "all",
   );
   const [kindFilter, setKindFilter] = useState<"all" | RevisionCard["kind"]>("all");
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const { progress, markCardReviewed } = useLocalProgress();
+  const { progress, markCardReviewed } = useProgress();
 
   const deck = useMemo(() => {
     return cards.filter((c) => {
@@ -101,8 +102,7 @@ export function RevisionClient({ cards }: RevisionClientProps) {
         <div>
           <h1 className="page-title">Revision Cards</h1>
           <p className="page-subtitle">
-            Extracted directly from <code>Key facts</code>,{" "}
-            <code>Commonly confused</code>, and oral prompts inside your notes
+            Key facts, commonly confused pairs and oral prompts from the notes
           </p>
         </div>
         <span className="badge badge-green tabular">
@@ -125,8 +125,10 @@ export function RevisionClient({ cards }: RevisionClientProps) {
           {(
             [
               ["all", "All subjects"],
-              ["os", "Operating Systems"],
-              ["dbms", "DBMS"],
+              ...SUBJECT_SLUGS.filter((s) => cards.some((c) => c.subject === s)).map((s) => [
+                s,
+                SUBJECT_META[s].short,
+              ]),
             ] as ["all" | SubjectSlug, string][]
           ).map(([val, label]) => (
             <button
@@ -212,13 +214,9 @@ export function RevisionClient({ cards }: RevisionClientProps) {
             >
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 <span
-                  className={
-                    active.subject === "os"
-                      ? "badge badge-blue"
-                      : "badge badge-green"
-                  }
+                  className={SUBJECT_META[active.subject].badgeClass}
                 >
-                  {active.subject === "os" ? "OS" : "DBMS"} · {active.topicName}
+                  {SUBJECT_META[active.subject].short} · {active.topicName}
                 </span>
                 <span className="badge">{kindLabel(active.kind)}</span>
               </div>

@@ -35,6 +35,10 @@
   --danger-border: #FECACA;
   --danger-text: #B91C1C;
 
+  /* Computer Networks subject colour */
+  --teal-bg: #ECFEFF;
+  --teal-text: #0E7490;
+
   /* Heatmap intensity (LeetCode-inspired emerald ramp on cool slate) */
   --hm-0: #E2E8F0;
   --hm-1: #BBF7D0;
@@ -416,6 +420,122 @@ textarea {
   color: var(--text-muted);
 }
 
+/* Forms, links and lists */
+.text-link {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+}
+
+.text-link:hover {
+  text-decoration-color: var(--accent);
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.plain-list li + li {
+  margin-top: 4px;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label,
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+textarea.form-input {
+  resize: vertical;
+}
+
+.form-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+}
+
+.form-message[data-tone="error"] {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.form-message[data-tone="success"] {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Schedule */
+.schedule-day {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 22px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: calc(var(--topbar-height) + 16px);
+}
+
+.schedule-day:first-child {
+  border-top: none;
+}
+
+.schedule-day[data-today="true"] {
+  background: var(--bg-accent-soft);
+}
+
+.schedule-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
 /* Reusable cards & buttons */
 .card {
   background: var(--bg-surface);
@@ -518,6 +638,11 @@ textarea {
 .badge-green {
   background: var(--success-bg);
   color: var(--success-text);
+}
+
+.badge-teal {
+  background: var(--teal-bg);
+  color: var(--teal-text);
 }
 
 .badge-amber {
@@ -1287,6 +1412,15 @@ textarea {
   }
   .page-container {
     padding: 20px 16px calc(var(--bottom-nav-height) + 28px);
+  }
+  .schedule-day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  /* 16px stops iOS from zooming into a focused field */
+  .form-input {
+    font-size: 16px;
   }
   .daily-grid,
   .dashboard-lower {

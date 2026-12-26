@@ -4,7 +4,11 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
+import { getCurrentUser } from "@/lib/auth";
 import { getSearchIndex, getSubjects } from "@/lib/content";
+import { utcDay } from "@/lib/day";
+import { getScheduleDay } from "@/lib/schedule";
+import { getMemberProgress, toInitials } from "@/lib/stats";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,36 +23,33 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Quizzer — Cohort Placement & GATE Prep",
+  title: "Quizzer: Cohort Placement & GATE Prep",
   description:
-    "Daily quizzes, daily DSA challenges, structured Operating Systems and DBMS study notes, revision cards, and cohort leaderboard.",
+    "Daily quizzes, daily DSA problems, study notes, revision cards and a cohort leaderboard.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  const subjects = getSubjects();
-  const osSubject = subjects.find((s) => s.slug === "os");
-  const dbmsSubject = subjects.find((s) => s.slug === "dbms");
-  const searchItems = getSearchIndex();
+  const user = await getCurrentUser();
 
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <AppShell
-          searchItems={searchItems}
-          osNoteCount={osSubject?.totalNotes ?? 73}
-          dbmsNoteCount={dbmsSubject?.totalNotes ?? 46}
-          totalNoteCount={
-            (osSubject?.totalNotes ?? 73) + (dbmsSubject?.totalNotes ?? 46)
-          }
-          totalQuizCount={
-            (osSubject?.totalQuestions ?? 165) +
-            (dbmsSubject?.totalQuestions ?? 7)
-          }
-        >
-          {children}
-        </AppShell>
+        {user ? (
+          <AppShell
+            user={{ name: user.name, initials: toInitials(user.name) }}
+            progress={await getMemberProgress(user.id)}
+            searchItems={getSearchIndex()}
+            subjects={getSubjects().map((s) => ({ slug: s.slug, noteCount: s.totalNotes }))}
+            todaysDsa={getScheduleDay(utcDay())?.dsa ?? []}
+          >
+            {children}
+          </AppShell>
+        ) : (
+          // Only /login and /join render without a member. Other pages redirect.
+          children
+        )}
       </body>
     </html>
   );

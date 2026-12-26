@@ -1,13 +1,15 @@
 import React from "react";
 import { QuizzesIndexClient } from "@/components/QuizzesIndexClient";
-import { getAllQuizzes } from "@/lib/content";
+import { requireUser } from "@/lib/auth";
+import { getDailyQuizzes, getTopicQuizSummaries, toQuizSummary } from "@/lib/content";
+import { utcDay } from "@/lib/day";
 
-export default function QuizzesPage() {
-  const all = getAllQuizzes();
+export default async function QuizzesPage() {
+  await requireUser();
   return (
     <QuizzesIndexClient
-      dailyQuizzes={all.filter((q) => q.kind === "daily")}
-      topicQuizzes={all.filter((q) => q.kind === "topic")}
+      dailyQuizzes={getDailyQuizzes(utcDay()).map(toQuizSummary)}
+      topicQuizzes={getTopicQuizSummaries()}
     />
   );
 }

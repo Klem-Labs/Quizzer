@@ -3,12 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { BookOpen, CheckCircle2, Clock, Play } from "lucide-react";
-import type { QuizDefinition, SubjectSlug } from "@/lib/types";
-import { useLocalProgress } from "@/lib/progress";
+import { useProgress } from "@/lib/progress";
+import { SUBJECT_META, SUBJECT_SLUGS } from "@/lib/subjects";
+import type { QuizSummary, SubjectSlug } from "@/lib/types";
 
 interface QuizzesIndexClientProps {
-  dailyQuizzes: QuizDefinition[];
-  topicQuizzes: QuizDefinition[];
+  dailyQuizzes: QuizSummary[];
+  topicQuizzes: QuizSummary[];
 }
 
 export function QuizzesIndexClient({
@@ -16,7 +17,7 @@ export function QuizzesIndexClient({
   topicQuizzes,
 }: QuizzesIndexClientProps) {
   const [filter, setFilter] = useState<"all" | SubjectSlug>("all");
-  const { progress } = useLocalProgress();
+  const { progress } = useProgress();
 
   const visibleTopicQuizzes = topicQuizzes.filter(
     (q) => filter === "all" || q.subject === filter,
@@ -28,8 +29,7 @@ export function QuizzesIndexClient({
         <div>
           <h1 className="page-title">Quizzes</h1>
           <p className="page-subtitle">
-            Every quiz pairs directly with its source notes — open topic notes
-            before starting or anytime inside the quiz drawer.
+            Every quiz links to its notes, before you start and while you answer.
           </p>
         </div>
       </div>
@@ -37,25 +37,19 @@ export function QuizzesIndexClient({
       {/* Daily Subject Quizzes */}
       <section style={{ marginBottom: 30 }}>
         <div className="section-header">
-          <h2 className="section-title">Today&apos;s Daily Subject Quizzes</h2>
-          <span className="section-meta">2 active daily sets</span>
+          <h2 className="section-title">Today&apos;s quizzes</h2>
+          <span className="section-meta">New set at 5:30 AM IST</span>
         </div>
 
         <div className="daily-grid">
           {dailyQuizzes.map((quiz) => {
-            const attempt = progress.completedQuizzes[quiz.id];
+            const attempt = progress.quizzes[quiz.id];
             return (
               <article key={quiz.id} className="task-card">
                 <div>
                   <div className="task-card-top">
-                    <span
-                      className={
-                        quiz.subject === "os"
-                          ? "badge badge-blue"
-                          : "badge badge-green"
-                      }
-                    >
-                      {quiz.subjectName}
+                    <span className={SUBJECT_META[quiz.subject].badgeClass}>
+                      {SUBJECT_META[quiz.subject].short}
                     </span>
                     {attempt ? (
                       <span className="badge badge-green tabular">
@@ -63,7 +57,7 @@ export function QuizzesIndexClient({
                       </span>
                     ) : (
                       <span className="badge badge-amber tabular">
-                        <Clock size={12} /> {quiz.questions.length} Qs ·{" "}
+                        <Clock size={12} /> {quiz.questionCount} Qs ·{" "}
                         {quiz.estimatedMinutes} min
                       </span>
                     )}
@@ -82,7 +76,7 @@ export function QuizzesIndexClient({
                 <div className="task-actions">
                   <Link href={`/quiz/${quiz.id}`} className="btn btn-primary">
                     <Play size={14} />
-                    <span>{attempt ? "Retake quiz" : "Start quiz"}</span>
+                    <span>{attempt ? "Practise again" : "Start quiz"}</span>
                   </Link>
                   <Link
                     href={quiz.topics[0]?.noteHref ?? "/notes"}
@@ -106,14 +100,10 @@ export function QuizzesIndexClient({
             {(
               [
                 ["all", `All (${topicQuizzes.length})`],
-                [
-                  "os",
-                  `Operating Systems (${topicQuizzes.filter((q) => q.subject === "os").length})`,
-                ],
-                [
-                  "dbms",
-                  `DBMS (${topicQuizzes.filter((q) => q.subject === "dbms").length})`,
-                ],
+                ...SUBJECT_SLUGS.filter((s) => topicQuizzes.some((q) => q.subject === s)).map((s) => [
+                  s,
+                  `${SUBJECT_META[s].short} (${topicQuizzes.filter((q) => q.subject === s).length})`,
+                ]),
               ] as ["all" | SubjectSlug, string][]
             ).map(([val, label]) => (
               <button
@@ -140,7 +130,7 @@ export function QuizzesIndexClient({
           }}
         >
           {visibleTopicQuizzes.map((quiz) => {
-            const attempt = progress.completedQuizzes[quiz.id];
+            const attempt = progress.quizzes[quiz.id];
             return (
               <article
                 key={quiz.id}
@@ -161,14 +151,8 @@ export function QuizzesIndexClient({
                       gap: 8,
                     }}
                   >
-                    <span
-                      className={
-                        quiz.subject === "os"
-                          ? "badge badge-blue"
-                          : "badge badge-green"
-                      }
-                    >
-                      {quiz.subject === "os" ? "OS" : "DBMS"}
+                    <span className={SUBJECT_META[quiz.subject].badgeClass}>
+                      {SUBJECT_META[quiz.subject].short}
                     </span>
                     {attempt ? (
                       <span className="badge badge-green tabular">
@@ -176,7 +160,7 @@ export function QuizzesIndexClient({
                       </span>
                     ) : (
                       <span className="tabular" style={{ fontSize: 12, color: "var(--text-subtle)" }}>
-                        {quiz.questions.length} Qs · {quiz.estimatedMinutes} min
+                        {quiz.questionCount} Qs · {quiz.estimatedMinutes} min
                       </span>
                     )}
                   </div>

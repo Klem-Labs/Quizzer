@@ -11,39 +11,44 @@ import {
   Flame,
   Play,
 } from "lucide-react";
+import { formatDay } from "@/lib/day";
+import { useProgress } from "@/lib/progress";
+import { SUBJECT_META } from "@/lib/subjects";
 import type {
   CohortMember,
-  DsaChallenge,
+  DsaProblem,
   HeatmapDay,
-  QuizDefinition,
+  NoteSummary,
+  QuizSummary,
 } from "@/lib/types";
-import { useLocalProgress } from "@/lib/progress";
+import { DifficultyBadge } from "./DifficultyBadge";
 import { Heatmap } from "./Heatmap";
 
 interface DashboardClientProps {
-  dailyQuizzes: QuizDefinition[];
-  dsaChallenges: DsaChallenge[];
+  dailyQuizzes: QuizSummary[];
+  dsaProblems: DsaProblem[];
   heatmapDays: HeatmapDay[];
   cohort: CohortMember[];
   totalNotes: number;
-  totalQuestions: number;
+  /** Unread notes for today's quiz topics. */
+  nextNotes: Pick<NoteSummary, "title" | "href">[];
 }
 
 export function DashboardClient({
   dailyQuizzes,
-  dsaChallenges,
+  dsaProblems,
   heatmapDays,
   cohort,
   totalNotes,
-  totalQuestions,
+  nextNotes,
 }: DashboardClientProps) {
-  const { progress } = useLocalProgress();
+  const { progress } = useProgress();
 
   const completedDailyCount = dailyQuizzes.filter(
-    (q) => Boolean(progress.completedQuizzes[q.id]),
+    (q) => Boolean(progress.quizzes[q.id]),
   ).length;
-  const solvedDsaCount = dsaChallenges.filter((d) =>
-    progress.solvedDsa.includes(d.id),
+  const solvedDsaCount = dsaProblems.filter((d) =>
+    progress.solvedDsa.includes(d.slug),
   ).length;
 
   return (
@@ -52,17 +57,20 @@ export function DashboardClient({
         <div>
           <h1 className="page-title">Today&apos;s Prep</h1>
           <p className="page-subtitle">
-            Friday, 25 Dec · {completedDailyCount}/{dailyQuizzes.length} subject
-            quizzes done · {solvedDsaCount}/{dsaChallenges.length} DSA solved
+            {formatDay(progress.today, true)} · {completedDailyCount}/{dailyQuizzes.length} subject
+            quizzes done · {solvedDsaCount}/{dsaProblems.length} DSA solved
           </p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <Link href="/schedule" className="btn btn-secondary btn-sm">
+            Full schedule
+          </Link>
           <Link href="/revision" className="btn btn-secondary btn-sm">
-            Review Cards
+            Review cards
           </Link>
           <Link href="/notes" className="btn btn-secondary btn-sm">
             <BookOpen size={14} />
-            Browse {totalNotes} Notes
+            Browse {totalNotes} notes
           </Link>
         </div>
       </div>
@@ -74,25 +82,27 @@ export function DashboardClient({
             Daily Subject Quizzes
           </h2>
           <span className="section-meta">
-            Operating Systems &amp; DBMS · Direct note links included
+            New set at 5:30 AM IST
           </span>
         </div>
 
+        {dailyQuizzes.length === 0 ? (
+          <NothingScheduled what="quizzes" />
+        ) : null}
         <div className="daily-grid">
           {dailyQuizzes.map((quiz) => {
-            const attempt = progress.completedQuizzes[quiz.id];
-            const isOs = quiz.subject === "os";
+            const attempt = progress.quizzes[quiz.id];
             return (
               <article key={quiz.id} className="task-card">
                 <div>
                   <div className="task-card-top">
                     <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                      <span className={isOs ? "badge badge-blue" : "badge badge-green"}>
-                        {isOs ? "Operating Systems" : "DBMS"}
+                      <span className={SUBJECT_META[quiz.subject].badgeClass}>
+                        {SUBJECT_META[quiz.subject].short}
                       </span>
                       <span className="badge tabular">
                         <Clock size={12} />
-                        {quiz.questions.length} Qs · {quiz.estimatedMinutes} min
+                        {quiz.questionCount} Qs · {quiz.estimatedMinutes} min
                       </span>
                     </div>
                     {attempt ? (
@@ -125,7 +135,7 @@ export function DashboardClient({
                 <div className="task-actions">
                   <Link href={`/quiz/${quiz.id}`} className="btn btn-primary">
                     <Play size={14} />
-                    <span>{attempt ? "Retake quiz" : "Start quiz"}</span>
+                    <span>{attempt ? "Practise again" : "Start quiz"}</span>
                   </Link>
                   <Link
                     href={quiz.topics[0]?.noteHref ?? "/notes"}
@@ -134,15 +144,6 @@ export function DashboardClient({
                     <BookOpen size={14} />
                     <span>Read notes</span>
                   </Link>
-                  <span
-                    style={{
-                      marginLeft: "auto",
-                      fontSize: 11.5,
-                      color: "var(--text-subtle)",
-                    }}
-                  >
-                    {quiz.sourceLabel}
-                  </span>
                 </div>
               </article>
             );
@@ -154,22 +155,25 @@ export function DashboardClient({
       <section className="dashboard-section" aria-labelledby="daily-dsa-heading">
         <div className="section-header">
           <h2 id="daily-dsa-heading" className="section-title">
-            Daily DSA Challenges
+            Daily DSA Problems
           </h2>
           <span className="section-meta">
-            2 sample prompts · Paired with OS concepts
+            Solve on LeetCode, then mark as solved
           </span>
         </div>
 
+        {dsaProblems.length === 0 ? (
+          <NothingScheduled what="DSA problems" />
+        ) : null}
         <div className="daily-grid">
-          {dsaChallenges.map((problem) => {
-            const solved = progress.solvedDsa.includes(problem.id);
+          {dsaProblems.map((problem) => {
+            const solved = progress.solvedDsa.includes(problem.slug);
             return (
-              <article key={problem.id} className="task-card">
+              <article key={problem.slug} className="task-card">
                 <div>
                   <div className="task-card-top">
                     <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                      <span className="badge badge-amber">{problem.difficulty}</span>
+                      <DifficultyBadge difficulty={problem.difficulty} />
                       <span className="badge tabular">
                         <Clock size={12} />
                         {problem.estimatedMinutes} min
@@ -186,36 +190,33 @@ export function DashboardClient({
                   </div>
 
                   <h3 className="task-card-title">{problem.title}</h3>
-                  <p className="task-card-desc">{problem.summary}</p>
+                  <p className="task-card-desc">{problem.why}</p>
 
                   <div className="chip-row">
-                    {problem.patterns.map((p) => (
-                      <span key={p} className="badge">
-                        {p}
-                      </span>
-                    ))}
-                    <Link href={problem.pairedNoteHref} className="note-chip">
-                      <BookOpen size={12} />
-                      <span>{problem.pairedTopicLabel}</span>
-                    </Link>
+                    <span className="badge">{problem.concept}</span>
+                    {problem.note ? (
+                      <Link href={problem.note.href} className="note-chip">
+                        <BookOpen size={12} />
+                        <span>{problem.note.label}</span>
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
 
                 <div className="task-actions">
                   <Link
-                    href={`/dsa?problem=${problem.id}`}
+                    href={`/dsa?problem=${problem.slug}`}
                     className={solved ? "btn btn-success" : "btn btn-secondary"}
                   >
                     <Code2 size={14} />
-                    <span>{solved ? "Review solution notes" : "Open challenge"}</span>
+                    <span>{solved ? "Review problem" : "Open problem"}</span>
                   </Link>
-                  <Link
-                    href={problem.pairedNoteHref}
-                    className="btn btn-ghost btn-sm"
-                  >
-                    <span>{problem.pairedNoteTitle}</span>
-                    <ArrowRight size={13} />
-                  </Link>
+                  {problem.note ? (
+                    <Link href={problem.note.href} className="btn btn-ghost btn-sm">
+                      <span>{problem.note.title}</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  ) : null}
                 </div>
               </article>
             );
@@ -225,7 +226,11 @@ export function DashboardClient({
 
       {/* Streak heatmap + compact cohort leaderboard */}
       <section className="dashboard-lower">
-        <Heatmap initialDays={heatmapDays} />
+        <Heatmap
+          days={heatmapDays}
+          streak={progress.streak}
+          longestStreak={progress.longestStreak}
+        />
 
         <div className="card card-pad" style={{ display: "flex", flexDirection: "column" }}>
           <div className="section-header" style={{ marginBottom: 10 }}>
@@ -248,7 +253,7 @@ export function DashboardClient({
               color: "var(--text-subtle)",
             }}
           >
-            Sample cohort standings for preview (no live backend scores yet).
+            Points this month
           </p>
 
           <div className="table-wrap" style={{ flex: 1 }}>
@@ -263,15 +268,8 @@ export function DashboardClient({
               </thead>
               <tbody>
                 {cohort.slice(0, 5).map((m, idx) => {
-                  const avgAcc = Math.round((m.osAccuracy + m.dbmsAccuracy) / 2);
-                  const streak =
-                    m.isCurrentUser &&
-                    (progress.todayExtraQuizzes > 0 ||
-                      progress.todayExtraDsa > 0)
-                      ? m.streak + 1
-                      : m.streak;
                   return (
-                    <tr key={m.id} data-me={m.isCurrentUser ? "true" : undefined}>
+                    <tr key={m.id} data-me={m.isCurrentUser || undefined}>
                       <td>
                         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                           <span
@@ -299,11 +297,11 @@ export function DashboardClient({
                           }}
                         >
                           <Flame size={12} color="#D97706" />
-                          {streak}d
+                          {m.streak}d
                         </span>
                       </td>
-                      <td className="num">{avgAcc}%</td>
-                      <td className="num">{m.monthlyPoints.toLocaleString()}</td>
+                      <td className="num">{m.overallAccuracy === null ? "–" : `${m.overallAccuracy}%`}</td>
+                      <td className="num">{m.points.monthly.toLocaleString("en-IN")}</td>
                     </tr>
                   );
                 })}
@@ -313,49 +311,30 @@ export function DashboardClient({
         </div>
       </section>
 
-      {/* Quick continue reading strip */}
-      <section className="dashboard-section">
-        <div
-          className="card card-pad"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 16,
-            flexWrap: "wrap",
-          }}
-        >
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)" }}>
-              Continue reading from repository notes
-            </div>
-            <div style={{ fontSize: 13.5, color: "var(--text-muted)", marginTop: 2 }}>
-              {totalNotes} Markdown notes across Operating Systems &amp; DBMS ·{" "}
-              {totalQuestions} quiz questions indexed
-            </div>
+      {nextNotes.length > 0 ? (
+        <section className="dashboard-section">
+          <div className="section-header">
+            <h2 className="section-title">Read before today&apos;s quizzes</h2>
           </div>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <Link
-              href="/notes/os/virtual-memory/tlb-and-effective-access-time"
-              className="btn btn-secondary btn-sm"
-            >
-              TLB &amp; EMAT
-            </Link>
-            <Link
-              href="/notes/dbms/normalization/boyce-codd-normal-form"
-              className="btn btn-secondary btn-sm"
-            >
-              Boyce–Codd Normal Form
-            </Link>
-            <Link
-              href="/notes/dbms/concurrency-control/two-phase-locking"
-              className="btn btn-secondary btn-sm"
-            >
-              Two-phase Locking
-            </Link>
+          <div className="chip-row" style={{ marginTop: 0 }}>
+            {nextNotes.map((n) => (
+              <Link key={n.href} href={n.href} className="note-chip">
+                <BookOpen size={12} />
+                <span>{n.title}</span>
+              </Link>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </div>
+  );
+}
+
+function NothingScheduled({ what }: { what: string }) {
+  return (
+    <p className="card card-pad" style={{ margin: 0, fontSize: 14, color: "var(--text-muted)" }}>
+      No {what} are scheduled for today. Try a <Link href="/quizzes" className="text-link">topic quiz</Link>{" "}
+      in the meantime.
+    </p>
   );
 }

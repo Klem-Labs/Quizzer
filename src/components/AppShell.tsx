@@ -5,30 +5,40 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpen,
+  CalendarDays,
   Code2,
   Flame,
   Layers,
   LayoutDashboard,
   ListChecks,
   Menu,
+  Mic,
   Search,
   Trophy,
   X,
 } from "lucide-react";
-import type { SearchItem } from "@/lib/types";
-import { useLocalProgress } from "@/lib/progress";
+import { ProgressProvider, useProgress } from "@/lib/progress";
+import { SUBJECT_META, isSubjectSlug } from "@/lib/subjects";
+import type { MemberProgress, SearchItem, SubjectSlug } from "@/lib/types";
 
 interface AppShellProps {
   children: React.ReactNode;
+  user: { name: string; initials: string };
+  progress: MemberProgress;
   searchItems: SearchItem[];
-  osNoteCount: number;
-  dbmsNoteCount: number;
-  totalNoteCount: number;
-  totalQuizCount: number;
+  subjects: { slug: SubjectSlug; noteCount: number }[];
+  /** LeetCode slugs scheduled for today. */
+  todaysDsa: string[];
 }
 
 const NAV_ITEMS = [
   { href: "/", label: "Today", icon: LayoutDashboard, match: (p: string) => p === "/" },
+  {
+    href: "/schedule",
+    label: "Schedule",
+    icon: CalendarDays,
+    match: (p: string) => p.startsWith("/schedule"),
+  },
   {
     href: "/notes",
     label: "Study Notes",
@@ -43,7 +53,7 @@ const NAV_ITEMS = [
   },
   {
     href: "/dsa",
-    label: "DSA Challenges",
+    label: "DSA Problems",
     icon: Code2,
     match: (p: string) => p.startsWith("/dsa"),
   },
@@ -52,6 +62,12 @@ const NAV_ITEMS = [
     label: "Revision Cards",
     icon: Layers,
     match: (p: string) => p.startsWith("/revision"),
+  },
+  {
+    href: "/interview",
+    label: "Mock Interview",
+    icon: Mic,
+    match: (p: string) => p.startsWith("/interview"),
   },
   {
     href: "/leaderboard",
@@ -80,38 +96,39 @@ const MOBILE_NAV = [
 ];
 
 function getHeaderTitle(pathname: string): string {
-  if (pathname === "/") return "Daily Dashboard";
-  if (pathname.startsWith("/notes/os/")) return "Operating Systems Notes";
-  if (pathname.startsWith("/notes/dbms/")) return "DBMS Notes";
-  if (pathname.startsWith("/notes")) return "Study Notes";
-  if (pathname.startsWith("/quiz/")) return "Quiz Session";
-  if (pathname.startsWith("/quizzes")) return "Quizzes";
-  if (pathname.startsWith("/dsa")) return "Daily DSA Challenges";
-  if (pathname.startsWith("/revision")) return "Revision Cards";
-  if (pathname.startsWith("/leaderboard")) return "Cohort Leaderboard";
-  return "Quizzer";
+  const noteSubject = pathname.match(/^\/notes\/([^/]+)\//)?.[1];
+  if (isSubjectSlug(noteSubject)) return `${SUBJECT_META[noteSubject].short} Notes`;
+  if (pathname.startsWith("/quiz/")) return "Quiz";
+  if (pathname.startsWith("/profile")) return "Profile";
+  return NAV_ITEMS.find((item) => item.match(pathname))?.label ?? "Quizzer";
 }
 
-export function AppShell({
+export function AppShell({ progress, ...props }: AppShellProps) {
+  return (
+    <ProgressProvider value={progress}>
+      <Shell {...props} />
+    </ProgressProvider>
+  );
+}
+
+function Shell({
   children,
+  user,
   searchItems,
-  osNoteCount,
-  dbmsNoteCount,
-  totalNoteCount,
-  totalQuizCount,
-}: AppShellProps) {
+  subjects,
+  todaysDsa,
+}: Omit<AppShellProps, "progress">) {
   const pathname = usePathname();
   const router = useRouter();
-  const { progress } = useLocalProgress();
+  const { progress } = useProgress();
   const [cmdOpen, setCmdOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const hasActedToday =
-    progress.todayExtraQuizzes > 0 || progress.todayExtraDsa > 0;
-  const displayStreak = hasActedToday ? 10 : 9;
+  const totalNoteCount = subjects.reduce((sum, s) => sum + s.noteCount, 0);
+  const solvedToday = todaysDsa.filter((slug) => progress.solvedDsa.includes(slug)).length;
 
   const openCommandPalette = () => {
     setQuery("");
@@ -185,11 +202,9 @@ export function AppShell({
           const count =
             item.href === "/notes"
               ? String(totalNoteCount)
-              : item.href === "/quizzes"
-                ? String(totalQuizCount)
-                : item.href === "/dsa"
-                  ? `${progress.solvedDsa.length}/2`
-                  : undefined;
+              : item.href === "/dsa" && todaysDsa.length > 0
+                ? `${solvedToday}/${todaysDsa.length}`
+                : undefined;
 
           return (
             <Link
@@ -211,55 +226,42 @@ export function AppShell({
 
       <div className="sidebar-section-label">Subjects</div>
       <nav className="sidebar-nav" aria-label="Subjects">
-        <Link
-          href="/notes?subject=os"
-          className="sidebar-link"
-          data-active={pathname.startsWith("/notes/os")}
-          onClick={onNavigate}
-        >
-          <span className="sidebar-link-main">
-            <span
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                background: "#2563EB",
-              }}
-            />
-            <span>Operating Systems</span>
-          </span>
-          <span className="sidebar-count">{osNoteCount}</span>
-        </Link>
-        <Link
-          href="/notes?subject=dbms"
-          className="sidebar-link"
-          data-active={pathname.startsWith("/notes/dbms")}
-          onClick={onNavigate}
-        >
-          <span className="sidebar-link-main">
-            <span
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                background: "#059669",
-              }}
-            />
-            <span>DBMS</span>
-          </span>
-          <span className="sidebar-count">{dbmsNoteCount}</span>
-        </Link>
+        {subjects.map(({ slug, noteCount }) => (
+          <Link
+            key={slug}
+            href={`/notes?subject=${slug}`}
+            className="sidebar-link"
+            data-active={pathname.startsWith(`/notes/${slug}/`)}
+            onClick={onNavigate}
+          >
+            <span className="sidebar-link-main">
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: SUBJECT_META[slug].color,
+                  flexShrink: 0,
+                }}
+              />
+              <span>{slug === "dbms" ? "DBMS" : SUBJECT_META[slug].name}</span>
+            </span>
+            <span className="sidebar-count">{noteCount}</span>
+          </Link>
+        ))}
       </nav>
 
       <div className="sidebar-footer">
         <div className="sidebar-streak-row tabular">
           <Flame size={17} color="#D97706" strokeWidth={2.2} />
-          <span>{displayStreak} day streak</span>
+          <span>{progress.streak} day streak</span>
         </div>
         <div className="sidebar-streak-sub">
-          {hasActedToday
-            ? "Today's activity logged locally"
-            : "Sample cohort data · 2 quizzes today"}
+          {progress.activeToday
+            ? "Today counts"
+            : "Finish a quiz or DSA problem today"}
+          <br />
+          Resets at 5:30 AM IST
         </div>
       </div>
     </>
@@ -310,7 +312,7 @@ export function AppShell({
               type="button"
               className="topbar-search-btn"
               onClick={openCommandPalette}
-              aria-label="Search notes, quizzes, and challenges"
+              aria-label="Search notes, quizzes and DSA problems"
             >
               <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <Search size={15} />
@@ -319,10 +321,10 @@ export function AppShell({
               <span className="kbd-chip topbar-search-kbd">Ctrl K</span>
             </button>
 
-            <div className="avatar-chip" title="Sample cohort member">
-              <span className="avatar-circle">AN</span>
-              <span className="avatar-name">Ananya</span>
-            </div>
+            <Link href="/profile" className="avatar-chip" aria-label="Your profile">
+              <span className="avatar-circle">{user.initials}</span>
+              <span className="avatar-name">{user.name.split(" ")[0]}</span>
+            </Link>
           </div>
         </header>
 
@@ -396,7 +398,7 @@ export function AppShell({
                 ref={inputRef}
                 type="text"
                 className="cmd-input"
-                placeholder="Search 119 OS & DBMS notes, quizzes, or DSA challenges…"
+                placeholder="Search notes, quizzes and DSA problems…"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
@@ -424,7 +426,7 @@ export function AppShell({
                     color: "var(--text-subtle)",
                   }}
                 >
-                  No notes, quizzes, or challenges match &ldquo;{query}&rdquo;.
+                  No notes, quizzes or problems match &ldquo;{query}&rdquo;.
                 </div>
               ) : (
                 filtered.map((item, idx) => (

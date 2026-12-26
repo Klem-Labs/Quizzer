@@ -1,8 +1,10 @@
 import React, { Suspense } from "react";
+import { requireUser } from "@/lib/auth";
 import { RevisionClient } from "@/components/RevisionClient";
 import { getRevisionCards } from "@/lib/content";
 
-export default function RevisionPage() {
+export default async function RevisionPage() {
+  await requireUser();
   const cards = getRevisionCards();
   return (
     <Suspense

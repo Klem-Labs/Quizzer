@@ -1,10 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import katex from "katex";
+import type { SubjectSlug } from "@/lib/types";
 
 interface MarkdownRendererProps {
   markdown: string;
-  subject?: "os" | "dbms";
+  subject?: SubjectSlug;
   topic?: string;
   compact?: boolean;
   hideH1?: boolean;
@@ -34,7 +35,7 @@ function renderLatex(expr: string, displayMode: boolean): string {
 
 function resolveRelativeLink(
   rawHref: string,
-  subject?: "os" | "dbms",
+  subject?: SubjectSlug,
   topic?: string,
 ): string {
   if (/^https?:\/\//i.test(rawHref) || rawHref.startsWith("/")) return rawHref;
@@ -55,7 +56,7 @@ function resolveRelativeLink(
 
 function resolveAssetSrc(
   rawSrc: string,
-  subject?: "os" | "dbms",
+  subject?: SubjectSlug,
   topic?: string,
 ): string {
   if (/^https?:\/\//i.test(rawSrc) || rawSrc.startsWith("/")) return rawSrc;
@@ -77,7 +78,7 @@ function cleanEditorialPrefixes(text: string): string {
 function renderInline(
   rawText: string,
   keyPrefix: string,
-  subject?: "os" | "dbms",
+  subject?: SubjectSlug,
   topic?: string,
 ): React.ReactNode[] {
   const text = cleanEditorialPrefixes(rawText);
@@ -160,7 +161,7 @@ export function InlineMarkdown({
   topic,
 }: {
   text: string;
-  subject?: "os" | "dbms";
+  subject?: SubjectSlug;
   topic?: string;
 }) {
   return <>{renderInline(text, "inl", subject, topic)}</>;

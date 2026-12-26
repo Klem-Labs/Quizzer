@@ -1,17 +1,32 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { DsaClient } from "@/components/DsaClient";
-import { DAILY_DSA_CHALLENGES } from "@/lib/prototype-data";
+import { requireUser } from "@/lib/auth";
+import { utcDay } from "@/lib/day";
+import { getProblemsBySlug } from "@/lib/dsa";
+import { getScheduleDay, getScheduleDays } from "@/lib/schedule";
 
-export default function DsaPage() {
+interface DsaPageProps {
+  searchParams: Promise<{ problem?: string | string[] }>;
+}
+
+/** Shows today's problems, or the pair from the day of an earlier problem. */
+export default async function DsaPage({ searchParams }: DsaPageProps) {
+  await requireUser();
+  const { problem } = await searchParams;
+  const today = utcDay();
+  const linkedDay =
+    typeof problem === "string"
+      ? getScheduleDays().findLast((d) => d.date <= today && d.dsa.includes(problem))
+      : undefined;
+  const day = linkedDay ?? getScheduleDay(today);
+  const problems = getProblemsBySlug(day?.dsa ?? []);
+
   return (
-    <Suspense
-      fallback={
-        <div className="page-container">
-          <div className="card card-pad">Loading daily challenges…</div>
-        </div>
-      }
-    >
-      <DsaClient challenges={DAILY_DSA_CHALLENGES} />
-    </Suspense>
+    <DsaClient
+      key={day?.date}
+      day={day?.date ?? today}
+      problems={problems}
+      activeSlug={typeof problem === "string" ? problem : problems[0]?.slug}
+    />
   );
 }

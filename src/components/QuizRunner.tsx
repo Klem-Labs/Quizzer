@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -8,176 +8,288 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
-  ExternalLink,
   Flag,
   RotateCcw,
-  X,
+  Trophy,
   XCircle,
 } from "lucide-react";
-import { useLocalProgress } from "@/lib/progress";
+import {
+  checkAnswer,
+  startAttempt,
+  submitAttempt,
+  type QuestionResult,
+  type StartedAttempt,
+} from "@/app/actions/quiz";
+import type { AnswerInput } from "@/lib/grading";
+import { useProgress } from "@/lib/progress";
+import { POINTS_PER_CORRECT } from "@/lib/scoring";
+import { SUBJECT_META } from "@/lib/subjects";
+import type { QuizSummary } from "@/lib/types";
+import { NotesDrawer, type PreparedDrawerNote } from "./NotesDrawer";
 
-export interface PreparedQuizQuestion {
-  id: string;
-  topicName: string;
-  type: "MCQ_SINGLE" | "MSQ_MULTI" | "NUMERICAL";
-  difficulty: "EASY" | "MEDIUM" | "HARD";
-  stemNode: React.ReactNode;
-  options?: { key: string; text: string; node?: React.ReactNode }[];
-  correctKeys?: string[];
-  numericAnswer?: number;
-  numericTolerance?: number;
-  explanationNode: React.ReactNode;
-  sourceNoteLinks: { title: string; href: string; repoPath: string }[];
-  isSample?: boolean;
-}
-
-export interface PreparedDrawerNote {
-  repoPath: string;
-  title: string;
-  topicName: string;
-  href: string;
-  readingMinutes: number;
-  contentNode: React.ReactNode;
-}
+type Mode = "practice" | "timed";
 
 interface QuizRunnerProps {
-  quizId: string;
-  title: string;
-  subjectName: string;
-  subjectSlug: "os" | "dbms";
-  estimatedMinutes: number;
-  sourceLabel: string;
-  questions: PreparedQuizQuestion[];
+  quiz: QuizSummary;
   drawerNotes: PreparedDrawerNote[];
 }
 
-function isQuestionCorrect(
-  q: PreparedQuizQuestion,
-  selectedKeys: string[],
-  numericValue: string,
-): boolean {
-  if (q.type === "NUMERICAL") {
-    const num = Number(numericValue.trim());
-    if (!Number.isFinite(num) || q.numericAnswer === undefined) return false;
-    const tol = q.numericTolerance ?? 0.01;
-    return Math.abs(num - q.numericAnswer) <= tol;
-  }
-  const correct = [...(q.correctKeys ?? [])].sort();
-  const picked = [...selectedKeys].sort();
-  return (
-    correct.length === picked.length &&
-    correct.every((k, idx) => k === picked[idx])
+const CONNECTION_ERROR = "Could not reach the server. Check your connection and try again.";
+
+export function QuizRunner({ quiz, drawerNotes }: QuizRunnerProps) {
+  const [session, setSession] = useState<{ attempt: StartedAttempt; mode: Mode } | null>(null);
+
+  return session ? (
+    <QuizSession
+      key={session.attempt.attemptId}
+      quiz={quiz}
+      drawerNotes={drawerNotes}
+      attempt={session.attempt}
+      mode={session.mode}
+      onExit={() => setSession(null)}
+    />
+  ) : (
+    <QuizStart
+      quiz={quiz}
+      drawerNotes={drawerNotes}
+      onStart={(attempt, mode) => setSession({ attempt, mode })}
+    />
   );
 }
 
-export function QuizRunner({
-  quizId,
-  title,
-  subjectName,
-  subjectSlug,
-  estimatedMinutes,
-  sourceLabel,
-  questions,
+function QuizStart({
+  quiz,
   drawerNotes,
-}: QuizRunnerProps) {
-  const { recordQuizAttempt } = useLocalProgress();
+  onStart,
+}: QuizRunnerProps & { onStart: (attempt: StartedAttempt, mode: Mode) => void }) {
+  const { progress } = useProgress();
+  const [error, setError] = useState<string | null>(null);
+  const [pendingMode, setPendingMode] = useState<Mode | null>(null);
+  const [isPending, startTransition] = useTransition();
 
-  const [mode, setMode] = useState<"practice" | "timed">("practice");
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string[]>>({});
-  const [numericAnswers, setNumericAnswers] = useState<Record<string, string>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({});
-  const [flagged, setFlagged] = useState<Record<string, boolean>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(estimatedMinutes * 60);
+  const last = progress.quizzes[quiz.id];
+  const isToday = quiz.kind === "daily" && quiz.day === progress.today;
+  const canRank = isToday && !last;
 
-  const [notesOpen, setNotesOpen] = useState(false);
-  const [activeNotePath, setActiveNotePath] = useState(
-    drawerNotes[0]?.repoPath ?? "",
+  const begin = (mode: Mode) => {
+    setPendingMode(mode);
+    setError(null);
+    startTransition(async () => {
+      try {
+        const started = await startAttempt(quiz.id, mode);
+        if (started.ok) onStart(started, mode);
+        else setError(started.error);
+      } catch {
+        setError(CONNECTION_ERROR);
+      }
+    });
+  };
+
+  return (
+    <div className="page-container" style={{ maxWidth: 940 }}>
+      <Link href="/quizzes" className="btn btn-ghost btn-sm" style={{ marginBottom: 14 }}>
+        <ArrowLeft size={14} /> Quizzes
+      </Link>
+      <div className="card" style={{ padding: "26px 28px" }}>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
+          <span className={SUBJECT_META[quiz.subject].badgeClass}>
+            {SUBJECT_META[quiz.subject].name}
+          </span>
+          <span className="badge tabular">
+            <Clock size={12} /> {quiz.questionCount} questions · {quiz.estimatedMinutes} min
+          </span>
+          {last ? (
+            <span className="badge badge-green tabular">
+              <CheckCircle2 size={12} /> Last score {last.score}/{last.total}
+            </span>
+          ) : null}
+        </div>
+        <h1 className="page-title">{quiz.title}</h1>
+        <p style={{ margin: "6px 0 20px", fontSize: 14.5, color: "var(--text-secondary)" }}>
+          {quiz.description}
+        </p>
+
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          {(quiz.kind === "daily" && canRank
+            ? (["timed", "practice"] as const)
+            : (["practice", "timed"] as const)
+          ).map((mode, idx) => (
+            <button
+              key={mode}
+              type="button"
+              className={idx === 0 ? "btn btn-primary" : "btn btn-secondary"}
+              disabled={isPending}
+              onClick={() => begin(mode)}
+            >
+              {isPending && pendingMode === mode
+                ? "Starting…"
+                : mode === "timed"
+                  ? "Start timed quiz"
+                  : "Start practice"}
+            </button>
+          ))}
+        </div>
+        {error ? (
+          <p role="alert" className="form-message" data-tone="error" style={{ marginTop: 14 }}>
+            {error}
+          </p>
+        ) : null}
+
+        <ul className="plain-list" style={{ marginTop: 18 }}>
+          {canRank ? (
+            <li>
+              Your first timed attempt today counts for the leaderboard, at{" "}
+              {POINTS_PER_CORRECT} points per correct answer. Starting with practice gives up
+              those points.
+            </li>
+          ) : null}
+          <li>Timed mode shows answers after you submit, and submits itself when time runs out.</li>
+          <li>Practice mode explains each question as soon as you check it.</li>
+        </ul>
+      </div>
+
+      <section className="dashboard-section">
+        <h2 className="section-title" style={{ marginBottom: 10 }}>
+          Notes for this quiz
+        </h2>
+        <div className="chip-row" style={{ marginTop: 0 }}>
+          {drawerNotes.map((n) => (
+            <Link key={n.repoPath} href={n.href} className="note-chip">
+              <BookOpen size={12} />
+              <span>{n.title}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
   );
+}
+
+type Answers = Record<string, AnswerInput>;
+
+function hasAnswer(answer: AnswerInput | undefined): boolean {
+  return (answer?.keys?.length ?? 0) > 0 || Boolean(answer?.value?.trim());
+}
+
+/** Unsent answers survive a reload, because the server resumes the running attempt. */
+function readDraft(key: string): Answers {
+  try {
+    return JSON.parse(window.sessionStorage.getItem(key) ?? "{}") as Answers;
+  } catch {
+    return {};
+  }
+}
+
+function QuizSession({
+  quiz,
+  drawerNotes,
+  attempt,
+  mode,
+  onExit,
+}: QuizRunnerProps & { attempt: StartedAttempt; mode: Mode; onExit: () => void }) {
+  const { questions, attemptId } = attempt;
+  const draftKey = `quizzer-draft-${attemptId}`;
+
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [answers, setAnswers] = useState<Answers>(() => readDraft(draftKey));
+  const [results, setResults] = useState<Record<string, QuestionResult>>({});
+  const [flagged, setFlagged] = useState<Record<string, boolean>>({});
+  const [summary, setSummary] = useState<{ score: number; total: number; isRanked: boolean } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+  const [deadline] = useState(() =>
+    attempt.remainingMs === null ? null : Date.now() + attempt.remainingMs,
+  );
+  const [secondsLeft, setSecondsLeft] = useState(Math.ceil((attempt.remainingMs ?? 0) / 1000));
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [activeNotePath, setActiveNotePath] = useState(drawerNotes[0]?.repoPath ?? "");
 
   const current = questions[currentIdx];
-  const currentSelected = answers[current.id] ?? [];
-  const currentNumeric = numericAnswers[current.id] ?? "";
-  const isRevealed = mode === "practice" ? Boolean(checked[current.id]) : submitted;
+  const currentAnswer = answers[current.id];
+  const currentResult = results[current.id];
+  const isRevealed = Boolean(currentResult);
+  const submitted = summary !== null;
 
-  // Countdown timer in Timed mode
-  useEffect(() => {
-    if (mode !== "timed" || submitted) return;
-    const t = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(t);
-  }, [mode, submitted]);
-
-  const formatTimer = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  };
+  const setAnswer = useCallback(
+    (questionId: string, answer: AnswerInput) => {
+      const next = { ...answers, [questionId]: answer };
+      setAnswers(next);
+      try {
+        window.sessionStorage.setItem(draftKey, JSON.stringify(next));
+      } catch {
+        // Drafts are a convenience. The quiz works without storage.
+      }
+    },
+    [answers, draftKey],
+  );
 
   const handleSelectOption = useCallback(
     (key: string) => {
-      if (isRevealed) return;
-      setAnswers((prev) => {
-        const cur = prev[current.id] ?? [];
-        if (current.type === "MSQ_MULTI") {
-          const next = cur.includes(key)
-            ? cur.filter((k) => k !== key)
-            : [...cur, key];
-          return { ...prev, [current.id]: next };
-        }
-        return { ...prev, [current.id]: [key] };
-      });
+      if (isRevealed || submitted || isPending) return;
+      const keys = answers[current.id]?.keys ?? [];
+      const next =
+        current.type !== "MSQ_MULTI"
+          ? [key]
+          : keys.includes(key)
+            ? keys.filter((k) => k !== key)
+            : [...keys, key];
+      setAnswer(current.id, { keys: next });
     },
-    [current, isRevealed],
+    [answers, current, isRevealed, submitted, isPending, setAnswer],
   );
 
   const handleCheck = useCallback(() => {
-    if (mode !== "practice") return;
-    setChecked((prev) => ({ ...prev, [current.id]: true }));
-  }, [mode, current.id]);
+    if (mode !== "practice" || isPending) return;
+    setError(null);
+    startTransition(async () => {
+      try {
+        const checked = await checkAnswer(attemptId, current.id, answers[current.id] ?? {});
+        if (checked.ok) setResults((prev) => ({ ...prev, [current.id]: checked.result }));
+        else setError(checked.error);
+      } catch {
+        setError(CONNECTION_ERROR);
+      }
+    });
+  }, [mode, isPending, attemptId, current.id, answers]);
 
   const handleSubmit = useCallback(() => {
-    let score = 0;
-    for (const q of questions) {
-      if (isQuestionCorrect(q, answers[q.id] ?? [], numericAnswers[q.id] ?? "")) {
-        score++;
+    setError(null);
+    startTransition(async () => {
+      try {
+        const outcome = await submitAttempt(attemptId, answers);
+        if (!outcome.ok) {
+          setError(outcome.error);
+          return;
+        }
+        setResults(outcome.results);
+        setSummary(outcome);
+        window.sessionStorage.removeItem(draftKey);
+      } catch {
+        setError(CONNECTION_ERROR);
       }
-    }
-    setSubmitted(true);
-    setChecked(
-      Object.fromEntries(questions.map((q) => [q.id, true])),
-    );
-    recordQuizAttempt({
-      quizId,
-      score,
-      total: questions.length,
-      mode,
-      completedAt: new Date().toISOString(),
     });
-  }, [questions, answers, numericAnswers, quizId, mode, recordQuizAttempt]);
+  }, [attemptId, answers, draftKey]);
 
-  const handleReset = () => {
-    setCurrentIdx(0);
-    setAnswers({});
-    setNumericAnswers({});
-    setChecked({});
-    setFlagged({});
-    setSubmitted(false);
-    setSecondsLeft(estimatedMinutes * 60);
-  };
+  // The countdown submits the quiz once, with whatever has been answered.
+  const autoSubmitted = useRef(false);
+  useEffect(() => {
+    if (deadline === null || submitted) return;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      setSecondsLeft(left);
+      if (left === 0 && !autoSubmitted.current) {
+        autoSubmitted.current = true;
+        handleSubmit();
+      }
+    };
+    const timer = window.setInterval(tick, 500);
+    return () => window.clearInterval(timer);
+  }, [deadline, submitted, handleSubmit]);
 
   const openPairedNote = useCallback(
     (repoPath?: string) => {
-      if (repoPath && drawerNotes.some((n) => n.repoPath === repoPath)) {
-        setActiveNotePath(repoPath);
-      } else if (current.sourceNoteLinks[0]) {
-        const match = drawerNotes.find(
-          (n) => n.repoPath === current.sourceNoteLinks[0].repoPath,
-        );
-        if (match) setActiveNotePath(match.repoPath);
-      }
+      const target = repoPath ?? current.sourceNoteLinks[0]?.repoPath;
+      if (target && drawerNotes.some((n) => n.repoPath === target)) setActiveNotePath(target);
       setNotesOpen(true);
     },
     [drawerNotes, current],
@@ -195,7 +307,13 @@ export function QuizRunner({
         e.preventDefault();
         if (notesOpen) setNotesOpen(false);
         else openPairedNote();
-      } else if (lower === "f") {
+        return;
+      }
+      if (notesOpen) {
+        if (e.key === "Escape") setNotesOpen(false);
+        return;
+      }
+      if (lower === "f") {
         e.preventDefault();
         setFlagged((prev) => ({ ...prev, [current.id]: !prev[current.id] }));
       } else if (e.key === "ArrowRight" || lower === "j") {
@@ -205,18 +323,19 @@ export function QuizRunner({
         e.preventDefault();
         setCurrentIdx((i) => Math.max(0, i - 1));
       } else if (current.options) {
-        const digitIdx = ["1", "2", "3", "4"].indexOf(lower);
-        const letterIdx = ["a", "b", "c", "d"].indexOf(lower);
-        const optIdx = digitIdx >= 0 ? digitIdx : letterIdx;
-        if (optIdx >= 0 && current.options[optIdx]) {
+        const optIdx = Math.max("12345".indexOf(lower), "abcde".indexOf(lower));
+        if (lower.length === 1 && optIdx >= 0 && current.options[optIdx]) {
           e.preventDefault();
           handleSelectOption(current.options[optIdx].key);
-        } else if (e.key === "Enter" && !isRevealed && mode === "practice") {
-          const hasSelection = (answers[current.id] ?? []).length > 0;
-          if (hasSelection) {
-            e.preventDefault();
-            handleCheck();
-          }
+        } else if (
+          e.key === "Enter" &&
+          tag !== "BUTTON" &&
+          tag !== "A" &&
+          !isRevealed &&
+          hasAnswer(currentAnswer)
+        ) {
+          e.preventDefault();
+          handleCheck();
         }
       }
     };
@@ -226,45 +345,18 @@ export function QuizRunner({
     notesOpen,
     openPairedNote,
     current,
+    currentAnswer,
     questions.length,
     handleSelectOption,
     handleCheck,
     isRevealed,
-    mode,
-    answers,
   ]);
 
   const answeredCount = useMemo(
-    () =>
-      questions.filter(
-        (q) =>
-          (answers[q.id]?.length ?? 0) > 0 ||
-          Boolean(numericAnswers[q.id]?.trim()),
-      ).length,
-    [questions, answers, numericAnswers],
+    () => questions.filter((q) => hasAnswer(answers[q.id])).length,
+    [questions, answers],
   );
-
-  const scoreSummary = useMemo(() => {
-    let correct = 0;
-    for (const q of questions) {
-      if (isQuestionCorrect(q, answers[q.id] ?? [], numericAnswers[q.id] ?? "")) {
-        correct++;
-      }
-    }
-    return correct;
-  }, [questions, answers, numericAnswers]);
-
-  const activeDrawerNote =
-    drawerNotes.find((n) => n.repoPath === activeNotePath) ?? drawerNotes[0];
-
-  const hasCurrentAnswer =
-    current.type === "NUMERICAL"
-      ? Boolean(currentNumeric.trim())
-      : currentSelected.length > 0;
-
-  const currentIsCorrect = isRevealed
-    ? isQuestionCorrect(current, currentSelected, currentNumeric)
-    : false;
+  const timer = `${String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:${String(secondsLeft % 60).padStart(2, "0")}`;
 
   return (
     <div className="page-container" style={{ maxWidth: 940 }}>
@@ -279,73 +371,31 @@ export function QuizRunner({
           flexWrap: "wrap",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <Link href="/quizzes" className="btn btn-ghost btn-sm">
             <ArrowLeft size={14} /> Quizzes
           </Link>
-          <span
-            className={
-              subjectSlug === "os" ? "badge badge-blue" : "badge badge-green"
-            }
-          >
-            {subjectName}
+          <span className={SUBJECT_META[quiz.subject].badgeClass}>
+            {SUBJECT_META[quiz.subject].short}
           </span>
-          <span style={{ fontSize: 12, color: "var(--text-subtle)" }}>
-            {sourceLabel}
-          </span>
+          <span className="badge">{mode === "timed" ? "Timed" : "Practice"}</span>
+          {attempt.isRanked ? (
+            <span className="badge badge-amber">
+              <Trophy size={12} /> Counts for the leaderboard
+            </span>
+          ) : null}
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <div
-            role="tablist"
-            aria-label="Quiz mode"
-            style={{
-              display: "inline-flex",
-              padding: 2,
-              borderRadius: "var(--radius-md)",
-              background: "var(--bg-subtle)",
-              border: "1px solid var(--border)",
-            }}
-          >
-            {(["practice", "timed"] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                role="tab"
-                aria-selected={mode === m}
-                className="btn btn-sm"
-                style={{
-                  height: 28,
-                  background: mode === m ? "var(--bg-surface)" : "transparent",
-                  color: mode === m ? "var(--text-primary)" : "var(--text-muted)",
-                  boxShadow: mode === m ? "var(--shadow-card)" : "none",
-                }}
-                onClick={() => {
-                  if (mode !== m) {
-                    setMode(m);
-                    handleReset();
-                  }
-                }}
-              >
-                {m === "practice" ? "Practice" : "Timed"}
-              </button>
-            ))}
-          </div>
-
-          {mode === "timed" ? (
+          {mode === "timed" && !submitted ? (
             <span
-              className="badge mono"
-              style={{
-                background:
-                  secondsLeft < 120 ? "var(--danger-bg)" : "var(--bg-subtle)",
-                color:
-                  secondsLeft < 120 ? "var(--danger-text)" : "var(--text-primary)",
-              }}
+              className={secondsLeft < 120 ? "badge badge-red mono" : "badge mono"}
+              role="timer"
+              aria-label="Time left"
             >
-              <Clock size={12} /> {formatTimer(secondsLeft)}
+              <Clock size={12} /> {timer}
             </span>
           ) : null}
-
           <button
             type="button"
             className="btn btn-secondary btn-sm"
@@ -373,7 +423,7 @@ export function QuizRunner({
           }}
         >
           <h1 style={{ margin: 0, fontSize: 21, fontWeight: 700, letterSpacing: "-0.02em" }}>
-            {title}
+            {quiz.title}
           </h1>
           <span className="tabular" style={{ fontSize: 13, color: "var(--text-muted)" }}>
             {answeredCount}/{questions.length} answered
@@ -412,14 +462,10 @@ export function QuizRunner({
       >
         {questions.map((q, idx) => {
           const isCur = idx === currentIdx;
-          const isAns =
-            (answers[q.id]?.length ?? 0) > 0 ||
-            Boolean(numericAnswers[q.id]?.trim());
+          const isAns = hasAnswer(answers[q.id]);
           const isFlag = Boolean(flagged[q.id]);
-          const qRev = mode === "practice" ? Boolean(checked[q.id]) : submitted;
-          const qOk = qRev
-            ? isQuestionCorrect(q, answers[q.id] ?? [], numericAnswers[q.id] ?? "")
-            : null;
+          const qRev = Boolean(results[q.id]);
+          const qOk = results[q.id]?.correct;
 
           let bg = "var(--bg-surface)";
           let color = "var(--text-secondary)";
@@ -429,7 +475,7 @@ export function QuizRunner({
             bg = "var(--success-bg)";
             color = "var(--success-text)";
             border = "var(--success)";
-          } else if (qRev && qOk === false) {
+          } else if (qRev) {
             bg = "var(--danger-bg)";
             color = "var(--danger-text)";
             border = "var(--danger)";
@@ -449,6 +495,7 @@ export function QuizRunner({
               onClick={() => setCurrentIdx(idx)}
               className="mono"
               aria-current={isCur ? "step" : undefined}
+              aria-label={`Question ${idx + 1}${qRev ? (qOk ? ", correct" : ", incorrect") : isAns ? ", answered" : ""}${isFlag ? ", flagged" : ""}`}
               style={{
                 position: "relative",
                 width: 36,
@@ -465,7 +512,6 @@ export function QuizRunner({
               {idx + 1}
               {isFlag ? (
                 <span
-                  aria-label="Flagged"
                   style={{
                     position: "absolute",
                     top: 3,
@@ -483,8 +529,9 @@ export function QuizRunner({
       </div>
 
       {/* Submitted summary banner */}
-      {submitted ? (
+      {summary ? (
         <div
+          role="status"
           className="card card-pad"
           style={{
             marginBottom: 18,
@@ -499,17 +546,19 @@ export function QuizRunner({
         >
           <div>
             <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text-primary)" }}>
-              Completed: {scoreSummary} / {questions.length} (
-              {Math.round((scoreSummary / questions.length) * 100)}%)
+              {summary.score} of {summary.total} correct (
+              {Math.round((summary.score / summary.total) * 100)}%)
             </div>
             <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 2 }}>
-              Progress saved locally to your dashboard and streak heatmap. Review
-              each explanation or open the paired topic notes below.
+              {summary.isRanked
+                ? `${summary.score * POINTS_PER_CORRECT} points added to the leaderboard. `
+                : ""}
+              Saved to your streak. Step through the questions to read each explanation.
             </div>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset}>
-              <RotateCcw size={13} /> Retake
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onExit}>
+              <RotateCcw size={13} /> New attempt
             </button>
             <Link href="/" className="btn btn-primary btn-sm">
               Back to dashboard
@@ -535,8 +584,8 @@ export function QuizRunner({
               Question {currentIdx + 1} of {questions.length}
             </span>
             <span className="badge">{current.topicName}</span>
-            {current.isSample ? (
-              <span className="badge badge-amber">Sample item</span>
+            {current.type === "MSQ_MULTI" ? (
+              <span className="badge badge-blue">Select all that apply</span>
             ) : null}
           </div>
 
@@ -577,21 +626,19 @@ export function QuizRunner({
                 marginBottom: 6,
               }}
             >
-              Numeric answer
+              Numeric answer{current.numericUnit ? ` (${current.numericUnit})` : ""}
             </label>
             <input
               id="num-input"
               type="text"
               inputMode="decimal"
-              disabled={isRevealed}
-              value={currentNumeric}
-              onChange={(e) =>
-                setNumericAnswers((prev) => ({
-                  ...prev,
-                  [current.id]: e.target.value,
-                }))
-              }
-              placeholder="Enter value…"
+              disabled={isRevealed || submitted}
+              autoComplete="off"
+              value={currentAnswer?.value ?? ""}
+              onChange={(e) => setAnswer(current.id, { value: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && hasAnswer(currentAnswer)) handleCheck();
+              }}
               style={{
                 width: "100%",
                 height: 42,
@@ -601,12 +648,17 @@ export function QuizRunner({
                 fontSize: 15,
               }}
             />
+            {currentResult ? (
+              <p style={{ margin: "8px 0 0", fontSize: 13.5, color: "var(--text-secondary)" }}>
+                Correct answer: <strong>{currentResult.numericAnswer}</strong>
+              </p>
+            ) : null}
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {current.options?.map((opt) => {
-              const selected = currentSelected.includes(opt.key);
-              const isCorrectOpt = current.correctKeys?.includes(opt.key);
+              const selected = currentAnswer?.keys?.includes(opt.key) ?? false;
+              const isCorrectOpt = currentResult?.correctKeys?.includes(opt.key);
               let state: "idle" | "selected" | "correct" | "wrong" = "idle";
               if (isRevealed) {
                 if (isCorrectOpt) state = "correct";
@@ -622,10 +674,11 @@ export function QuizRunner({
                   disabled={isRevealed}
                   className="quiz-option"
                   data-state={state}
+                  aria-pressed={selected}
                   onClick={() => handleSelectOption(opt.key)}
                 >
                   <span className="quiz-option-key">{opt.key}</span>
-                  <span style={{ flex: 1 }}>{opt.node ?? opt.text}</span>
+                  <span style={{ flex: 1 }}>{opt.node}</span>
                   {isRevealed && isCorrectOpt ? (
                     <CheckCircle2 size={18} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} />
                   ) : null}
@@ -665,10 +718,10 @@ export function QuizRunner({
               <button
                 type="button"
                 className="btn btn-primary"
-                disabled={!hasCurrentAnswer}
+                disabled={!hasAnswer(currentAnswer) || isPending}
                 onClick={handleCheck}
               >
-                Check answer
+                {isPending ? "Checking…" : "Check answer"}
               </button>
             ) : null}
 
@@ -689,27 +742,34 @@ export function QuizRunner({
             ) : !submitted ? (
               <button
                 type="button"
-                className="btn btn-primary"
+                className={isRevealed || mode === "timed" ? "btn btn-primary" : "btn btn-secondary"}
+                disabled={isPending || answeredCount === 0}
                 onClick={handleSubmit}
               >
-                Submit quiz
+                {isPending ? "Submitting…" : "Submit quiz"}
               </button>
             ) : null}
           </div>
         </div>
 
-        {/* Explanation (ONLY shown when revealed in Practice mode or after Submit in Timed mode) */}
-        {isRevealed ? (
+        {error ? (
+          <p role="alert" className="form-message" data-tone="error" style={{ marginTop: 14 }}>
+            {error}
+          </p>
+        ) : null}
+
+        {/* The server sends the explanation only after the question has been answered */}
+        {currentResult ? (
           <div
             style={{
               marginTop: 20,
               padding: "16px 18px",
               borderRadius: "var(--radius-md)",
-              background: currentIsCorrect
+              background: currentResult.correct
                 ? "var(--success-bg)"
                 : "var(--danger-bg)",
               border: `1px solid ${
-                currentIsCorrect
+                currentResult.correct
                   ? "var(--success-border)"
                   : "var(--danger-border)"
               }`,
@@ -722,24 +782,24 @@ export function QuizRunner({
                 gap: 7,
                 fontSize: 14,
                 fontWeight: 700,
-                color: currentIsCorrect
+                color: currentResult.correct
                   ? "var(--success-text)"
                   : "var(--danger-text)",
                 marginBottom: 8,
               }}
             >
-              {currentIsCorrect ? (
+              {currentResult.correct ? (
                 <>
                   <CheckCircle2 size={16} /> Correct
                 </>
               ) : (
                 <>
-                  <XCircle size={16} /> Not quite — review the explanation
+                  <XCircle size={16} /> Not quite. Review the explanation.
                 </>
               )}
             </div>
 
-            {current.explanationNode}
+            {currentResult.explanationNode}
 
             {current.sourceNoteLinks.length > 0 ? (
               <div
@@ -795,75 +855,13 @@ export function QuizRunner({
         </span>
       </div>
 
-      {/* Slide-over Paired Topic Notes Drawer */}
-      {notesOpen && activeDrawerNote ? (
-        <div
-          className="drawer-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Paired topic study notes"
-          onClick={() => setNotesOpen(false)}
-        >
-          <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
-            <div className="drawer-head">
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)" }}>
-                  Paired Topic Notes
-                </div>
-                <div style={{ fontSize: 12, color: "var(--text-subtle)" }}>
-                  Your quiz progress stays saved while you read.
-                </div>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <Link
-                  href={activeDrawerNote.href}
-                  className="btn btn-secondary btn-sm"
-                >
-                  Full view <ExternalLink size={12} />
-                </Link>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  aria-label="Close topic notes drawer"
-                  onClick={() => setNotesOpen(false)}
-                >
-                  <X size={17} />
-                </button>
-              </div>
-            </div>
-
-            {drawerNotes.length > 1 ? (
-              <div
-                style={{
-                  display: "flex",
-                  gap: 6,
-                  overflowX: "auto",
-                  padding: "10px 18px",
-                  borderBottom: "1px solid var(--border)",
-                  background: "var(--bg-canvas)",
-                  flexShrink: 0,
-                }}
-              >
-                {drawerNotes.map((n) => (
-                  <button
-                    key={n.repoPath}
-                    type="button"
-                    className={
-                      n.repoPath === activeDrawerNote.repoPath
-                        ? "btn btn-primary btn-sm"
-                        : "btn btn-secondary btn-sm"
-                    }
-                    onClick={() => setActiveNotePath(n.repoPath)}
-                  >
-                    {n.title}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-
-            <div className="drawer-body">{activeDrawerNote.contentNode}</div>
-          </div>
-        </div>
+      {notesOpen ? (
+        <NotesDrawer
+          notes={drawerNotes}
+          activePath={activeNotePath}
+          onSelect={setActiveNotePath}
+          onClose={() => setNotesOpen(false)}
+        />
       ) : null}
     </div>
   );

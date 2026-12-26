@@ -1,4 +1,4 @@
-export type SubjectSlug = "os" | "dbms";
+export type SubjectSlug = "os" | "dbms" | "cn";
 
 export interface TocHeading {
   depth: 2 | 3;
@@ -49,13 +49,24 @@ export interface SubjectInfo {
   totalQuestions: number;
 }
 
-export type QuestionType = "MCQ_SINGLE" | "MSQ_MULTI" | "NUMERICAL";
+export type QuestionType =
+  | "MCQ_SINGLE"
+  | "MSQ_MULTI"
+  | "NUMERICAL"
+  | "CODE_OUTPUT";
 
 export interface QuizOption {
   key: string;
   text: string;
 }
 
+export interface NoteLink {
+  title: string;
+  href: string;
+  repoPath: string;
+}
+
+/** A question with its answer key. Never pass this to a client component. */
 export interface QuizQuestion {
   id: string;
   subject: SubjectSlug;
@@ -68,26 +79,34 @@ export interface QuizQuestion {
   correctKeys?: string[];
   numericAnswer?: number;
   numericTolerance?: number;
+  numericUnit?: string;
   explanationMarkdown: string;
+  distractorRationales: Record<string, string>;
   sourceNotePaths: string[];
-  sourceNoteLinks: { title: string; href: string; repoPath: string }[];
+  sourceNoteLinks: NoteLink[];
   estimatedSec: number;
-  isSample?: boolean;
 }
 
-export interface QuizDefinition {
+/** What quiz cards need. Contains no questions, so it is safe for the browser. */
+export interface QuizSummary {
   id: string;
   title: string;
-  shortTitle: string;
   description: string;
   kind: "daily" | "topic";
+  /** Scheduled UTC day, for daily quizzes. */
+  day?: string;
   subject: SubjectSlug;
-  subjectName: string;
   topics: { slug: string; name: string; noteHref: string }[];
+  /** Questions in one attempt. */
+  questionCount: number;
+  /** Questions available to draw from. */
+  bankSize: number;
   estimatedMinutes: number;
+}
+
+export interface Quiz extends QuizSummary {
   questions: QuizQuestion[];
-  sourceLabel: string;
-  pairedNotes: { title: string; href: string; topicName: string; repoPath: string }[];
+  pairedNotes: (NoteLink & { topicName: string })[];
 }
 
 export interface RevisionCard {
@@ -103,38 +122,34 @@ export interface RevisionCard {
   sourceHref: string;
 }
 
-export interface DsaChallenge {
-  id: string;
+export interface DsaProblem {
+  slug: string;
+  number: number;
   title: string;
   difficulty: "Easy" | "Medium" | "Hard";
+  concept: string;
   estimatedMinutes: number;
-  patterns: string[];
-  summary: string;
-  prompt: string;
-  examples: { input: string; output: string; explanation: string }[];
-  constraints: string[];
+  /** Why the problem is worth solving. */
+  why: string;
   hints: string[];
-  complexity: { approach: string; time: string; space: string }[];
-  pairedNoteTitle: string;
-  pairedNoteHref: string;
-  pairedTopicLabel: string;
-  isSample: true;
+  url: string;
+  note: { title: string; href: string; label: string } | null;
 }
 
 export interface CohortMember {
   id: string;
   name: string;
   initials: string;
-  isCurrentUser?: boolean;
+  leetcodeUsername: string | null;
+  isCurrentUser: boolean;
   streak: number;
   longestStreak: number;
   quizzesCompleted: number;
   dsaSolved: number;
-  osAccuracy: number;
-  dbmsAccuracy: number;
-  weeklyPoints: number;
-  monthlyPoints: number;
-  allTimePoints: number;
+  /** Percentage by subject, or null before the first submitted quiz. */
+  accuracy: Record<SubjectSlug, number | null>;
+  overallAccuracy: number | null;
+  points: { weekly: number; monthly: number; allTime: number };
 }
 
 export interface HeatmapDay {
@@ -154,4 +169,17 @@ export interface SearchItem {
   subtitle: string;
   href: string;
   badge: string;
+}
+
+/** The signed-in member's progress, shared with client components. */
+export interface MemberProgress {
+  today: string;
+  readNotes: string[];
+  reviewedCardIds: string[];
+  solvedDsa: string[];
+  /** Latest result by quiz ID. The ranked attempt wins for daily quizzes. */
+  quizzes: Record<string, { score: number; total: number; ranked: boolean }>;
+  streak: number;
+  longestStreak: number;
+  activeToday: boolean;
 }

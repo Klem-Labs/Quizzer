@@ -1,10 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
+import { formatDay, utcDay } from "./day";
+import { getDsaProblems } from "./dsa";
+import { getScheduleDay } from "./schedule";
+import { SUBJECT_META, SUBJECT_SLUGS, isSubjectSlug } from "./subjects";
 import type {
   NoteDocument,
   NoteSummary,
-  QuizDefinition,
+  Quiz,
   QuizQuestion,
+  QuizSummary,
   RevisionCard,
   SearchItem,
   SubjectInfo,
@@ -12,7 +17,6 @@ import type {
   TocHeading,
   TopicInfo,
 } from "./types";
-import { DAILY_DSA_CHALLENGES, DBMS_SAMPLE_QUESTIONS } from "./prototype-data";
 
 interface RawSubjectJson {
   slug: SubjectSlug;
@@ -21,31 +25,33 @@ interface RawSubjectJson {
   topics: { slug: string; name: string }[];
 }
 
-interface RawQuestionFile {
-  subject: string;
-  topic: string;
-  questions: {
-    id: string;
-    type: string;
-    difficulty: string;
-    stemMarkdown: string;
-    options?: { key: string; text: string }[];
-    answer?: {
-      correctKeys?: string[];
-      value?: number;
-      tolerance?: number;
-      markingPoints?: string[];
-      modelAnswerSummary?: string;
-    };
-    explanationMarkdown?: string;
-    sourceNotes?: string[];
-    estimatedSec?: number;
-    includeInQuizScore?: boolean;
-  }[];
+interface RawQuestion {
+  id: string;
+  type: string;
+  difficulty: QuizQuestion["difficulty"];
+  stemMarkdown: string;
+  options?: { key: string; text: string }[];
+  answer?: {
+    correctKeys?: string[];
+    numericValue?: number;
+    tolerance?: number;
+    unit?: string;
+    markingPoints?: string[];
+    modelAnswerSummary?: string;
+  };
+  explanationMarkdown?: string;
+  distractorRationales?: Record<string, string>;
+  sourceNotes?: string[];
+  estimatedSec?: number;
 }
 
 const NOTES_ROOT = path.join(process.cwd(), "notes");
 const QUESTIONS_ROOT = path.join(process.cwd(), "content", "questions");
+
+/** Questions drawn from the bank for one topic quiz attempt. */
+export const TOPIC_QUIZ_SIZE = 10;
+
+const QUIZ_TYPES = new Set(["MCQ_SINGLE", "MSQ_MULTI", "NUMERICAL", "CODE_OUTPUT"]);
 
 export function slugifyHeading(text: string): string {
   return text
@@ -165,8 +171,8 @@ function estimateReadingMinutes(body: string): number {
 
 function repoPathToHref(repoPath: string): string | null {
   const norm = repoPath.replace(/\\/g, "/");
-  const m = norm.match(/^notes\/(os|dbms)\/([^/]+)\/([^/]+)\.md$/);
-  if (!m) return null;
+  const m = norm.match(/^notes\/([^/]+)\/([^/]+)\/([^/]+)\.md$/);
+  if (!m || !isSubjectSlug(m[1])) return null;
   return `/notes/${m[1]}/${m[2]}/${m[3]}`;
 }
 
@@ -176,95 +182,77 @@ function readSubjectJson(subject: SubjectSlug): RawSubjectJson | null {
   return JSON.parse(fs.readFileSync(jsonPath, "utf8")) as RawSubjectJson;
 }
 
-function readOsQuestionsByTopic(): Map<string, QuizQuestion[]> {
-  const map = new Map<string, QuizQuestion[]>();
-  const osSubject = readSubjectJson("os");
-  const topicNameMap = new Map(
-    (osSubject?.topics ?? []).map((t) => [t.slug, t.name]),
-  );
-
-  const osDir = path.join(QUESTIONS_ROOT, "os");
-  if (!fs.existsSync(osDir)) return map;
-
-  for (const topicSlug of fs.readdirSync(osDir)) {
-    const medPath = path.join(osDir, topicSlug, "medium.json");
-    if (!fs.existsSync(medPath)) continue;
-    const raw = JSON.parse(fs.readFileSync(medPath, "utf8")) as RawQuestionFile;
-    const topicName = topicNameMap.get(topicSlug) ?? topicSlug;
-    const questions: QuizQuestion[] = [];
-
-    for (const q of raw.questions) {
-      if (q.includeInQuizScore === false) continue;
-      if (
-        q.type !== "MCQ_SINGLE" &&
-        q.type !== "MSQ_MULTI" &&
-        q.type !== "NUMERICAL"
-      ) {
-        continue;
-      }
-      const sourceNotePaths = q.sourceNotes ?? [];
-      questions.push({
-        id: q.id,
-        subject: "os",
-        topic: topicSlug,
-        topicName,
-        type: q.type,
-        difficulty:
-          q.difficulty === "EASY" || q.difficulty === "HARD"
-            ? q.difficulty
-            : "MEDIUM",
-        stemMarkdown: q.stemMarkdown,
-        options: q.options,
-        correctKeys: q.answer?.correctKeys,
-        numericAnswer: q.answer?.value,
-        numericTolerance: q.answer?.tolerance,
-        explanationMarkdown: q.explanationMarkdown ?? "",
-        sourceNotePaths,
-        sourceNoteLinks: sourceNotePaths
-          .map((p) => {
-            const href = repoPathToHref(p);
-            if (!href) return null;
-            return {
-              title: path.posix.basename(p, ".md").replace(/-/g, " "),
-              href,
-              repoPath: p,
-            };
-          })
-          .filter(
-            (x): x is { title: string; href: string; repoPath: string } =>
-              x !== null,
-          ),
-        estimatedSec: q.estimatedSec ?? 90,
-        isSample: false,
-      });
-    }
-    map.set(topicSlug, questions);
-  }
-  return map;
+function readRawQuestions(subject: SubjectSlug, topic: string): RawQuestion[] {
+  const dir = path.join(QUESTIONS_ROOT, subject, topic);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .flatMap(
+      (f) =>
+        (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")) as {
+          questions: RawQuestion[];
+        }).questions,
+    );
 }
 
 let _cachedSubjects: SubjectInfo[] | null = null;
 let _cachedNotesMap: Map<string, NoteSummary> | null = null;
-let _cachedOsQuestions: Map<string, QuizQuestion[]> | null = null;
+let _cachedBank: Map<string, QuizQuestion[]> | null = null;
+let _cachedQuestionsById: Map<string, QuizQuestion> | null = null;
+let _cachedCards: RevisionCard[] | null = null;
 
-function getOsQuestionsMap(): Map<string, QuizQuestion[]> {
-  if (!_cachedOsQuestions) {
-    _cachedOsQuestions = readOsQuestionsByTopic();
+/** Auto-graded questions by "subject/topic". */
+function getQuestionBank(): Map<string, QuizQuestion[]> {
+  if (_cachedBank) return _cachedBank;
+  const bank = new Map<string, QuizQuestion[]>();
+  for (const subject of SUBJECT_SLUGS) {
+    for (const topic of readSubjectJson(subject)?.topics ?? []) {
+      bank.set(
+        `${subject}/${topic.slug}`,
+        readRawQuestions(subject, topic.slug)
+          .filter((q) => QUIZ_TYPES.has(q.type))
+          .map((q) => ({
+            id: q.id,
+            subject,
+            topic: topic.slug,
+            topicName: topic.name,
+            type: q.type as QuizQuestion["type"],
+            difficulty: q.difficulty,
+            stemMarkdown: q.stemMarkdown,
+            options: q.options,
+            correctKeys: q.answer?.correctKeys,
+            numericAnswer: q.answer?.numericValue,
+            numericTolerance: q.answer?.tolerance,
+            numericUnit: q.answer?.unit,
+            explanationMarkdown: q.explanationMarkdown ?? "",
+            distractorRationales: q.distractorRationales ?? {},
+            sourceNotePaths: q.sourceNotes ?? [],
+            sourceNoteLinks: [],
+            estimatedSec: q.estimatedSec ?? 90,
+          })),
+      );
+    }
   }
-  return _cachedOsQuestions;
+  _cachedBank = bank;
+  return bank;
+}
+
+export function getQuestionsByIds(ids: string[]): QuizQuestion[] {
+  _cachedQuestionsById ??= new Map(
+    [...getQuestionBank().values()].flat().map((q) => [q.id, q]),
+  );
+  const byId = _cachedQuestionsById;
+  return withNoteLinks(ids.flatMap((id) => byId.get(id) ?? []));
 }
 
 export function getSubjects(): SubjectInfo[] {
   if (_cachedSubjects) return _cachedSubjects;
 
-  const osQuestions = getOsQuestionsMap();
-  const dbmsCounts = new Map<string, number>();
-  for (const q of DBMS_SAMPLE_QUESTIONS) {
-    dbmsCounts.set(q.topic, (dbmsCounts.get(q.topic) ?? 0) + 1);
-  }
-
+  const bank = getQuestionBank();
   const subjects: SubjectInfo[] = [];
-  for (const slug of ["os", "dbms"] as SubjectSlug[]) {
+  for (const slug of SUBJECT_SLUGS) {
     const raw = readSubjectJson(slug);
     if (!raw) continue;
 
@@ -310,10 +298,7 @@ export function getSubjects(): SubjectInfo[] {
         }
       }
 
-      const questionCount =
-        slug === "os"
-          ? (osQuestions.get(t.slug)?.length ?? 0)
-          : (dbmsCounts.get(t.slug) ?? 0);
+      const questionCount = bank.get(`${slug}/${t.slug}`)?.length ?? 0;
 
       totalNotes += notes.length;
       totalQuestions += questionCount;
@@ -367,7 +352,7 @@ export function getNoteDocument(
   topic: string,
   slug: string,
 ): NoteDocument | null {
-  if (subject !== "os" && subject !== "dbms") return null;
+  if (!isSubjectSlug(subject)) return null;
   const safeTopic = path.basename(topic);
   const safeSlug = path.basename(slug);
   const filePath = path.join(NOTES_ROOT, subject, safeTopic, `${safeSlug}.md`);
@@ -435,7 +420,7 @@ export function resolveNotesForDrawer(
   const unique = Array.from(new Set(repoPaths));
   const results = [];
   for (const rp of unique) {
-    const m = rp.replace(/\\/g, "/").match(/^notes\/(os|dbms)\/([^/]+)\/([^/]+)\.md$/);
+    const m = rp.match(/^notes\/([^/]+)\/([^/]+)\/([^/]+)\.md$/);
     if (!m) continue;
     const doc = getNoteDocument(m[1], m[2], m[3]);
     if (!doc) continue;
@@ -452,211 +437,138 @@ export function resolveNotesForDrawer(
   return results;
 }
 
-function enrichQuestionLinks(questions: QuizQuestion[]): QuizQuestion[] {
-  const notesMap = getNotesByRepoPathMap();
+function withNoteLinks(questions: QuizQuestion[]): QuizQuestion[] {
+  const notes = getNotesByRepoPathMap();
   return questions.map((q) => ({
     ...q,
-    sourceNoteLinks: q.sourceNotePaths
-      .map((p) => {
-        const note = notesMap.get(p);
-        if (note) {
-          return { title: note.title, href: note.href, repoPath: note.repoPath };
-        }
-        const href = repoPathToHref(p);
-        if (!href) return null;
-        return {
-          title: path.posix.basename(p, ".md").replace(/-/g, " "),
-          href,
-          repoPath: p,
-        };
-      })
-      .filter(
-        (x): x is { title: string; href: string; repoPath: string } =>
-          x !== null,
-      ),
+    sourceNoteLinks: q.sourceNotePaths.flatMap((p) => {
+      const note = notes.get(p);
+      return note
+        ? [{ title: note.title, href: note.href, repoPath: note.repoPath }]
+        : [];
+    }),
   }));
 }
 
-function collectPairedNotes(
-  questions: QuizQuestion[],
-): { title: string; href: string; topicName: string; repoPath: string }[] {
-  const notesMap = getNotesByRepoPathMap();
-  const seen = new Set<string>();
-  const paired: {
-    title: string;
-    href: string;
-    topicName: string;
-    repoPath: string;
-  }[] = [];
-
-  for (const q of questions) {
-    for (const p of q.sourceNotePaths) {
-      if (seen.has(p)) continue;
-      seen.add(p);
-      const n = notesMap.get(p);
-      if (n) {
-        paired.push({
-          title: n.title,
-          href: n.href,
-          topicName: n.topicName,
-          repoPath: n.repoPath,
-        });
-      }
-    }
-  }
-  return paired;
+function collectPairedNotes(questions: QuizQuestion[]): Quiz["pairedNotes"] {
+  const notes = getNotesByRepoPathMap();
+  const paths = new Set(questions.flatMap((q) => q.sourceNotePaths));
+  return [...paths].flatMap((p) => {
+    const n = notes.get(p);
+    return n
+      ? [{ title: n.title, href: n.href, topicName: n.topicName, repoPath: p }]
+      : [];
+  });
 }
 
-export function getAllQuizzes(): QuizDefinition[] {
-  const subjects = getSubjects();
-  const osSubj = subjects.find((s) => s.slug === "os");
-  const dbmsSubj = subjects.find((s) => s.slug === "dbms");
-  const osQMap = getOsQuestionsMap();
-
-  const quizzes: QuizDefinition[] = [];
-
-  // 1. Daily OS Quiz (curated mix across 3 real OS topics)
-  const vmQs = (osQMap.get("virtual-memory") ?? []).slice(0, 3);
-  const cpuQs = (osQMap.get("cpu-scheduling") ?? []).slice(0, 2);
-  const dlQs = (osQMap.get("deadlocks") ?? []).slice(0, 2);
-  const dailyOsQs = enrichQuestionLinks([...vmQs, ...cpuQs, ...dlQs]);
-
-  quizzes.push({
-    id: "daily-os",
-    title: "Today's Operating Systems Quiz",
-    shortTitle: "Daily OS Quiz",
-    description:
-      "Mixed drill on Virtual Memory (TLB & demand paging), CPU Scheduling, and Deadlocks — pulled directly from content/questions/os/.",
-    kind: "daily",
-    subject: "os",
-    subjectName: "Operating Systems",
-    topics: [
-      {
-        slug: "virtual-memory",
-        name: "Virtual Memory",
-        noteHref: "/notes/os/virtual-memory/tlb-and-effective-access-time",
-      },
-      {
-        slug: "cpu-scheduling",
-        name: "CPU Scheduling",
-        noteHref: "/notes/os/cpu-scheduling/scheduler-types",
-      },
-      {
-        slug: "deadlocks",
-        name: "Deadlocks",
-        noteHref: "/notes/os/deadlocks/deadlock-basics",
-      },
-    ],
-    estimatedMinutes: Math.max(8, Math.round(dailyOsQs.length * 1.5)),
-    questions: dailyOsQs,
-    sourceLabel: "content/questions/os",
-    pairedNotes: collectPairedNotes(dailyOsQs),
-  });
-
-  // 2. Daily DBMS Quiz (sample items grounded in notes/dbms/)
-  const dailyDbmsQs = enrichQuestionLinks(DBMS_SAMPLE_QUESTIONS.slice(0, 6));
-  quizzes.push({
-    id: "daily-dbms",
-    title: "Today's DBMS Quiz",
-    shortTitle: "Daily DBMS Quiz",
-    description:
-      "Focused practice on BCNF, Two-phase Locking, Locks, Deadlocks, Three-schema Architecture, and B+ Trees — grounded in notes/dbms/.",
-    kind: "daily",
-    subject: "dbms",
-    subjectName: "Database Management Systems",
-    topics: [
-      {
-        slug: "normalization",
-        name: "Normalization",
-        noteHref: "/notes/dbms/normalization/boyce-codd-normal-form",
-      },
-      {
-        slug: "concurrency-control",
-        name: "Concurrency Control",
-        noteHref: "/notes/dbms/concurrency-control/two-phase-locking",
-      },
-      {
-        slug: "indexing",
-        name: "Indexing",
-        noteHref: "/notes/dbms/indexing/b-trees-and-b-plus-trees",
-      },
-    ],
-    estimatedMinutes: 10,
-    questions: dailyDbmsQs,
-    sourceLabel: "Sample · notes/dbms",
-    pairedNotes: collectPairedNotes(dailyDbmsQs),
-  });
-
-  // 3. Topic-wise OS quizzes (all 11 real OS topics)
-  for (const t of osSubj?.topics ?? []) {
-    const rawQs = osQMap.get(t.slug) ?? [];
-    if (rawQs.length === 0) continue;
-    const qs = enrichQuestionLinks(rawQs.slice(0, 8));
-    const firstNote = t.notes[0];
-    quizzes.push({
-      id: `os-${t.slug}`,
-      title: `${t.name} Quiz`,
-      shortTitle: t.name,
-      description: `Practice questions from Operating Systems → ${t.name}, paired directly with the topic notes.`,
-      kind: "topic",
-      subject: "os",
-      subjectName: "Operating Systems",
-      topics: [
-        {
-          slug: t.slug,
-          name: t.name,
-          noteHref: firstNote?.href ?? "/notes",
-        },
-      ],
-      estimatedMinutes: Math.max(6, Math.round(qs.length * 1.5)),
-      questions: qs,
-      sourceLabel: `content/questions/os/${t.slug}`,
-      pairedNotes: collectPairedNotes(qs),
-    });
-  }
-
-  // 4. Topic-wise DBMS quizzes (topics with sample questions grounded in notes/dbms/)
-  const dbmsByTopic = new Map<string, QuizQuestion[]>();
-  for (const q of DBMS_SAMPLE_QUESTIONS) {
-    const list = dbmsByTopic.get(q.topic) ?? [];
-    list.push(q);
-    dbmsByTopic.set(q.topic, list);
-  }
-  for (const t of dbmsSubj?.topics ?? []) {
-    const rawQs = dbmsByTopic.get(t.slug);
-    if (!rawQs || rawQs.length === 0) continue;
-    const qs = enrichQuestionLinks(rawQs);
-    const firstNote = t.notes[0];
-    quizzes.push({
-      id: `dbms-${t.slug}`,
-      title: `${t.name} Quiz`,
-      shortTitle: t.name,
-      description: `Sample questions grounded strictly in notes/dbms/${t.slug}/ Markdown notes.`,
-      kind: "topic",
-      subject: "dbms",
-      subjectName: "Database Management Systems",
-      topics: [
-        {
-          slug: t.slug,
-          name: t.name,
-          noteHref: firstNote?.href ?? "/notes",
-        },
-      ],
-      estimatedMinutes: Math.max(4, qs.length * 2),
-      questions: qs,
-      sourceLabel: `Sample · notes/dbms/${t.slug}`,
-      pairedNotes: collectPairedNotes(qs),
-    });
-  }
-
-  return quizzes;
+function getTopic(subject: SubjectSlug, slug: string): TopicInfo | undefined {
+  return getSubjects()
+    .find((s) => s.slug === subject)
+    ?.topics.find((t) => t.slug === slug);
 }
 
-export function getQuizById(id: string): QuizDefinition | null {
-  return getAllQuizzes().find((q) => q.id === id) ?? null;
+export function getTopicLinks(
+  subject: SubjectSlug,
+  slugs: string[],
+): QuizSummary["topics"] {
+  return slugs.flatMap((slug) => {
+    const topic = getTopic(subject, slug);
+    return topic
+      ? [
+          {
+            slug,
+            name: topic.name,
+            noteHref: topic.notes[0]?.href ?? `/notes?subject=${subject}`,
+          },
+        ]
+      : [];
+  });
+}
+
+function toMinutes(questions: QuizQuestion[]): number {
+  return Math.max(
+    5,
+    Math.round(questions.reduce((sum, q) => sum + q.estimatedSec, 0) / 60),
+  );
+}
+
+export function dailyQuizId(day: string, subject: SubjectSlug): string {
+  return `daily-${day}-${subject}`;
+}
+
+/** A day's quizzes, or none if the day is in the future or not scheduled. */
+export function getDailyQuizzes(day: string): Quiz[] {
+  if (day > utcDay()) return [];
+  return (getScheduleDay(day)?.quizzes ?? []).map((entry) => {
+    const questions = getQuestionsByIds(entry.questionIds);
+    const topics = getTopicLinks(entry.subject, entry.topics);
+    return {
+      id: dailyQuizId(day, entry.subject),
+      title: `${SUBJECT_META[entry.subject].short} Quiz, ${formatDay(day)}`,
+      description: `${questions.length} questions on ${topics
+        .map((t) => t.name)
+        .join(" and ")}.`,
+      kind: "daily" as const,
+      day,
+      subject: entry.subject,
+      topics,
+      questionCount: questions.length,
+      bankSize: questions.length,
+      estimatedMinutes: toMinutes(questions),
+      questions,
+      pairedNotes: collectPairedNotes(questions),
+    };
+  });
+}
+
+function buildTopicQuiz(topic: TopicInfo): Quiz | null {
+  const questions = getQuestionBank().get(`${topic.subject}/${topic.slug}`) ?? [];
+  if (questions.length === 0) return null;
+  const questionCount = Math.min(TOPIC_QUIZ_SIZE, questions.length);
+  return {
+    id: `${topic.subject}-${topic.slug}`,
+    title: topic.name,
+    description: `${questionCount} questions per attempt from a bank of ${questions.length}. Questions you have not seen come first.`,
+    kind: "topic",
+    subject: topic.subject,
+    topics: getTopicLinks(topic.subject, [topic.slug]),
+    questionCount,
+    bankSize: questions.length,
+    estimatedMinutes: Math.max(
+      5,
+      Math.round((toMinutes(questions) * questionCount) / questions.length),
+    ),
+    questions,
+    pairedNotes: collectPairedNotes(questions),
+  };
+}
+
+function getTopicQuizzes(): Quiz[] {
+  return getSubjects()
+    .flatMap((s) => s.topics)
+    .flatMap((t) => buildTopicQuiz(t) ?? []);
+}
+
+/** Drops the questions, so the result can be passed to client components. */
+export function toQuizSummary(quiz: Quiz): QuizSummary {
+  const summary: Partial<Quiz> = { ...quiz };
+  delete summary.questions;
+  delete summary.pairedNotes;
+  return summary as QuizSummary;
+}
+
+export function getTopicQuizSummaries(): QuizSummary[] {
+  return getTopicQuizzes().map(toQuizSummary);
+}
+
+export function getQuizById(id: string): Quiz | null {
+  const daily = id.match(/^daily-(\d{4}-\d{2}-\d{2})-[a-z]+$/);
+  if (daily) return getDailyQuizzes(daily[1]).find((q) => q.id === id) ?? null;
+  return getTopicQuizzes().find((q) => q.id === id) ?? null;
 }
 
 export function getRevisionCards(): RevisionCard[] {
+  if (_cachedCards) return _cachedCards;
   const cards: RevisionCard[] = [];
   const allNotes = getAllNoteSummaries();
   const priorityTopics = new Set([
@@ -710,7 +622,6 @@ export function getRevisionCards(): RevisionCard[] {
 
     const facts = extractBullets(extractSection(body, "Key facts"));
     if (facts.length > 0) {
-      const cleanFact = stripEditorialTag(facts[0]);
       cards.push({
         id: `${n.subject}-${n.topic}-${n.slug}-kf-0`,
         subject: n.subject,
@@ -723,128 +634,87 @@ export function getRevisionCards(): RevisionCard[] {
         sourceTitle: n.title,
         sourceHref: n.href,
       });
-      if (cleanFact.length > 20 && facts.length > 1 && cards.length < 48) {
-        // Keep deck balanced without duplicating
-      }
     }
   }
 
-  // Add a few real OS oral interview prompts from content/questions/os/*/oral.json
-  const oralTopics = ["virtual-memory", "cpu-scheduling", "deadlocks"];
-  for (const t of oralTopics) {
-    const oralPath = path.join(QUESTIONS_ROOT, "os", t, "oral.json");
-    if (!fs.existsSync(oralPath)) continue;
-    const raw = JSON.parse(fs.readFileSync(oralPath, "utf8")) as RawQuestionFile;
-    for (const q of raw.questions.slice(0, 2)) {
-      const summary =
-        q.answer?.modelAnswerSummary ??
-        q.answer?.markingPoints?.join(" ") ??
-        q.explanationMarkdown ??
-        "";
-      const srcPath = q.sourceNotes?.[0];
-      const note = srcPath ? getNotesByRepoPathMap().get(srcPath) : undefined;
+  // Oral interview prompts from content/questions/<subject>/<topic>/oral.json
+  for (const topic of getSubjects().flatMap((s) => s.topics)) {
+    for (const q of readRawQuestions(topic.subject, topic.slug)) {
+      if (q.type !== "INTERVIEW_ORAL") continue;
+      const note = getNotesByRepoPathMap().get(q.sourceNotes?.[0] ?? "");
       cards.push({
         id: q.id,
-        subject: "os",
-        subjectName: "Operating Systems",
-        topic: t,
-        topicName: note?.topicName ?? t.replace(/-/g, " "),
+        subject: topic.subject,
+        subjectName: topic.subjectName,
+        topic: topic.slug,
+        topicName: topic.name,
         kind: "oral-prompt",
         front: q.stemMarkdown.replace(/^>\s*\*Assumption:.*?\*\s*\n+/i, "").trim(),
-        back: summary.replace(/\*\*/g, ""),
-        sourceTitle: note?.title ?? t.replace(/-/g, " "),
+        back: (
+          q.answer?.modelAnswerSummary ??
+          q.answer?.markingPoints?.join(" ") ??
+          ""
+        ).replace(/\*\*/g, ""),
+        sourceTitle: note?.title ?? topic.name,
         sourceHref: note?.href ?? "/notes",
       });
     }
   }
 
+  _cachedCards = cards;
   return cards;
 }
 
 export function getSearchIndex(): SearchItem[] {
-  const items: SearchItem[] = [
-    {
-      id: "page-home",
-      kind: "page",
-      title: "Today's Dashboard",
-      subtitle: "Daily quizzes, DSA challenges, streak heatmap & leaderboard",
-      href: "/",
-      badge: "Page",
-    },
-    {
-      id: "page-notes",
-      kind: "page",
-      title: "Study Notes Library",
-      subtitle: "Browse all 119 Operating Systems & DBMS notes",
-      href: "/notes",
-      badge: "Page",
-    },
-    {
-      id: "page-quizzes",
-      kind: "page",
-      title: "Quizzes Hub",
-      subtitle: "Daily subject quizzes and topic-wise practice",
-      href: "/quizzes",
-      badge: "Page",
-    },
-    {
-      id: "page-revision",
-      kind: "page",
-      title: "Revision Cards",
-      subtitle: "Key facts, commonly confused pairs & oral prompts",
-      href: "/revision",
-      badge: "Page",
-    },
-    {
-      id: "page-dsa",
-      kind: "page",
-      title: "Daily DSA Challenges",
-      subtitle: "Two daily coding problems linked to core CS notes",
-      href: "/dsa",
-      badge: "Page",
-    },
-    {
-      id: "page-leaderboard",
-      kind: "page",
-      title: "Cohort Leaderboard",
-      subtitle: "Weekly, monthly, and all-time cohort standings (sample data)",
-      href: "/leaderboard",
-      badge: "Page",
-    },
+  const pages: [string, string, string][] = [
+    ["/", "Today", "Daily quizzes, DSA problems and streak"],
+    ["/schedule", "Schedule", "Past and upcoming quizzes and DSA problems"],
+    ["/notes", "Study Notes", "Browse notes by subject and topic"],
+    ["/quizzes", "Quizzes", "Daily and topic-wise quizzes"],
+    ["/revision", "Revision Cards", "Key facts, commonly confused pairs and oral prompts"],
+    ["/dsa", "DSA Problems", "Today's two LeetCode problems"],
+    ["/interview", "Mock Interview", "Audio interview setup"],
+    ["/leaderboard", "Leaderboard", "Weekly, monthly and all-time standings"],
+    ["/profile", "Profile", "Name, LeetCode username and password"],
   ];
+  const today = utcDay();
+  const quizzes = [...getDailyQuizzes(today), ...getTopicQuizzes()];
+  const todaysProblems = new Set(getScheduleDay(today)?.dsa ?? []);
 
-  for (const d of DAILY_DSA_CHALLENGES) {
-    items.push({
-      id: `dsa-${d.id}`,
-      kind: "dsa",
-      title: d.title,
-      subtitle: `${d.difficulty} · ${d.patterns.join(", ")}`,
-      href: `/dsa?problem=${d.id}`,
-      badge: "DSA",
-    });
-  }
-
-  for (const q of getAllQuizzes()) {
-    items.push({
+  return [
+    ...pages.map(([href, title, subtitle]) => ({
+      id: `page-${href}`,
+      kind: "page" as const,
+      title,
+      subtitle,
+      href,
+      badge: "Page",
+    })),
+    ...getDsaProblems()
+      .filter((d) => todaysProblems.has(d.slug))
+      .map((d) => ({
+        id: `dsa-${d.slug}`,
+        kind: "dsa" as const,
+        title: d.title,
+        subtitle: `${d.difficulty} · ${d.concept}`,
+        href: `/dsa?problem=${d.slug}`,
+        badge: "DSA",
+      })),
+    ...quizzes.map((q) => ({
       id: `quiz-${q.id}`,
-      kind: "quiz",
+      kind: "quiz" as const,
       title: q.title,
-      subtitle: `${q.subjectName} · ${q.questions.length} Qs · ${q.estimatedMinutes} min`,
+      subtitle: `${SUBJECT_META[q.subject].name} · ${q.questionCount} questions · ${q.estimatedMinutes} min`,
       href: `/quiz/${q.id}`,
-      badge: q.kind === "daily" ? "Daily Quiz" : "Quiz",
-    });
-  }
-
-  for (const n of getAllNoteSummaries()) {
-    items.push({
+      badge: q.kind === "daily" ? "Daily quiz" : "Quiz",
+    })),
+    ...getAllNoteSummaries().map((n) => ({
       id: `note-${n.repoPath}`,
-      kind: "note",
+      kind: "note" as const,
       title: n.title,
-      subtitle: `${n.subject === "os" ? "OS" : "DBMS"} / ${n.topicName}`,
+      subtitle: `${SUBJECT_META[n.subject].short} / ${n.topicName}`,
       href: n.href,
-      badge: n.subject === "os" ? "OS Note" : "DBMS Note",
-    });
-  }
-
-  return items;
+      badge: `${SUBJECT_META[n.subject].short} note`,
+    })),
+  ];
 }

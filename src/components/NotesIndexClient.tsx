@@ -10,8 +10,9 @@ import {
   ListChecks,
   Search,
 } from "lucide-react";
+import { SUBJECT_META, isSubjectSlug } from "@/lib/subjects";
 import type { SubjectInfo, SubjectSlug } from "@/lib/types";
-import { useLocalProgress } from "@/lib/progress";
+import { useProgress } from "@/lib/progress";
 
 interface NotesIndexClientProps {
   subjects: SubjectInfo[];
@@ -21,10 +22,10 @@ export function NotesIndexClient({ subjects }: NotesIndexClientProps) {
   const searchParams = useSearchParams();
   const initialSubject = searchParams.get("subject");
   const [activeSubject, setActiveSubject] = useState<"all" | SubjectSlug>(
-    initialSubject === "os" || initialSubject === "dbms" ? initialSubject : "all",
+    isSubjectSlug(initialSubject) ? initialSubject : "all",
   );
   const [query, setQuery] = useState("");
-  const { progress } = useLocalProgress();
+  const { progress } = useProgress();
 
   const visibleSubjects = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -56,8 +57,7 @@ export function NotesIndexClient({ subjects }: NotesIndexClientProps) {
         <div>
           <h1 className="page-title">Study Notes</h1>
           <p className="page-subtitle">
-            {totalNotes} structured Markdown notes from <code>notes/</code>, paired
-            directly with topic quizzes and revision cards
+            {totalNotes} notes, each paired with a topic quiz and revision cards
           </p>
         </div>
 
@@ -106,14 +106,10 @@ export function NotesIndexClient({ subjects }: NotesIndexClientProps) {
         {(
           [
             ["all", `All subjects (${totalNotes})`],
-            [
-              "os",
-              `Operating Systems (${subjects.find((s) => s.slug === "os")?.totalNotes ?? 0})`,
-            ],
-            [
-              "dbms",
-              `DBMS (${subjects.find((s) => s.slug === "dbms")?.totalNotes ?? 0})`,
-            ],
+            ...subjects.map((s) => [
+              s.slug,
+              `${SUBJECT_META[s.slug].short} (${s.totalNotes})`,
+            ]),
           ] as ["all" | SubjectSlug, string][]
         ).map(([val, label]) => (
           <button
