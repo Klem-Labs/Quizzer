@@ -1,0 +1,1239 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "relational-model",
+  "questions": [
+    {
+      "id": "dbms-relational-model-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the formal term for a **row** of a table in the relational model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tuple"
+        },
+        {
+          "key": "B",
+          "text": "Relation"
+        },
+        {
+          "key": "C",
+          "text": "Attribute"
+        },
+        {
+          "key": "D",
+          "text": "Domain"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is the whole table.",
+        "C": "This is a column.",
+        "D": "This is a set of allowed values."
+      },
+      "explanationMarkdown": "A relation is a table, a tuple is a row, and an attribute is a column header.",
+      "trapTag": "tuple-term",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-002",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A relation has 7 attributes and 40 tuples. What is its **degree**?",
+      "answer": {
+        "numericValue": 7,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The degree is the number of attributes, 7. The number of tuples, 40, is the cardinality.",
+      "trapTag": "degree-vs-cardinality",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-003",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which are properties of a relation in the relational model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A value may be a list of phone numbers"
+        },
+        {
+          "key": "B",
+          "text": "The tuples are sorted by the primary key"
+        },
+        {
+          "key": "C",
+          "text": "Each attribute value is atomic"
+        },
+        {
+          "key": "D",
+          "text": "The tuples have no particular order"
+        },
+        {
+          "key": "E",
+          "text": "There are no duplicate tuples"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Multivalued attributes are not allowed.",
+        "B": "A relation is a set, so it has no order."
+      },
+      "explanationMarkdown": "A relation is a set of tuples. Sets have no duplicates and no order, and values may not be divided.",
+      "trapTag": "relation-properties",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does a NULL value mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The value is zero"
+        },
+        {
+          "key": "B",
+          "text": "The value violates the domain"
+        },
+        {
+          "key": "C",
+          "text": "The value is unknown or does not apply"
+        },
+        {
+          "key": "D",
+          "text": "The value is an empty string"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Zero is a known value.",
+        "B": "A special null value is permitted unless a constraint forbids it.",
+        "D": "An empty string is also a known value."
+      },
+      "explanationMarkdown": "For example, an office phone is NULL for a student who has no office.",
+      "trapTag": "null-meaning",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is a **super key**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A key that references another table"
+        },
+        {
+          "key": "B",
+          "text": "A minimal set of attributes that identifies a tuple"
+        },
+        {
+          "key": "C",
+          "text": "The key with the most attributes"
+        },
+        {
+          "key": "D",
+          "text": "A set of attributes that is different for any two tuples"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a foreign key.",
+        "B": "This is a candidate key. A super key need not be minimal.",
+        "C": "Size is not the point. Uniqueness is."
+      },
+      "explanationMarkdown": "Every candidate key is a super key, and so is any set that contains a candidate key.",
+      "trapTag": "superkey-definition",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does a candidate key have that a super key need not have?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is chosen as the main key of the table"
+        },
+        {
+          "key": "B",
+          "text": "It exists in every relation"
+        },
+        {
+          "key": "C",
+          "text": "No attribute can be removed without losing uniqueness"
+        },
+        {
+          "key": "D",
+          "text": "It contains exactly one attribute"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That is the primary key.",
+        "B": "Every relation also has a super key, the set of all its attributes.",
+        "D": "A candidate key may have several."
+      },
+      "explanationMarkdown": "A candidate key is a minimal super key.",
+      "trapTag": "candidate-key-minimal",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-007",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A relation $R(A, B, C, D)$ has exactly one candidate key, `A`. How many super keys does it have?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Every super key contains A. The other three attributes can each be present or absent, which gives $2^3 = 8$.",
+      "trapTag": "superkey-count",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-008",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 165,
+      "stemMarkdown": "A relation $R(A, B, C, D)$ has exactly two candidate keys, `A` and `B`. How many super keys does it have?",
+      "answer": {
+        "numericValue": 12,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "There are 8 sets with A and 8 with B. The 4 sets with both were counted twice: $8 + 8 - 4 = 12$.",
+      "trapTag": "superkey-count-two-keys",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the ten rows of a table EMPLOYEE, no two employees have the same `name`. Is `name` a candidate key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, if the table has no other key"
+        },
+        {
+          "key": "B",
+          "text": "Not necessarily, because a key must hold in every valid state"
+        },
+        {
+          "key": "C",
+          "text": "No, because a key must be a number"
+        },
+        {
+          "key": "D",
+          "text": "Yes, because it is unique in the table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Another key does not make names unique.",
+        "C": "A key can have any data type.",
+        "D": "It is unique only in these rows. Two employees may share a name later."
+      },
+      "explanationMarkdown": "Sample rows can show that a set is not a key, but they cannot prove that it is one.",
+      "trapTag": "sample-data-key",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A table has the candidate keys `roll_no` and `email`, and `roll_no` is chosen as the primary key. What is `email` now?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An alternative key"
+        },
+        {
+          "key": "B",
+          "text": "A composite key"
+        },
+        {
+          "key": "C",
+          "text": "No longer a key"
+        },
+        {
+          "key": "D",
+          "text": "A foreign key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It is a single attribute.",
+        "C": "It still identifies every row.",
+        "D": "It does not refer to another table."
+      },
+      "explanationMarkdown": "Candidate keys that are not selected as the primary key are called alternative or secondary keys.",
+      "trapTag": "alternate-key",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does **entity integrity** demand?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No column may have duplicates"
+        },
+        {
+          "key": "B",
+          "text": "Every value must come from its domain"
+        },
+        {
+          "key": "C",
+          "text": "Every foreign key must match an existing row"
+        },
+        {
+          "key": "D",
+          "text": "No primary key value may be NULL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only key and UNIQUE columns have this restriction.",
+        "B": "This is the domain constraint.",
+        "C": "This is referential integrity."
+      },
+      "explanationMarkdown": "If a primary key could be NULL, some tuples could not be identified.",
+      "trapTag": "entity-integrity",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "`Emp.dept_no` is a foreign key to `Dept.dept_no`, which has the values 10, 20 and 30. Which value of `Emp.dept_no` is **not** allowed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "20, if another employee already has it"
+        },
+        {
+          "key": "B",
+          "text": "10"
+        },
+        {
+          "key": "C",
+          "text": "NULL"
+        },
+        {
+          "key": "D",
+          "text": "40"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A foreign key may repeat.",
+        "B": "It matches a department.",
+        "C": "A foreign key may be null unless it is declared NOT NULL."
+      },
+      "explanationMarkdown": "A foreign key value must occur as a primary key value in the referenced relation or be null.",
+      "trapTag": "referential-integrity-violation",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In `EMPLOYEE(id, name, manager_id)`, `manager_id` is a foreign key to `EMPLOYEE(id)`. Is this allowed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, a foreign key can refer to its own relation"
+        },
+        {
+          "key": "B",
+          "text": "Yes, but only if `manager_id` is unique"
+        },
+        {
+          "key": "C",
+          "text": "No, because `id` would then have duplicates"
+        },
+        {
+          "key": "D",
+          "text": "No, a foreign key must refer to a different relation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Several employees can have the same manager.",
+        "C": "`id` is still unique. Only `manager_id` repeats.",
+        "D": "The definition does not require this."
+      },
+      "explanationMarkdown": "The employee at the top can have NULL as `manager_id`.",
+      "trapTag": "self-reference",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-014",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md",
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "How does a UNIQUE constraint differ from a PRIMARY KEY?",
+      "options": [
+        {
+          "key": "A",
+          "text": "UNIQUE can be declared only for one column at a time"
+        },
+        {
+          "key": "B",
+          "text": "A UNIQUE column can hold NULL"
+        },
+        {
+          "key": "C",
+          "text": "A UNIQUE column allows duplicate values"
+        },
+        {
+          "key": "D",
+          "text": "A table can have several UNIQUE constraints"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It can be applied at table level to several columns.",
+        "C": "Both constraints reject duplicates."
+      },
+      "explanationMarkdown": "A table has one primary key, and its columns cannot be NULL.",
+      "trapTag": "primary-vs-unique",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which constraint makes sure that `quantity` lies between 0 and 1000?",
+      "options": [
+        {
+          "key": "A",
+          "text": "NOT NULL"
+        },
+        {
+          "key": "B",
+          "text": "UNIQUE"
+        },
+        {
+          "key": "C",
+          "text": "FOREIGN KEY"
+        },
+        {
+          "key": "D",
+          "text": "CHECK"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This only forbids missing values.",
+        "B": "This only forbids duplicates.",
+        "C": "This compares with the values of another table's key."
+      },
+      "explanationMarkdown": "`CHECK (quantity >= 0 AND quantity <= 1000)` is evaluated before a value is stored.",
+      "trapTag": "check-constraint",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "\"A salary may not be raised by more than 10% a year\" cannot be stated in the table definition. What kind of constraint is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Application-based"
+        },
+        {
+          "key": "B",
+          "text": "A domain constraint"
+        },
+        {
+          "key": "C",
+          "text": "Inherent model-based"
+        },
+        {
+          "key": "D",
+          "text": "Schema-based"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The rule compares two values over time, not one value with a domain.",
+        "C": "These follow from the data model itself, such as no duplicate tuples.",
+        "D": "These can be stated in the data definition language."
+      },
+      "explanationMarkdown": "Such rules must be enforced by application programs.",
+      "trapTag": "application-constraint",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "`SHIPMENTS.supplier_number` references SUPPLIERS with `ON DELETE CASCADE`. Supplier SN1 is deleted. What happens to its shipments?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They stay as they are"
+        },
+        {
+          "key": "B",
+          "text": "Their supplier number becomes NULL"
+        },
+        {
+          "key": "C",
+          "text": "The deletion is rejected"
+        },
+        {
+          "key": "D",
+          "text": "They are deleted too"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "They would refer to a supplier that does not exist.",
+        "B": "That is `SET NULL`.",
+        "C": "That is `NO ACTION` or `RESTRICT`."
+      },
+      "explanationMarkdown": "The deletion spreads from the referenced table to the rows that refer to it.",
+      "trapTag": "on-delete-cascade",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "With `ON DELETE CASCADE` on the foreign key from SHIPMENTS to SUPPLIERS, the last shipment of supplier SN2 is deleted. What happens to the row of SN2?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, it stays"
+        },
+        {
+          "key": "B",
+          "text": "It is deleted as well"
+        },
+        {
+          "key": "C",
+          "text": "The deletion is rejected"
+        },
+        {
+          "key": "D",
+          "text": "Its key is set to NULL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The cascade goes from supplier to shipment, never the other way.",
+        "C": "Nothing refers to a shipment, so it can be deleted.",
+        "D": "A primary key cannot be NULL."
+      },
+      "explanationMarkdown": "A supplier without shipments does not violate any constraint.",
+      "trapTag": "cascade-direction",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why does `ON DELETE SET NULL` not work for a foreign key column that is part of the primary key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`SET NULL` works only for updates"
+        },
+        {
+          "key": "B",
+          "text": "Foreign keys can never be NULL"
+        },
+        {
+          "key": "C",
+          "text": "The referenced table has no NULL row"
+        },
+        {
+          "key": "D",
+          "text": "A primary key column cannot be NULL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is available for both delete and update.",
+        "B": "They can, unless another constraint forbids it.",
+        "C": "NULL needs no matching row."
+      },
+      "explanationMarkdown": "The action would break entity integrity.",
+      "trapTag": "set-null-on-key",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-020",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "DEPT has 3 rows. EMP references DEPT with `ON DELETE CASCADE`. Four employees work in department 10, three in department 20 and one in department 30. Departments 20 and 30 are deleted. How many rows disappear in total from the two tables?",
+      "answer": {
+        "numericValue": 6,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Two departments are deleted, and the cascade deletes their $3 + 1 = 4$ employees. The total is 6 rows.",
+      "trapTag": "cascade-count",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-021",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statement about the inserts is correct?\n\n```sql\nCREATE TABLE student (\n  rno  INT PRIMARY KEY,\n  name VARCHAR(60) NOT NULL,\n  age  INT CHECK (age >= 17)\n);\nINSERT INTO student VALUES (1, 'Anu', 18);   -- 1\nINSERT INTO student VALUES (2, NULL, 19);    -- 2\nINSERT INTO student VALUES (3, 'Anu', 16);   -- 3\nINSERT INTO student VALUES (4, 'Anu', 20);   -- 4\n```",
+      "language": "sql",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only 1 succeeds"
+        },
+        {
+          "key": "B",
+          "text": "All of them succeed"
+        },
+        {
+          "key": "C",
+          "text": "Only 1 and 4 succeed"
+        },
+        {
+          "key": "D",
+          "text": "1, 3 and 4 succeed"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Statement 4 is valid, because `name` may repeat.",
+        "B": "Statement 2 breaks NOT NULL and statement 3 breaks CHECK.",
+        "D": "Statement 3 fails the CHECK, because 16 is less than 17."
+      },
+      "explanationMarkdown": "Statement 2 has a NULL name and statement 3 has an age below 17. There is no UNIQUE constraint on `name`.",
+      "trapTag": "insert-violations",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "The table `(cust_id, order_id, details)` has the rows (C1, O2), (C1, O3), (C2, O2) and (C2, O3). Which key fits this table?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The composite key (`cust_id`, `order_id`)"
+        },
+        {
+          "key": "B",
+          "text": "`details`"
+        },
+        {
+          "key": "C",
+          "text": "`order_id`"
+        },
+        {
+          "key": "D",
+          "text": "`cust_id`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A description of the sale does not have to be unique.",
+        "C": "O2 occurs twice.",
+        "D": "C1 occurs twice."
+      },
+      "explanationMarkdown": "Neither column is unique alone, but the pair is.",
+      "trapTag": "composite-key-order",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-023",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md",
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statements about a foreign key are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its values may repeat"
+        },
+        {
+          "key": "B",
+          "text": "It must have the same domain as the primary key it references"
+        },
+        {
+          "key": "C",
+          "text": "It must be part of the primary key of its own table"
+        },
+        {
+          "key": "D",
+          "text": "It must have the same name as the primary key it references"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "This is possible, but it is not required.",
+        "D": "The names may differ."
+      },
+      "explanationMarkdown": "A foreign key connects tuples of two relations through equal values.",
+      "trapTag": "foreign-key-facts",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "The attributes A, B and C of a relation have domains with 2, 3 and 4 values. NULL is not allowed. What is the largest number of tuples in the relation?",
+      "answer": {
+        "numericValue": 24,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "A relation is a subset of the Cartesian product of its domains and has no duplicates: $2 \\times 3 \\times 4 = 24$.",
+      "trapTag": "max-tuples",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In a table, {A, B} is a candidate key. Which of these can **also** be a candidate key?",
+      "options": [
+        {
+          "key": "A",
+          "text": "{A, B, C}"
+        },
+        {
+          "key": "B",
+          "text": "{A}"
+        },
+        {
+          "key": "C",
+          "text": "{} (the empty set)"
+        },
+        {
+          "key": "D",
+          "text": "{A, C}"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "C can be removed without losing uniqueness, so it is not minimal.",
+        "B": "Then {A, B} would not be minimal.",
+        "C": "This would allow at most one tuple, and {A, B} would not be minimal."
+      },
+      "explanationMarkdown": "No candidate key can contain another. {A, B} and {A, C} overlap, but neither contains the other.",
+      "trapTag": "key-of-key",
+      "tags": [
+        "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

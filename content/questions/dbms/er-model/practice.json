@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "subject": "dbms",
+  "topic": "er-model",
+  "questions": [
+    {
+      "id": "dbms-er-model-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/entities-and-attributes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which of these can be an **entity** in an ER model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The set of values allowed for a grade"
+        },
+        {
+          "key": "B",
+          "text": "The age of a student"
+        },
+        {
+          "key": "C",
+          "text": "A university course"
+        },
+        {
+          "key": "D",
+          "text": "The fact that a student takes a course"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a domain.",
+        "B": "Age is a property that describes an entity, so it is an attribute.",
+        "D": "This is a relationship between two entities."
+      },
+      "explanationMarkdown": "An entity is a thing with an independent existence. It may be physical, like a car, or conceptual, like a course.",
+      "trapTag": "entity-definition",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/entities-and-attributes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "`Address` is divided into street, city, state and zip. What type of attribute is it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Composite"
+        },
+        {
+          "key": "B",
+          "text": "Derived"
+        },
+        {
+          "key": "C",
+          "text": "Simple"
+        },
+        {
+          "key": "D",
+          "text": "Multivalued"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A derived attribute is computed from other values.",
+        "C": "A simple attribute cannot be divided.",
+        "D": "This means several values for one entity, such as three phone numbers."
+      },
+      "explanationMarkdown": "A composite attribute has smaller parts, each with its own meaning.",
+      "trapTag": "composite-attribute",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/entities-and-attributes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A person can have several college degrees. How should `degree` be modelled?",
+      "options": [
+        {
+          "key": "A",
+          "text": "As a composite attribute"
+        },
+        {
+          "key": "B",
+          "text": "As a derived attribute"
+        },
+        {
+          "key": "C",
+          "text": "As a primary key"
+        },
+        {
+          "key": "D",
+          "text": "As a multivalued attribute"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is for one value that has parts.",
+        "B": "Degrees cannot be computed from other attributes.",
+        "C": "Several people can have the same degree."
+      },
+      "explanationMarkdown": "A multivalued attribute can have a set of values for the same entity. It is drawn as a double ellipse.",
+      "trapTag": "multivalued-attribute",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/entities-and-attributes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "`Date_of_birth` is stored, and `Age` is calculated from it. What is `Age`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A stored attribute"
+        },
+        {
+          "key": "B",
+          "text": "A derived attribute"
+        },
+        {
+          "key": "C",
+          "text": "A partial key"
+        },
+        {
+          "key": "D",
+          "text": "A multivalued attribute"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`Date_of_birth` is the stored one.",
+        "C": "Age does not identify an entity.",
+        "D": "A person has one age at a time."
+      },
+      "explanationMarkdown": "A derived attribute can be worked out from a related stored attribute. It is drawn as a dashed ellipse.",
+      "trapTag": "derived-attribute",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/entities-and-attributes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A person can have several addresses, and each one consists of street, city and a set of phone numbers. What kind of attribute describes this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A simple attribute"
+        },
+        {
+          "key": "B",
+          "text": "A single-valued composite attribute"
+        },
+        {
+          "key": "C",
+          "text": "A complex attribute"
+        },
+        {
+          "key": "D",
+          "text": "A derived attribute"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It has parts and several values.",
+        "B": "The person can have several addresses.",
+        "D": "Nothing here is computed."
+      },
+      "explanationMarkdown": "Composite and multivalued attributes that are nested in each other form a complex attribute.",
+      "trapTag": "complex-attribute",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/entities-and-attributes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "STUDENT(RollNo, Name, Grade) is a description. The 60 students in the database today are its",
+      "options": [
+        {
+          "key": "A",
+          "text": "Relationship set"
+        },
+        {
+          "key": "B",
+          "text": "Entity set"
+        },
+        {
+          "key": "C",
+          "text": "Entity type"
+        },
+        {
+          "key": "D",
+          "text": "Domain"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This contains associations between entities.",
+        "C": "The type is the description with its name and attributes.",
+        "D": "A domain is the set of values allowed for an attribute."
+      },
+      "explanationMarkdown": "The entity set, or extension, is the collection of all entities of a type at a point in time.",
+      "trapTag": "entity-type-vs-set",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/er-diagrams-and-weak-entities.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does a **diamond** represent in an ER diagram?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An attribute"
+        },
+        {
+          "key": "B",
+          "text": "A relationship set"
+        },
+        {
+          "key": "C",
+          "text": "A weak entity set"
+        },
+        {
+          "key": "D",
+          "text": "An entity set"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is an ellipse.",
+        "C": "This is a double rectangle.",
+        "D": "This is a rectangle."
+      },
+      "explanationMarkdown": "Lines connect the diamond to the entity sets that take part in the relationship.",
+      "trapTag": "diamond-symbol",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-008",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/er-diagrams-and-weak-entities.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which symbols are matched correctly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double rectangle: weak entity set"
+        },
+        {
+          "key": "B",
+          "text": "Dashed ellipse: derived attribute"
+        },
+        {
+          "key": "C",
+          "text": "Double diamond: many-to-many relationship"
+        },
+        {
+          "key": "D",
+          "text": "Double ellipse: multivalued attribute"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "A double diamond is the identifying relationship of a weak entity set."
+      },
+      "explanationMarkdown": "A many-to-many relationship is an ordinary diamond with plain lines to both sides.",
+      "trapTag": "symbol-matching",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/er-diagrams-and-weak-entities.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "PAYMENT is a weak entity set that depends on LOAN. Its partial key is `P-no`, and the key of LOAN is `L-no`. What identifies a payment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The combination of `L-no` and `P-no`"
+        },
+        {
+          "key": "B",
+          "text": "Nothing, because a weak entity cannot be identified"
+        },
+        {
+          "key": "C",
+          "text": "`P-no` alone"
+        },
+        {
+          "key": "D",
+          "text": "`L-no` alone"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The key of the owner makes identification possible.",
+        "C": "Payment number 1 exists for many loans.",
+        "D": "One loan has many payments."
+      },
+      "explanationMarkdown": "A weak entity is identified by the primary key of its owner together with its own partial key.",
+      "trapTag": "weak-entity-key",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/er-diagrams-and-weak-entities.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "How does a weak entity set take part in its identifying relationship?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Always partially"
+        },
+        {
+          "key": "B",
+          "text": "Always totally"
+        },
+        {
+          "key": "C",
+          "text": "Totally only if the relationship is one-to-one"
+        },
+        {
+          "key": "D",
+          "text": "It does not take part"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A weak entity could then exist without its owner.",
+        "C": "The mapping does not affect this rule.",
+        "D": "The relationship is what connects it to its owner."
+      },
+      "explanationMarkdown": "A weak entity cannot be identified without its owner, so every one must be related to an owner.",
+      "trapTag": "weak-entity-participation",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A relationship connects DOCTOR, PATIENT and MEDICINE. What is its degree?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "It depends on the number of patients"
+        },
+        {
+          "key": "C",
+          "text": "1"
+        },
+        {
+          "key": "D",
+          "text": "3"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This would be a binary relationship.",
+        "B": "The degree counts entity types, not entities.",
+        "C": "This would be a unary relationship with one entity type."
+      },
+      "explanationMarkdown": "The degree is the number of entity types that take part. This is a ternary relationship.",
+      "trapTag": "relationship-degree",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "\"An employee is managed by another employee.\" What kind of relationship is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weak"
+        },
+        {
+          "key": "B",
+          "text": "Ternary"
+        },
+        {
+          "key": "C",
+          "text": "Binary"
+        },
+        {
+          "key": "D",
+          "text": "Unary"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Weak is a property of entity sets.",
+        "B": "This needs three entity types.",
+        "C": "Only one entity type takes part, although in two roles."
+      },
+      "explanationMarkdown": "A unary, or recursive, relationship connects entities of the same type. The roles here are manager and subordinate.",
+      "trapTag": "recursive-relationship",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A book can have several authors, and an author can write several books. What is the mapping cardinality?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Many-to-one from book to author"
+        },
+        {
+          "key": "B",
+          "text": "Many-to-many"
+        },
+        {
+          "key": "C",
+          "text": "One-to-one"
+        },
+        {
+          "key": "D",
+          "text": "One-to-many from book to author"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Then each book could have only one author.",
+        "C": "Both sides can have several partners.",
+        "D": "Then each author could write only one book."
+      },
+      "explanationMarkdown": "Each side can be associated with any number of entities on the other side.",
+      "trapTag": "many-to-many",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "WORKS_IN links employees to departments. The rule is that each employee works in at most one department, and a department can have any number of employees. What is the mapping **from employee to department**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One-to-one"
+        },
+        {
+          "key": "B",
+          "text": "Many-to-many"
+        },
+        {
+          "key": "C",
+          "text": "Many-to-one"
+        },
+        {
+          "key": "D",
+          "text": "One-to-many"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A department can have more than one employee.",
+        "B": "An employee has at most one department.",
+        "D": "This is the same relationship read from department to employee."
+      },
+      "explanationMarkdown": "Many employees can belong to one department. Always state the direction when naming the mapping.",
+      "trapTag": "mapping-from-data",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the arrow notation, the line from `borrower` to CUSTOMER has an arrow, and the line from `borrower` to LOAN is plain. What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A loan belongs to at most one customer, and a customer can have several loans"
+        },
+        {
+          "key": "B",
+          "text": "Each customer has exactly one loan"
+        },
+        {
+          "key": "C",
+          "text": "Both sides can have several partners"
+        },
+        {
+          "key": "D",
+          "text": "A customer has at most one loan, and a loan can have several customers"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This would need an arrow at LOAN and total participation.",
+        "C": "This would need two plain lines.",
+        "D": "This would need the arrow at LOAN."
+      },
+      "explanationMarkdown": "The arrow points to the \"one\" side. The plain line marks the \"many\" side.",
+      "trapTag": "arrow-notation",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/participation-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Every employee must work for a department. What is the participation of EMPLOYEE in WORKS_FOR?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Weak"
+        },
+        {
+          "key": "B",
+          "text": "Optional"
+        },
+        {
+          "key": "C",
+          "text": "Total"
+        },
+        {
+          "key": "D",
+          "text": "Partial"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Weak is a property of an entity set.",
+        "B": "This is another word for partial.",
+        "D": "Then some employees could be without a department."
+      },
+      "explanationMarkdown": "With total participation, also called existence dependency, every entity must take part.",
+      "trapTag": "total-participation",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/participation-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How is total participation drawn in an ER diagram?",
+      "options": [
+        {
+          "key": "A",
+          "text": "As a double rectangle"
+        },
+        {
+          "key": "B",
+          "text": "As a dashed ellipse"
+        },
+        {
+          "key": "C",
+          "text": "As a double line between the entity type and the relationship"
+        },
+        {
+          "key": "D",
+          "text": "As a single line"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This is a weak entity set.",
+        "B": "This is a derived attribute.",
+        "D": "This is partial participation."
+      },
+      "explanationMarkdown": "The double line is drawn on the side of the entity type whose entities must all take part.",
+      "trapTag": "double-line",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/participation-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which two constraints together form the **structural constraints** of a relationship type?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Entity integrity and referential integrity"
+        },
+        {
+          "key": "B",
+          "text": "Domain and key"
+        },
+        {
+          "key": "C",
+          "text": "Cardinality ratio and participation"
+        },
+        {
+          "key": "D",
+          "text": "Degree and role names"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "These are constraints of the relational model.",
+        "B": "These concern attributes and tuples of one relation.",
+        "D": "These describe the relationship but do not limit its instances."
+      },
+      "explanationMarkdown": "The cardinality ratio gives the maximum number of instances, and participation gives the minimum.",
+      "trapTag": "structural-constraints",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/participation-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "EMPLOYEE takes part in MANAGES with (min, max) = (0, 1). What does this mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every employee manages exactly one department"
+        },
+        {
+          "key": "B",
+          "text": "A department has at most one manager"
+        },
+        {
+          "key": "C",
+          "text": "An employee manages at most one department and may manage none"
+        },
+        {
+          "key": "D",
+          "text": "An employee can manage any number of departments"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This would be (1, 1).",
+        "B": "The pair next to EMPLOYEE counts the participation of employees, not of departments.",
+        "D": "This would be (0, N)."
+      },
+      "explanationMarkdown": "A minimum of 0 means partial participation. A maximum of 1 limits each employee to one department.",
+      "trapTag": "min-max-notation",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-020",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A relationship is **one-to-many** from DEPARTMENT to EMPLOYEE. There are 6 departments and 40 employees. What is the largest number of relationship instances?",
+      "answer": {
+        "numericValue": 40,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Each employee can be related to at most one department, so there are at most 40 instances.",
+      "trapTag": "max-instances-one-to-many",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-021",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "STUDENT and COURSE have a many-to-many relationship set without attributes. There are 12 students and 5 courses. What is the largest number of relationship instances?",
+      "answer": {
+        "numericValue": 60,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Each pair of student and course can appear once: $12 \\times 5 = 60$.",
+      "trapTag": "max-instances-many-to-many",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-022",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/participation-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "EMPLOYEE takes part totally in WORKS_ON, and PROJECT takes part partially. The relationship is many-to-many. There are 15 employees and 8 projects. What is the **smallest** possible number of relationship instances?",
+      "answer": {
+        "numericValue": 15,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Every employee needs at least one instance, so there are at least 15. The projects need none, and one project may take all 15.",
+      "trapTag": "min-instances-total",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-023",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/er-diagrams-and-weak-entities.md",
+        "notes/dbms/er-model/participation-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Which statements about weak entity sets are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A weak entity set has no primary key of its own"
+        },
+        {
+          "key": "B",
+          "text": "Any entity set with total participation is weak"
+        },
+        {
+          "key": "C",
+          "text": "Its partial key is underlined with a dashed line"
+        },
+        {
+          "key": "D",
+          "text": "It can take part in only one relationship set"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "An entity set with its own key stays strong, even if it takes part totally.",
+        "D": "It must have an identifying relationship but may have others too."
+      },
+      "explanationMarkdown": "A lack of its own key makes an entity set weak. Total participation is a result of this, not the cause.",
+      "trapTag": "weak-entity-facts",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/entities-and-attributes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "The age of a person must lie between 0 and 130. What is this set of values called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The degree of the attribute"
+        },
+        {
+          "key": "B",
+          "text": "The domain of the attribute"
+        },
+        {
+          "key": "C",
+          "text": "The key of the attribute"
+        },
+        {
+          "key": "D",
+          "text": "The extension of the attribute"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Degree is a property of relationships and relations.",
+        "C": "A key identifies entities.",
+        "D": "An extension is a current collection of entities."
+      },
+      "explanationMarkdown": "The domain, or value set, contains the values that are permitted for an attribute.",
+      "trapTag": "domain-of-attribute",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-er-model-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/er-model/relationships-and-mapping-cardinality.md",
+        "notes/dbms/er-model/er-diagrams-and-weak-entities.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "An employee can work on many projects, and a project can have many employees. Where should `hours`, the time one employee spends on one project, be placed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "On PROJECT"
+        },
+        {
+          "key": "B",
+          "text": "On the relationship between EMPLOYEE and PROJECT"
+        },
+        {
+          "key": "C",
+          "text": "On both entity types"
+        },
+        {
+          "key": "D",
+          "text": "On EMPLOYEE"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A project has different hours for each employee.",
+        "C": "Neither copy would say which pair the hours belong to.",
+        "D": "An employee has different hours for each project."
+      },
+      "explanationMarkdown": "The value depends on the pair of employee and project, so it describes the relationship.",
+      "trapTag": "attribute-on-relationship",
+      "tags": [
+        "er-model"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}
