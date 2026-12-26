@@ -1,0 +1,690 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "os-fundamentals",
+  "questions": [
+    {
+      "id": "os-os-fundamentals-prac-001",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What is the **kernel** of an operating system?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The program in firmware that runs at power-up"
+        },
+        {
+          "key": "B",
+          "text": "All the software that comes with the computer"
+        },
+        {
+          "key": "C",
+          "text": "The text interface for entering commands"
+        },
+        {
+          "key": "D",
+          "text": "The part that stays in main memory and holds the most frequently used functions"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That is the bootstrap program, which loads the kernel.",
+        "B": "That also includes utilities and applications.",
+        "C": "That is a shell, which is a user of kernel services."
+      },
+      "explanationMarkdown": "The kernel, or nucleus, contains the most frequently used functions of the OS. Other parts are loaded when needed.",
+      "trapTag": "kernel-definition",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-002",
+      "type": "MSQ_MULTI",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which are the three stated objectives of an operating system?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Efficiency"
+        },
+        {
+          "key": "B",
+          "text": "Convenience"
+        },
+        {
+          "key": "C",
+          "text": "Compiling source code"
+        },
+        {
+          "key": "D",
+          "text": "Data mining"
+        },
+        {
+          "key": "E",
+          "text": "Ability to evolve"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "C": "A compiler does this. It is a utility program and not a goal of the OS itself.",
+        "D": "This is an application, not an objective of an OS."
+      },
+      "explanationMarkdown": "An OS makes the computer convenient to use, uses its resources efficiently, and allows new system functions to be added without interrupting service.",
+      "trapTag": "os-objectives",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-003",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which operations should be allowed only in kernel mode?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adding two registers"
+        },
+        {
+          "key": "B",
+          "text": "Issuing a primitive I/O instruction"
+        },
+        {
+          "key": "C",
+          "text": "Calling a function in the same program"
+        },
+        {
+          "key": "D",
+          "text": "Changing a control register such as the PSW"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Ordinary arithmetic cannot harm the OS or other processes.",
+        "C": "This is a normal jump within the program's own code."
+      },
+      "explanationMarkdown": "Instructions that affect the whole machine or the protection of the OS are privileged. Ordinary computation is not.",
+      "trapTag": "privileged-instructions",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-004",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A program running in user mode makes a system call. What happens to the processor mode?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It stays in user mode throughout"
+        },
+        {
+          "key": "B",
+          "text": "It changes to kernel mode while the OS routine runs"
+        },
+        {
+          "key": "C",
+          "text": "It changes only if the call fails"
+        },
+        {
+          "key": "D",
+          "text": "It changes to kernel mode and stays there until the program ends"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "All system call routines run in kernel mode.",
+        "C": "The mode changes on every system call.",
+        "D": "The mode returns to user mode when control goes back to the program."
+      },
+      "explanationMarkdown": "The system call is the interface to OS services. The mode bit in the PSW changes on entry and is restored on return.",
+      "trapTag": "syscall-mode",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A program opens a connection to another machine and sends data over it. Which type of system call does it use for this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Socket"
+        },
+        {
+          "key": "B",
+          "text": "Scheduling"
+        },
+        {
+          "key": "C",
+          "text": "Process"
+        },
+        {
+          "key": "D",
+          "text": "File system"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "These calls affect how processes get the CPU.",
+        "C": "These calls create, end and control processes.",
+        "D": "These calls work with files and directories."
+      },
+      "explanationMarkdown": "The six types are file system, process, scheduling, interprocess communication, socket and miscellaneous. Network communication uses socket calls.",
+      "trapTag": "socket-call",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-006",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the main goal that separates **time sharing** from multiprogrammed batch processing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keeping only one job in memory"
+        },
+        {
+          "key": "B",
+          "text": "Running without an operating system"
+        },
+        {
+          "key": "C",
+          "text": "A quick response for each interactive user"
+        },
+        {
+          "key": "D",
+          "text": "Using more than one CPU"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both keep several programs in memory.",
+        "B": "That was serial processing.",
+        "D": "That is multiprocessing."
+      },
+      "explanationMarkdown": "Multiprogramming keeps the CPU busy by switching when a job waits. Time sharing switches rapidly among users so that each one seems to have a computer of their own.",
+      "trapTag": "multiprogramming-vs-timesharing",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-007",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In early **serial processing**, how did programs run?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Programs were sent to several CPUs"
+        },
+        {
+          "key": "B",
+          "text": "Several programs shared the CPU in turns"
+        },
+        {
+          "key": "C",
+          "text": "A monitor program ran batches of similar jobs one after another"
+        },
+        {
+          "key": "D",
+          "text": "The programmer used the hardware directly, with no operating system"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That describes multiprocessing.",
+        "B": "That describes multiprogramming.",
+        "C": "That describes simple batch systems."
+      },
+      "explanationMarkdown": "Programs in machine code were loaded through input devices. Scheduling the machine and setting up each job wasted a lot of time.",
+      "trapTag": "serial-processing",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-008",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A time sharing system has 25 users actively requesting service. Ignoring OS overhead, what percentage of the computer's effective capacity does each user see on average?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0,
+        "unit": "%"
+      },
+      "explanationMarkdown": "With $n$ active users, each sees about $1/n$ of the capacity: $1/25 = 4\\%$.",
+      "trapTag": "time-sharing-capacity",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/kernel-execution-models.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In a **process-based** operating system, where does most OS code run?",
+      "options": [
+        {
+          "key": "A",
+          "text": "In the firmware"
+        },
+        {
+          "key": "B",
+          "text": "Outside every process, in one block"
+        },
+        {
+          "key": "C",
+          "text": "In a collection of separate system processes"
+        },
+        {
+          "key": "D",
+          "text": "Inside the context of each user process"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Firmware holds the bootstrap program only.",
+        "B": "That is the separate kernel model.",
+        "D": "That is execution within user processes."
+      },
+      "explanationMarkdown": "This design encourages a modular OS with clean interfaces between modules. Only the process switching functions stay outside the processes.",
+      "trapTag": "process-based-os",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-010",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/microkernels.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which are expected benefits of a microkernel design?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A failure in one service is less likely to stop the whole system"
+        },
+        {
+          "key": "B",
+          "text": "Requests need less communication than in a monolithic kernel"
+        },
+        {
+          "key": "C",
+          "text": "The system is easier to port to new hardware"
+        },
+        {
+          "key": "D",
+          "text": "New services can be added without changing the core"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "They need more, because services exchange messages through the microkernel."
+      },
+      "explanationMarkdown": "Extensibility, reliability and portability come from keeping the core small. The price is the overhead of message passing.",
+      "trapTag": "microkernel-advantages",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-control-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "The OS must find out which disk blocks and which regions of main memory are in use by which process. Which table does it consult first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memory table"
+        },
+        {
+          "key": "B",
+          "text": "Process table"
+        },
+        {
+          "key": "C",
+          "text": "I/O table"
+        },
+        {
+          "key": "D",
+          "text": "File table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It has an entry for each process with a pointer to its image, not a map of all memory.",
+        "C": "It is used to manage devices and channels.",
+        "D": "It records which files exist, where they are and their status."
+      },
+      "explanationMarkdown": "Memory tables keep track of both main and secondary memory.",
+      "trapTag": "table-purpose",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In what way is the OS unlike a control system that always watches the thing it controls?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It controls every resource except the processor"
+        },
+        {
+          "key": "B",
+          "text": "It runs only once, when the computer starts"
+        },
+        {
+          "key": "C",
+          "text": "It gives up the processor to other programs and depends on the processor to get it back"
+        },
+        {
+          "key": "D",
+          "text": "It never runs on the processor it manages"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Managing processor time is one of its main tasks.",
+        "B": "It runs again on every interrupt, trap and system call.",
+        "D": "The OS is itself a program that the processor executes."
+      },
+      "explanationMarkdown": "The OS is ordinary software. It frequently hands over the processor and regains control through mechanisms such as interrupts.",
+      "trapTag": "control-relinquish",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/kernel-execution-models.md",
+        "notes/os/os-fundamentals/microkernels.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A program asks the OS for the current time. In which design does this need **only** a mode switch, with no switch to another process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A microkernel where a user-mode server answers"
+        },
+        {
+          "key": "B",
+          "text": "A process-based OS where a separate time service answers"
+        },
+        {
+          "key": "C",
+          "text": "A design where a printer daemon answers"
+        },
+        {
+          "key": "D",
+          "text": "OS functions execute within user processes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The request travels as a message to another process.",
+        "B": "Control must pass to that system process and back.",
+        "C": "Any separate daemon process needs a process switch."
+      },
+      "explanationMarkdown": "When OS software runs in the context of the user process, the call switches to kernel mode and back within the same process.",
+      "trapTag": "execution-model-cost",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}

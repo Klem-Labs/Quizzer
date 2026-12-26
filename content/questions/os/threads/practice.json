@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "subject": "os",
+  "topic": "threads",
+  "questions": [
+    {
+      "id": "os-threads-prac-001",
+      "type": "MSQ_MULTI",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which of these does each thread of a process have for itself?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stack"
+        },
+        {
+          "key": "B",
+          "text": "Code section"
+        },
+        {
+          "key": "C",
+          "text": "Open files"
+        },
+        {
+          "key": "D",
+          "text": "Program counter"
+        },
+        {
+          "key": "E",
+          "text": "Register set"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "D",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "B": "All threads of a process execute from the same code section.",
+        "C": "Open files are OS resources owned by the process and shared by its threads."
+      },
+      "explanationMarkdown": "A thread consists of a thread ID, a program counter, a register set and a stack. The code section, data section, heap and OS resources such as open files belong to the process and are shared.",
+      "trapTag": "private-thread-state",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-002",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which system is the usual example of **one process with one thread**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MS-DOS"
+        },
+        {
+          "key": "B",
+          "text": "Windows"
+        },
+        {
+          "key": "C",
+          "text": "Traditional UNIX variants"
+        },
+        {
+          "key": "D",
+          "text": "A Java runtime environment"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Windows supports multiple processes, each with multiple threads.",
+        "C": "These support multiple processes with one thread each.",
+        "D": "It is the example of one process with multiple threads."
+      },
+      "explanationMarkdown": "The four combinations are MS-DOS (one process, one thread), a Java runtime (one process, many threads), traditional UNIX variants (many processes, one thread each) and Windows (many processes, many threads).",
+      "trapTag": "ms-dos-single",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-003",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In a pure user-level thread system, what does the kernel schedule?",
+      "options": [
+        {
+          "key": "A",
+          "text": "One kernel thread for each user thread"
+        },
+        {
+          "key": "B",
+          "text": "The thread library"
+        },
+        {
+          "key": "C",
+          "text": "The process as a single unit"
+        },
+        {
+          "key": "D",
+          "text": "Each user thread separately"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That describes kernel-level threads.",
+        "B": "The library is ordinary user code inside the process, not something the kernel schedules on its own.",
+        "D": "The kernel does not know that these threads exist, so it cannot schedule them."
+      },
+      "explanationMarkdown": "With pure user-level threads, all thread management happens in the application through a thread library. The kernel sees only the process.",
+      "trapTag": "ult-kernel-awareness",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-004",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which are advantages of user-level threads over kernel-level threads?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Threads of one process can run on several processors at once"
+        },
+        {
+          "key": "B",
+          "text": "The scheduling policy can suit the application"
+        },
+        {
+          "key": "C",
+          "text": "One thread can block on I/O while the others keep running"
+        },
+        {
+          "key": "D",
+          "text": "Switching between threads needs no switch to kernel mode"
+        },
+        {
+          "key": "E",
+          "text": "They can run on any operating system"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "D",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The kernel assigns one processor to the process, so pure user-level threads cannot run in parallel.",
+        "C": "A blocking system call from one user-level thread blocks the whole process."
+      },
+      "explanationMarkdown": "User-level threads are managed in user space. That makes them cheap, portable and flexible to schedule, but a blocking call stops the whole process and multiprocessing is not available.",
+      "trapTag": "ult-advantages",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-005",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An application has eight user threads and needs two of them to run in parallel. It must also survive one thread blocking on disk I/O, and most thread switches should stay cheap. Which design fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The combined approach, with user threads mapped to a smaller number of kernel threads"
+        },
+        {
+          "key": "B",
+          "text": "Pure user-level threads"
+        },
+        {
+          "key": "C",
+          "text": "Eight separate processes"
+        },
+        {
+          "key": "D",
+          "text": "One process with a single thread"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "These switch cheaply, but one blocking call stops all eight threads and there is no parallelism.",
+        "C": "This gives parallelism, but creation, switching and communication all become more expensive.",
+        "D": "This gives neither parallelism nor progress during I/O."
+      },
+      "explanationMarkdown": "In the combined approach, threads of one application can run in parallel on several processors and a blocking call need not block the whole process, while much of the thread management stays in user space.",
+      "trapTag": "combined-approach",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-006",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A program calls `fork()` four times in a row, with no conditions on the return values. All calls succeed. How many processes exist in total, including the original?",
+      "answer": {
+        "numericValue": 16,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Every existing process executes the next `fork()`, so the number of processes doubles each time: $2^4 = 16$.",
+      "trapTag": "fork-total",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-007",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Assume every `fork()` succeeds. How many times is `x` printed?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    if (fork() == 0) {\n        fork();\n    }\n    printf(\"x\\n\");\n    return 0;\n}\n```",
+      "language": "c",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "1"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This misses the grandchild created by the second `fork()`.",
+        "C": "The child and the grandchild also reach `printf`.",
+        "D": "This would need both processes to run the second `fork()`. Only the child does."
+      },
+      "explanationMarkdown": "The first `fork()` returns 0 only in the child, so only the child runs the second `fork()`. That leaves the parent, the child and the grandchild, and each prints once.",
+      "trapTag": "fork-and-short-circuit",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-008",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Assume `fork()` succeeds. What is true of the output?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n#include <sys/wait.h>\n\nint main(void) {\n    int x = 5;\n    if (fork() == 0) {\n        x += 10;\n    } else {\n        wait(NULL);\n        printf(\"%d\\n\", x);\n    }\n    return 0;\n}\n```",
+      "language": "c",
+      "options": [
+        {
+          "key": "A",
+          "text": "It prints 15"
+        },
+        {
+          "key": "B",
+          "text": "It prints nothing, because `wait` never returns"
+        },
+        {
+          "key": "C",
+          "text": "It prints 5"
+        },
+        {
+          "key": "D",
+          "text": "It prints 5 and 15 in some order"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The child changes its own copy of `x`. The parent's copy does not change.",
+        "B": "`wait` returns when the child ends.",
+        "D": "Only the parent reaches `printf`."
+      },
+      "explanationMarkdown": "The child gets a copy of the parent's address space. Its change to `x` is invisible to the parent, which prints its own value, 5.",
+      "trapTag": "fork-return-value",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-009",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A process has five threads. One of them calls `exec()` successfully. What happens to the other four?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They keep running next to the new program"
+        },
+        {
+          "key": "B",
+          "text": "They block until the new program ends"
+        },
+        {
+          "key": "C",
+          "text": "They are moved to a new process"
+        },
+        {
+          "key": "D",
+          "text": "They end, because the whole process image is replaced"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The memory that held their code and stacks no longer exists.",
+        "B": "They do not exist after `exec()`, so there is nothing to resume.",
+        "C": "`exec()` does not create a process."
+      },
+      "explanationMarkdown": "`exec()` replaces the entire process, including all of its threads, with the program given as the parameter.",
+      "trapTag": "exec-replaces-all",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-010",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "What does **deferred cancellation** of a thread mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The target ends only when the whole process ends"
+        },
+        {
+          "key": "B",
+          "text": "Another thread stops the target immediately"
+        },
+        {
+          "key": "C",
+          "text": "The target thread checks at intervals whether it should end, and ends itself"
+        },
+        {
+          "key": "D",
+          "text": "The kernel ends the target when its time slice runs out"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Then there would be no cancellation of a single thread at all.",
+        "B": "That is asynchronous cancellation.",
+        "D": "Time slices are about scheduling, not cancellation."
+      },
+      "explanationMarkdown": "With deferred cancellation the target thread can finish its current work and release resources before it ends. Asynchronous cancellation can stop it in the middle of an update.",
+      "trapTag": "deferred-cancellation",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-011",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why do threads have no **suspended** state of their own?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A thread can never be blocked"
+        },
+        {
+          "key": "B",
+          "text": "Swapping out a process removes its address space, so all its threads go with it"
+        },
+        {
+          "key": "C",
+          "text": "Threads do not use main memory"
+        },
+        {
+          "key": "D",
+          "text": "Only the running thread is ever kept in memory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Threads do block. Running, ready and blocked are their main states.",
+        "C": "Each thread has a stack and uses the memory of its process.",
+        "D": "Ready and blocked threads also stay in memory with their process."
+      },
+      "explanationMarkdown": "Suspension is about moving a process image out of main memory. The threads share that image, so it applies to the process as a whole.",
+      "trapTag": "thread-suspend-state",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-012",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two kernel-level threads belong to the same process. Why does switching between them still cost more than switching between two user-level threads?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The open files have to be closed and reopened"
+        },
+        {
+          "key": "B",
+          "text": "The switch needs a mode switch into the kernel"
+        },
+        {
+          "key": "C",
+          "text": "The process has to be swapped to disk first"
+        },
+        {
+          "key": "D",
+          "text": "The address space has to be replaced"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Open files are shared by the threads and are not touched.",
+        "C": "Swapping has nothing to do with a thread switch.",
+        "D": "Both threads use the same address space, so it stays in place."
+      },
+      "explanationMarkdown": "The kernel schedules kernel-level threads, so control must pass through it. User-level threads are switched by a library in user mode.",
+      "trapTag": "klt-switch-cost",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-013",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md",
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A single-core machine runs one application. Which changes can still make it more responsive or faster overall by using **kernel-level** threads?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Moving a slow file save to a second thread so that the window keeps responding"
+        },
+        {
+          "key": "B",
+          "text": "Splitting a pure calculation into four threads to make it four times faster"
+        },
+        {
+          "key": "C",
+          "text": "Using one thread for each loop iteration to avoid context switches"
+        },
+        {
+          "key": "D",
+          "text": "Handling network waits in separate threads so that other work continues"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "One core runs one thread at a time, so the calculation gains nothing and pays for the switches.",
+        "C": "More threads cause more context switches, not fewer."
+      },
+      "explanationMarkdown": "On one processor, threads help when some of them wait: another ready thread can use the CPU. They do not add computing power. Scalability for calculations needs more processors.",
+      "trapTag": "multithreading-benefit",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    }
+  ]
+}
