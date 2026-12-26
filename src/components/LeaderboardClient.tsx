@@ -86,10 +86,10 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                 <th style={{ width: 64 }}>Rank</th>
                 <th>Member</th>
                 <th className="num">Streak</th>
-                <th className="num">Quizzes</th>
+                <th className="num wide-only">Quizzes</th>
                 <th className="num">DSA</th>
                 {subjects.map((s) => (
-                  <th key={s} className="num">
+                  <th key={s} className="num wide-only">
                     {SUBJECT_META[s].short} acc.
                   </th>
                 ))}
@@ -142,10 +142,10 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                       {m.streak}d
                     </span>
                   </td>
-                  <td className="num">{m.quizzesCompleted}</td>
+                  <td className="num wide-only">{m.quizzesCompleted}</td>
                   <td className="num">{m.dsaSolved}</td>
                   {subjects.map((s) => (
-                    <td key={s} className="num">
+                    <td key={s} className="num wide-only">
                       {percent(m.accuracy[s])}
                     </td>
                   ))}

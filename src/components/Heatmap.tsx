@@ -45,7 +45,10 @@ export function Heatmap({ days, streak, longestStreak }: HeatmapProps) {
         return months[m];
       }
       return "";
-    });
+    }).map((label, i, all) =>
+      // A month that ends in the first column leaves no room for its label.
+      i === 0 && (all[1] || all[2]) ? "" : label,
+    );
   }, [weeks]);
 
   const activeDays = useMemo(
