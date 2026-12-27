@@ -11,9 +11,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -66,8 +64,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -120,7 +117,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -175,7 +171,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -229,9 +224,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -284,7 +277,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -339,7 +331,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -447,9 +438,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -461,19 +450,19 @@
       "options": [
         {
           "key": "A",
-          "text": "List each employee with the name of their manager"
+          "text": "Show each employee alongside their manager's name"
         },
         {
           "key": "B",
-          "text": "Delete employees without a manager"
+          "text": "Delete all employees who currently have no manager"
         },
         {
           "key": "C",
-          "text": "List all employees whose name starts with A"
+          "text": "Filter employees whose name starts with `'A'`"
         },
         {
           "key": "D",
-          "text": "Count the employees"
+          "text": "Count total rows currently stored in `emp`"
         }
       ],
       "answer": {
@@ -502,8 +491,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -515,19 +503,19 @@
       "options": [
         {
           "key": "A",
-          "text": "`NATURAL JOIN` removes all rows with NULL"
+          "text": "`NATURAL JOIN` drops every row containing any NULL"
         },
         {
           "key": "B",
-          "text": "The join also compares the two `name` columns"
+          "text": "It also equates both `name` columns automatically"
         },
         {
           "key": "C",
-          "text": "A natural join returns only one row per department"
+          "text": "`NATURAL JOIN` caps output to one row per department"
         },
         {
           "key": "D",
-          "text": "`NATURAL JOIN` needs an ON clause"
+          "text": "`NATURAL JOIN` requires an explicit `ON` predicate"
         }
       ],
       "answer": {
@@ -556,8 +544,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -569,19 +556,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A comparison with NULL is never true"
+          "text": "A comparison with NULL is never TRUE"
         },
         {
           "key": "B",
-          "text": "NULL is equal only to zero"
+          "text": "NULL compares equal only to numeric zero"
         },
         {
           "key": "C",
-          "text": "WHERE cannot be used on columns with NULL"
+          "text": "`WHERE` cannot inspect nullable columns at all"
         },
         {
           "key": "D",
-          "text": "NULL must be written in quotes"
+          "text": "NULL must always be enclosed in single quotes"
         }
       ],
       "answer": {
@@ -609,9 +596,7 @@
       "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -664,9 +649,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -723,9 +706,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -778,8 +759,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -831,9 +811,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -885,9 +863,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -899,19 +875,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Nothing changes"
+          "text": "Zero rows change because a filter is missing"
         },
         {
           "key": "B",
-          "text": "The statement is rejected as a syntax error"
+          "text": "SQL rejects it immediately as a syntax error"
         },
         {
           "key": "C",
-          "text": "The city of every person becomes Hyd"
+          "text": "Every row's `city` changes to `'Hyd'`"
         },
         {
           "key": "D",
-          "text": "Only the first row changes"
+          "text": "Only the first inserted row is updated"
         }
       ],
       "answer": {
@@ -939,9 +915,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -953,19 +927,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Their default value, or NULL if there is none"
+          "text": "Column defaults, or NULL if no default exists"
         },
         {
           "key": "B",
-          "text": "Zero"
+          "text": "Numeric zero for every omitted column type"
         },
         {
           "key": "C",
-          "text": "Nothing, because the insert always fails"
+          "text": "Nothing: partial `INSERT` always raises an error"
         },
         {
           "key": "D",
-          "text": "The value of the previous row"
+          "text": "Values copied from the previously inserted row"
         }
       ],
       "answer": {
@@ -1102,7 +1076,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1164,7 +1137,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 135,
-      "stemMarkdown": "`emp(name, dept, sal)` has the rows (A, 1, 30), (B, 1, 50), (C, 2, 40) and (D, 2, 40). What does this query return?\n\n```sql\nSELECT name FROM emp e\nWHERE sal >= ALL (SELECT sal FROM emp f WHERE f.dept = e.dept)\nORDER BY name;\n```",
+      "stemMarkdown": "`emp(name, dept, sal)` has the rows `(A, 1, 30)`, `(B, 1, 50)`, `(C, 2, 40)`, and `(D, 2, 40)`. In ANSI SQL (e.g., PostgreSQL/MySQL), what does this query return?\n\n```sql\nSELECT name FROM emp e\nWHERE sal >= ALL (SELECT sal FROM emp f WHERE f.dept = e.dept)\nORDER BY name;\n```",
       "language": "sql",
       "options": [
         {
@@ -1194,7 +1167,7 @@
         "B": "The comparison is made inside each department, not over the whole table.",
         "C": "D has the same salary as C, so both satisfy `>=`."
       },
-      "explanationMarkdown": "The query returns the employees with the highest salary in their department, including ties.",
+      "explanationMarkdown": "The correlated subquery fetches all salaries in employee `e`'s department. `>= ALL` keeps rows meeting or beating the maximum—including ties (`C` and `D` both at `40`). *(SQLite lacks `>= ALL`; the equivalent `NOT EXISTS (SELECT 1 FROM emp f WHERE f.dept = e.dept AND f.sal > e.sal)` produces `B, C, D`.)*",
       "trapTag": "all-any-empty",
       "tags": [
         "sql"
@@ -1210,8 +1183,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1264,8 +1236,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1277,19 +1248,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A view that selects rows with `city = 'Pune'`"
+          "text": "A view filtering rows by `city = 'Pune'`"
         },
         {
           "key": "B",
-          "text": "A view that shows the key and two more columns of one table"
+          "text": "A view projecting the key and two columns"
         },
         {
           "key": "C",
-          "text": "A view that shows all columns of one table"
+          "text": "A view returning all columns of one table"
         },
         {
           "key": "D",
-          "text": "A view with `GROUP BY dept` and `AVG(salary)`"
+          "text": "A view using `GROUP BY dept` and `AVG(salary)`"
         }
       ],
       "answer": {
@@ -1318,8 +1289,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1331,15 +1301,15 @@
       "options": [
         {
           "key": "A",
-          "text": "A stored procedure that every program should call"
+          "text": "A stored procedure apps agree to invoke"
         },
         {
           "key": "B",
-          "text": "A `CHECK` constraint"
+          "text": "A table-level `CHECK` constraint rule"
         },
         {
           "key": "C",
-          "text": "A view on the salary table"
+          "text": "An ordinary view over the salary table"
         },
         {
           "key": "D",
@@ -1360,6 +1330,1347 @@
       "trapTag": "trigger-choice",
       "tags": [
         "sql"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-026",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/select-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "`orders(company, order_no)` holds `(IBM, 1)`, `(DELL, 2)`, `(WIPRO, 3)`, and `(DELL, 4)`. How many **more** rows does `SELECT company FROM orders;` return compared to `SELECT DISTINCT company FROM orders;`?",
+      "answer": {
+        "numericValue": 1,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "`SELECT company` keeps duplicates (`4` rows). `SELECT DISTINCT company` deduplicates `'DELL'` (`3` rows). Difference: `4 - 3 = 1`.",
+      "trapTag": "select-vs-distinct-count",
+      "tags": [
+        "sql",
+        "select"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/sql-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which command pair belongs strictly to **DCL** (Data Control Language) and **TCL** (Transaction Control Language), in that order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`GRANT` and `ROLLBACK`"
+        },
+        {
+          "key": "B",
+          "text": "`TRUNCATE` and `COMMIT`"
+        },
+        {
+          "key": "C",
+          "text": "`ALTER` and `SAVEPOINT`"
+        },
+        {
+          "key": "D",
+          "text": "`REVOKE` and `DELETE`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`TRUNCATE` is DDL, not DCL (`COMMIT` is TCL).",
+        "C": "`ALTER` is DDL, not DCL (`SAVEPOINT` is TCL).",
+        "D": "`DELETE` is DML, not TCL (`REVOKE` is DCL)."
+      },
+      "explanationMarkdown": "**DCL** manages permissions (`GRANT`, `REVOKE`). **TCL** manages transactions (`COMMIT`, `ROLLBACK`, `SAVEPOINT`).",
+      "trapTag": "dcl-vs-tcl-commands",
+      "tags": [
+        "sql",
+        "basics"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/modifying-data.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A beginner runs `DELETE * FROM sales WHERE previous_balance = 3000;` and gets a syntax error. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`DELETE` forbids a `WHERE` clause in SQL"
+        },
+        {
+          "key": "B",
+          "text": "Only `TRUNCATE` can remove rows by condition"
+        },
+        {
+          "key": "C",
+          "text": "`DELETE` requires listing every column name first"
+        },
+        {
+          "key": "D",
+          "text": "Standard SQL writes `DELETE FROM` without `*`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`DELETE` routinely takes a `WHERE` clause to target specific rows.",
+        "B": "`TRUNCATE` accepts no `WHERE` clause and removes every row.",
+        "C": "`DELETE` always removes entire rows, never individual columns."
+      },
+      "explanationMarkdown": "Because `DELETE` always removes **whole rows**, standard SQL syntax is `DELETE FROM table_name WHERE ...;` with no `*`.",
+      "trapTag": "delete-star-syntax-error",
+      "tags": [
+        "sql",
+        "dml"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/altering-and-dropping-tables.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In MySQL 8, which statement renames the column `address` to `location` on the table `student`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`ALTER TABLE student MODIFY address TO location;`"
+        },
+        {
+          "key": "B",
+          "text": "`RENAME COLUMN student.address TO location;`"
+        },
+        {
+          "key": "C",
+          "text": "`ALTER TABLE student RENAME COLUMN address TO location;`"
+        },
+        {
+          "key": "D",
+          "text": "`UPDATE TABLE student SET address = location;`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`MODIFY` alters column data type or size, not the column name.",
+        "B": "Column renames must go through `ALTER TABLE ... RENAME COLUMN`.",
+        "D": "`UPDATE` changes row values (DML), not schema column names (DDL)."
+      },
+      "explanationMarkdown": "Standard SQL and MySQL 8 rename columns using `ALTER TABLE student RENAME COLUMN address TO location;`—keeping the `COLUMN` keyword.",
+      "trapTag": "alter-rename-column-syntax",
+      "tags": [
+        "sql",
+        "ddl"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-030",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/select-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "language": "sql",
+      "stemMarkdown": "Table `words(w)` holds `'ab'`, `'abc'`, `'abcd'`, `'a'`, and `NULL`. What does this query return?\n\n```sql\nSELECT COUNT(*) FROM words WHERE w LIKE '___%';\n```\n\n*(The pattern contains **three** underscores followed by `%`.)*",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 (`'abcd'` only)"
+        },
+        {
+          "key": "B",
+          "text": "5 (all rows including `NULL`)"
+        },
+        {
+          "key": "C",
+          "text": "3 (`'ab'`, `'abc'`, `'abcd'`)"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`%` matches zero or more characters, including an empty string, so `'abc'` (length 3) matches too.",
+        "B": "`NULL LIKE ...` yields UNKNOWN, so `NULL` is excluded.",
+        "C": "`'ab'` has only 2 characters, failing the 3 mandatory underscores."
+      },
+      "explanationMarkdown": "`___%` requires **at least 3** characters (`_` = exactly 1, `%` = 0 or more). Only `'abc'` and `'abcd'` match, returning **2**.",
+      "trapTag": "like-three-underscores-percent",
+      "tags": [
+        "sql",
+        "select",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-031",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/select-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "language": "sql",
+      "stemMarkdown": "Table `emp(name, dept, sal)` holds `('Anu', 'CS', 50)`, `('Bob', 'CS', 80)`, `('Cat', 'EC', 40)`, and `('Dan', NULL, 90)`. What is the **first** `name` returned?\n\n```sql\nSELECT name FROM emp\nWHERE dept <> 'EC'\nORDER BY dept ASC, sal DESC;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`'Dan'` (highest salary 90)"
+        },
+        {
+          "key": "B",
+          "text": "`'Anu'` (lowest CS salary)"
+        },
+        {
+          "key": "C",
+          "text": "`'Bob'`"
+        },
+        {
+          "key": "D",
+          "text": "`'Cat'` (filtered out incorrectly)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`NULL <> 'EC'` evaluates to UNKNOWN, not TRUE—so `'Dan'` is excluded by `WHERE`!",
+        "B": "The tie-breaker is `sal DESC`, placing `80` (`'Bob'`) ahead of `50` (`'Anu'`).",
+        "D": "`'Cat'` has `dept = 'EC'` and fails `dept <> 'EC'`."
+      },
+      "explanationMarkdown": "Only `'Anu'` and `'Bob'` pass `dept <> 'EC'` (because `NULL <> 'EC'` is UNKNOWN, not TRUE). Sorting by `dept ASC, sal DESC` puts **`'Bob'`** first.",
+      "trapTag": "null-not-equal-order-by",
+      "tags": [
+        "sql",
+        "select",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-032",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "`class1(sid, name)` has `(16, 'Arun')`, `(17, 'Kamal')`. `info1(sid, city)` has `(16, 'Chennai')`, `(18, 'Noida')`. What does this query return?\n\n```sql\nSELECT COUNT(*), COUNT(name), COUNT(city)\nFROM class1 FULL OUTER JOIN info1 USING (sid);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`3, 2, 2`"
+        },
+        {
+          "key": "B",
+          "text": "`3, 3, 3`"
+        },
+        {
+          "key": "C",
+          "text": "`1, 1, 1`"
+        },
+        {
+          "key": "D",
+          "text": "`4, 2, 2`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`COUNT(col)` skips NULLs padded for unmatched rows `(17, 'Kamal', NULL)` and `(18, NULL, 'Noida')`.",
+        "C": "That would be an `INNER JOIN`, dropping both dangling tuples.",
+        "D": "The matched row `(16, 'Arun', 'Chennai')` appears once, not twice."
+      },
+      "explanationMarkdown": "`FULL OUTER JOIN` yields 3 rows: `(16, 'Arun', 'Chennai')`, `(17, 'Kamal', NULL)`, and `(18, NULL, 'Noida')`. So `COUNT(*) = 3`, `COUNT(name) = 2`, `COUNT(city) = 2`. *(In MySQL, simulate via `LEFT JOIN UNION RIGHT JOIN`.)*",
+      "trapTag": "full-outer-join-null-counts",
+      "tags": [
+        "sql",
+        "joins",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-033",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "`c(id)` has rows `1`, `2`, `3`. `o(cid, amt)` has rows `(1, 50)` and `(2, 5)`. How many rows does this query return?\n\n```sql\nSELECT c.id, o.amt\nFROM c LEFT JOIN o\n  ON c.id = o.cid AND o.amt > 10;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 (only customer 1 matches)"
+        },
+        {
+          "key": "B",
+          "text": "2 (customers 1 and 2)"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "0 (invalid predicate in `ON`)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That happens when `o.amt > 10` is placed in `WHERE`, not `ON`.",
+        "B": "Customer 3 is still preserved with `NULL` by the left outer join.",
+        "D": "Additional join conditions on the right table are valid inside `ON`."
+      },
+      "explanationMarkdown": "Because `o.amt > 10` sits inside **`ON`**, it filters matches *before* preserving unmatched left rows. Result: `(1, 50)`, `(2, NULL)`, `(3, NULL)` — **3 rows**.",
+      "trapTag": "left-join-filter-in-on",
+      "tags": [
+        "sql",
+        "joins",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-034",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "`emp(id, name, mgr_id, sal)` has `(1, 'CEO', NULL, 100)`, `(2, 'Asha', 1, 120)`, `(3, 'Bala', 1, 80)`, and `(4, 'Cia', 2, 130)`. What does this self join return?\n\n```sql\nSELECT e.name FROM emp e\nJOIN emp m ON e.mgr_id = m.id\nWHERE e.sal > m.sal\nORDER BY e.name;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`'Asha'` only"
+        },
+        {
+          "key": "B",
+          "text": "`'CEO'`, `'Asha'`, and `'Cia'`"
+        },
+        {
+          "key": "C",
+          "text": "`'Asha'` and `'Cia'`"
+        },
+        {
+          "key": "D",
+          "text": "`'Bala'` and `'Cia'`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`'Cia'` (`130`) also earns strictly more than her manager `'Asha'` (`120`).",
+        "B": "`'CEO'` has `mgr_id = NULL`, so the inner join produces no manager row for `'CEO'`.",
+        "D": "`'Bala'` (`80`) earns less than `'CEO'` (`100`)."
+      },
+      "explanationMarkdown": "`Asha` (`120 > 100`) and `Cia` (`130 > 120`) both out-earn their managers. The inner self-join returns **`'Asha'` and `'Cia'`**.",
+      "trapTag": "self-join-earns-more-than-mgr",
+      "tags": [
+        "sql",
+        "joins",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-035",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "language": "sql",
+      "stemMarkdown": "Table `scores(val)` contains **two** rows, both with `val = NULL`. What does this query return?\n\n```sql\nSELECT COUNT(*), COUNT(val), SUM(val), AVG(val) FROM scores;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`2, 0, NULL, NULL`"
+        },
+        {
+          "key": "B",
+          "text": "`2, 0, 0, 0`"
+        },
+        {
+          "key": "C",
+          "text": "`0, 0, NULL, NULL`"
+        },
+        {
+          "key": "D",
+          "text": "`2, 2, NULL, NULL`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Only `COUNT` returns `0` when no non-NULL values remain; `SUM` and `AVG` return `NULL`.",
+        "C": "`COUNT(*)` still counts rows whose columns are all NULL (`2`).",
+        "D": "`COUNT(val)` excludes NULLs, so it returns `0`, not `2`."
+      },
+      "explanationMarkdown": "After NULLs are dropped, nothing remains: `COUNT(val)` gives **`0`**, while `SUM` and `AVG` give **`NULL`**. `COUNT(*)` counts both rows (**`2`**).",
+      "trapTag": "all-null-aggregates",
+      "tags": [
+        "sql",
+        "aggregates",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-036",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "`acc(branch, cust, bal)` has `('P', 'Anu', 500)`, `('P', 'Anu', 700)`, `('P', 'Bala', 400)`, and `('Q', 'Anu', 900)`. What does this query return?\n\n```sql\nSELECT branch, COUNT(DISTINCT cust)\nFROM acc\nGROUP BY branch\nHAVING COUNT(*) >= 2;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`('P', 3)`"
+        },
+        {
+          "key": "B",
+          "text": "`('P', 3)` and `('Q', 1)`"
+        },
+        {
+          "key": "C",
+          "text": "`('P', 2)` and `('Q', 1)`"
+        },
+        {
+          "key": "D",
+          "text": "`('P', 2)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`COUNT(DISTINCT cust)` counts `'Anu'` once in branch `'P'`, giving `2` rather than `3`.",
+        "B": "Both errors occur: `'Q'` fails `HAVING`, and `'Anu'` should not be double-counted.",
+        "C": "Branch `'Q'` has only 1 row, so `HAVING COUNT(*) >= 2` eliminates it."
+      },
+      "explanationMarkdown": "`GROUP BY` produces `'P'` (3 rows) and `'Q'` (1 row). `HAVING COUNT(*) >= 2` keeps only `'P'`, and `COUNT(DISTINCT cust)` counts `'Anu'` and `'Bala'` = **`2`**.",
+      "trapTag": "count-distinct-with-having",
+      "tags": [
+        "sql",
+        "aggregates",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-037",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/modifying-data.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "What does `SELECT id, city, status FROM p ORDER BY id;` return after these statements run?\n\n```sql\nCREATE TABLE p (\n  id INT PRIMARY KEY,\n  city VARCHAR(20) DEFAULT 'Pune',\n  status VARCHAR(10)\n);\nINSERT INTO p (id) VALUES (1);\nINSERT INTO p (id, city) VALUES (2, NULL);\nUPDATE p SET status = 'OK' WHERE city IS NULL;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`(1, 'Pune', 'OK')` and `(2, 'Pune', NULL)`"
+        },
+        {
+          "key": "B",
+          "text": "`(1, 'Pune', NULL)` and `(2, 'Pune', 'OK')`"
+        },
+        {
+          "key": "C",
+          "text": "`(1, 'Pune', NULL)` and `(2, NULL, 'OK')`"
+        },
+        {
+          "key": "D",
+          "text": "`(1, NULL, 'OK')` and `(2, NULL, 'OK')`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Row 1 omitted `city`, so it got `'Pune'` (not NULL); row 2 explicitly passed `NULL`, overriding the default.",
+        "B": "Explicitly inserting `NULL` stores `NULL` rather than triggering the column default.",
+        "D": "Omitting `city` in row 1 triggers `DEFAULT 'Pune'`."
+      },
+      "explanationMarkdown": "Row 1 omits `city`, so it receives `'Pune'`. Row 2 explicitly inserts `NULL`, overriding `DEFAULT`. Thus `UPDATE ... WHERE city IS NULL` sets `status = 'OK'` **only** on row 2.",
+      "trapTag": "default-vs-explicit-null-insert",
+      "tags": [
+        "sql",
+        "dml",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-038",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/views.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "What does `SELECT COUNT(*) FROM ana_orders;` return at the end of this script?\n\n```sql\nCREATE TABLE sales (id INT, customer TEXT);\nINSERT INTO sales VALUES (1, 'Ana'), (2, 'Bob'), (3, 'Ana');\nCREATE VIEW ana_orders AS SELECT id FROM sales WHERE customer = 'Ana';\nINSERT INTO sales VALUES (4, 'Ana');\nDELETE FROM sales WHERE id = 1;\nSELECT COUNT(*) FROM ana_orders;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 (only the surviving original row)"
+        },
+        {
+          "key": "B",
+          "text": "0 (view breaks after base table delete)"
+        },
+        {
+          "key": "C",
+          "text": "3 (includes newly inserted row 4)"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Because an ordinary view runs its query dynamically, the new row `(4, 'Ana')` is visible too.",
+        "B": "Deleting rows from a base table does not invalidate a view.",
+        "C": "Row `(1, 'Ana')` was deleted from `sales` before the view was queried."
+      },
+      "explanationMarkdown": "An ordinary **view stores its query**, not a frozen copy of rows. When queried, `sales` has `(2, 'Bob')`, `(3, 'Ana')`, and `(4, 'Ana')`, so `ana_orders` returns **2** rows (`3` and `4`).",
+      "trapTag": "view-live-query-not-snapshot",
+      "tags": [
+        "sql",
+        "views",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-039",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/triggers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "What does `SELECT COUNT(*) FROM audit;` return after this script finishes?\n\n```sql\nCREATE TABLE items (id INT, price INT);\nCREATE TABLE audit (item_id INT);\nCREATE TRIGGER log_high AFTER INSERT ON items\nFOR EACH ROW\nWHEN NEW.price > 100\nBEGIN\n  INSERT INTO audit VALUES (NEW.id);\nEND;\nINSERT INTO items VALUES (1, 50), (2, 150), (3, 100), (4, 200);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 (statement-level fires only once)"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "3 (`100` also satisfies condition)"
+        },
+        {
+          "key": "D",
+          "text": "4 (every inserted row gets logged)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`FOR EACH ROW` fires once per inserted row, not once per `INSERT` statement.",
+        "C": "The `WHEN` condition is strictly `NEW.price > 100`, so `100` does not fire the action.",
+        "D": "Only rows where the condition evaluates TRUE (`150` and `200`) are written to `audit`."
+      },
+      "explanationMarkdown": "A trigger checks **event** (`AFTER INSERT`), **condition** (`NEW.price > 100`), and **action** per row. Rows `2` (`150`) and `4` (`200`) match, logging **2** rows.",
+      "trapTag": "after-insert-row-trigger-when",
+      "tags": [
+        "sql",
+        "triggers",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-040",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/sql-basics.md",
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Why does this query fail in standard SQL?\n\n```sql\nSELECT dept, COUNT(*) AS cnt\nFROM emp\nWHERE cnt > 2\nGROUP BY dept;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`GROUP BY` cannot follow a `WHERE` clause"
+        },
+        {
+          "key": "B",
+          "text": "`WHERE` runs before grouping and `SELECT` aliases"
+        },
+        {
+          "key": "C",
+          "text": "`AS` cannot assign aliases to aggregate columns"
+        },
+        {
+          "key": "D",
+          "text": "`COUNT(*)` works only when `GROUP BY` is omitted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`WHERE` is always written before `GROUP BY` in SQL syntax.",
+        "C": "`AS` validly names aggregate output columns in `SELECT`.",
+        "D": "`COUNT(*)` is routinely used with `GROUP BY` to count rows per group."
+      },
+      "explanationMarkdown": "Because SQL evaluates `FROM → WHERE → GROUP BY → HAVING → SELECT`, neither `cnt` (a `SELECT` alias) nor aggregate filtering exists during `WHERE`. Use `HAVING COUNT(*) > 2` instead.",
+      "trapTag": "alias-and-aggregate-in-where",
+      "tags": [
+        "sql",
+        "aggregates"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-041",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/altering-and-dropping-tables.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which statements accurately distinguish `DELETE`, `TRUNCATE`, and `DROP`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`DELETE` fires row-level delete triggers; `TRUNCATE` does not"
+        },
+        {
+          "key": "B",
+          "text": "`TRUNCATE` keeps table structure, while `DROP` removes it"
+        },
+        {
+          "key": "C",
+          "text": "`TRUNCATE` supports `WHERE` to remove selected rows"
+        },
+        {
+          "key": "D",
+          "text": "`DELETE` is DML, while `TRUNCATE` and `DROP` are DDL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "`TRUNCATE` always removes every row and never accepts a `WHERE` clause."
+      },
+      "explanationMarkdown": "`DELETE` (DML) removes rows one by one (allowing `WHERE` and firing row-level delete triggers). `TRUNCATE` (DDL) empties the table while keeping its schema; `DROP` (DDL) destroys both data and schema.",
+      "trapTag": "delete-truncate-drop-msq",
+      "tags": [
+        "sql",
+        "ddl"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-042",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/views.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An analytics dashboard runs an expensive join across 50M rows. Comparing an ordinary **view** with a **materialized view**, which tradeoff is accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ordinary views store cached rows and require refreshes"
+        },
+        {
+          "key": "B",
+          "text": "Materialized views store results but can go stale"
+        },
+        {
+          "key": "C",
+          "text": "Materialized views always recompute on every `SELECT`"
+        },
+        {
+          "key": "D",
+          "text": "Ordinary views block writes on underlying base tables"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That describes materialized views; ordinary views store only the query definition.",
+        "C": "That describes ordinary views; materialized views save precomputed rows on disk.",
+        "D": "Ordinary views do not inherently lock base tables against writes."
+      },
+      "explanationMarkdown": "An ordinary **view** stores only its query (always fresh, recomputed per read). A **materialized view** persists the query output (faster reads, extra storage, must be refreshed).",
+      "trapTag": "view-vs-materialized-view",
+      "tags": [
+        "sql",
+        "views"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-043",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/triggers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which statements about SQL **triggers** are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A trigger combines an event, a condition, and an action"
+        },
+        {
+          "key": "B",
+          "text": "`BEFORE` triggers run prior to the modifying event"
+        },
+        {
+          "key": "C",
+          "text": "Applications must call triggers explicitly like procedures"
+        },
+        {
+          "key": "D",
+          "text": "A trigger can read and update other database tables"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Stored procedures are invoked explicitly; triggers fire *automatically* on database events."
+      },
+      "explanationMarkdown": "An active database's triggers consist of **event, condition, action**, run automatically (`BEFORE`, `AFTER`, or `INSTEAD OF`), and unlike single-row `CHECK` constraints, can inspect or update other tables.",
+      "trapTag": "trigger-properties-msq",
+      "tags": [
+        "sql",
+        "triggers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-044",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/nested-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "language": "sql",
+      "stemMarkdown": "`a(x)` has rows `1`, `2`, `3`. `b(y)` has rows `1` and `NULL`. What does this `NOT EXISTS` query return?\n\n```sql\nSELECT x FROM a\nWHERE NOT EXISTS (\n  SELECT 1 FROM b WHERE b.y = a.x\n)\nORDER BY x;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 rows (NULL poisons `NOT EXISTS`)"
+        },
+        {
+          "key": "B",
+          "text": "2 and 3"
+        },
+        {
+          "key": "C",
+          "text": "1 only (NULL matches 1)"
+        },
+        {
+          "key": "D",
+          "text": "1, 2, and 3"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only `NOT IN` returns 0 rows when `b` contains `NULL`; `NOT EXISTS` handles NULLs cleanly.",
+        "C": "For `x = 1`, row `b.y = 1` matches, making `EXISTS` TRUE and `NOT EXISTS` FALSE.",
+        "D": "`x = 1` is excluded because `b` contains `1`."
+      },
+      "explanationMarkdown": "For `x = 2` and `x = 3`, `b.y = a.x` is FALSE for `1` and UNKNOWN for `NULL`, so the subquery returns **0 rows**, making `NOT EXISTS` **TRUE**. Result: **`2` and `3`**.",
+      "trapTag": "not-exists-safe-with-null",
+      "tags": [
+        "sql",
+        "nested-queries",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-045",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/nested-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "language": "sql",
+      "stemMarkdown": "`works_on(eno, pno, hours)` holds `(10, 1, 8)`, `(10, 2, 4)`, `(20, 1, 4)`, `(30, 2, 4)`, and `(40, 1, 8)`. What does this tuple-comparison query return?\n\n```sql\nSELECT DISTINCT eno FROM works_on\nWHERE (pno, hours) IN (\n  SELECT pno, hours FROM works_on WHERE eno = 10\n)\n  AND eno <> 10\nORDER BY eno;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "20, 30, and 40"
+        },
+        {
+          "key": "B",
+          "text": "30 and 40"
+        },
+        {
+          "key": "C",
+          "text": "40 only"
+        },
+        {
+          "key": "D",
+          "text": "20 and 30"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Employee `20` works `(1, 4)`, which matches `pno = 1` and `hours = 4` separately—not together as one pair!",
+        "C": "Employee `30` matches `(2, 4)` exactly and is also returned.",
+        "D": "Employee `20` does not match either pair `(1, 8)` or `(2, 4)`, while `40` matches `(1, 8)`."
+      },
+      "explanationMarkdown": "Employee `10` holds pairs `{(1, 8), (2, 4)}`. Tuple `IN` requires an **exact pair match**: `30` matches `(2, 4)` and `40` matches `(1, 8)`. Employee `20` (`(1, 4)`) fails.",
+      "trapTag": "tuple-in-pair-match",
+      "tags": [
+        "sql",
+        "nested-queries",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-046",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/nested-queries.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In ANSI SQL, a correlated subquery inside `WHERE x >= ALL (subquery)` and `WHERE x >= ANY (subquery)` returns **0 rows** (empty set). What do the two predicates evaluate to?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`>= ALL`: TRUE; `>= ANY`: FALSE"
+        },
+        {
+          "key": "B",
+          "text": "`>= ALL`: FALSE; `>= ANY`: TRUE"
+        },
+        {
+          "key": "C",
+          "text": "Both evaluate to FALSE on empty sets"
+        },
+        {
+          "key": "D",
+          "text": "Both evaluate to UNKNOWN and drop rows"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "That reverses universal vs existential truth over an empty set.",
+        "C": "`>= ALL` has no counterexample inside an empty set, so it is vacuously TRUE.",
+        "D": "Empty-set quantifiers yield definite Booleans (TRUE/FALSE), not UNKNOWN."
+      },
+      "explanationMarkdown": "On an empty subquery result, universal **`>= ALL`** is vacuously **TRUE** (no row beats `x`), whereas existential **`>= ANY`** is **FALSE** (no row exists to compare against).",
+      "trapTag": "all-any-empty-subquery",
+      "tags": [
+        "sql",
+        "nested-queries"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-047",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/triggers.md",
+        "notes/dbms/sql/views.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "View `hyd_sup` selects `(supplier_number, supplier_name, status)` from `suppliers WHERE city = 'Hyderabad'`. Without any trigger, inserting into `hyd_sup` inserts into `suppliers` using `city`'s default (`'Delhi'`), so the new row vanishes from `hyd_sup`. Which trigger fixes this cleanly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An `AFTER DELETE` statement-level trigger on `hyd_sup`"
+        },
+        {
+          "key": "B",
+          "text": "An `INSTEAD OF INSERT` row trigger on `hyd_sup`"
+        },
+        {
+          "key": "C",
+          "text": "A `CHECK (city = 'Hyderabad')` constraint on `suppliers`"
+        },
+        {
+          "key": "D",
+          "text": "A `BEFORE DROP` trigger placed on the base table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`DELETE` triggers never intercept `INSERT` statements.",
+        "C": "Adding that `CHECK` to the base table would illegally block valid Delhi/Mumbai suppliers.",
+        "D": "Dropping the table is unrelated to inserting rows through the view."
+      },
+      "explanationMarkdown": "An **`INSTEAD OF INSERT`** trigger on the view replaces the default insert, forwarding `(supplier_number, supplier_name, status, 'Hyderabad')` into `suppliers` so the row satisfies the view filter.",
+      "trapTag": "instead-of-insert-view-trigger",
+      "tags": [
+        "sql",
+        "triggers",
+        "views"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-048",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/joins.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "MySQL lacks `FULL OUTER JOIN`, so an engineer emulates it between `a` and `b` by writing `SELECT ... FROM a LEFT JOIN b ON ... UNION ALL SELECT ... FROM a RIGHT JOIN b ON ...`. What bug appears when rows match on both sides?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Unmatched rows from `a` disappear from the result"
+        },
+        {
+          "key": "B",
+          "text": "Matched rows appear twice unless `UNION` is used"
+        },
+        {
+          "key": "C",
+          "text": "NULL-padded rows are rejected by `UNION ALL`"
+        },
+        {
+          "key": "D",
+          "text": "Syntax fails because `RIGHT JOIN` requires `WHERE`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`LEFT JOIN` already retains every unmatched row from `a`.",
+        "C": "`UNION ALL` keeps all rows including NULL-padded ones.",
+        "D": "`RIGHT JOIN` uses `ON` or `USING`, never requiring `WHERE`."
+      },
+      "explanationMarkdown": "Both `LEFT JOIN` and `RIGHT JOIN` emit every matched row. Using `UNION ALL` duplicates them; using **`UNION`** deduplicates matched pairs *(note: if identical duplicate rows existed originally in a base table, filter the right side with `WHERE a.id IS NULL`)*.",
+      "trapTag": "mysql-full-outer-union-all-bug",
+      "tags": [
+        "sql",
+        "joins"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-049",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/views.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which view definitions are generally **not** directly updatable without an `INSTEAD OF` trigger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A view containing `GROUP BY` and `AVG(salary)`"
+        },
+        {
+          "key": "B",
+          "text": "A view joining `emp` and `dept` across two tables"
+        },
+        {
+          "key": "C",
+          "text": "A view selecting `(id, name)` from one table by key"
+        },
+        {
+          "key": "D",
+          "text": "A view using `SELECT DISTINCT city FROM emp`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Each row maps unambiguously to exactly one row of a single base table, so it is generally updatable."
+      },
+      "explanationMarkdown": "Views with **`GROUP BY` / aggregates**, **multi-table joins**, or **`DISTINCT`** break the 1-to-1 row correspondence with a single base table, so direct updates are ambiguous and disallowed.",
+      "trapTag": "non-updatable-views-msq",
+      "tags": [
+        "sql",
+        "views"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-sql-prac-050",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/sql/sql-basics.md",
+        "notes/dbms/sql/select-queries.md",
+        "notes/dbms/sql/aggregate-functions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Consider the full logical SQL evaluation order:\n\n`FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY`\n\nWhich statement correctly follows from this sequence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`HAVING` runs after `DISTINCT` removes duplicate rows"
+        },
+        {
+          "key": "B",
+          "text": "`ORDER BY` can reference aliases defined in `SELECT`"
+        },
+        {
+          "key": "C",
+          "text": "`WHERE` can filter rows using `SELECT` column aliases"
+        },
+        {
+          "key": "D",
+          "text": "`GROUP BY` runs strictly after `SELECT` computes output"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`HAVING` filters groups *before* `SELECT` and `DISTINCT` execute.",
+        "C": "`WHERE` executes well before `SELECT`, so `SELECT` aliases are not yet in scope.",
+        "D": "`GROUP BY` creates groups *before* `SELECT` evaluates per-group expressions."
+      },
+      "explanationMarkdown": "Because `ORDER BY` is the **final** logical step, aliases produced in `SELECT` are already in scope there—unlike in `WHERE`, `GROUP BY`, or standard `HAVING`.",
+      "trapTag": "eval-order-order-by-alias",
+      "tags": [
+        "sql",
+        "basics"
       ],
       "status": "IN_REVIEW"
     }

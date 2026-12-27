@@ -4,114 +4,6 @@
   "topic": "concurrency-control",
   "questions": [
     {
-      "id": "dbms-concurrency-control-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/concurrency-control/locks.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "T1 holds a **shared** lock on X. Which request by T2 is granted at once?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Any lock on X"
-        },
-        {
-          "key": "B",
-          "text": "An exclusive lock on X"
-        },
-        {
-          "key": "C",
-          "text": "A shared lock on X"
-        },
-        {
-          "key": "D",
-          "text": "No lock on X"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Only shared locks are compatible with each other.",
-        "B": "It conflicts with the shared lock of T1.",
-        "D": "Several transactions may read at the same time."
-      },
-      "explanationMarkdown": "Shared locks are for reading. An exclusive lock is compatible with no other lock.",
-      "trapTag": "shared-lock-compatibility",
-      "tags": [
-        "concurrency-control"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-concurrency-control-prac-002",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/concurrency-control/locks.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Why are binary locks considered too restrictive?",
-      "options": [
-        {
-          "key": "A",
-          "text": "They allow two writers at the same time"
-        },
-        {
-          "key": "B",
-          "text": "They cannot be released"
-        },
-        {
-          "key": "C",
-          "text": "They can be used only on whole tables"
-        },
-        {
-          "key": "D",
-          "text": "Two transactions that only read the same item cannot do so together"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "They allow only one user of the item.",
-        "B": "They are released when the transaction ends.",
-        "C": "They can be used at any granularity."
-      },
-      "explanationMarkdown": "A binary lock does not distinguish reading from writing. Shared and exclusive locks solve this.",
-      "trapTag": "binary-lock-drawback",
-      "tags": [
-        "concurrency-control"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-concurrency-control-prac-003",
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
@@ -120,8 +12,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -133,19 +24,19 @@
       "options": [
         {
           "key": "A",
-          "text": "More concurrency, but more locking overhead"
+          "text": "Higher concurrency, higher overhead"
         },
         {
           "key": "B",
-          "text": "Less concurrency and less overhead"
+          "text": "Lower concurrency, lower overhead"
         },
         {
           "key": "C",
-          "text": "No effect on concurrency"
+          "text": "Unchanged concurrency, lower overhead"
         },
         {
           "key": "D",
-          "text": "More concurrency and less overhead"
+          "text": "Higher concurrency, zero overhead"
         }
       ],
       "answer": {
@@ -174,8 +65,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -228,7 +118,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -241,19 +130,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Releasing a lock before the commit"
+          "text": "Releasing any lock prior to commit"
         },
         {
           "key": "B",
-          "text": "Holding two locks at the same time"
+          "text": "Holding multiple locks simultaneously"
         },
         {
           "key": "C",
-          "text": "Getting a new lock after a lock has been released"
+          "text": "Acquiring a lock after unlocking one"
         },
         {
           "key": "D",
-          "text": "Using shared locks"
+          "text": "Taking shared locks on read items"
         }
       ],
       "answer": {
@@ -336,7 +225,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -403,19 +291,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Exclusive locks are held until the transaction commits or aborts"
+          "text": "Exclusive locks stay held until end"
         },
         {
           "key": "B",
-          "text": "Shared locks are not allowed"
+          "text": "Shared locks are completely banned"
         },
         {
           "key": "C",
-          "text": "Locks are released in the order in which they were taken"
+          "text": "Unlocks happen in acquisition order"
         },
         {
           "key": "D",
-          "text": "All locks are taken before the transaction starts"
+          "text": "All locks are grabbed before starting"
         }
       ],
       "answer": {
@@ -496,7 +384,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -511,19 +398,19 @@
       "options": [
         {
           "key": "A",
-          "text": "In the order of their transaction numbers"
+          "text": "Order of transaction IDs"
         },
         {
           "key": "B",
-          "text": "In the order of their first unlock of a shared lock"
+          "text": "Order of first unlock"
         },
         {
           "key": "C",
-          "text": "In the order in which they start"
+          "text": "Order of start times"
         },
         {
           "key": "D",
-          "text": "In the order of their lock points"
+          "text": "Order of lock points"
         }
       ],
       "answer": {
@@ -538,60 +425,6 @@
       },
       "explanationMarkdown": "The lock point is reached when a transaction holds all its locks.",
       "trapTag": "lock-point-order",
-      "tags": [
-        "concurrency-control"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-concurrency-control-prac-011",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/concurrency-control/deadlocks.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "How does a DBMS detect a deadlock?",
-      "options": [
-        {
-          "key": "A",
-          "text": "It looks for a cycle in the precedence graph"
-        },
-        {
-          "key": "B",
-          "text": "It looks for a cycle in the wait-for graph"
-        },
-        {
-          "key": "C",
-          "text": "It counts the locks of each transaction"
-        },
-        {
-          "key": "D",
-          "text": "It checks whether two transactions hold shared locks"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This tests conflict serializability.",
-        "C": "The number of locks does not show who waits for whom.",
-        "D": "Shared locks alone cannot cause a deadlock."
-      },
-      "explanationMarkdown": "An edge Ti → Tj means that Ti waits for an item locked by Tj.",
-      "trapTag": "waitfor-graph-cycle",
       "tags": [
         "concurrency-control"
       ],
@@ -764,9 +597,8 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -781,19 +613,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Two transactions may never have different timestamps"
+          "text": "Timestamps must repeat across transactions"
         },
         {
           "key": "B",
-          "text": "It must be serialized before all other transactions"
+          "text": "It must always execute before every peer"
         },
         {
           "key": "C",
-          "text": "The DBMS cannot create new timestamps"
+          "text": "The lock manager cannot issue new ones"
         },
         {
           "key": "D",
-          "text": "It gets older compared with the others and will not starve"
+          "text": "It grows relatively older, ending starvation"
         }
       ],
       "answer": {
@@ -820,10 +652,8 @@
       "yieldTier": "P0",
       "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -874,7 +704,6 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -928,7 +757,6 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -982,7 +810,6 @@
       "yieldTier": "P1",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -996,19 +823,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It ignores the write and lets T continue"
+          "text": "Ignores the write; T continues"
         },
         {
           "key": "B",
-          "text": "It aborts the transaction with timestamp 14"
+          "text": "Aborts transaction 14 instead"
         },
         {
           "key": "C",
-          "text": "It aborts T"
+          "text": "Aborts T and restarts later"
         },
         {
           "key": "D",
-          "text": "It writes X and sets write_TS(X) to 10"
+          "text": "Writes X and sets write_TS to 10"
         }
       ],
       "answer": {
@@ -1029,114 +856,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-concurrency-control-prac-020",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Why can deadlocks not occur with timestamp ordering?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Only one transaction runs at a time"
-        },
-        {
-          "key": "B",
-          "text": "A transaction can access only one item"
-        },
-        {
-          "key": "C",
-          "text": "Transactions are aborted and do not wait for locks"
-        },
-        {
-          "key": "D",
-          "text": "All locks are acquired in the same order"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Transactions run at the same time.",
-        "B": "There is no such limit.",
-        "D": "No locks are used."
-      },
-      "explanationMarkdown": "On a conflict, a transaction is aborted and restarted with a new timestamp.",
-      "trapTag": "timestamp-no-deadlock",
-      "tags": [
-        "concurrency-control"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-concurrency-control-prac-021",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is the correct order of the phases in an optimistic method?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Validation, read, write"
-        },
-        {
-          "key": "B",
-          "text": "Read, write, validation"
-        },
-        {
-          "key": "C",
-          "text": "Lock, read, unlock"
-        },
-        {
-          "key": "D",
-          "text": "Read, validation, write"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "There is nothing to validate before the read phase.",
-        "B": "The changes would be permanent before they are checked.",
-        "C": "Optimistic methods do not use locks."
-      },
-      "explanationMarkdown": "The transaction works on a private copy. It is applied to the database only after a successful validation.",
-      "trapTag": "optimistic-phases",
-      "tags": [
-        "concurrency-control"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-concurrency-control-prac-022",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
@@ -1145,8 +864,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1158,19 +876,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Long transactions with many writes to shared items"
+          "text": "Long transactions writing hot rows"
         },
         {
           "key": "B",
-          "text": "A workload that must never restart a transaction"
+          "text": "Systems forbidding any aborts"
         },
         {
           "key": "C",
-          "text": "Many updates of the same few rows"
+          "text": "Heavy updates to a tiny key range"
         },
         {
           "key": "D",
-          "text": "Mostly reads, with few conflicts"
+          "text": "Read-heavy load with rare conflicts"
         }
       ],
       "answer": {
@@ -1197,8 +915,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -1251,9 +967,8 @@
       "yieldTier": "P1",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "SERVICE_OA",
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1298,6 +1013,1300 @@
       },
       "explanationMarkdown": "T1, T2 and T3 form the cycle. T4 and T5 also wait, but they can go on after the cycle has been broken.",
       "trapTag": "deadlocked-count",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A reporting job executes only `SELECT` queries using shared locks across 20 tables. Can a deadlock occur among read-only transactions holding only shared locks?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, whenever two jobs touch the same tables in reverse order"
+        },
+        {
+          "key": "B",
+          "text": "No, shared locks never conflict with other shared locks"
+        },
+        {
+          "key": "C",
+          "text": "Yes, whenever more than two tables are locked simultaneously"
+        },
+        {
+          "key": "D",
+          "text": "No, because read queries never acquire any locks at all"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Ordering only matters when a lock request must wait; shared locks never block each other.",
+        "C": "Any number of shared locks remain mutually compatible.",
+        "D": "Read-only transactions still acquire shared locks under locking protocols."
+      },
+      "explanationMarkdown": "A deadlock requires waiting on a conflicting lock, so at least one exclusive lock request must be involved. Shared locks alone never block one another.",
+      "trapTag": "shared-locks-no-deadlock",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "An overnight batch job rewrites the entire database and has no concurrent OLTP users. Which lock granularity gives the lowest locking overhead?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Field-level locking"
+        },
+        {
+          "key": "B",
+          "text": "Row-level locking"
+        },
+        {
+          "key": "C",
+          "text": "Database-level locking"
+        },
+        {
+          "key": "D",
+          "text": "Page-level locking"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Field locking tracks a lock per attribute — the highest overhead.",
+        "B": "Row locking creates millions of lock entries unnecessarily for a solo batch job.",
+        "D": "Page locking still acquires far more locks than one database lock."
+      },
+      "explanationMarkdown": "When no concurrent users compete, coarse database-level locking minimizes lock-manager overhead while being unsuitable for online multiuser workloads.",
+      "trapTag": "coarse-lock-batch-job",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Transaction `T1` updates `user.email` while `T2` updates `user.phone` on the **same row**. Which lock granularity lets both run simultaneously without waiting?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Field-level locking"
+        },
+        {
+          "key": "B",
+          "text": "Row-level locking"
+        },
+        {
+          "key": "C",
+          "text": "Page-level locking"
+        },
+        {
+          "key": "D",
+          "text": "Table-level locking"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Row locking blocks `T2` because both touch the same row.",
+        "C": "Page locking blocks `T2` because both lie on the same page.",
+        "D": "Table locking blocks `T2` because both touch the same table."
+      },
+      "explanationMarkdown": "Only field-level locking allows two writers to modify different attributes of the exact same row concurrently, though it carries the highest overhead.",
+      "trapTag": "field-level-same-row",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "An engineer confuses **two-phase locking (2PL)** with **two-phase commit (2PC)**. What is the real distinction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2PL prevents deadlocks; 2PC manages buffer-pool eviction"
+        },
+        {
+          "key": "B",
+          "text": "2PL runs only on clusters; 2PC runs on a single disk"
+        },
+        {
+          "key": "C",
+          "text": "2PL handles local locking; 2PC optimizes index scans"
+        },
+        {
+          "key": "D",
+          "text": "2PL controls concurrency; 2PC coordinates distributed commit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "2PL does not prevent deadlocks, and 2PC is unrelated to buffer eviction.",
+        "B": "This reverses where each protocol operates.",
+        "C": "Neither protocol is about query index optimization."
+      },
+      "explanationMarkdown": "2PL governs lock acquisition/release for serializable concurrency control, whereas 2PC ensures atomic commit/abort across distributed nodes.",
+      "trapTag": "2pl-vs-2pc",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which statement accurately compares **wait-die** and **wound-wait** when `Tk` requests a conflicting lock held by `TL`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wait-die is preemptive; wound-wait is non-preemptive"
+        },
+        {
+          "key": "B",
+          "text": "Both schemes always abort the younger transaction"
+        },
+        {
+          "key": "C",
+          "text": "Wait-die aborts the older transaction; wound-wait aborts the younger"
+        },
+        {
+          "key": "D",
+          "text": "Wait-die prevents starvation; wound-wait causes starvation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Backwards: wait-die is non-preemptive (requester aborts itself), wound-wait is preemptive.",
+        "C": "Neither scheme ever aborts the older transaction.",
+        "D": "Both restart aborted transactions with their original timestamp, preventing starvation."
+      },
+      "explanationMarkdown": "In wait-die, younger `Tk` dies. In wound-wait, older `Tk` wounds younger `TL`. Either way, the younger transaction is the one aborted.",
+      "trapTag": "both-abort-younger",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In optimistic concurrency control, a read-only analytics query finishes its computations over a private snapshot. Which phases does it run?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Read and validation only"
+        },
+        {
+          "key": "B",
+          "text": "Validation and write only"
+        },
+        {
+          "key": "C",
+          "text": "Read, lock, and unlock"
+        },
+        {
+          "key": "D",
+          "text": "Read, write, and rollback"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It must read data first, and has no modifications to write.",
+        "C": "Optimistic methods do not use locking.",
+        "D": "Read-only transactions never execute a write phase."
+      },
+      "explanationMarkdown": "Read-only transactions under optimistic CC skip the write phase completely — they execute only the read and validation phases.",
+      "trapTag": "occ-readonly-two-phases",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A developer ensures every `read(X)` grabs a shared lock and every `write(X)` grabs an exclusive lock, unlocking right after each operation finishes. Is the resulting schedule guaranteed serializable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, locks always prevent non-serializable schedules"
+        },
+        {
+          "key": "B",
+          "text": "No, unlocking too early can still interleave conflicts into a cycle"
+        },
+        {
+          "key": "C",
+          "text": "Yes, as long as transactions never run on the same row"
+        },
+        {
+          "key": "D",
+          "text": "No, only because binary locks were not used instead"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Locking alone prevents conflicting simultaneous access, not cyclic interleaving.",
+        "C": "Even across disjoint rows in one transaction (`X`, `Y`), early unlock breaks serializability.",
+        "D": "Binary locks are more restrictive and still do not guarantee serializability without 2PL."
+      },
+      "explanationMarkdown": "Locking without two-phase discipline allows `T1` to release `X`, let `T2` modify `X` and `Y`, and then let `T1` read `Y` — producing a non-serializable cycle.",
+      "trapTag": "locking-alone-not-serializable",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/locks.md",
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Both `T1` and `T2` run `SELECT ...` on row `X` (acquiring shared locks `S(X)`), then both immediately try `UPDATE` on row `X` (requesting upgrade to exclusive lock `X(X)`). What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both upgrades succeed sequentially without blocking"
+        },
+        {
+          "key": "B",
+          "text": "`T1` wins automatically and `T2` reads the updated value"
+        },
+        {
+          "key": "C",
+          "text": "Deadlock: each waits for the other to drop `S(X)`"
+        },
+        {
+          "key": "D",
+          "text": "No conflict occurs because `S(X)` grants write access later"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Neither can get `X(X)` while the other still holds `S(X)`.",
+        "B": "Without deadlock resolution, neither transaction can proceed ahead of the other.",
+        "D": "Shared locks allow reading only and conflict with exclusive lock requests."
+      },
+      "explanationMarkdown": "`T1` waits on `T2`'s `S(X)`, and `T2` waits on `T1`'s `S(X)` — a classic 2-node lock-upgrade cycle in the wait-for graph.",
+      "trapTag": "lock-upgrade-deadlock",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What distinguishes **rigorous 2PL** from **strict 2PL**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Rigorous holds *all* locks until end; strict holds only *exclusive* locks"
+        },
+        {
+          "key": "B",
+          "text": "Strict avoids deadlocks; rigorous still permits deadlocks"
+        },
+        {
+          "key": "C",
+          "text": "Rigorous allows early shared unlocks; strict bans every early unlock"
+        },
+        {
+          "key": "D",
+          "text": "Strict acquires all locks upfront; rigorous acquires locks lazily"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Neither strict nor rigorous 2PL eliminates deadlocks.",
+        "C": "That swaps the two definitions.",
+        "D": "Acquiring all locks upfront is conservative (static) 2PL."
+      },
+      "explanationMarkdown": "Strict 2PL keeps exclusive locks until commit/abort (allowing shared locks to release earlier in the shrinking phase). Rigorous 2PL holds both shared and exclusive locks until commit/abort.",
+      "trapTag": "rigorous-vs-strict-2pl",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why can **conservative (static) 2PL** still suffer cascading rollbacks even though it is completely deadlock-free?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It aborts transactions whenever two reads overlap"
+        },
+        {
+          "key": "B",
+          "text": "It may still unlock modified exclusive items before commit"
+        },
+        {
+          "key": "C",
+          "text": "It skips acquiring exclusive locks on write operations"
+        },
+        {
+          "key": "D",
+          "text": "It gives every restarted transaction a newer timestamp"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Shared locks do not conflict or trigger aborts.",
+        "C": "It still acquires all needed shared and exclusive locks before starting.",
+        "D": "Timestamps are not used by conservative 2PL."
+      },
+      "explanationMarkdown": "Conservative 2PL eliminates wait cycles by acquiring all locks upfront, yet basic conservative 2PL does not require holding exclusive locks until commit — so another transaction could read uncommitted writes unless strictness is added.",
+      "trapTag": "conservative-2pl-cascading",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "`T1` holds `X(Z)`. `T2` runs `Request S(Z)` *before* `Request S(Y)`, and meanwhile `T1` requests `X(Y)` (currently unlocked). What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deadlock between `T1` and `T2` on `Z` and `Y`"
+        },
+        {
+          "key": "B",
+          "text": "No deadlock: `T2` blocks on `Z` and never locks `Y`"
+        },
+        {
+          "key": "C",
+          "text": "Deadlock unless `T1` drops `X(Z)` before locking `Y`"
+        },
+        {
+          "key": "D",
+          "text": "Starvation because `T1` acquires `S(Y)` ahead of `T2`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "For a cycle, `T2` would have to hold `Y` *before* waiting on `Z`.",
+        "C": "`T1` finishes cleanly with `Y` and `Z`, commits, and then `T2` wakes up.",
+        "D": "No indefinite waiting occurs here."
+      },
+      "explanationMarkdown": "Because `T2` blocks on `Z` before ever acquiring `Y`, `T1` grabs `X(Y)` freely, finishes, and releases both locks — no cycle forms in the wait-for graph.",
+      "trapTag": "request-order-no-deadlock",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md",
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A transaction is aborted and restarted under two different protocols. How does its **new timestamp** differ between Basic Timestamp Ordering and Wait-Die / Wound-Wait?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both protocols keep the old timestamp forever"
+        },
+        {
+          "key": "B",
+          "text": "Both protocols issue a brand-new larger timestamp"
+        },
+        {
+          "key": "C",
+          "text": "TO assigns a new timestamp; wait-die keeps the old one"
+        },
+        {
+          "key": "D",
+          "text": "Wait-die assigns a new timestamp; TO keeps the old one"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Keeping the old timestamp in basic TO would repeatedly fail against newer `read_TS`/`write_TS`.",
+        "B": "Giving a new timestamp in wait-die would let a transaction starve forever.",
+        "D": "This reverses the two rules."
+      },
+      "explanationMarkdown": "In Basic TO, restarting with a fresh larger timestamp lets the transaction run after conflicting newer work. In wait-die/wound-wait, keeping the original timestamp makes it eventually oldest so it cannot starve.",
+      "trapTag": "restart-timestamp-comparison",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Under **wait-die**, younger `T12` (`TS=12`) requests a lock held by older `T4` (`TS=4`). What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`T12` waits until `T4` commits"
+        },
+        {
+          "key": "B",
+          "text": "`T4` is wounded and aborted immediately"
+        },
+        {
+          "key": "C",
+          "text": "`T12` is aborted and restarts with `TS=12`"
+        },
+        {
+          "key": "D",
+          "text": "Both `T4` and `T12` roll back together"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In wait-die, only an *older* requester waits for a younger holder.",
+        "B": "That is wound-wait when an *older* requester arrives.",
+        "D": "At most one transaction is aborted on a conflict."
+      },
+      "explanationMarkdown": "Wait-die rule: older waits, younger dies. Because `T12` is younger than `T4`, `T12` dies (aborts) and later restarts keeping `TS=12`.",
+      "trapTag": "wait-die-younger-dies",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Under Basic Timestamp Ordering, `read_TS(X) = 20` and `write_TS(X) = 8`. Now `T` with `TS(T) = 12` requests `Read(X)`. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`T` aborts because `12 < read_TS(X)`"
+        },
+        {
+          "key": "B",
+          "text": "`T` reads `X` and `read_TS(X)` drops to `12`"
+        },
+        {
+          "key": "C",
+          "text": "`T` reads `X` and `read_TS(X)` stays `20`"
+        },
+        {
+          "key": "D",
+          "text": "`T` waits until transaction `20` finishes reading"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Reads check against `write_TS(X)` (`12 < 8` is false), never `read_TS(X)`.",
+        "B": "`read_TS(X)` is always `max(read_TS(X), TS(T))`, never decreased.",
+        "D": "Timestamp ordering never blocks/waits on conflicts."
+      },
+      "explanationMarkdown": "Since `TS(T) = 12 >= write_TS(X) = 8`, the read succeeds. `read_TS(X)` updates to `max(20, 12) = 20`.",
+      "trapTag": "read-ts-max-not-overwrite",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-040",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "`TS(T) = 10`, `read_TS(X) = 15`, and `write_TS(X) = 20`. Transaction `T` issues `Write(X)` under **Thomas' write rule**. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The write is ignored and `T` keeps running"
+        },
+        {
+          "key": "B",
+          "text": "`T` aborts because `TS(T) < read_TS(X)`"
+        },
+        {
+          "key": "C",
+          "text": "`T` writes `X` and updates `write_TS(X)` to `10`"
+        },
+        {
+          "key": "D",
+          "text": "Transaction `15` is aborted while `T` commits"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Thomas' write rule applies ONLY when `TS(T) >= read_TS(X)` AND `TS(T) < write_TS(X)`. Here `10 < 15` violates the `read_TS` check.",
+        "C": "Writing `X` would violate the younger reader `15` and overwrite `20`.",
+        "D": "Timestamp ordering aborts `T`, never the younger reader `15`."
+      },
+      "explanationMarkdown": "Even under Thomas' write rule, `T` must satisfy `TS(T) >= read_TS(X)`. Because `10 < 15`, transaction `15` already read an older value and expected `T`'s write, so `T` must abort.",
+      "trapTag": "thomas-rule-read-ts-guard",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-041",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Under optimistic CC, `T1` and `T2` both read `X = 100` into private copies. `T2` enters validation first, passes, and writes `X = 150`. Next, `T1` (which also wants to write `X = 120`) enters validation. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`T1` writes `X = 120` directly because no lock blocks it"
+        },
+        {
+          "key": "B",
+          "text": "`T1` fails validation, discards its copy, and restarts"
+        },
+        {
+          "key": "C",
+          "text": "`T2`'s committed write is undone so `T1` can finish"
+        },
+        {
+          "key": "D",
+          "text": "`T1` blocks in validation until a deadlock detector picks a victim"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Skipping conflict checks at validation would silently lose `T2`'s write.",
+        "C": "Committed `T2` is never undone.",
+        "D": "Optimistic CC aborts and restarts rather than waiting on locks."
+      },
+      "explanationMarkdown": "Because `T2` modified `X` after `T1` read it, `T1` fails validation, discards its private writes, and restarts.",
+      "trapTag": "occ-validation-failure",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-042",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md",
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Compare how 2PL, Timestamp Ordering, and Optimistic CC handle a conflict at runtime. Which matching is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2PL: wait; TO: abort now; OCC: abort at validation"
+        },
+        {
+          "key": "B",
+          "text": "2PL: abort now; TO: wait; OCC: wait at commit"
+        },
+        {
+          "key": "C",
+          "text": "2PL: abort at validation; TO: wait; OCC: abort now"
+        },
+        {
+          "key": "D",
+          "text": "2PL: wait; TO: abort at validation; OCC: wait on locks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "2PL waits rather than aborting immediately; TO and OCC never wait on locks.",
+        "C": "This scrambles all three mechanisms.",
+        "D": "TO aborts immediately on conflict, and OCC uses no locks."
+      },
+      "explanationMarkdown": "2PL blocks conflicting lock requests (risking deadlock). TO aborts immediately when timestamp order is violated. OCC lets transactions finish locally and aborts at validation if a conflict occurred.",
+      "trapTag": "cc-conflict-handling-matrix",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-043",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Three 2PL transactions reach their lock points at times: `T1` at `t=9`, `T2` at `t=4`, `T3` at `t=6`. All commit cleanly. What equivalent serial order is guaranteed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`T1, T2, T3`"
+        },
+        {
+          "key": "B",
+          "text": "`T2, T3, T1`"
+        },
+        {
+          "key": "C",
+          "text": "`T3, T2, T1`"
+        },
+        {
+          "key": "D",
+          "text": "`T1, T3, T2`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Transaction number does not determine serialization order.",
+        "C": "That reverses the lock-point order.",
+        "D": "`T2` hit its lock point first, before `T3` and `T1`."
+      },
+      "explanationMarkdown": "Under 2PL, transactions serialize in the exact order of their lock points: `t=4 (T2) → t=6 (T3) → t=9 (T1)`.",
+      "trapTag": "lock-point-trace",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-044",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Consider `S: R1(X); W2(X); R3(Y); W1(Y)`. It is conflict serializable (equivalent to `T3, T1, T2`). Can **basic 2PL** produce this exact timed operation sequence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, by unlocking `X` right after `R1(X)` and locking `Y` after `R3(Y)`"
+        },
+        {
+          "key": "B",
+          "text": "Yes, because every conflict-serializable schedule is producible by 2PL"
+        },
+        {
+          "key": "C",
+          "text": "No: `T1` must lock `Y` before unlocking `X`, which blocks `R3(Y)`"
+        },
+        {
+          "key": "D",
+          "text": "No: `T2` and `T3` share a cycle in the precedence graph"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Locking `Y` after unlocking `X` directly violates the 2PL rule.",
+        "B": "The 2PL theorem is one-way: `2PL ⊂ CSR`, not equal.",
+        "D": "The only edges are `T3 → T1` and `T1 → T2`, which form no cycle."
+      },
+      "explanationMarkdown": "To let `W2(X)` run after `R1(X)`, `T1` must unlock `X` before `W2(X)`. By 2PL, `T1` must therefore acquire `X(Y)` *before* `W2(X)` — which would block `R3(Y)` until after `W1(Y)`. Thus `S ∈ CSR \\ 2PL`.",
+      "trapTag": "csr-not-in-2pl",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-045",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Consider `T1: lock_X(A); W1(A); lock_X(B); unlock(A); T2: lock_S(A); R2(A); T1: ABORT`. Does `T1` obey **basic 2PL**, and what failure still happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Follows basic 2PL; still suffers cascading rollback of `T2`"
+        },
+        {
+          "key": "B",
+          "text": "Violates basic 2PL; still prevents cascading rollback"
+        },
+        {
+          "key": "C",
+          "text": "Follows strict 2PL; triggers a deadlock with `T2`"
+        },
+        {
+          "key": "D",
+          "text": "Violates basic 2PL; causes `T2` to ignore `T1`'s abort"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`T1` unlocked `A` only after acquiring its last lock `B`, so it obeys basic 2PL.",
+        "C": "Strict 2PL forbids releasing `lock_X(A)` before `T1` commits or aborts.",
+        "D": "`T2` read uncommitted `A`, so it must roll back when `T1` aborts."
+      },
+      "explanationMarkdown": "`T1`'s lock point is at `lock_X(B)`; releasing `A` afterward obeys basic 2PL. Because `A` was exclusive and released before commit, `T2` read dirty data and suffers cascading rollback.",
+      "trapTag": "basic-2pl-cascading-trace",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-046",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Under **wait-die**, `T1 (TS=1)` holds `X(A)`, and `T3 (TS=3)` holds `X(B)` (which needs no other locks and is about to commit). `T2 (TS=2)` requests `X(A)`. No deadlock cycle exists or would ever form. What happens to `T2`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`T2` waits safely behind `T1` until `T1` commits"
+        },
+        {
+          "key": "B",
+          "text": "`T2` aborts unnecessarily even though no cycle exists"
+        },
+        {
+          "key": "C",
+          "text": "`T1` aborts because `T2` arrived with a conflict"
+        },
+        {
+          "key": "D",
+          "text": "`T3` is aborted to free memory for `T2`'s retry"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In wait-die, younger `T2` (`TS=2`) is not allowed to wait for older `T1` (`TS=1`).",
+        "C": "Wait-die is non-preemptive and never aborts the holder `T1`.",
+        "D": "`T3` is unrelated to `T1` and `T2`'s conflict on `A`."
+      },
+      "explanationMarkdown": "Because `TS(T2) > TS(T1)`, wait-die immediately kills `T2` purely based on age — even though `T1` holds nothing blocking `T3` and no deadlock cycle would ever occur. Prevention trades false aborts for guaranteed cycle freedom.",
+      "trapTag": "wait-die-unnecessary-abort",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-047",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "stemMarkdown": "Initially `read_TS(X) = 0`, `write_TS(X) = 0`. Under **Basic Timestamp Ordering**, execute in order:\n1. `R1(X)` with `TS=5`\n2. `R2(X)` with `TS=10`\n3. `W3(X)` with `TS=8`\n4. `W4(X)` with `TS=12`\nWhat is `write_TS(X)` after step 4?",
+      "answer": {
+        "numericValue": 12,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Step 1: `5 >= 0`, `read_TS=5`. Step 2: `10 >= 0`, `read_TS=10`. Step 3: `8 < read_TS(10)`, so `T3` aborts and `write_TS` stays `0`. Step 4: `12 >= 10` and `12 >= 0`, so `T4` writes and sets `write_TS(X) = 12`.",
+      "trapTag": "basic-to-trace",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-048",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In a timestamp-ordered system, why can **cascading rollback** still happen under Basic TO alone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because `T` can read an uncommitted write from an older transaction"
+        },
+        {
+          "key": "B",
+          "text": "Because transactions can wait in cycles on shared locks"
+        },
+        {
+          "key": "C",
+          "text": "Because `read_TS(X)` is decremented whenever a read aborts"
+        },
+        {
+          "key": "D",
+          "text": "Because Thomas' write rule forces readers to overwrite data"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Basic TO uses no locks and cannot deadlock.",
+        "C": "Aborted reads do not decrement `read_TS(X)`.",
+        "D": "Thomas' write rule only ignores obsolete writes; it never alters reads."
+      },
+      "explanationMarkdown": "If older `T1` writes `X` (updating `write_TS(X)`) without committing yet, younger `T2` (`TS(T2) > write_TS(X)`) is allowed to read `X`. If `T1` then aborts, `T2` must roll back too.",
+      "trapTag": "basic-to-cascading",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-049",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md",
+        "notes/dbms/concurrency-control/two-phase-locking.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Flash-sale inventory updates hit the exact same 5 SKU rows thousands of times per second. Which protocol generally wastes the **least** completed work under heavy contention?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Optimistic concurrency control"
+        },
+        {
+          "key": "B",
+          "text": "Basic two-phase locking (or strict 2PL)"
+        },
+        {
+          "key": "C",
+          "text": "Timestamp ordering with blind restarts"
+        },
+        {
+          "key": "D",
+          "text": "No concurrency control at all"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "With constant write conflicts, almost every transaction aborts at validation after doing all its work.",
+        "C": "Frequent conflicts trigger repeated abort-and-restart storms.",
+        "D": "Removing concurrency control causes severe overselling / lost updates."
+      },
+      "explanationMarkdown": "When conflicts are frequent, waiting via locking (2PL) avoids repeatedly running transactions to completion only to throw away their work on validation or timestamp aborts.",
+      "trapTag": "high-contention-2pl-wins",
+      "tags": [
+        "concurrency-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-concurrency-control-prac-050",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/concurrency-control/two-phase-locking.md",
+        "notes/dbms/concurrency-control/timestamp-and-optimistic-methods.md",
+        "notes/dbms/concurrency-control/deadlocks.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Which concurrency protocols are guaranteed **deadlock-free** by design?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Basic 2PL"
+        },
+        {
+          "key": "B",
+          "text": "Conservative (static) 2PL"
+        },
+        {
+          "key": "C",
+          "text": "Basic Timestamp Ordering"
+        },
+        {
+          "key": "D",
+          "text": "Optimistic concurrency control"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Basic 2PL acquires locks incrementally and waits, so wait-for cycles can form."
+      },
+      "explanationMarkdown": "Conservative 2PL grabs all locks before executing (no hold-and-wait). Timestamp ordering and optimistic CC never block transactions waiting for locks — so all three are deadlock-free.",
+      "trapTag": "deadlock-free-protocols",
       "tags": [
         "concurrency-control"
       ],

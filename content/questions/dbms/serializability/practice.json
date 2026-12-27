@@ -4,89 +4,6 @@
   "topic": "serializability",
   "questions": [
     {
-      "id": "dbms-serializability-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/serializability/schedules-and-conflicts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is a **serial** schedule?",
-      "options": [
-        {
-          "key": "A",
-          "text": "One that is equivalent to an interleaved schedule"
-        },
-        {
-          "key": "B",
-          "text": "One in which the transactions run one after another, without interleaving"
-        },
-        {
-          "key": "C",
-          "text": "Any schedule that gives a correct result"
-        },
-        {
-          "key": "D",
-          "text": "One in which all reads come before all writes"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Serial schedules are used to judge interleaved ones.",
-        "C": "An interleaved schedule can also be correct.",
-        "D": "This is not what serial means."
-      },
-      "explanationMarkdown": "A serializable schedule may be interleaved, but it is equivalent to a serial one.",
-      "trapTag": "serial-definition",
-      "tags": [
-        "serializability"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-serializability-prac-002",
-      "type": "NUMERICAL",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/serializability/schedules-and-conflicts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "How many different serial schedules do 4 transactions have?",
-      "answer": {
-        "numericValue": 24,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "The transactions can run in any order: $4! = 24$.",
-      "trapTag": "serial-count",
-      "tags": [
-        "serializability"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-serializability-prac-003",
       "type": "MSQ_MULTI",
       "difficulty": "EASY",
@@ -95,7 +12,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -141,60 +57,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-serializability-prac-004",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/serializability/schedules-and-conflicts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Which pair of operations does **not** conflict?",
-      "options": [
-        {
-          "key": "A",
-          "text": "R1(X), W2(X)"
-        },
-        {
-          "key": "B",
-          "text": "W1(X), W2(X)"
-        },
-        {
-          "key": "C",
-          "text": "W1(X), R2(X)"
-        },
-        {
-          "key": "D",
-          "text": "R1(X), R2(X)"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is a read-write conflict.",
-        "B": "This is a write-write conflict.",
-        "C": "This is a write-read conflict."
-      },
-      "explanationMarkdown": "Two reads can be swapped without changing any result.",
-      "trapTag": "non-conflicting-pair",
-      "tags": [
-        "serializability"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-serializability-prac-005",
       "type": "NUMERICAL",
       "difficulty": "MEDIUM",
@@ -224,60 +86,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-serializability-prac-006",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/serializability/serializability.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "When is a schedule conflict serializable?",
-      "options": [
-        {
-          "key": "A",
-          "text": "When every transaction in it commits"
-        },
-        {
-          "key": "B",
-          "text": "When its precedence graph has no edges"
-        },
-        {
-          "key": "C",
-          "text": "When its precedence graph is connected"
-        },
-        {
-          "key": "D",
-          "text": "When its precedence graph has no cycle"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This has nothing to do with the order of conflicts.",
-        "B": "Edges are allowed, as long as they form no cycle.",
-        "C": "Connection does not matter."
-      },
-      "explanationMarkdown": "Any topological order of the graph then gives an equivalent serial schedule.",
-      "trapTag": "precedence-graph-test",
-      "tags": [
-        "serializability"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-serializability-prac-007",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
@@ -286,7 +94,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -340,7 +147,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -390,12 +196,11 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -407,19 +212,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, it is equivalent to T1, T2"
+          "text": "Yes, equivalent to T1 then T2"
         },
         {
           "key": "B",
-          "text": "Yes, because both transactions write X"
+          "text": "Yes, two writes always serialize"
         },
         {
           "key": "C",
-          "text": "No, because the graph has edges in both directions"
+          "text": "No, the graph has a 2-node cycle"
         },
         {
           "key": "D",
-          "text": "Yes, it is equivalent to T2, T1"
+          "text": "Yes, equivalent to T2 then T1"
         }
       ],
       "answer": {
@@ -442,7 +247,7 @@
     {
       "id": "dbms-serializability-prac-010",
       "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
+      "difficulty": "MEDIUM",
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
@@ -500,7 +305,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -530,7 +334,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -543,19 +346,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Every conflict serializable schedule is view serializable"
+          "text": "Conflict serializable implies view serializable"
         },
         {
           "key": "B",
-          "text": "Every view serializable schedule is conflict serializable"
+          "text": "View serializable implies conflict serializable"
         },
         {
           "key": "C",
-          "text": "They exclude each other"
+          "text": "The two classes are completely disjoint"
         },
         {
           "key": "D",
-          "text": "They are the same"
+          "text": "The two classes contain identical schedules"
         }
       ],
       "answer": {
@@ -582,9 +385,7 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -636,9 +437,7 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -651,19 +450,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Each read gets its value from the same write in both schedules"
+          "text": "Every read sees the same write in both"
         },
         {
           "key": "B",
-          "text": "Both schedules give the same final state for one initial state"
+          "text": "Final state matches on one sample input"
         },
         {
           "key": "C",
-          "text": "The transactions commit in the same order"
+          "text": "Transactions commit in identical order"
         },
         {
           "key": "D",
-          "text": "All pairs of conflicting operations have the same order"
+          "text": "All conflicting pairs keep identical order"
         }
       ],
       "answer": {
@@ -688,11 +487,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -705,19 +503,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It can only be used for serial schedules"
+          "text": "It applies only to serial schedules"
         },
         {
           "key": "B",
-          "text": "It does not allow interleaving"
+          "text": "It forbids interleaving operations"
         },
         {
           "key": "C",
-          "text": "It takes longer to compute than view equivalence"
+          "text": "It runs slower than graph checks"
         },
         {
           "key": "D",
-          "text": "The results may agree by accident for one initial value"
+          "text": "Different ops can match by coincidence"
         }
       ],
       "answer": {
@@ -738,65 +536,11 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-serializability-prac-016",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/serializability/recoverability.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "When is a schedule **recoverable**?",
-      "options": [
-        {
-          "key": "A",
-          "text": "When all transactions are read-only"
-        },
-        {
-          "key": "B",
-          "text": "When its precedence graph has no cycle"
-        },
-        {
-          "key": "C",
-          "text": "When no transaction ever aborts"
-        },
-        {
-          "key": "D",
-          "text": "When each transaction commits only after all transactions from which it has read have committed"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is sufficient but not required.",
-        "B": "This is conflict serializability.",
-        "C": "The property is about what happens if one aborts."
-      },
-      "explanationMarkdown": "A committed transaction then never has to be rolled back.",
-      "trapTag": "recoverable-definition",
-      "tags": [
-        "serializability"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-serializability-prac-017",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -906,7 +650,6 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -921,19 +664,19 @@
       "options": [
         {
           "key": "A",
-          "text": "T2 reads uncommitted data"
+          "text": "T2 reads an uncommitted write of T1"
         },
         {
           "key": "B",
-          "text": "T1 commits before T2"
+          "text": "T1 commits before T2 commits"
         },
         {
           "key": "C",
-          "text": "X is written twice"
+          "text": "X receives two separate writes"
         },
         {
           "key": "D",
-          "text": "T2 overwrites X before T1 has ended"
+          "text": "T2 overwrites uncommitted X of T1"
         }
       ],
       "answer": {
@@ -961,7 +704,6 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -1012,9 +754,8 @@
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -1067,12 +808,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1084,19 +823,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A write can be undone by restoring the old value"
+          "text": "Undo simply restores the old value"
         },
         {
           "key": "B",
-          "text": "Deadlocks cannot occur"
+          "text": "Deadlocks can never form on locks"
         },
         {
           "key": "C",
-          "text": "No log is needed"
+          "text": "Write-ahead logging is unnecessary"
         },
         {
           "key": "D",
-          "text": "No transaction ever waits"
+          "text": "Transactions never wait for locks"
         }
       ],
       "answer": {
@@ -1117,60 +856,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-serializability-prac-023",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/serializability/schedules-and-conflicts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What does the **committed projection** C(S) of a schedule contain?",
-      "options": [
-        {
-          "key": "A",
-          "text": "All operations up to the first commit"
-        },
-        {
-          "key": "B",
-          "text": "The operations of all active transactions"
-        },
-        {
-          "key": "C",
-          "text": "Only the commit operations"
-        },
-        {
-          "key": "D",
-          "text": "Only the operations of transactions that have committed"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The selection is by transaction, not by time.",
-        "B": "These are left out.",
-        "C": "The reads and writes of these transactions are included."
-      },
-      "explanationMarkdown": "It is useful because new transactions keep arriving, so complete schedules are rare.",
-      "trapTag": "committed-projection",
-      "tags": [
-        "serializability"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-serializability-prac-024",
       "type": "NUMERICAL",
       "difficulty": "MEDIUM",
@@ -1178,7 +863,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1206,9 +890,7 @@
       "yieldTier": "P1",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1248,6 +930,801 @@
       },
       "explanationMarkdown": "T2 has no conflicts with the others, so it can take any position.",
       "trapTag": "serial-orders-from-graph",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/schedules-and-conflicts.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A schedule `S` executes `R1(X); R2(X); R1(Y); R2(Y)` with no writes at all. How many edges are in its precedence graph?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 edges; any serial order is equivalent"
+        },
+        {
+          "key": "B",
+          "text": "1 edge from T1 to T2 on item X"
+        },
+        {
+          "key": "C",
+          "text": "2 edges forming a cycle between T1 and T2"
+        },
+        {
+          "key": "D",
+          "text": "4 edges, one for each read operation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Two reads on `X` do not conflict.",
+        "C": "No write occurs, so no conflict edge exists.",
+        "D": "Edges come from conflicting pairs across transactions, not raw reads."
+      },
+      "explanationMarkdown": "A conflict requires at least one write. With reads only, zero edges exist, so `T1, T2` and `T2, T1` are both conflict equivalent to `S`.",
+      "trapTag": "reads-only-precedence",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/schedules-and-conflicts.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In a schedule, `T1` executes `R1(X)` followed immediately by `W1(X)`. What edge does this pair add to the precedence graph?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A self-loop `T1 → T1` making it unserializable"
+        },
+        {
+          "key": "B",
+          "text": "A bidirectional edge to every waiting transaction"
+        },
+        {
+          "key": "C",
+          "text": "No edge, because both belong to `T1`"
+        },
+        {
+          "key": "D",
+          "text": "An edge to the next transaction touching `Y`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Operations inside the same transaction never conflict with each other.",
+        "B": "No other transaction is involved in this pair.",
+        "D": "Different data items (`X` vs `Y`) never conflict."
+      },
+      "explanationMarkdown": "Conflicts require *different* transactions accessing the same item with at least one write. Same-transaction reads and writes add no edge.",
+      "trapTag": "same-tx-no-self-loop",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/recoverability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "`T1` writes `X`, releases its lock on `X` before committing, `T2` reads `X` and commits, and then `T1` aborts. Why is this schedule banned?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is strict but causes a deadlock"
+        },
+        {
+          "key": "B",
+          "text": "It is non-recoverable: committed `T2` read rolled-back data"
+        },
+        {
+          "key": "C",
+          "text": "It is cascadeless but wastes too much buffer space"
+        },
+        {
+          "key": "D",
+          "text": "It is conflict serializable only with blind writes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "No transaction is waiting, and strict schedules forbid reading uncommitted `X`.",
+        "C": "Reading uncommitted `X` violates cascadelessness as well.",
+        "D": "No blind write is required for this recoverability failure."
+      },
+      "explanationMarkdown": "Once `T2` commits, durability says `T2` cannot be rolled back, even though it depended on `T1`'s aborted write — breaking recoverability.",
+      "trapTag": "early-unlock-nonrecoverable",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/recoverability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Compare the two schedules:\n- `S1: W1(X); R2(X); A1; A2`\n- `S2: W1(X); C1; R2(X); C2`\nWhich statement is accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both avoid cascading rollbacks completely"
+        },
+        {
+          "key": "B",
+          "text": "`S1` suffers cascading rollback; `S2` is cascadeless"
+        },
+        {
+          "key": "C",
+          "text": "`S2` suffers cascading rollback; `S1` is strict"
+        },
+        {
+          "key": "D",
+          "text": "Neither `S1` nor `S2` is recoverable"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In `S1`, `T2` had to abort solely because it read `T1`'s uncommitted write.",
+        "C": "In `S2`, `T2` reads `X` only *after* `T1` commits, so it is strict too.",
+        "D": "Both are recoverable (`T2` never commits before `T1` in either)."
+      },
+      "explanationMarkdown": "In `S1`, `T1` aborting forces `T2` to roll back too (cascading rollback). In `S2`, `T2` reads only committed data, so it is cascadeless (and strict).",
+      "trapTag": "cascading-vs-cascadeless",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/schedules-and-conflicts.md",
+        "notes/dbms/serializability/serializability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Two adjacent operations `W1(X); R2(Y)` appear in a schedule. Can swapping them to `R2(Y); W1(X)` ever change conflict equivalence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because one operation is a write"
+        },
+        {
+          "key": "B",
+          "text": "Yes, because they belong to different transactions"
+        },
+        {
+          "key": "C",
+          "text": "No, because they touch different data items"
+        },
+        {
+          "key": "D",
+          "text": "No, only if both transactions later abort"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "At least one write is necessary but not sufficient without the same item.",
+        "B": "Different transactions conflict only on the *same* data item.",
+        "D": "Swapping non-conflicting operations preserves equivalence regardless of commit/abort."
+      },
+      "explanationMarkdown": "Two operations on disjoint items (`X` and `Y`) never conflict, so reordering them always yields a conflict-equivalent schedule.",
+      "trapTag": "swap-different-items",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/schedules-and-conflicts.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In the schedule `W1(X); R2(X); W3(X)`, what conflict type is `(W1(X), R2(X))` and what precedence edge does it create?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RW conflict, edge `T2 → T1`"
+        },
+        {
+          "key": "B",
+          "text": "WR conflict, edge `T1 → T2`"
+        },
+        {
+          "key": "C",
+          "text": "WW conflict, edge `T1 → T3`"
+        },
+        {
+          "key": "D",
+          "text": "WR conflict, edge `T2 → T1`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Write comes before read, so it is WR, not RW, and `T1` precedes `T2`.",
+        "C": "That describes `(W1(X), W3(X))`, not `(W1(X), R2(X))`.",
+        "D": "The edge always points from the earlier operation to the later one."
+      },
+      "explanationMarkdown": "Conflicts are named in chronological order: write before read is WR, and the precedence edge points from writer `T1` to reader `T2` (`T1 → T2`).",
+      "trapTag": "wr-vs-rw-edge-direction",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/recoverability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Consider `S: R1(X); R2(X); W1(X); C1; W2(X); C2`. Which classification is exact?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conflict serializable and strict"
+        },
+        {
+          "key": "B",
+          "text": "Recoverable and cascadeless, yet NOT serializable"
+        },
+        {
+          "key": "C",
+          "text": "Non-recoverable, yet conflict serializable"
+        },
+        {
+          "key": "D",
+          "text": "Strict and conflict serializable, yet NOT cascadeless"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`R1–W2` and `R2–W1` create a cycle, and `W2` waits for `C1` (strict holds on `X`, wait: check strict!).",
+        "C": "Nobody reads uncommitted writes, so recoverability holds.",
+        "D": "Strict always implies cascadeless, and the schedule has a cycle."
+      },
+      "explanationMarkdown": "Neither transaction reads uncommitted data (cascadeless, and in fact even strict since `W2` runs after `C1`). Yet `R1(X)→W2(X)` and `R2(X)→W1(X)` create a cycle: it is a lost update, proving strict/recoverable ≠ serializable.",
+      "trapTag": "strict-yet-not-serializable",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/recoverability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Check the schedule `S: W1(X); A1; R2(X); C2`. Is `S` recoverable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because `T1` already aborted before `T2` read `X`"
+        },
+        {
+          "key": "B",
+          "text": "No, because `T2` committed after reading a write from `T1`"
+        },
+        {
+          "key": "C",
+          "text": "No, because every schedule with an abort is non-recoverable"
+        },
+        {
+          "key": "D",
+          "text": "Yes, only if `T2` also aborts immediately after `C2`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`T2` does not read *from* `T1`, because `T1`'s abort undid `W1(X)` beforehand.",
+        "C": "Aborts are fine as long as no committed transaction read the aborted value.",
+        "D": "A committed transaction does not need to abort here."
+      },
+      "explanationMarkdown": "A transaction reads-from `T1` only if `T1` has not aborted before the read. Since `A1` precedes `R2(X)`, `X` is restored before `T2` reads it — `S` is recoverable (and even strict!).",
+      "trapTag": "abort-before-read-recoverable",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-034",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/recoverability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In the schedule `W1(X); R2(X); W2(Y); R3(Y); W3(Z); R4(Z); W5(Q); A1`, how many transactions **in total** (including `T1`) must be rolled back?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "`T1` aborts; `T2` read `X` from `T1`; `T3` read `Y` from `T2`; `T4` read `Z` from `T3`. `T5` touched only `Q`, so it is unaffected. Total rolled back = `T1, T2, T3, T4` = 4.",
+      "trapTag": "cascading-chain-length",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/serializability.md",
+        "notes/dbms/serializability/recoverability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "To boost throughput, a developer releases `T1`'s read lock on `X` right after `R1(X)` (before reading `Y`). `T2` then executes `W2(X); W2(Y); C2`, and `T1` finishes with `R1(Y); C1`. What went wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing; `T1` is read-only so it never conflicts with `T2`"
+        },
+        {
+          "key": "B",
+          "text": "A dirty read forced `T1` to roll back when `T2` committed"
+        },
+        {
+          "key": "C",
+          "text": "Early lock release created cycle `T1 → T2 → T1` (non-serializable)"
+        },
+        {
+          "key": "D",
+          "text": "It broke recoverability because `T1` committed after `T2`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Read-only transactions still conflict with concurrent writes (`RW` and `WR`).",
+        "B": "`T2` committed, so `T1` did not read aborted data.",
+        "D": "Committing *after* `T2` satisfies recoverability; the bug is serializability."
+      },
+      "explanationMarkdown": "`R1(X)` before `W2(X)` adds `T1 → T2`, while `W2(Y)` before `R1(Y)` adds `T2 → T1`. `T1` saw `X` before `T2` and `Y` after `T2` — a cycle.",
+      "trapTag": "early-read-unlock-cycle",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/serializability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Classify the schedule `S: R1(X); W2(X); W1(X); W3(X)` (assume all transactions commit).",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conflict serializable and view serializable"
+        },
+        {
+          "key": "B",
+          "text": "View serializable, but NOT conflict serializable"
+        },
+        {
+          "key": "C",
+          "text": "Conflict serializable, but NOT view serializable"
+        },
+        {
+          "key": "D",
+          "text": "Neither conflict nor view serializable"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`R1(X)–W2(X)` gives `T1 → T2` and `W2(X)–W1(X)` gives `T2 → T1` (cycle).",
+        "C": "Every conflict-serializable schedule is automatically view serializable.",
+        "D": "Compare `S` with serial `T1, T2, T3`: initial read and final write both match."
+      },
+      "explanationMarkdown": "Conflict graph has cycle `T1 ↔ T2`, so not conflict serializable. Compared against serial `T1, T2, T3`: `R1(X)` reads initial `X` in both, and `W3(X)` is the final write in both — so `S` IS view serializable (thanks to blind writes `W2` and `W3`).",
+      "trapTag": "classic-view-not-conflict",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/serializability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Now remove `W3(X)` from `R1(X); W2(X); W1(X); W3(X)`, leaving `S': R1(X); W2(X); W1(X)`. How does view serializability change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Still view serializable, equivalent to `T1, T2`"
+        },
+        {
+          "key": "B",
+          "text": "Still view serializable, equivalent to `T2, T1`"
+        },
+        {
+          "key": "C",
+          "text": "No longer view serializable at all"
+        },
+        {
+          "key": "D",
+          "text": "Becomes conflict serializable automatically"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In `T1, T2`, the final write is `W2(X)`, not `W1(X)`.",
+        "B": "In `T2, T1`, `R1(X)` reads `W2(X)` instead of the initial value.",
+        "D": "The conflict cycle `T1 ↔ T2` is still present."
+      },
+      "explanationMarkdown": "Neither serial order matches both initial read (`R1(X)` must read initial `X`, forcing `T1` before `T2`) and final write (`W1(X)` must be last, forcing `T2` before `T1`). Dropping `W3(X)` destroys view serializability.",
+      "trapTag": "removing-blind-write-breaks-view",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/recoverability.md",
+        "notes/dbms/serializability/serializability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Consider `S: W1(X); R2(X); W2(X); C2; C1`. Which pair of properties holds?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conflict serializable, NOT recoverable"
+        },
+        {
+          "key": "B",
+          "text": "Recoverable, NOT conflict serializable"
+        },
+        {
+          "key": "C",
+          "text": "Strict, NOT conflict serializable"
+        },
+        {
+          "key": "D",
+          "text": "Neither recoverable nor conflict serializable"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "All conflicts go `T1 → T2`, and `T2` commits before `T1` after reading `X` from `T1`.",
+        "C": "Strict forbids reading uncommitted `X` and forbids `C2` before `C1`.",
+        "D": "The precedence graph has only `T1 → T2`, which is acyclic."
+      },
+      "explanationMarkdown": "Every conflict puts `T1` before `T2` (equivalent to serial `T1, T2`), yet `T2` reads `T1`'s uncommitted `X` and commits first — proving serializability alone does not guarantee recoverability.",
+      "trapTag": "serializable-yet-nonrecoverable",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/recoverability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Consider `S: W1(X); W2(X); C2; A1`. Why does a DBMS enforcing **strict** schedules forbid `W2(X)` before `T1` ends?",
+      "options": [
+        {
+          "key": "A",
+          "text": "So `T2` cannot read a dirty value of `X` during `W2(X)`"
+        },
+        {
+          "key": "B",
+          "text": "So `T1`'s abort cannot restore the old value over committed `T2`"
+        },
+        {
+          "key": "C",
+          "text": "So `T1` and `T2` can form a cycle in the precedence graph"
+        },
+        {
+          "key": "D",
+          "text": "So `T2` never has to write a redo record into the WAL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`T2` performs a blind write and never reads `X`.",
+        "C": "Blocking `W2(X)` prevents conflicts rather than forming cycles.",
+        "D": "Committed `T2` still needs WAL durability."
+      },
+      "explanationMarkdown": "If `W2(X)` overwrites uncommitted `X` and commits before `T1` aborts, undoing `T1` by restoring `X`'s before-image wipes out `T2`'s committed update. Strictness prevents this.",
+      "trapTag": "why-strict-blocks-ww",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-040",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/serializability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "stemMarkdown": "For transactions `T1, T2, T3, T4`, a schedule's precedence graph has edges `T1 → T3`, `T2 → T3`, and `T3 → T4`. How many distinct equivalent serial orders exist?",
+      "answer": {
+        "numericValue": 2,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "`T3` must follow both `T1` and `T2`, and `T4` must follow `T3`. Only `T1` and `T2` may swap places: `(T1, T2, T3, T4)` and `(T2, T1, T3, T4)` — 2 orders.",
+      "trapTag": "topological-sort-count",
+      "tags": [
+        "serializability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-serializability-prac-041",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/serializability/serializability.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A schedule `S` is `W1(X); R2(X); W1(Y); R2(Y)`. Which alternative schedules are **conflict equivalent** to `S`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`W1(X); W1(Y); R2(X); R2(Y)`"
+        },
+        {
+          "key": "B",
+          "text": "`W1(Y); W1(X); R2(Y); R2(X)`"
+        },
+        {
+          "key": "C",
+          "text": "`R2(X); W1(X); W1(Y); R2(Y)`"
+        },
+        {
+          "key": "D",
+          "text": "`W1(X); R2(X); R2(Y); W1(Y)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Flips `W1(X)` before `R2(X)` into `R2(X)` before `W1(X)`.",
+        "D": "Flips `W1(Y)` before `R2(Y)` into `R2(Y)` before `W1(Y)`."
+      },
+      "explanationMarkdown": "The conflicting pairs in `S` are `W1(X) < R2(X)` and `W1(Y) < R2(Y)`. Both (A) and (B) preserve both pairs (reordering only independent `X` vs `Y` ops), whereas (C) and (D) reverse one conflicting pair.",
+      "trapTag": "conflict-equivalent-schedules",
       "tags": [
         "serializability"
       ],

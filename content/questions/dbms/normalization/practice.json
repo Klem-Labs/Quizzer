@@ -4,69 +4,14 @@
   "topic": "normalization",
   "questions": [
     {
-      "id": "dbms-normalization-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/normalization/functional-dependencies.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What does the functional dependency A → B mean?",
-      "options": [
-        {
-          "key": "A",
-          "text": "For each value of A there is only one value of B"
-        },
-        {
-          "key": "B",
-          "text": "For each value of B there is only one value of A"
-        },
-        {
-          "key": "C",
-          "text": "B is calculated from A with a formula"
-        },
-        {
-          "key": "D",
-          "text": "A and B always have the same value"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "This is B → A.",
-        "C": "No formula is needed. The value of B just has to be fixed by A.",
-        "D": "Their values may be quite different."
-      },
-      "explanationMarkdown": "Tuples that agree on A must also agree on B.",
-      "trapTag": "fd-meaning",
-      "tags": [
-        "normalization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-normalization-prac-002",
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -112,60 +57,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-normalization-prac-003",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/normalization/functional-dependencies.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Which functional dependency is **trivial**?",
-      "options": [
-        {
-          "key": "A",
-          "text": "AB → A"
-        },
-        {
-          "key": "B",
-          "text": "A → AB"
-        },
-        {
-          "key": "C",
-          "text": "A → B"
-        },
-        {
-          "key": "D",
-          "text": "AB → C"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "B is on the right-hand side but not on the left.",
-        "C": "B is not contained in A.",
-        "D": "C is not contained in AB."
-      },
-      "explanationMarkdown": "X → Y is trivial if Y is a subset of X. It holds in every relation.",
-      "trapTag": "trivial-fd",
-      "tags": [
-        "normalization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-normalization-prac-004",
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
@@ -174,7 +65,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -220,97 +110,14 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-normalization-prac-005",
+      "id": "dbms-normalization-prac-007",
       "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/normalization/functional-dependencies.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "$R(A, B, C, D, E)$ has the dependencies A → B, B → C and C → D. How many attributes are in $A^+$?",
-      "answer": {
-        "numericValue": 4,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "$A^+ = \\{A, B, C, D\\}$. E cannot be reached.",
-      "trapTag": "closure-size",
-      "tags": [
-        "normalization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-normalization-prac-006",
-      "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/normalization/functional-dependencies.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "$R(A, B, C, D)$ has the dependencies A → B, B → C and C → D. What is the candidate key?",
-      "options": [
-        {
-          "key": "A",
-          "text": "AD"
-        },
-        {
-          "key": "B",
-          "text": "B"
-        },
-        {
-          "key": "C",
-          "text": "A"
-        },
-        {
-          "key": "D",
-          "text": "AB"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "D can be removed.",
-        "B": "It does not determine A.",
-        "D": "It determines everything, but B can be removed."
-      },
-      "explanationMarkdown": "$A^+ = \\{A, B, C, D\\}$. A does not appear on any right-hand side, so it is part of every key, and it is enough alone.",
-      "trapTag": "find-candidate-key",
-      "tags": [
-        "normalization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-normalization-prac-007",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -339,9 +146,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -353,19 +158,19 @@
       "options": [
         {
           "key": "A",
-          "text": "An updation anomaly"
+          "text": "Updation anomaly"
         },
         {
           "key": "B",
-          "text": "A deletion anomaly"
+          "text": "Deletion anomaly"
         },
         {
           "key": "C",
-          "text": "An insertion anomaly"
+          "text": "Insertion anomaly"
         },
         {
           "key": "D",
-          "text": "A referential integrity violation"
+          "text": "Foreign-key violation"
         }
       ],
       "answer": {
@@ -393,9 +198,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -407,19 +210,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A deletion anomaly"
+          "text": "Deletion anomaly"
         },
         {
           "key": "B",
-          "text": "An insertion anomaly"
+          "text": "Insertion anomaly"
         },
         {
           "key": "C",
-          "text": "A multivalued dependency"
+          "text": "Multivalued dependency"
         },
         {
           "key": "D",
-          "text": "An updation anomaly"
+          "text": "Updation anomaly"
         }
       ],
       "answer": {
@@ -448,8 +251,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -461,19 +263,19 @@
       "options": [
         {
           "key": "A",
-          "text": "More redundant data"
+          "text": "Higher redundancy across rows"
         },
         {
           "key": "B",
-          "text": "More update anomalies"
+          "text": "More update anomalies on writes"
         },
         {
           "key": "C",
-          "text": "Weaker data integrity"
+          "text": "Weaker referential integrity"
         },
         {
           "key": "D",
-          "text": "Queries need more joins"
+          "text": "More joins on read queries"
         }
       ],
       "answer": {
@@ -498,12 +300,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -552,12 +352,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -606,12 +404,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -660,11 +456,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -677,19 +472,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The table is in BCNF"
+          "text": "The table is guaranteed to be in BCNF"
         },
         {
           "key": "B",
-          "text": "The table is in 3NF"
+          "text": "The table is guaranteed to be in 3NF"
         },
         {
           "key": "C",
-          "text": "Nothing follows"
+          "text": "No higher normal form is guaranteed"
         },
         {
           "key": "D",
-          "text": "The table is in 2NF"
+          "text": "The table is guaranteed to be in 2NF"
         }
       ],
       "answer": {
@@ -710,65 +505,11 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-normalization-prac-015",
+      "id": "dbms-normalization-prac-016",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/normalization/boyce-codd-normal-form.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What does BCNF demand of every non-trivial dependency X → A?",
-      "options": [
-        {
-          "key": "A",
-          "text": "X must be a single attribute"
-        },
-        {
-          "key": "B",
-          "text": "X must be a super key, or A must be a prime attribute"
-        },
-        {
-          "key": "C",
-          "text": "X must be a super key"
-        },
-        {
-          "key": "D",
-          "text": "A must be part of a candidate key"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The number of attributes does not matter.",
-        "B": "This is the condition for 3NF.",
-        "D": "This alone would not remove redundancy."
-      },
-      "explanationMarkdown": "BCNF drops the exception that 3NF makes for prime attributes.",
-      "trapTag": "bcnf-condition",
-      "tags": [
-        "normalization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-normalization-prac-016",
-      "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
@@ -821,9 +562,8 @@
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -879,7 +619,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -931,10 +670,8 @@
       "yieldTier": "P1",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -986,8 +723,7 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1014,7 +750,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -1029,19 +764,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A → B is stronger only when A is a key"
+          "text": "A → B restricts duplicates only when A is declared the primary key"
         },
         {
           "key": "B",
-          "text": "A → B gives one value of B for each A. A →→ B gives a set of values that is independent of the other attributes"
+          "text": "A → B fixes one B per A; A →→ B fixes an independent set of B values"
         },
         {
           "key": "C",
-          "text": "There is no difference"
+          "text": "They describe identical constraints, differing only in arrow notation"
         },
         {
           "key": "D",
-          "text": "A →→ B is just a chain of two functional dependencies"
+          "text": "A →→ B simply chains two functional dependencies through an extra attribute"
         }
       ],
       "answer": {
@@ -1062,68 +797,14 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-normalization-prac-022",
+      "id": "dbms-normalization-prac-023",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Which kind of dependency does 5NF deal with?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Transitive dependencies"
-        },
-        {
-          "key": "B",
-          "text": "Partial dependencies"
-        },
-        {
-          "key": "C",
-          "text": "Multivalued dependencies"
-        },
-        {
-          "key": "D",
-          "text": "Join dependencies"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "3NF deals with these.",
-        "B": "2NF deals with these.",
-        "C": "4NF deals with these."
-      },
-      "explanationMarkdown": "5NF is also called projection-join normal form. It concerns tables that can only be split into three or more parts without loss.",
-      "trapTag": "fifth-normal-form",
-      "tags": [
-        "normalization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-normalization-prac-023",
-      "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1136,19 +817,19 @@
       "options": [
         {
           "key": "A",
-          "text": "E is part of no candidate key"
+          "text": "E belongs to no candidate key"
         },
         {
           "key": "B",
-          "text": "E can be removed from the relation"
+          "text": "E can be dropped from the schema"
         },
         {
           "key": "C",
-          "text": "E is a candidate key"
+          "text": "E alone is always a candidate key"
         },
         {
           "key": "D",
-          "text": "E is part of every candidate key"
+          "text": "E belongs to every candidate key"
         }
       ],
       "answer": {
@@ -1171,12 +852,11 @@
     {
       "id": "dbms-normalization-prac-024",
       "type": "NUMERICAL",
-      "difficulty": "HARD",
+      "difficulty": "MEDIUM",
       "yieldTier": "P1",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1205,8 +885,7 @@
       "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1219,19 +898,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Go back to 1NF"
+          "text": "Denormalize all tables back into 1NF"
         },
         {
           "key": "B",
-          "text": "Keep the relation in 3NF and accept some redundancy"
+          "text": "Keep 3NF and accept limited FD redundancy"
         },
         {
           "key": "C",
-          "text": "Ignore the dependency"
+          "text": "Drop the cross-table constraint check"
         },
         {
           "key": "D",
-          "text": "Decompose with loss of information"
+          "text": "Use a lossy split that preserves the FD"
         }
       ],
       "answer": {
@@ -1246,6 +925,1303 @@
       },
       "explanationMarkdown": "3NF can always be reached with a lossless and dependency-preserving decomposition. The dependency can then be checked within one table.",
       "trapTag": "redundancy-choice",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/normalization-and-anomalies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In a `Course(SNo, CNo, SName, Course)` table, both `S41` and `S40` take `Sales` (`C9201`). When `Sales` changes to `C8686`, only `S41`'s row is updated. Which anomaly occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Insertion anomaly"
+        },
+        {
+          "key": "B",
+          "text": "Deletion anomaly"
+        },
+        {
+          "key": "C",
+          "text": "Updation anomaly"
+        },
+        {
+          "key": "D",
+          "text": "Join anomaly"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "No new entity is blocked from being inserted.",
+        "B": "No unrelated fact was erased by removing a row.",
+        "D": "The inconsistency happens inside one table without joining."
+      },
+      "explanationMarkdown": "Updating one duplicated copy of `Sales`'s course number without updating `S40`'s row leaves conflicting facts for the same course.",
+      "trapTag": "updation-anomaly",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "To avoid comma-separated lists, a schema stores `Emp(EmpID, Name, Proj1, Time1, Proj2, Time2, Proj3, Time3)`. Which problem remains?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The table still breaks 1NF due to repeating groups"
+        },
+        {
+          "key": "B",
+          "text": "The table breaks only 3NF due to transitive FDs"
+        },
+        {
+          "key": "C",
+          "text": "The table breaks only BCNF due to overlapping keys"
+        },
+        {
+          "key": "D",
+          "text": "The table breaks only 4NF due to cyclic joins"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Transitive dependencies occur after repeating groups are gone.",
+        "C": "No overlapping candidate keys exist here.",
+        "D": "4NF addresses independent multivalued facts, not repeating columns."
+      },
+      "explanationMarkdown": "Repeating columns (`Proj1..Proj3`) are still repeating groups: a fourth project requires altering the schema, and summing hours per project becomes awkward.",
+      "trapTag": "repeating-columns-1nf",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A relation `R(A, B)` has only two attributes. Without knowing its functional dependencies, what is the **lowest** normal form guaranteed for `R` (assuming atomic values)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only 1NF"
+        },
+        {
+          "key": "B",
+          "text": "Only 2NF"
+        },
+        {
+          "key": "C",
+          "text": "Only 3NF"
+        },
+        {
+          "key": "D",
+          "text": "BCNF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "With only two attributes, no partial dependency can exist.",
+        "B": "No non-trivial transitive chain can fit in two attributes.",
+        "C": "Every non-trivial FD must have a single attribute on the left, which determines the other and is a superkey."
+      },
+      "explanationMarkdown": "The only possible non-trivial FDs in `R(A, B)` are `A → B` and `B → A`. Whenever one holds, its determinant determines all of `R`, so it is a superkey and `R` is in BCNF.",
+      "trapTag": "two-attr-always-bcnf",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "An `Airports` table currently holds 5 rows where every city happens to have only one airport. Can you conclude that `City → Airport` holds?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because no current row violates it"
+        },
+        {
+          "key": "B",
+          "text": "Yes, because `City` determines at least one row"
+        },
+        {
+          "key": "C",
+          "text": "No, sample rows can disprove but never prove an FD"
+        },
+        {
+          "key": "D",
+          "text": "No, unless `Airport` also determines `City`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A future valid row such as `(JFK, New York)` and `(LGA, New York)` would break it.",
+        "B": "A city having a row does not make the city unique across all valid states.",
+        "D": "Functional dependencies are one-directional; the converse is not required."
+      },
+      "explanationMarkdown": "An FD is a constraint over *all valid states* of a relation schema. Current rows can provide a counterexample, but never a proof.",
+      "trapTag": "sample-cannot-prove-fd",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In `Users(user_id, email, name)`, both `user_id` and `email` uniquely identify a row. What is `{user_id, email}`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A candidate key, because both attributes are unique"
+        },
+        {
+          "key": "B",
+          "text": "A superkey, because dropping either still leaves a key"
+        },
+        {
+          "key": "C",
+          "text": "Neither a superkey nor a candidate key"
+        },
+        {
+          "key": "D",
+          "text": "A foreign key referencing the user entity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Candidate keys must be minimal; `{user_id, email}` contains extra attributes.",
+        "C": "Because it uniquely determines every attribute, it is still a superkey.",
+        "D": "No referencing relation is involved."
+      },
+      "explanationMarkdown": "`{user_id, email}` determines all attributes, so it is a superkey, but it is not minimal because `{user_id}` and `{email}` alone are candidate keys.",
+      "trapTag": "superkey-vs-candidate-key",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-031",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "For `R(A, B, C, D, E)` with FDs `A → B`, `BC → D`, `D → E`, and `BE → A`, how many attributes are in `{A, D}⁺`?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Start with `{A, D}`. Using `A → B` gives `{A, B, D}`. Using `D → E` gives `{A, B, D, E}`. Now `BE → A` adds nothing new, and `BC → D` cannot fire without `C`. So `{A, D}⁺ = {A, B, D, E}` (4 attributes).",
+      "trapTag": "closure-missing-trigger",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An `Enrollment(StudentID, CourseID, Instructor, Room)` table has candidate key `(StudentID, CourseID)` plus `CourseID → Instructor` and `Instructor → Room`. What is its highest normal form?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1NF, because `Instructor` depends only on `CourseID`"
+        },
+        {
+          "key": "B",
+          "text": "2NF, because `Room` depends transitively on `CourseID`"
+        },
+        {
+          "key": "C",
+          "text": "3NF, because every determinant appears in a key"
+        },
+        {
+          "key": "D",
+          "text": "BCNF, because the composite key determines all columns"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "2NF fails first due to the partial dependency `CourseID → Instructor`.",
+        "C": "`Instructor` is non-prime and `Room` is non-prime, so 3NF fails as well.",
+        "D": "Neither `CourseID` nor `Instructor` is a superkey."
+      },
+      "explanationMarkdown": "Both `Instructor` and `Room` are non-prime attributes that depend on just `CourseID`, a proper subset of `(StudentID, CourseID)`. That violates 2NF, so the highest normal form is 1NF.",
+      "trapTag": "partial-plus-transitive",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A developer splits `EmpDept(Emp, Dept, Loc)` with rows `(E1, D1, NY)` and `(E2, D2, NY)` into `R1(Emp, Loc)` and `R2(Dept, Loc)`. Joining them on `Loc` returns how many rows, and what went wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 rows; the original `Dept` mapping was preserved exactly"
+        },
+        {
+          "key": "B",
+          "text": "4 rows; `Loc` is not a key in either table, causing spurious rows"
+        },
+        {
+          "key": "C",
+          "text": "3 rows; `E1` loses its department because of a null join key"
+        },
+        {
+          "key": "D",
+          "text": "0 rows; joining on a non-key column always drops matches"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both rows share `NY`, so each `Emp` joins with both `Dept` values.",
+        "C": "No nulls exist here; the join matches too many rows, not too few.",
+        "D": "Natural join matches on equal `Loc` values regardless of key status."
+      },
+      "explanationMarkdown": "Both `(E1, NY)` and `(E2, NY)` match `(D1, NY)` and `(D2, NY)`, yielding 4 rows including fake pairs `(E1, D2, NY)` and `(E2, D1, NY)`. That is a lossy decomposition.",
+      "trapTag": "lossy-spurious-rows",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A minimal cover removes redundant FDs and extraneous attributes without changing closure. Which set is a minimal cover of `{A → B, B → C, A → C, C → D, A → D}`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`{A → B, B → C, C → D}`"
+        },
+        {
+          "key": "B",
+          "text": "`{A → B, A → C, C → D}`"
+        },
+        {
+          "key": "C",
+          "text": "`{A → B, B → C, A → D}`"
+        },
+        {
+          "key": "D",
+          "text": "`{A → B, A → C, A → D}`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "It loses `B → C`, so `B⁺` no longer contains `C` or `D`.",
+        "C": "It loses `C → D`, so `C⁺` no longer contains `D`.",
+        "D": "It loses both `B → C` and `C → D`, failing equivalence."
+      },
+      "explanationMarkdown": "`A → C` follows from `A → B, B → C`, and `A → D` follows from `A → B, B → C, C → D`. Removing those two redundant FDs preserves every attribute closure.",
+      "trapTag": "minimal-cover-redundant-fd",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the FD set `{A → B, AB → C, C → D}`, which simplification produces an equivalent minimal cover?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Drop `A → B` because `B` appears in `AB → C`"
+        },
+        {
+          "key": "B",
+          "text": "Drop `B` from `AB → C` to get `A → C`"
+        },
+        {
+          "key": "C",
+          "text": "Drop `A` from `AB → C` to get `B → C`"
+        },
+        {
+          "key": "D",
+          "text": "Drop `C → D` because `A` already reaches `C`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Dropping `A → B` makes `A⁺ = {A}`, losing `B`, `C`, and `D`.",
+        "C": "Replacing `AB → C` with `B → C` strengthens `B⁺` to include `C` and `D`.",
+        "D": "Without `C → D`, nothing determines `D`."
+      },
+      "explanationMarkdown": "Since `A → B` is in the set, `A⁺` already contains `B`, so `B` on the left of `AB → C` is extraneous. Replacing it with `A → C` leaves all closures unchanged.",
+      "trapTag": "extraneous-lhs-attr",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A table `Courses(CourseNum, Student, TA)` has candidate keys `{CourseNum, Student}` and `{Student, TA}` with `TA → CourseNum`. A developer switches the PRIMARY KEY from `{CourseNum, Student}` to `{Student, TA}`. How does its normal form change?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It drops from BCNF to 3NF"
+        },
+        {
+          "key": "B",
+          "text": "It improves from 3NF to BCNF"
+        },
+        {
+          "key": "C",
+          "text": "It drops from 3NF to 2NF"
+        },
+        {
+          "key": "D",
+          "text": "It stays 3NF and not BCNF"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It was never in BCNF because `TA` is not a superkey.",
+        "B": "Picking a different PK does not make `TA` alone a superkey.",
+        "C": "All attributes remain prime regardless of which key is primary."
+      },
+      "explanationMarkdown": "Normal forms depend on the complete set of *candidate keys*, not on which one is designated as the primary key. `TA → CourseNum` still keeps it in 3NF but out of BCNF.",
+      "trapTag": "pk-choice-changes-nf",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A teammate claims: \"If a table has no non-prime attributes, it is automatically in BCNF.\" When is that claim **false**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When all attributes together form the only candidate key"
+        },
+        {
+          "key": "B",
+          "text": "When two attributes form a trivial functional dependency"
+        },
+        {
+          "key": "C",
+          "text": "When overlapping candidate keys hide a non-key determinant"
+        },
+        {
+          "key": "D",
+          "text": "When the table contains only two columns total"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In that case no non-trivial FD can have a non-superkey determinant, so BCNF holds.",
+        "B": "BCNF ignores trivial functional dependencies.",
+        "D": "A two-column table with atomic values is always in BCNF."
+      },
+      "explanationMarkdown": "In `COURSES_STUDENTS_TAs(CourseNum, Student, TA)` with `TA → CourseNum`, every column is prime (in `{CourseNum, Student}` or `{Student, TA}`), yet `TA` is not a superkey — so it fails BCNF.",
+      "trapTag": "all-prime-bcnf-myth",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md",
+        "notes/dbms/normalization/normalization-and-anomalies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An e-commerce `Orders(OrderID, UserID, Zip, City, State)` table has key `OrderID` and FD `Zip → City, State`. Moving `(Zip, City, State)` into a `PostalCodes` table mainly fixes which issue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeating groups inside the `OrderID` column"
+        },
+        {
+          "key": "B",
+          "text": "Partial dependency on part of a composite key"
+        },
+        {
+          "key": "C",
+          "text": "Transitive dependency causing duplicated city updates"
+        },
+        {
+          "key": "D",
+          "text": "Independent multivalued facts causing row explosions"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "All values are atomic; there are no repeating groups.",
+        "B": "The primary key `OrderID` is a single attribute.",
+        "D": "Each zip has one city and state, not an independent set."
+      },
+      "explanationMarkdown": "`OrderID → Zip → City, State` is a transitive dependency. Extracting `PostalCodes(Zip, City, State)` brings `Orders` to 3NF and stores each zip's city and state once.",
+      "trapTag": "zip-transitive-3nf",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A company table `(Dept, ProjectNum, MgrID, Equipment, PropID)` is full of NULLs because a department's projects and equipment are unrelated. Assuming each project and each equipment item belongs to one department, which split removes the NULLs and reaches 4NF?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`Projects(ProjectNum, MgrID, Dept)` and `Equipment(PropID, Equipment, Dept)`"
+        },
+        {
+          "key": "B",
+          "text": "`DeptProjects(Dept, ProjectNum)` and `ProjectEquip(ProjectNum, PropID)`"
+        },
+        {
+          "key": "C",
+          "text": "`MgrEquip(MgrID, PropID)` and `DeptAll(Dept, ProjectNum, Equipment)`"
+        },
+        {
+          "key": "D",
+          "text": "`Projects(ProjectNum, MgrID)` and `Equipment(PropID, Equipment)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`ProjectEquip` falsely links unrelated projects and equipment.",
+        "C": "`DeptAll` keeps the unrelated columns together and retains the NULLs.",
+        "D": "Dropping `Dept` loses which department owns each project and equipment."
+      },
+      "explanationMarkdown": "Separating the two independent entities while keeping `Dept` in each eliminates the unrelated pairing, removes NULL rows, and satisfies 4NF.",
+      "trapTag": "unrelated-nulls-4nf",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-040",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In a relation `Enrollment(Student, Course)` with no functional dependencies, does `Student →→ Course` violate 4NF?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because `Student` is not a superkey"
+        },
+        {
+          "key": "B",
+          "text": "No, because `Student ∪ Course` covers every attribute"
+        },
+        {
+          "key": "C",
+          "text": "Yes, because a student can take multiple courses"
+        },
+        {
+          "key": "D",
+          "text": "No, because 4NF applies only to numeric columns"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only *non-trivial* MVDs require the left side to be a superkey.",
+        "C": "A multi-valued fact alone does not create redundancy without a third independent column.",
+        "D": "Normal forms depend on dependencies, never on data types."
+      },
+      "explanationMarkdown": "An MVD `X →→ Y` is trivial if `Y ⊆ X` or `X ∪ Y = R`. Since `Enrollment` has no third attribute to pair independently, `Student →→ Course` is trivial and 4NF holds.",
+      "trapTag": "trivial-mvd-4nf",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-041",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "`Address(City, Street, Zip)` has FDs `{City, Street} → Zip` and `Zip → City`. Decomposing it into `R1(Zip, City)` and `R2(Zip, Street)` achieves which properties?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BCNF and dependency-preserving, but lossy"
+        },
+        {
+          "key": "B",
+          "text": "Lossless and dependency-preserving, but only 3NF"
+        },
+        {
+          "key": "C",
+          "text": "Lossless and BCNF, but loses `{City, Street} → Zip`"
+        },
+        {
+          "key": "D",
+          "text": "Lossy and fails to reach BCNF on `R1`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`Zip` is a key of `R1(Zip, City)`, so the join is lossless.",
+        "B": "Both `R1` and `R2` are in BCNF, and `{City, Street} → Zip` spans both tables.",
+        "D": "In `R1(Zip, City)`, the only non-trivial FD `Zip → City` has superkey `Zip`."
+      },
+      "explanationMarkdown": "The common attribute `Zip` is a key of `R1` (lossless), and both two-column tables are in BCNF. However, `{City, Street} → Zip` cannot be enforced inside a single table.",
+      "trapTag": "classic-bcnf-loses-fd",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-042",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A schema rule engine knows `A → B` and `BC → D`. Which new dependency can it validly infer using Armstrong's axioms?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`B → D`"
+        },
+        {
+          "key": "B",
+          "text": "`A → D`"
+        },
+        {
+          "key": "C",
+          "text": "`C → D`"
+        },
+        {
+          "key": "D",
+          "text": "`AC → D`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "You cannot drop `C` from the left-hand side of `BC → D`.",
+        "B": "`A` determines `B`, but without `C` it cannot trigger `BC → D`.",
+        "C": "You cannot drop `B` from the left-hand side of `BC → D`."
+      },
+      "explanationMarkdown": "By pseudotransitivity, from `A → B` and `BC → D` we infer `AC → D`. Check: `{A, C}⁺` adds `B` via `A → B`, then `D` via `BC → D`.",
+      "trapTag": "pseudotransitivity-inference",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-043",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A relation `R(A, B, C, D)` has exactly two candidate keys: `{A, B}` and `{B, C}`. How many distinct superkeys does `R` have?",
+      "answer": {
+        "numericValue": 6,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Superkeys containing `AB`: `{AB, ABC, ABD, ABCD}` (4). Superkeys containing `BC`: `{BC, ABC, BCD, ABCD}` (4). Overlap containing `ABC`: `{ABC, ABCD}` (2). By inclusion-exclusion: `4 + 4 − 2 = 6`.",
+      "trapTag": "superkey-inclusion-exclusion",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-044",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "stemMarkdown": "`R(A, B, C, D, E)` has FDs `A → B`, `BC → E`, and `ED → A`. How many candidate keys does `R` have?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "`C` and `D` never appear on any right-hand side, so every key must contain `CD`. `CD⁺ = {C, D}` is not enough. Trying each third attribute: `ACD⁺` adds `B` then `E`; `BCD⁺` adds `E` then `A`; `CDE⁺` adds `A` then `B`. The 3 candidate keys are `ACD`, `BCD`, and `CDE`.",
+      "trapTag": "three-attr-candidate-keys",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-045",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "`Buy(Buyer, Product, Company)` holds `(Chris, Jeans, Levi)`, `(Chris, Jeans, Wrangler)`, `(Chris, Shirts, Levi)`, `(Lori, Jeans, Levi)`. Splitting into `(Buyer, Product)` and `(Product, Company)` is unsafe because:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Joining on `Product` invents `(Lori, Jeans, Wrangler)`"
+        },
+        {
+          "key": "B",
+          "text": "Joining on `Product` drops `(Chris, Shirts, Levi)`"
+        },
+        {
+          "key": "C",
+          "text": "The table already violates 2NF on `Buyer → Product`"
+        },
+        {
+          "key": "D",
+          "text": "Any table with 3 keys cannot be split into 2 tables"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Natural join preserves all original rows; `(Chris, Shirts, Levi)` remains.",
+        "C": "All three columns form the key, and no partial FD exists.",
+        "D": "A 4NF table like `(Movie, Star, Producer)` splits cleanly into 2 tables."
+      },
+      "explanationMarkdown": "`(Lori, Jeans)` joins with `(Jeans, Wrangler)` to produce the fake row `(Lori, Jeans, Wrangler)`. Fixing cyclic redundancy requires 3 projections — and only when the 3-way join dependency is a true business rule.",
+      "trapTag": "5nf-spurious-tuple",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-046",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "`R(A, B, C, D)` has FDs `{A → B, B → C, C → D, D → A}` and is split into `R1(A, B)`, `R2(B, C)`, and `R3(C, D)`. Which statement holds for `D → A`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is lost because `D` and `A` are in different tables"
+        },
+        {
+          "key": "B",
+          "text": "It is preserved through `D → C`, `C → B`, and `B → A`"
+        },
+        {
+          "key": "C",
+          "text": "It is lost because the split is also lossy on natural join"
+        },
+        {
+          "key": "D",
+          "text": "It holds only if `R4(D, A)` is added to make it lossless"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Dependency preservation checks whether `F` follows from the union of local FDs, not whether LHS and RHS share one table.",
+        "C": "Joining `R1, R2, R3` sequentially is lossless because every overlap is a key of one side.",
+        "D": "`R4(D, A)` is unnecessary for either losslessness or preservation here."
+      },
+      "explanationMarkdown": "Projecting `F⁺` onto each table gives `D → C` in `R3`, `C → B` in `R2`, and `B → A` in `R1`. Their transitive closure yields `D → A`, so every FD in `F` is preserved.",
+      "trapTag": "fd-preserved-via-chain",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-047",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md",
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "`R(A, B, C, D)` has FDs `AB → C`, `B → D`, and `D → C`. What is the highest normal form of `R`, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3NF, because `C` is determined through `D`"
+        },
+        {
+          "key": "B",
+          "text": "2NF, because `B → D` leaves no transitive chain"
+        },
+        {
+          "key": "C",
+          "text": "1NF, because `D` depends partially on key `AB`"
+        },
+        {
+          "key": "D",
+          "text": "BCNF, because `AB` is the only candidate key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both `C` and `D` are non-prime, so 3NF fails.",
+        "B": "2NF fails because `D` is non-prime and depends only on `B`.",
+        "D": "`B` and `D` are non-superkey determinants, violating BCNF."
+      },
+      "explanationMarkdown": "`A` and `B` never appear on any right-hand side, and `AB⁺ = {A, B, C, D}`, so `AB` is the sole candidate key. Non-prime `D` depends on `B` alone (a partial dependency), so `R` fails 2NF and stops at 1NF.",
+      "trapTag": "partial-beats-transitive",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-048",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "`R(A, B, C, D)` has FDs `{AB → C, C → D, D → A}`. Which binary decompositions are **lossless**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`R1(C, D)` and `R2(A, B, C)`"
+        },
+        {
+          "key": "B",
+          "text": "`R1(A, D)` and `R2(B, C, D)`"
+        },
+        {
+          "key": "C",
+          "text": "`R1(A, B)` and `R2(B, C, D)`"
+        },
+        {
+          "key": "D",
+          "text": "`R1(A, C)` and `R2(B, C, D)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Common attribute `B` has `B⁺ = {B}`, so `B` is not a superkey of `R1` or `R2`."
+      },
+      "explanationMarkdown": "A split is lossless iff `R1 ∩ R2` is a superkey of `R1` or `R2`: (A) `C → D` makes `C` a key of `R1`; (B) `D → A` makes `D` a key of `R1`; (D) `C → D → A` makes `C` a key of `R1`. For (C), `B` determines neither `A` nor `CD`.",
+      "trapTag": "lossless-with-derived-fd",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-049",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/functional-dependencies.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Compare `F = {A → BC, B → C, A → B, AB → C}` and `G = {A → B, B → C}`. Which statements are true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`F` and `G` have the exact same closure `F⁺ = G⁺`"
+        },
+        {
+          "key": "B",
+          "text": "`B` is extraneous in `AB → C` within `F`"
+        },
+        {
+          "key": "C",
+          "text": "`G` contains a redundant dependency"
+        },
+        {
+          "key": "D",
+          "text": "`A → C` fails to follow from `G` because `A → BC` was removed"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Dropping `A → B` breaks `A → C`, and dropping `B → C` loses `C` from `B⁺`.",
+        "D": "By transitivity, `A → B` and `B → C` in `G` imply `A → C` (and by union, `A → BC`)."
+      },
+      "explanationMarkdown": "In `F`, `A → B` and `B → C` derive `A → BC` and `AB → C`, so `F⁺ = G⁺`. Since `A → B` holds, `B` is extraneous in `AB → C`. Neither FD in `G` is redundant.",
+      "trapTag": "fd-equivalence-cover",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-050",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/boyce-codd-normal-form.md",
+        "notes/dbms/normalization/first-second-and-third-normal-forms.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A relation `Booking(City, Street, Zip)` has `{City, Street} → Zip` and `Zip → City`. Comparing `D1: (Zip, City), (Zip, Street)` against keeping `Booking` unsplit, which tradeoff describes production design accurately?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`D1` removes redundancy and checks both FDs locally"
+        },
+        {
+          "key": "B",
+          "text": "`D1` eliminates `Zip → City` anomalies but needs cross-table checks for `{City, Street} → Zip`"
+        },
+        {
+          "key": "C",
+          "text": "Keeping `Booking` preserves BCNF while avoiding extra joins on reads"
+        },
+        {
+          "key": "D",
+          "text": "`D1` is lossy, so reads can return nonexistent street addresses"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`{City, Street} → Zip` spans both tables, so it cannot be checked in one table.",
+        "C": "`Booking` is in 3NF, not BCNF, because `Zip` is not a superkey.",
+        "D": "`Zip` is a key of `(Zip, City)`, so joining `D1` is lossless."
+      },
+      "explanationMarkdown": "Normalizing to BCNF (`D1`) removes the duplicate `(Zip, City)` redundancy, but sacrifices dependency preservation for `{City, Street} → Zip`, forcing a join/trigger to validate it.",
+      "trapTag": "bcnf-vs-3nf-write-check",
+      "tags": [
+        "normalization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-normalization-prac-051",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/normalization/fourth-and-fifth-normal-forms.md",
+        "notes/dbms/normalization/boyce-codd-normal-form.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "An app's `Teacher(TeacherID, Subject, Language)` table is in BCNF, yet inserting one new language for a teacher who teaches 5 subjects requires inserting 5 rows and risks forgetting one. Why did BCNF miss this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "BCNF checks only single-attribute keys, not 3-column keys"
+        },
+        {
+          "key": "B",
+          "text": "BCNF ignores non-trivial MVDs that are not functional dependencies"
+        },
+        {
+          "key": "C",
+          "text": "BCNF allows partial dependencies when columns are prime"
+        },
+        {
+          "key": "D",
+          "text": "BCNF enforces only 1NF atomicity on text columns"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "BCNF handles composite keys of any size.",
+        "C": "No partial FD exists; the sole candidate key is all three columns.",
+        "D": "BCNF builds on 1NF, 2NF, and 3NF and checks every FD determinant."
+      },
+      "explanationMarkdown": "No non-trivial FD holds here, so BCNF passes trivially. The redundancy comes from the independent multivalued dependencies `TeacherID →→ Subject` and `TeacherID →→ Language`, which require 4NF.",
+      "trapTag": "why-bcnf-misses-mvd",
       "tags": [
         "normalization"
       ],

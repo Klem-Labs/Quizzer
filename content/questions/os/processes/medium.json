@@ -9,7 +9,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -26,35 +26,37 @@
       "options": [
         {
           "key": "A",
-          "text": "One program and one process, because both users share the same code on disk"
+          "text": "One program and one process sharing the binary on disk"
         },
         {
           "key": "B",
-          "text": "One program and two processes, each with its own PCB and data"
+          "text": "Two programs and one contiguous process image in memory"
         },
         {
           "key": "C",
-          "text": "Two programs and one process image stored as a single contiguous block"
+          "text": "One program and two processes with separate PCBs and data"
         },
         {
           "key": "D",
-          "text": "Two processes that share a single program counter inside the primary process table"
+          "text": "Two processes sharing a single program counter in the table"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
-      "explanationMarkdown": "A program is a passive file on disk, while a process is an instance of a program in execution. One program can have several processes, and each process has its own PCB containing its own identifier, program counter, registers and data.\n\nA confuses program with process. C gets both the relationship and memory layout wrong: with paging or segmentation, a process image does not even have to be contiguous. D is wrong because each process executes independently and needs its own program counter in its PCB.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q001",
+      "explanationMarkdown": "A program is a passive file; a process is a program in execution. One binary can yield multiple processes, each with its own PCB, PC, registers, and data.",
+      "distractorRationales": {
+        "A": "Each running instance of a program is its own distinct process.",
+        "B": "Both users launched one binary, and each instance has its own image.",
+        "D": "Each process advances independently and needs its own PC in its PCB."
+      },
+      "trapTag": "shared-program-separate-processes",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-002",
@@ -78,35 +80,37 @@
       "options": [
         {
           "key": "A",
-          "text": "Whether the process is currently Ready, Running or Blocked"
+          "text": "Whether the process is Ready, Running, or Blocked"
         },
         {
           "key": "B",
-          "text": "The identifier of the parent process that created it"
+          "text": "Identifier of the parent process that spawned it"
         },
         {
           "key": "C",
-          "text": "Contents of user-visible registers, control and status registers, and stack pointers"
+          "text": "Scheduling priority, IPC data, and memory maps"
         },
         {
           "key": "D",
-          "text": "Scheduling priority, interprocess communication data and memory management pointers"
+          "text": "User-visible registers, status registers, and SP"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
-      "explanationMarkdown": "Despite its name, *process state information* means the contents of the processor registers: user-visible registers, control and status registers, and stack pointers.\n\nA is a classic trap: the scheduling state (Ready, Running, Blocked) is part of *process control information*, not process state information. B belongs to *process identification*. D also belongs to *process control information*.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q002",
+      "explanationMarkdown": "In PCB terminology, *process state information* specifically means processor register contents: user-visible registers, control/status registers, and stack pointers.",
+      "distractorRationales": {
+        "A": "Scheduling state belongs to process control information, not state information.",
+        "B": "Parent PID belongs to process identification.",
+        "C": "Priority, IPC, and memory management belong to process control information."
+      },
+      "trapTag": "pcb-state-info-registers",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-003",
@@ -130,7 +134,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Allocate space for the process image"
+          "text": "Assign a unique process identifier"
         },
         {
           "key": "B",
@@ -138,7 +142,7 @@
         },
         {
           "key": "C",
-          "text": "Assign a unique process identifier"
+          "text": "Allocate space for the process image"
         },
         {
           "key": "D",
@@ -147,25 +151,27 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
-      "explanationMarkdown": "The OS assigns a unique process identifier first, before allocating space, initializing the PCB, setting linkages, and creating or expanding other data structures.\n\nBecause the identifier may simply be an index into the primary process table, assigning it first lets the OS reserve the entry before populating the rest of the process's structures.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q003",
+      "explanationMarkdown": "Creation proceeds: (1) assign unique PID, (2) allocate space, (3) initialize PCB, (4) set linkages, (5) create/expand other structures.",
+      "distractorRationales": {
+        "C": "Address space is allocated only after the unique PID is assigned.",
+        "B": "PCB initialization follows PID assignment and memory allocation.",
+        "D": "Queue linkages are set after the PCB has been initialized."
+      },
+      "trapTag": "process-creation-first-step",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-004",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -186,7 +192,7 @@
         },
         {
           "key": "B",
-          "text": "Time overrun, then time limit exceeded"
+          "text": "Time overrun, then I/O failure"
         },
         {
           "key": "C",
@@ -194,23 +200,25 @@
         },
         {
           "key": "D",
-          "text": "Time overrun, then I/O failure"
+          "text": "Time overrun, then time limit exceeded"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
-      "explanationMarkdown": "Waiting too long for a specific event is **time overrun**. Running longer than the specified total time limit is **time limit exceeded**.\n\nA swaps the two definitions. C and D do not match the stated causes.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q004",
+      "explanationMarkdown": "**Time overrun** means waiting longer than allowed for an event. **Time limit exceeded** means exceeding the total allowed CPU execution time.",
+      "distractorRationales": {
+        "A": "This swaps waiting too long (overrun) with running too long (limit exceeded).",
+        "C": "Neither termination was triggered manually by an operator or OS policy kill.",
+        "B": "Waiting too long for a lock event is time overrun, not an I/O failure."
+      },
+      "trapTag": "time-overrun-vs-time-limit-exceeded",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-005",
@@ -254,15 +262,17 @@
           "D"
         ]
       },
-      "explanationMarkdown": "Accessing a resource (such as a file) without permission is a **protection error**. Executing an instruction that exists on the CPU but is reserved for the OS is a **privileged instruction** error.\n\nA **bounds violation** concerns accessing a disallowed memory location, not a resource like a file. An **invalid instruction** is a non-existent instruction, whereas a privileged instruction is valid hardware functionality restricted to kernel mode.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q005",
+      "explanationMarkdown": "Unauthorized resource (file) access is a **protection error**. Executing an existing instruction reserved for the OS is a **privileged instruction** violation.",
+      "distractorRationales": {
+        "A": "Bounds violation is disallowed memory access; invalid opcode does not exist.",
+        "B": "A kernel-reserved instruction exists on the CPU, so it is privileged, not invalid.",
+        "C": "Unauthorized file access is a protection error, not a memory bounds violation."
+      },
+      "trapTag": "protection-vs-bounds-privileged-vs-invalid",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-006",
@@ -306,22 +316,24 @@
           "A"
         ]
       },
-      "explanationMarkdown": "When the event occurs, the process moves **Blocked → Ready**. A parent may also terminate a blocked process, giving **Blocked → Exit**.\n\nB and C are wrong because there is **no Blocked → Running transition** in the five-state model; only a Ready process can be dispatched. D misses the termination transition by a parent.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q006",
+      "explanationMarkdown": "From Blocked, an event moves the process to **Ready**, or parent termination moves it to **Exit**. Direct dispatch (Blocked → Running) is illegal.",
+      "distractorRationales": {
+        "B": "There is no Blocked → Running transition; only Ready processes are dispatched.",
+        "C": "A blocked process cannot skip Ready to run directly when its event finishes.",
+        "D": "A parent process can also abort a blocked child, giving Blocked → Exit."
+      },
+      "trapTag": "legal-transitions-from-blocked",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-007",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -338,19 +350,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Both move to Blocked"
+          "text": "Both transition to Blocked until dispatched"
         },
         {
           "key": "B",
-          "text": "Both move to Ready"
+          "text": "Both transition straight to the Ready queue"
         },
         {
           "key": "C",
-          "text": "The first moves to Ready; the second moves to Blocked"
+          "text": "First goes to Ready; second goes to Blocked"
         },
         {
           "key": "D",
-          "text": "The first moves to Exit; the second moves to Ready"
+          "text": "First goes to Exit; second goes to Ready"
         }
       ],
       "answer": {
@@ -358,15 +370,17 @@
           "C"
         ]
       },
-      "explanationMarkdown": "On a timeout, the process still has CPU work it can do immediately, so it moves **Running → Ready**. When a process requests an event it must wait for (such as I/O), it moves **Running → Blocked**.\n\nA confuses timeout with an event wait. B ignores that the second process cannot use the CPU until the disk read completes. D treats a normal time-slice expiry as termination.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q007",
+      "explanationMarkdown": "Timeout moves Running → **Ready** (only the CPU is needed). Blocking on disk I/O moves Running → **Blocked** (waiting on an external event).",
+      "distractorRationales": {
+        "A": "On timeout the process still wants only the CPU, so it stays Ready.",
+        "B": "The disk-reading process cannot run until I/O finishes, so it is Blocked.",
+        "D": "Time-slice expiry preempts rather than terminates a process."
+      },
+      "trapTag": "timeout-vs-event-wait-transition",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-008",
@@ -390,19 +404,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Both are interrupts, because both transfer control to the OS"
+          "text": "Both are interrupts, because both invoke OS code"
         },
         {
           "key": "B",
-          "text": "The divide-by-zero is a trap; the clock tick is an interrupt"
+          "text": "Divide-by-zero is a trap; clock tick is an interrupt"
         },
         {
           "key": "C",
-          "text": "The divide-by-zero is a supervisor call; the clock tick is a trap"
+          "text": "Divide-by-zero is a syscall; clock tick is a trap"
         },
         {
           "key": "D",
-          "text": "The divide-by-zero is an interrupt; the clock tick is a supervisor call"
+          "text": "Divide-by-zero is an interrupt; clock tick is a syscall"
         }
       ],
       "answer": {
@@ -410,15 +424,17 @@
           "B"
         ]
       },
-      "explanationMarkdown": "A **trap** is generated by an error or exception condition within the currently running process (such as divide-by-zero). An **interrupt** comes from outside the running process, such as a clock or I/O device.\n\nA **supervisor call** is an explicit request from the running program to invoke an OS service (system call), not an accidental arithmetic error or an external timer event.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q008",
+      "explanationMarkdown": "A **trap** is caused by an error/exception within the current process (divide-by-zero). An **interrupt** is external to it (clock tick, I/O completion).",
+      "distractorRationales": {
+        "A": "Traps originate inside the running process; interrupts arrive from outside.",
+        "C": "Supervisor calls are explicit OS requests, not accidental math errors.",
+        "D": "A hardware timer tick is external, never an explicit supervisor call."
+      },
+      "trapTag": "trap-vs-interrupt-origin",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-009",
@@ -462,15 +478,17 @@
           "D"
         ]
       },
-      "explanationMarkdown": "Handling the interrupt required switching the processor from user mode to kernel mode (and back), so a **mode switch** occurred. Because P1 remained in the Running state, no **process switch** occurred.\n\nThis is why mode switching and process switching are distinct concepts: an interrupt always triggers a mode switch from user mode, but it does not necessarily lead to a process switch.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q009",
+      "explanationMarkdown": "Handling the clock interrupt switched user → kernel → user mode (a **mode switch**), while keeping P1 in Running (no **process switch**).",
+      "distractorRationales": {
+        "A": "Entering the interrupt handler required switching into kernel mode.",
+        "B": "A mode switch did happen so the handler could execute in kernel mode.",
+        "C": "P1 remained Running, so no different process was dispatched."
+      },
+      "trapTag": "clock-interrupt-same-process",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-010",
@@ -494,35 +512,37 @@
       "options": [
         {
           "key": "A",
-          "text": "A mode switch does not need to change the program counter or switch to kernel mode"
+          "text": "Process switches change state and environment heavily"
         },
         {
           "key": "B",
-          "text": "A process switch changes the state of the running process, so the OS must make substantial changes to its environment instead of only lightweight context save and restore"
+          "text": "Mode switches skip saving the PC or changing mode"
         },
         {
           "key": "C",
-          "text": "A process switch requires moving the running process image out to disk every time"
+          "text": "Process switches swap the full image out to disk"
         },
         {
           "key": "D",
-          "text": "A mode switch happens only during supervisor calls, which bypass the PCB completely"
+          "text": "Mode switches occur only in syscalls without PCBs"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
-      "explanationMarkdown": "If the running process stays in the Running state during a mode switch, saving and restoring context involves little overhead. When the running process is moved to another state and replaced by a different process, the OS must update its state and environment substantially, making a process switch more expensive.\n\nA is false because a mode switch sets the PC to the interrupt handler and changes mode to kernel mode. C confuses process switching with swapping. D is false because interrupts and traps also cause mode switches and save context into the PCB.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q010",
+      "explanationMarkdown": "A mode switch keeping the same process Running saves/restores minimal context. A process switch moves the process to another state and replaces its execution environment.",
+      "distractorRationales": {
+        "B": "A mode switch sets PC to the handler and enters kernel mode.",
+        "C": "Moving a process image to disk is swapping, not every process switch.",
+        "D": "Interrupts and traps also trigger mode switches and save context to the PCB."
+      },
+      "trapTag": "process-switch-vs-mode-switch-cost",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-011",
@@ -566,15 +586,17 @@
           "B"
         ]
       },
-      "explanationMarkdown": "When the event occurs, P is no longer waiting for the packet, so it moves from **Blocked/suspend** to **Ready/suspend**. It remains in secondary memory until the OS chooses to activate (load) it into main memory.\n\nA is the common trap: **Ready** means the process is in main memory, which P is not. C ignores that the event actually occurred and would keep P marked as waiting. D also fails to record that P is now ready to run once loaded.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q011",
+      "explanationMarkdown": "When P's event occurs while P is on disk, it moves **Blocked/suspend → Ready/suspend**. It enters **Ready** only when later activated into main memory.",
+      "distractorRationales": {
+        "A": "Ready requires being resident in main memory; P is still on disk.",
+        "C": "Ignoring the packet arrival would leave P falsely marked as waiting.",
+        "D": "Event completion transitions P to Ready/suspend even before swap-in."
+      },
+      "trapTag": "blocked-suspend-event-occurs",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-processes-med-012",
@@ -598,35 +620,37 @@
       "options": [
         {
           "key": "A",
-          "text": "P1 is blocked/suspend; blocked means waiting for an event, while suspended means not in main memory"
+          "text": "Blocked/suspend; suspended processes never wait on any event"
         },
         {
           "key": "B",
-          "text": "P1 is ready/suspend; blocked means not in main memory, while suspended means waiting for an event"
+          "text": "Ready/suspend; blocked is on disk, suspended waits on events"
         },
         {
           "key": "C",
-          "text": "P1 is blocked/suspend; suspended means the process cannot also be waiting for an event"
+          "text": "Blocked/suspend; blocked waits on events, suspended is on disk"
         },
         {
           "key": "D",
-          "text": "P1 is ready/suspend; any process swapped out automatically becomes runnable"
+          "text": "Ready/suspend; swapping a blocked job makes it runnable again"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
-      "explanationMarkdown": "Moving a **Blocked** process to disk puts it in **Blocked/suspend**. **Blocked** means waiting for an event, whereas **suspended** means not in main memory. The two concepts are independent, so a process can be either, both or neither.\n\nB swaps the two definitions. C is false because a suspended process *may or may not* be waiting on an event. D ignores that swapping out a blocked process does not satisfy the event it is waiting for.",
-      "distractorRationales": {},
-      "trapTag": "legacy-processes-q012",
+      "explanationMarkdown": "Blocked (waiting for an event) and suspended (in secondary memory) are orthogonal. Swapping out a Blocked process moves it to **Blocked/suspend**.",
+      "distractorRationales": {
+        "B": "This swaps the definitions of blocked and suspended.",
+        "A": "A suspended process may or may not also be waiting for an event.",
+        "D": "Swapping to disk does not complete the I/O event the process awaits."
+      },
+      "trapTag": "blocked-vs-suspended-orthogonality",
       "tags": [
-        "processes",
-        "legacy-medium"
+        "processes"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     }
   ]
 }

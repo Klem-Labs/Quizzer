@@ -618,6 +618,950 @@
         "cpu-scheduling"
       ],
       "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduling-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which scheduling queue holds all processes residing in main memory that are waiting only for CPU allocation (not I/O)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Device queue"
+        },
+        {
+          "key": "B",
+          "text": "Job queue"
+        },
+        {
+          "key": "C",
+          "text": "Ready queue"
+        },
+        {
+          "key": "D",
+          "text": "Suspend queue"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Device queues hold processes waiting for specific I/O devices.",
+        "B": "The job queue includes all processes in the system, not just ready ones.",
+        "D": "Suspend queues hold processes swapped out to secondary memory."
+      },
+      "explanationMarkdown": "The ready queue holds processes in main memory ready to execute on the CPU; device queues hold I/O waiters and the job queue holds all processes.",
+      "trapTag": "ready-vs-job-vs-device-queue",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduler-types.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Rank the three processor schedulers from **invoked most frequently** to **invoked least frequently**.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Long-term, medium-term, short-term"
+        },
+        {
+          "key": "B",
+          "text": "Medium-term, short-term, long-term"
+        },
+        {
+          "key": "C",
+          "text": "Short-term, long-term, medium-term"
+        },
+        {
+          "key": "D",
+          "text": "Short-term, medium-term, long-term"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This lists the exact reverse order (least to most frequent).",
+        "B": "The short-term CPU scheduler runs far more often than swapping.",
+        "C": "Long-term job admission happens least often, not before medium-term swapping."
+      },
+      "explanationMarkdown": "Short-term runs on every clock/I/O/syscall scheduling event (most often); medium-term swaps processes in/out (in between); long-term admits new jobs (least often).",
+      "trapTag": "scheduler-invocation-frequency",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduling-criteria.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A job arrives at `t = 2 ms`, gets the CPU for the first time at `t = 5 ms`, finishes at `t = 13 ms`, and had a total CPU burst of `6 ms` (no I/O). What is its **waiting time**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5 ms"
+        },
+        {
+          "key": "B",
+          "text": "3 ms"
+        },
+        {
+          "key": "C",
+          "text": "11 ms"
+        },
+        {
+          "key": "D",
+          "text": "8 ms"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "3 ms is the response time (`5 - 2`), ignoring any later waiting if pre-empted.",
+        "C": "11 ms is the turnaround time (`13 - 2`).",
+        "D": "8 ms forgets to subtract the arrival time of `2 ms`."
+      },
+      "explanationMarkdown": "Turnaround time = `13 - 2 = 11 ms`. Waiting time = turnaround − burst = `11 - 6 = 5 ms` (so it waited 3 ms initially plus 2 ms later after pre-emption).",
+      "trapTag": "waiting-time-formula-basic",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/priority-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In a priority-queued scheduler with queues `RQ0`, `RQ1`, `RQ2` where `priority(RQi) > priority(RQj)` for `i < j`, when is a process in `RQ2` dispatched?",
+      "options": [
+        {
+          "key": "A",
+          "text": "After every two dispatches from `RQ0`"
+        },
+        {
+          "key": "B",
+          "text": "Only when both `RQ0` and `RQ1` are empty"
+        },
+        {
+          "key": "C",
+          "text": "In round-robin rotation with `RQ0` and `RQ1`"
+        },
+        {
+          "key": "D",
+          "text": "Whenever `RQ2` has more waiting processes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Strict priority does not guarantee proportional sharing across queues.",
+        "C": "Round-robin across queues ignores strict queue priority ordering.",
+        "D": "Queue length does not override higher-priority queues without aging."
+      },
+      "explanationMarkdown": "Lower-priority queues are served only when every higher-priority queue is empty—which is why starvation can happen if higher queues stay non-empty.",
+      "trapTag": "priority-queue-empty-rule",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-018",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/round-robin.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A single CPU-bound process needs `10 ms` of CPU time and runs alone under Round Robin with a time quantum of `3 ms`. How many times is it **pre-empted** before completing?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Slices are `0–3` (pre-empted), `3–6` (pre-empted), `6–9` (pre-empted), and `9–10` (completes). That is `3` pre-emptions.",
+      "trapTag": "rr-single-process-preemptions",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/preemptive-and-non-preemptive-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In CPU scheduling, what separates a policy's **selection function** from its **decision mode**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Selection picks which ready job runs; mode sets when to choose"
+        },
+        {
+          "key": "B",
+          "text": "Selection tracks I/O wait; mode computes average turnaround"
+        },
+        {
+          "key": "C",
+          "text": "Selection sets queue count; mode fixes the timer quantum"
+        },
+        {
+          "key": "D",
+          "text": "Selection picks pre-emption; mode chooses the next ready job"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Turnaround and I/O tracking are metrics, not selection/decision mode.",
+        "C": "Queue count and timer quantum are MLFQ parameters specifically.",
+        "D": "This swaps selection function with decision mode."
+      },
+      "explanationMarkdown": "The **selection function** decides which ready process runs next; the **decision mode** (pre-emptive vs non-pre-emptive) decides when selection runs.",
+      "trapTag": "selection-fn-vs-decision-mode",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-020",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/first-come-first-served.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Three jobs with CPU bursts `24`, `3`, and `3` ms all arrive at `t = 0`. Compute the **difference** (in ms) between the average waiting time under worst arrival order (`24, 3, 3`) and best arrival order (`3, 3, 24`) in FCFS.",
+      "answer": {
+        "numericValue": 14,
+        "tolerance": 0,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "Order `24, 3, 3`: waits are `0, 24, 27`, avg = `51/3 = 17 ms`. Order `3, 3, 24`: waits are `0, 3, 6`, avg = `9/3 = 3 ms`. Difference = `17 - 3 = 14 ms`.",
+      "trapTag": "fcfs-convoy-wait-difference",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/round-robin.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Three processes run under Round Robin (`q = 2 ms`):\n\n| Process | Arrival | Burst |\n| --- | --- | --- |\n| P1 | 0 | 5 |\n| P2 | 2 | 3 |\n| P3 | 4 | 1 |\n\nIf a **newly arriving process enters the ready queue ahead of a process whose quantum just expired at the same instant**, what are the **average response time** and the **number of switches between different processes**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.67 ms and 4 switches"
+        },
+        {
+          "key": "B",
+          "text": "0.67 ms and 4 switches"
+        },
+        {
+          "key": "C",
+          "text": "0.67 ms and 5 switches"
+        },
+        {
+          "key": "D",
+          "text": "1.67 ms and 5 switches"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "1.67 ms and 4 switches happen if the expired process re-queues ahead of new arrivals.",
+        "B": "0.67 ms is right, but P1→P2→P1→P3→P2→P1 makes 5 switches, not 4.",
+        "D": "1.67 ms assumes P1 ran again at t = 2 instead of yielding to P2."
+      },
+      "explanationMarkdown": "New-arrival-first queue trace: P1(0–2), P2(2–4), P1(4–6), P3(6–7), P2(7–8), P1(8–9). First starts: P1=0, P2=2, P3=6 → response times `0, 0, 2` (avg `2/3 ≈ 0.67 ms`). Switches: P1→P2, P2→P1, P1→P3, P3→P2, P2→P1 = `5`.",
+      "trapTag": "rr-tie-break-new-before-requeue",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduling-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A server runs only long CPU-bound batch jobs (each has huge CPU bursts and almost no disk requests). What symptom appears in the scheduling queues?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Device queues sit mostly empty and I/O sits idle"
+        },
+        {
+          "key": "B",
+          "text": "The ready queue stays empty while disk stays busy"
+        },
+        {
+          "key": "C",
+          "text": "The medium-term scheduler swaps out all I/O drivers"
+        },
+        {
+          "key": "D",
+          "text": "Round Robin response time drops to zero instantly"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "An empty ready queue with busy disk occurs with all I/O-bound workloads.",
+        "C": "CPU-bound jobs do not cause I/O drivers to be swapped out.",
+        "D": "CPU-bound jobs compete for the CPU, keeping Round Robin wait times high."
+      },
+      "explanationMarkdown": "Without I/O-bound jobs to generate disk/network requests, I/O devices stay underutilized while CPU-bound jobs monopolize the ready queue.",
+      "trapTag": "all-cpu-bound-idle-io",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/shortest-process-next.md",
+        "notes/os/cpu-scheduling/shortest-remaining-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What is the main practical obstacle to deploying pure SPN or SRT for general-purpose user applications?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both policies are strictly non-pre-emptive on timers"
+        },
+        {
+          "key": "B",
+          "text": "Future CPU burst lengths are unknown and must be estimated"
+        },
+        {
+          "key": "C",
+          "text": "Both policies starve short processes in favor of long ones"
+        },
+        {
+          "key": "D",
+          "text": "Both policies require equal arrival times for every job"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "SRT is pre-emptive whenever a shorter job arrives.",
+        "C": "SPN and SRT favor short jobs and can starve *long* jobs, not short ones.",
+        "D": "Both policies handle staggered arrivals, though SPN is only optimal for equal arrivals."
+      },
+      "explanationMarkdown": "True next CPU burst times are not known ahead of execution, so OS schedulers can only estimate expected service time (unlike HRRN/MLFQ heuristics).",
+      "trapTag": "spn-srt-burst-estimation-limit",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/scheduling-criteria.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which pair lists one **user-oriented** criterion and one **system-oriented** criterion, both **performance-related**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fairness and throughput"
+        },
+        {
+          "key": "B",
+          "text": "Predictability and CPU utilization"
+        },
+        {
+          "key": "C",
+          "text": "Turnaround time and predictability"
+        },
+        {
+          "key": "D",
+          "text": "Response time and throughput"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Fairness is system-oriented and non-performance ('other'), not user-oriented.",
+        "B": "Predictability is user-oriented 'other', not performance-related.",
+        "C": "Both turnaround time and predictability are user-oriented."
+      },
+      "explanationMarkdown": "User-oriented performance criteria: turnaround, response time, deadlines, waiting time. System-oriented performance criteria: throughput and CPU utilization.",
+      "trapTag": "criteria-user-vs-system-matrix",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-025",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/priority-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "These processes use **pre-emptive priority scheduling** (smaller number = higher priority; ties broken by arrival time):\n\n| Process | Arrival (ms) | Burst (ms) | Priority |\n| --- | --- | --- | --- |\n| P1 | 0 | 6 | 3 |\n| P2 | 1 | 4 | 1 |\n| P3 | 2 | 2 | 2 |\n| P4 | 4 | 3 | 1 |\n\nWhat is the **average waiting time** in milliseconds?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "Schedule: P1(0–1), P2(1–5), P4(5–8), P3(8–10), P1(10–15). Turnaround times: P1=15, P2=4, P3=8, P4=4. Waits (TAT − burst): P1=9, P2=0, P3=6, P4=1. Average = 4 ms.",
+      "trapTag": "preemptive-priority-avg-wait",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-026",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/multilevel-feedback-queue.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which parameters are required to fully define a **multilevel feedback queue** scheduler?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Number of queues"
+        },
+        {
+          "key": "B",
+          "text": "Scheduling algorithm used within each queue"
+        },
+        {
+          "key": "C",
+          "text": "Exact future burst time of every incoming job"
+        },
+        {
+          "key": "D",
+          "text": "Rules for promoting and demoting processes between queues"
+        },
+        {
+          "key": "E",
+          "text": "Rule deciding which queue an arriving process enters"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "C": "MLFQ infers short vs long behavior dynamically without knowing burst times."
+      },
+      "explanationMarkdown": "MLFQ's five parameters are queue count, per-queue algorithm, upgrade rule, demotion rule, and initial entry queue rule—no future burst knowledge is required.",
+      "trapTag": "mlfq-five-parameters",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-027",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/round-robin.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Three CPU-bound processes with bursts `6`, `4`, and `2` ms all arrive at `t = 0` in order P1, P2, P3 and run under Round Robin with `q = 2 ms`. Count only switches between two **different** processes (ignore initial dispatch and final exit). How many context switches occur?",
+      "answer": {
+        "numericValue": 5,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Schedule: P1(0–2), P2(2–4), P3(4–6, done), P1(6–8), P2(8–10, done), P1(10–12, done). Switches between different processes: P1→P2, P2→P3, P3→P1, P1→P2, P2→P1 = 5.",
+      "trapTag": "rr-distinct-context-switch-count",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-028",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/round-robin.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "On a busy server with many long CPU-bound processes under Round Robin, the time quantum is `q = 10 ms` and every context switch takes `2 ms` of pure overhead. In steady state (every slice runs the full quantum), what **percentage** of total CPU time is wasted on context switching, rounded to two decimal places?",
+      "answer": {
+        "numericValue": 16.67,
+        "tolerance": 0.05,
+        "unit": "%"
+      },
+      "explanationMarkdown": "Each full cycle uses `10 ms` of useful work plus `2 ms` of switch overhead (`12 ms` total). Wasted fraction = `2 / 12 = 1/6 ≈ 16.67%`.",
+      "trapTag": "rr-switch-overhead-percent",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/multilevel-feedback-queue.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A 3-queue MLFQ demotes any process that uses a full quantum in Q0 (`q = 4 ms`) down to Q1 (`q = 8 ms`), and Q1 to Q2 (FCFS), **with no aging mechanism**. Under heavy interactive load in Q0, what happens to a long CPU-bound job already in Q2?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is promoted straight back to Q0 after waiting 8 ms"
+        },
+        {
+          "key": "B",
+          "text": "It finishes faster than under FCFS due to smaller queues"
+        },
+        {
+          "key": "C",
+          "text": "It runs inside Q2 concurrently with Q0 on one CPU"
+        },
+        {
+          "key": "D",
+          "text": "It can starve indefinitely because Q0 keeps getting served"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Promotion requires an aging rule, which this MLFQ explicitly lacks.",
+        "B": "Demotion and Q0 preemption delay Q2 jobs, not speed them up.",
+        "C": "A single CPU runs only one process at a time, never Q0 and Q2 together."
+      },
+      "explanationMarkdown": "Without aging, continuous arrivals in higher-priority queues starve lower-queue CPU-bound jobs. Aging prevents this by promoting long-waiting jobs upward.",
+      "trapTag": "mlfq-starvation-without-aging",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-030",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/shortest-remaining-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "These processes use **Shortest Remaining Time (SRT)**:\n\n| Process | Arrival (ms) | Burst (ms) |\n| --- | --- | --- |\n| P1 | 0 | 10 |\n| P2 | 1 | 4 |\n| P3 | 2 | 2 |\n| P4 | 3 | 3 |\n\nHow many times is a running process **pre-empted** before finishing?",
+      "answer": {
+        "numericValue": 2,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Schedule: P1 runs `0–1` (rem 9), pre-empted by P2 (4 < 9) [pre-emption 1]. P2 runs `1–2` (rem 3), pre-empted by P3 (2 < 3) [pre-emption 2]. P3 finishes `2–4`. At `t = 4`, P2 (rem 3) ties P4 (rem 3); P2 runs `4–7`, P4 `7–10`, P1 `10–19`. Total pre-emptions = `2`.",
+      "trapTag": "srt-preemption-count",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/highest-response-ratio-next.md",
+        "notes/os/cpu-scheduling/first-come-first-served.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Consider a very long job `L` (`S = 100 ms`) competing with a stream of short jobs (`S = 2 ms`) arriving every `2 ms` under **HRRN**. Why does `L` still finish eventually, whereas under SPN it would starve?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HRRN pre-empts a running short job once `L` arrives"
+        },
+        {
+          "key": "B",
+          "text": "`L`'s response ratio `(W + S)/S` grows unboundedly as `W` rises"
+        },
+        {
+          "key": "C",
+          "text": "HRRN ignores service time `S` once a job waits over 10 ms"
+        },
+        {
+          "key": "D",
+          "text": "HRRN always picks the oldest job before checking burst time"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "HRRN is non-pre-emptive; it only decides when the CPU becomes free.",
+        "C": "Service time stays in the ratio denominator for every decision.",
+        "D": "Picking purely by oldest arrival is FCFS, not HRRN."
+      },
+      "explanationMarkdown": "When a short job arrives, its ratio is `1`. Meanwhile `L`'s waiting time `W` keeps increasing, so `(W + 100)/100` eventually exceeds every waiting short job's ratio (for example, after `W = 200 ms`, ratio `= 3`).",
+      "trapTag": "hrrn-unbounded-ratio-no-starve",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/round-robin.md",
+        "notes/os/cpu-scheduling/first-come-first-served.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Four identical CPU-bound jobs (`burst = 10 ms` each) arrive together at `t = 0`. Assuming zero context-switch cost, compare **average turnaround time** under FCFS vs Round Robin (`q = 1 ms`).",
+      "options": [
+        {
+          "key": "A",
+          "text": "FCFS 25.0 ms; RR 25.0 ms"
+        },
+        {
+          "key": "B",
+          "text": "FCFS 25.0 ms; RR 38.5 ms"
+        },
+        {
+          "key": "C",
+          "text": "FCFS 38.5 ms; RR 25.0 ms"
+        },
+        {
+          "key": "D",
+          "text": "FCFS 25.0 ms; RR 40.0 ms"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "RR spreads completion times near the end, raising average turnaround far above FCFS.",
+        "C": "This swaps FCFS (25.0 ms) and RR (38.5 ms).",
+        "D": "40.0 ms is the *maximum* turnaround (last job), not the average of all four."
+      },
+      "explanationMarkdown": "FCFS completes at `10, 20, 30, 40` → avg `100/4 = 25.0 ms`. RR(`q=1`) completes at `37, 38, 39, 40` → avg `154/4 = 38.5 ms`. Interleaving improves response time dramatically while hurting turnaround.",
+      "trapTag": "rr-vs-fcfs-equal-jobs-exact",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-cpu-scheduling-prac-033",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/cpu-scheduling/first-come-first-served.md",
+        "notes/os/cpu-scheduling/round-robin.md",
+        "notes/os/cpu-scheduling/highest-response-ratio-next.md",
+        "notes/os/cpu-scheduling/shortest-remaining-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statements about CPU scheduling policies are **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HRRN is non-pre-emptive and prevents starvation"
+        },
+        {
+          "key": "B",
+          "text": "SRT compares original burst time, not remaining time"
+        },
+        {
+          "key": "C",
+          "text": "Convoy effect delays short jobs without causing starvation"
+        },
+        {
+          "key": "D",
+          "text": "FCFS and Round Robin both guarantee no starvation"
+        },
+        {
+          "key": "E",
+          "text": "Decreasing RR quantum always improves system throughput"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "SRT compares *remaining* processing time when deciding whether to pre-empt.",
+        "E": "Very small quanta increase context-switch overhead and lower throughput."
+      },
+      "explanationMarkdown": "HRRN grows priority with wait time (non-pre-emptive, starvation-free); FCFS convoy effect causes long waits but not infinite waits; FCFS and RR both avoid starvation.",
+      "trapTag": "scheduling-properties-true-msq",
+      "tags": [
+        "cpu-scheduling"
+      ],
+      "status": "IN_REVIEW"
     }
   ]
 }

@@ -4,68 +4,14 @@
   "topic": "relational-model",
   "questions": [
     {
-      "id": "dbms-relational-model-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-model/relations-and-schemas.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is the formal term for a **row** of a table in the relational model?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Tuple"
-        },
-        {
-          "key": "B",
-          "text": "Relation"
-        },
-        {
-          "key": "C",
-          "text": "Attribute"
-        },
-        {
-          "key": "D",
-          "text": "Domain"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "This is the whole table.",
-        "C": "This is a column.",
-        "D": "This is a set of allowed values."
-      },
-      "explanationMarkdown": "A relation is a table, a tuple is a row, and an attribute is a column header.",
-      "trapTag": "tuple-term",
-      "tags": [
-        "relational-model"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-model-prac-002",
       "type": "NUMERICAL",
       "difficulty": "EASY",
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -95,7 +41,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -146,114 +91,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-model-prac-004",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-model/relations-and-schemas.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What does a NULL value mean?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The value is zero"
-        },
-        {
-          "key": "B",
-          "text": "The value violates the domain"
-        },
-        {
-          "key": "C",
-          "text": "The value is unknown or does not apply"
-        },
-        {
-          "key": "D",
-          "text": "The value is an empty string"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Zero is a known value.",
-        "B": "A special null value is permitted unless a constraint forbids it.",
-        "D": "An empty string is also a known value."
-      },
-      "explanationMarkdown": "For example, an office phone is NULL for a student who has no office.",
-      "trapTag": "null-meaning",
-      "tags": [
-        "relational-model"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-model-prac-005",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-model/keys.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is a **super key**?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A key that references another table"
-        },
-        {
-          "key": "B",
-          "text": "A minimal set of attributes that identifies a tuple"
-        },
-        {
-          "key": "C",
-          "text": "The key with the most attributes"
-        },
-        {
-          "key": "D",
-          "text": "A set of attributes that is different for any two tuples"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is a foreign key.",
-        "B": "This is a candidate key. A super key need not be minimal.",
-        "C": "Size is not the point. Uniqueness is."
-      },
-      "explanationMarkdown": "Every candidate key is a super key, and so is any set that contains a candidate key.",
-      "trapTag": "superkey-definition",
-      "tags": [
-        "relational-model"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-model-prac-006",
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
@@ -262,7 +99,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -275,19 +111,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It is chosen as the main key of the table"
+          "text": "It is selected as the main key of the relation"
         },
         {
           "key": "B",
-          "text": "It exists in every relation"
+          "text": "It is guaranteed to exist in every relation"
         },
         {
           "key": "C",
-          "text": "No attribute can be removed without losing uniqueness"
+          "text": "No attribute can be dropped while staying unique"
         },
         {
           "key": "D",
-          "text": "It contains exactly one attribute"
+          "text": "It must consist of exactly one single attribute"
         }
       ],
       "answer": {
@@ -315,7 +151,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -344,7 +179,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -387,19 +221,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, if the table has no other key"
+          "text": "Yes, provided the table defines no other key"
         },
         {
           "key": "B",
-          "text": "Not necessarily, because a key must hold in every valid state"
+          "text": "Not necessarily: keys hold across all states"
         },
         {
           "key": "C",
-          "text": "No, because a key must be a number"
+          "text": "No, because candidate keys must be numeric IDs"
         },
         {
           "key": "D",
-          "text": "Yes, because it is unique in the table"
+          "text": "Yes, because all ten current values are distinct"
         }
       ],
       "answer": {
@@ -428,7 +262,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -445,15 +278,15 @@
         },
         {
           "key": "B",
-          "text": "A composite key"
+          "text": "A composite primary key"
         },
         {
           "key": "C",
-          "text": "No longer a key"
+          "text": "No longer a candidate key"
         },
         {
           "key": "D",
-          "text": "A foreign key"
+          "text": "A self-referencing foreign key"
         }
       ],
       "answer": {
@@ -495,15 +328,15 @@
       "options": [
         {
           "key": "A",
-          "text": "No column may have duplicates"
+          "text": "No column anywhere may hold duplicate values"
         },
         {
           "key": "B",
-          "text": "Every value must come from its domain"
+          "text": "Every column value comes from its declared domain"
         },
         {
           "key": "C",
-          "text": "Every foreign key must match an existing row"
+          "text": "Every foreign key matches an existing parent key"
         },
         {
           "key": "D",
@@ -536,8 +369,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -549,15 +381,15 @@
       "options": [
         {
           "key": "A",
-          "text": "20, if another employee already has it"
+          "text": "20, even if another employee already holds 20"
         },
         {
           "key": "B",
-          "text": "10"
+          "text": "10, referencing the first department row"
         },
         {
           "key": "C",
-          "text": "NULL"
+          "text": "NULL, representing an unassigned employee"
         },
         {
           "key": "D",
@@ -590,8 +422,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -603,19 +434,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, a foreign key can refer to its own relation"
+          "text": "Yes, a foreign key may reference its own table"
         },
         {
           "key": "B",
-          "text": "Yes, but only if `manager_id` is unique"
+          "text": "Yes, but only when `manager_id` is declared `UNIQUE`"
         },
         {
           "key": "C",
-          "text": "No, because `id` would then have duplicates"
+          "text": "No, because `id` would end up containing duplicates"
         },
         {
           "key": "D",
-          "text": "No, a foreign key must refer to a different relation"
+          "text": "No, a foreign key must target a separate table"
         }
       ],
       "answer": {
@@ -644,8 +475,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -698,9 +528,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -751,7 +579,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -766,19 +593,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Application-based"
+          "text": "Application-based constraint"
         },
         {
           "key": "B",
-          "text": "A domain constraint"
+          "text": "Single-column domain constraint"
         },
         {
           "key": "C",
-          "text": "Inherent model-based"
+          "text": "Inherent model-based constraint"
         },
         {
           "key": "D",
-          "text": "Schema-based"
+          "text": "Schema-based DDL constraint"
         }
       ],
       "answer": {
@@ -807,8 +634,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -820,15 +646,15 @@
       "options": [
         {
           "key": "A",
-          "text": "They stay as they are"
+          "text": "They stay unchanged inside `SHIPMENTS`"
         },
         {
           "key": "B",
-          "text": "Their supplier number becomes NULL"
+          "text": "Their `supplier_number` becomes NULL"
         },
         {
           "key": "C",
-          "text": "The deletion is rejected"
+          "text": "The deletion on `SUPPLIERS` is rejected"
         },
         {
           "key": "D",
@@ -861,8 +687,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -874,19 +699,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Nothing, it stays"
+          "text": "It remains unchanged"
         },
         {
           "key": "B",
-          "text": "It is deleted as well"
+          "text": "It is deleted automatically by the cascade"
         },
         {
           "key": "C",
-          "text": "The deletion is rejected"
+          "text": "The shipment deletion is rejected by SQL"
         },
         {
           "key": "D",
-          "text": "Its key is set to NULL"
+          "text": "Its primary key value is reset to NULL"
         }
       ],
       "answer": {
@@ -913,10 +738,8 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -928,15 +751,15 @@
       "options": [
         {
           "key": "A",
-          "text": "`SET NULL` works only for updates"
+          "text": "`SET NULL` applies only to `ON UPDATE` rules"
         },
         {
           "key": "B",
-          "text": "Foreign keys can never be NULL"
+          "text": "Foreign keys are forbidden from holding NULL"
         },
         {
           "key": "C",
-          "text": "The referenced table has no NULL row"
+          "text": "The parent table contains no matching NULL row"
         },
         {
           "key": "D",
@@ -967,6 +790,7 @@
       "yieldTier": "P1",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -998,8 +822,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1012,19 +835,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Only 1 succeeds"
+          "text": "Only statement 1 succeeds"
         },
         {
           "key": "B",
-          "text": "All of them succeed"
+          "text": "All four statements succeed"
         },
         {
           "key": "C",
-          "text": "Only 1 and 4 succeed"
+          "text": "Only statements 1 and 4 succeed"
         },
         {
           "key": "D",
-          "text": "1, 3 and 4 succeed"
+          "text": "Statements 1, 3, and 4 succeed"
         }
       ],
       "answer": {
@@ -1053,7 +876,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1066,19 +888,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The composite key (`cust_id`, `order_id`)"
+          "text": "Composite (`cust_id`, `order_id`)"
         },
         {
           "key": "B",
-          "text": "`details`"
+          "text": "`details` alone as a string key"
         },
         {
           "key": "C",
-          "text": "`order_id`"
+          "text": "`order_id` alone as a single key"
         },
         {
           "key": "D",
-          "text": "`cust_id`"
+          "text": "`cust_id` alone as a single key"
         }
       ],
       "answer": {
@@ -1161,7 +983,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1190,7 +1011,6 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1232,6 +1052,693 @@
       "trapTag": "key-of-key",
       "tags": [
         "relational-model"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A student stores `'9876543210, 9123456789'` inside a single `phones` column of a `STUDENT` relation. Which rule of the **flat relational model** does this violate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tuple order must follow primary key order"
+        },
+        {
+          "key": "B",
+          "text": "Every attribute value must be atomic"
+        },
+        {
+          "key": "C",
+          "text": "Every table must have a foreign key column"
+        },
+        {
+          "key": "D",
+          "text": "String domains cannot contain digit characters"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Relations are sets and explicitly have no tuple ordering.",
+        "C": "Standalone relations do not require foreign keys.",
+        "D": "Single strings of digits are fine; packing multiple phone values into one cell violates atomicity."
+      },
+      "explanationMarkdown": "The flat relational model requires **atomic** (indivisible) values. Multivalued attributes like multiple phone numbers must live in a separate relation rather than a comma-separated cell.",
+      "trapTag": "flat-relational-atomicity",
+      "tags": [
+        "relational-model",
+        "atomicity"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md",
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which of the following describes a **cardinality** difference between the ER model and the relational model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Relational counts columns; ER counts row instances"
+        },
+        {
+          "key": "B",
+          "text": "Relational counts tuples; ER describes link ratios"
+        },
+        {
+          "key": "C",
+          "text": "Both terms always count only primary key attributes"
+        },
+        {
+          "key": "D",
+          "text": "ER counts attributes; relational counts constraints"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Counting columns is the *degree* of a relation, not its cardinality.",
+        "C": "Neither cardinality definition counts primary key attributes.",
+        "D": "Both descriptions are wrong: ER mapping cardinality describes entity associations (1:1, 1:N, M:N)."
+      },
+      "explanationMarkdown": "In the relational model, **cardinality** is the number of tuples (rows) in a relation state. In the ER model, **mapping cardinality** describes how entities associate (1:1, 1:N, M:N).",
+      "trapTag": "cardinality-er-vs-relational",
+      "tags": [
+        "relational-model",
+        "terminology"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A schema `USER(id, org_id, username, email)` has candidate keys `{id}` and `{org_id, username, email}`. Why is `{org_id, username, email}` still a valid candidate key even though `{id}` has fewer attributes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Candidate keys must only match the smallest key size"
+        },
+        {
+          "key": "B",
+          "text": "Minimal means no proper subset is a super key"
+        },
+        {
+          "key": "C",
+          "text": "Composite keys automatically replace single-column keys"
+        },
+        {
+          "key": "D",
+          "text": "A table allows only one key per column data type"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That confuses *minimal* with *smallest cardinality*; keys of different sizes can coexist.",
+        "C": "Both remain valid candidate keys unless one is explicitly selected as primary key.",
+        "D": "Key validity depends on uniqueness and minimality, never column data types."
+      },
+      "explanationMarkdown": "\"Minimal\" means **no attribute can be removed** without losing uniqueness—not \"fewest attributes overall.\" So a 3-attribute candidate key can validly coexist with a 1-attribute candidate key.",
+      "trapTag": "minimal-vs-smallest-key",
+      "tags": [
+        "relational-model",
+        "keys"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A developer writes `CREATE TABLE emp (id INT PRIMARY KEY, email VARCHAR(60), NOT NULL (email));` expecting to forbid NULL emails. Why does SQL reject this syntax?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`NOT NULL` applies only to primary key columns"
+        },
+        {
+          "key": "B",
+          "text": "`NOT NULL` cannot be declared at table level"
+        },
+        {
+          "key": "C",
+          "text": "String columns cannot carry a `NOT NULL` constraint"
+        },
+        {
+          "key": "D",
+          "text": "`UNIQUE` must always precede `NOT NULL` in DDL"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`NOT NULL` can be declared on any column, not just primary keys.",
+        "C": "`VARCHAR` columns routinely use `NOT NULL`.",
+        "D": "`UNIQUE` and `NOT NULL` are independent constraints with no required ordering."
+      },
+      "explanationMarkdown": "Unlike `PRIMARY KEY`, `UNIQUE`, `FOREIGN KEY`, and `CHECK`, SQL permits **`NOT NULL` only as a column-level constraint** (`email VARCHAR(60) NOT NULL`).",
+      "trapTag": "not-null-column-level-only",
+      "tags": [
+        "relational-model",
+        "ddl"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-030",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "language": "sql",
+      "stemMarkdown": "What does `SELECT COUNT(*) FROM user_acc;` return after these statements run in standard SQL / SQLite?\n\n```sql\nCREATE TABLE user_acc (\n  id INT PRIMARY KEY,\n  email VARCHAR(60) UNIQUE\n);\nINSERT INTO user_acc VALUES (1, 'a@x.com');\nINSERT INTO user_acc VALUES (2, NULL);\nINSERT INTO user_acc VALUES (3, NULL);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 (both NULL inserts fail)"
+        },
+        {
+          "key": "B",
+          "text": "2 (second NULL violates `UNIQUE`)"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "0 (table creation rejects nullable `UNIQUE`)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`UNIQUE` allows NULL values unless `NOT NULL` is also specified.",
+        "B": "In standard SQL (including SQLite and PostgreSQL), NULLs are not considered equal to each other, so multiple NULLs are allowed in a `UNIQUE` column.",
+        "D": "Nullable `UNIQUE` columns are completely valid in SQL."
+      },
+      "explanationMarkdown": "A `UNIQUE` column may hold NULLs, and standard SQL / SQLite treat distinct NULLs as non-duplicates—so all **3** inserts succeed. *(Note: SQL Server differs by allowing only one NULL unless filtered.)*",
+      "trapTag": "unique-multiple-nulls",
+      "tags": [
+        "relational-model",
+        "constraints",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-031",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "With foreign keys enforced (`PRAGMA foreign_keys = ON;`), what does `SELECT COUNT(*) FROM shipments;` return after the `DELETE`?\n\n```sql\nCREATE TABLE suppliers (sid INT PRIMARY KEY);\nCREATE TABLE shipments (\n  id INT PRIMARY KEY,\n  sid INT REFERENCES suppliers(sid) ON DELETE CASCADE\n);\nINSERT INTO suppliers VALUES (1), (2), (3);\nINSERT INTO shipments VALUES (10, 1), (11, 1), (12, 2), (13, NULL);\nDELETE FROM suppliers WHERE sid = 1;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "4 (delete fails or leaves rows)"
+        },
+        {
+          "key": "B",
+          "text": "1 (only `sid = 2` survives)"
+        },
+        {
+          "key": "C",
+          "text": "2"
+        },
+        {
+          "key": "D",
+          "text": "3 (only shipment 10 is removed)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`ON DELETE CASCADE` removes referencing rows rather than rejecting the delete.",
+        "B": "Row `(13, NULL)` does not reference supplier 1 and remains valid.",
+        "D": "Both shipments referencing supplier 1 (`10` and `11`) are removed."
+      },
+      "explanationMarkdown": "Deleting supplier `1` cascades to remove rows `10` and `11`. Shipments `12` (`sid = 2`) and `13` (`sid = NULL`) survive, leaving **2** rows.",
+      "trapTag": "cascade-delete-with-null-fk",
+      "tags": [
+        "relational-model",
+        "referential-actions",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Table `orders` references `users(id)` with **no explicit** `ON DELETE` clause. An application runs `DELETE FROM users WHERE id = 5;` while `orders` still contains rows with `user_id = 5`. What happens under the SQL default?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Matching orders are deleted automatically"
+        },
+        {
+          "key": "B",
+          "text": "Matching `user_id` values become NULL"
+        },
+        {
+          "key": "C",
+          "text": "The delete is rejected (`NO ACTION`)"
+        },
+        {
+          "key": "D",
+          "text": "Orphaned orders stay pointing to ID 5"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Automatic deletion happens only if `ON DELETE CASCADE` is explicitly declared.",
+        "B": "Nulling requires `ON DELETE SET NULL`.",
+        "D": "Referential integrity forbids unmatched non-NULL foreign key values."
+      },
+      "explanationMarkdown": "The default referential action is **`NO ACTION`**, which rejects the delete whenever referencing child rows still exist.",
+      "trapTag": "default-referential-action",
+      "tags": [
+        "relational-model",
+        "referential-actions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A schema designer categorizes four constraints: (1) no duplicate tuples in a relation, (2) `CHECK (qty >= 0)`, (3) \"a manager cannot approve their own raise across workflow states\", and (4) functional dependencies used in normalization. Which type corresponds to (1)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inherent model-based constraint"
+        },
+        {
+          "key": "B",
+          "text": "Schema-based DDL constraint"
+        },
+        {
+          "key": "C",
+          "text": "Application-based constraint"
+        },
+        {
+          "key": "D",
+          "text": "Data dependency constraint"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Schema-based constraints are written explicitly in DDL (like (2)).",
+        "C": "Application-based constraints require program logic (like (3)).",
+        "D": "Functional and multivalued dependencies fall under data dependencies (like (4))."
+      },
+      "explanationMarkdown": "A relation being a set with **no duplicate tuples** is built into the relational model itself—an **inherent model-based constraint**.",
+      "trapTag": "constraint-categories",
+      "tags": [
+        "relational-model",
+        "constraints"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-034",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/keys.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "stemMarkdown": "A relation `R(A, B, C, D, E)` has **exactly two** candidate keys: `{A, B}` and `{A, C}`. How many **super keys** does `R` have?",
+      "answer": {
+        "numericValue": 12,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Supersets of `{A, B}` can freely include or omit `C, D, E`: `2^3 = 8`. Supersets of `{A, C}`: `2^3 = 8`. Overlap (supersets of `{A, B, C}` can toggle `D, E`): `2^2 = 4`. By inclusion-exclusion, `8 + 8 - 4 = 12`.",
+      "trapTag": "superkey-overlapping-composite",
+      "tags": [
+        "relational-model",
+        "keys",
+        "numerical"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-035",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/integrity-constraints.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "What does `SELECT COUNT(*) FROM items;` return after running these statements?\n\n```sql\nCREATE TABLE items (\n  id INT PRIMARY KEY,\n  qty INT CHECK (qty >= 0 AND qty <= 100)\n);\nINSERT INTO items VALUES (1, 0);\nINSERT INTO items VALUES (2, NULL);\nINSERT INTO items VALUES (3, 100);\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 (NULL and 0 both fail)"
+        },
+        {
+          "key": "B",
+          "text": "2 (NULL fails `CHECK`)"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "0 (boundary `<= 100` conflicts with `>= 0`)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`qty = 0` satisfies `>= 0 AND <= 100`, and `CHECK` permits NULL.",
+        "B": "In SQL, a `CHECK` constraint only rejects rows that evaluate to **FALSE**—`UNKNOWN` (from NULL) passes unless `NOT NULL` is added.",
+        "D": "`qty >= 0 AND qty <= 100` validly includes 0 through 100."
+      },
+      "explanationMarkdown": "`0` and `100` satisfy both inclusive bounds. For `NULL`, the predicate evaluates to `UNKNOWN`, which passes `CHECK`! Add `NOT NULL` if missing values must be rejected. So all **3** rows exist.",
+      "trapTag": "check-constraint-allows-null",
+      "tags": [
+        "relational-model",
+        "constraints",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-036",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "language": "sql",
+      "stemMarkdown": "With `PRAGMA foreign_keys = ON;`, what does `SELECT emp_id, dept_id FROM emp ORDER BY emp_id;` return after the `UPDATE` and `DELETE`?\n\n```sql\nCREATE TABLE dept (id INT PRIMARY KEY);\nCREATE TABLE emp (\n  emp_id INT PRIMARY KEY,\n  dept_id INT REFERENCES dept(id) ON UPDATE CASCADE ON DELETE SET NULL\n);\nINSERT INTO dept VALUES (10), (20);\nINSERT INTO emp VALUES (1, 10), (2, 20);\nUPDATE dept SET id = 100 WHERE id = 10;\nDELETE FROM dept WHERE id = 20;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`(1, 100)` and `(2, NULL)`"
+        },
+        {
+          "key": "B",
+          "text": "`(1, 10)` and `(2, NULL)`"
+        },
+        {
+          "key": "C",
+          "text": "`(1, 100)` only (row 2 deleted)"
+        },
+        {
+          "key": "D",
+          "text": "`(1, NULL)` and `(2, NULL)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`ON UPDATE CASCADE` propagates `10 → 100` to referencing `emp` rows.",
+        "C": "The delete rule is `SET NULL`, not `CASCADE`, so employee 2 stays.",
+        "D": "Employee 1 was updated, not orphaned by a delete."
+      },
+      "explanationMarkdown": "`UPDATE dept SET id = 100` cascades `emp.dept_id` from `10` to `100`. `DELETE FROM dept WHERE id = 20` sets employee 2's `dept_id` to `NULL`.",
+      "trapTag": "update-cascade-delete-set-null",
+      "tags": [
+        "relational-model",
+        "referential-actions",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-037",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/relations-and-schemas.md",
+        "notes/dbms/relational-model/integrity-constraints.md",
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statements about relational constraints and schemas are **true**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Referential actions are declared on the referencing table"
+        },
+        {
+          "key": "B",
+          "text": "A composite PK allows one of its columns to be NULL"
+        },
+        {
+          "key": "C",
+          "text": "Logical relations guarantee no fixed row display order"
+        },
+        {
+          "key": "D",
+          "text": "Entity integrity spans a single relation, not two"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Entity integrity forbids NULL in *any* attribute participating in the primary key."
+      },
+      "explanationMarkdown": "Foreign-key actions (`CASCADE`, `SET NULL`, etc.) live on the **referencing** table. Relations are unordered sets, and entity integrity guards primary key non-nullability within a single relation—even for composite keys.",
+      "trapTag": "relational-constraints-invariants",
+      "tags": [
+        "relational-model",
+        "constraints"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-model-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-model/referential-actions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "In `SHIPMENTS(supplier_no, part_no, qty)` with `PRIMARY KEY (supplier_no, part_no)`, `supplier_no` references `SUPPLIERS(supplier_no)`. Why must the architect pick `CASCADE` or `RESTRICT` instead of `ON DELETE SET NULL` for `supplier_no`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`SET NULL` works only on single-column tables"
+        },
+        {
+          "key": "B",
+          "text": "`supplier_no` is part of the primary key"
+        },
+        {
+          "key": "C",
+          "text": "`RESTRICT` cascades deletes faster across tables"
+        },
+        {
+          "key": "D",
+          "text": "`SUPPLIERS` lacks a matching NULL primary key"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`SET NULL` can be declared on multi-column tables whenever the FK column itself is nullable.",
+        "C": "`RESTRICT` rejects parent deletes; it never cascades.",
+        "D": "Nullable FKs never need a matching NULL row in the parent table."
+      },
+      "explanationMarkdown": "Because `supplier_no` belongs to `SHIPMENTS`'s composite primary key, setting it to `NULL` would violate **entity integrity** (and `NOT NULL`).",
+      "trapTag": "composite-pk-fk-set-null",
+      "tags": [
+        "relational-model",
+        "referential-actions"
       ],
       "status": "IN_REVIEW"
     }

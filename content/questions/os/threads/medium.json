@@ -26,19 +26,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Thread 2 can access both the heap object and `x` directly, because they share the same stack"
+          "text": "Both are accessible, because threads share one stack"
         },
         {
           "key": "B",
-          "text": "Thread 2 can access the heap object directly, while `x` lives on Thread 1's private stack"
+          "text": "Heap object is shared; `x` is on Thread 1's stack"
         },
         {
           "key": "C",
-          "text": "Neither can be accessed by Thread 2, because each thread has its own address space"
+          "text": "Neither is accessible; threads use separate spaces"
         },
         {
           "key": "D",
-          "text": "Thread 2 can access `x` directly, while the heap is private to Thread 1"
+          "text": "`x` is shared; the heap is private to Thread 1"
         }
       ],
       "answer": {
@@ -46,15 +46,17 @@
           "B"
         ]
       },
-      "explanationMarkdown": "Threads of the same process share the code section, data section, heap and OS resources (such as open files). Each thread has its own thread ID, program counter, register set and execution stack.\n\nA gets the stack wrong: each thread has a separate stack for its own function calls and local variables. C describes separate processes, not threads. D swaps the heap and the stack.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q001",
+      "explanationMarkdown": "Threads share code, data, heap, and open files, while each keeps a private ID, program counter, registers, and stack (holding local variable `x`).",
+      "distractorRationales": {
+        "A": "Each thread maintains its own private stack for local variables.",
+        "C": "Threads of one process share the same address space, unlike processes.",
+        "D": "This swaps heap (shared) and stack (private per thread)."
+      },
+      "trapTag": "heap-shared-stack-private",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-002",
@@ -78,35 +80,37 @@
       "options": [
         {
           "key": "A",
-          "text": "Threads do not need a program counter or registers saved during a switch"
+          "text": "Threads skip saving a PC or registers on switch"
         },
         {
           "key": "B",
-          "text": "Threads share the same address space and OS resources, so the OS does not need to switch those"
+          "text": "Threads never block for I/O or external events"
         },
         {
           "key": "C",
-          "text": "Threads always run in user space, so no scheduler is involved"
+          "text": "Threads always run in user space with no kernel"
         },
         {
           "key": "D",
-          "text": "Threads cannot block for I/O, so switches happen only when a thread finishes"
+          "text": "Threads share address space and OS resources"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
-      "explanationMarkdown": "Because threads within one process share its address space and resources, switching between them requires less bookkeeping than switching between processes. That is also why creating and terminating a thread is more economical.\n\nA is false: each thread has its own program counter and register set, which must be saved and restored. C is false for kernel-level threads. D is false: threads can block for events and I/O just like processes.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q002",
+      "explanationMarkdown": "Switching threads within one process preserves the shared address space and OS resources, avoiding the heavier bookkeeping of a process switch.",
+      "distractorRationales": {
+        "A": "Each thread has its own PC and registers, which must still be saved.",
+        "C": "Kernel-level threads are scheduled directly by the kernel.",
+        "B": "Threads block on events and I/O just like processes do."
+      },
+      "trapTag": "same-process-thread-switch-cost",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-003",
@@ -130,35 +134,37 @@
       "options": [
         {
           "key": "A",
-          "text": "Only T3 is suspended, because it is already blocked"
+          "text": "All three swap out together with their process"
         },
         {
           "key": "B",
-          "text": "Each thread moves to its own independent suspend state"
+          "text": "Each thread enters its own separate suspend state"
         },
         {
           "key": "C",
-          "text": "All three threads are swapped out together, because threads do not have a suspend state of their own"
+          "text": "Only T3 swaps out, because it is blocked on I/O"
         },
         {
           "key": "D",
-          "text": "T1 stays in memory to keep running while T2 and T3 are swapped out"
+          "text": "T1 stays in RAM while T2 and T3 move to disk"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
-      "explanationMarkdown": "Threads have three key states: running, ready and blocked. They have no suspend state of their own, because suspending is a process-level operation — swapping out a process swaps out its address space and all of its threads.\n\nA, B and D assume threads can be swapped out independently of their parent process, which cannot happen when they share one address space.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q003",
+      "explanationMarkdown": "Threads have only running, ready, and blocked states. Because suspension moves the shared process address space to disk, all threads swap out together.",
+      "distractorRationales": {
+        "C": "Swapping operates on the entire process address space, not one thread.",
+        "B": "Threads do not have a suspend state independent of their process.",
+        "D": "Threads share one address space, so T1 cannot remain resident alone."
+      },
+      "trapTag": "swap-process-swaps-all-threads",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-004",
@@ -182,35 +188,37 @@
       "options": [
         {
           "key": "A",
-          "text": "They are slower than processes, though sharing memory makes them safer"
+          "text": "Slower than processes, though sharing improves safety"
         },
         {
           "key": "B",
-          "text": "Sharing memory speeds up communication and creation, but it lowers isolation: one thread can overwrite another thread's stack"
+          "text": "Processes and threads share heaps, so risk is identical"
         },
         {
           "key": "C",
-          "text": "Interprocess communication between separate processes is cheaper because they do not share memory"
+          "text": "Process IPC is cheaper because spaces are not shared"
         },
         {
           "key": "D",
-          "text": "Separate processes and threads have the same security risk because they both share the heap"
+          "text": "Faster to communicate, but lower isolation across stacks"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
-      "explanationMarkdown": "Resource sharing is a double-edged sword. It makes communication and thread management economical, but threads cooperate within a single address space, so one thread can corrupt another thread's stack.\n\nC reverses the actual reason: IPC between processes is expensive *because* they do not share memory by default. D is wrong because separate processes do not share a heap.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q004",
+      "explanationMarkdown": "Shared memory speeds up creation, switching, and communication, but reduces isolation: a buggy thread can overwrite another thread's stack.",
+      "distractorRationales": {
+        "A": "Threads are faster to create/switch and offer less isolation, not more.",
+        "C": "Separate address spaces make IPC more expensive, not cheaper.",
+        "B": "Separate processes do not share a heap by default."
+      },
+      "trapTag": "thread-sharing-isolation-tradeoff",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-005",
@@ -234,19 +242,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The four threads run in parallel on the four cores; when one blocks, the other three keep running"
+          "text": "All four run on four cores; three stay running"
         },
         {
           "key": "B",
-          "text": "The application uses only one core at a time, and when one thread blocks, the entire process blocks"
+          "text": "Only one core runs; one block halts the process"
         },
         {
           "key": "C",
-          "text": "The application uses only one core at a time, but the thread library switches to another ready thread when the blocking call runs"
+          "text": "One core runs, but the library runs other threads"
         },
         {
           "key": "D",
-          "text": "The kernel detects the blocking call and moves the other three threads to the remaining cores"
+          "text": "The kernel shifts the remaining three to free cores"
         }
       ],
       "answer": {
@@ -254,15 +262,17 @@
           "B"
         ]
       },
-      "explanationMarkdown": "With pure ULTs, the kernel is unaware of the threads and sees only a single process. It cannot schedule multiple threads across the four cores simultaneously, and when one thread issues a blocking system call, the kernel blocks the entire process.\n\nC misses that the thread library never gets control back while the process is blocked in the kernel. A and D describe kernel-level thread behaviour.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q005",
+      "explanationMarkdown": "With pure ULTs, the kernel sees only one process: it cannot schedule multiple ULTs onto multiple cores, and a blocking syscall halts the entire process.",
+      "distractorRationales": {
+        "A": "The kernel sees one process, so pure ULTs cannot run across four cores.",
+        "C": "Once the process blocks inside the kernel, the ULT library cannot run.",
+        "D": "The kernel does not know individual ULTs exist."
+      },
+      "trapTag": "ult-multicore-and-blocking-call",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-006",
@@ -286,15 +296,15 @@
       "options": [
         {
           "key": "A",
-          "text": "KLTs cannot take advantage of multiple processors"
+          "text": "Same-process KLT switches need a kernel mode switch"
         },
         {
           "key": "B",
-          "text": "If one KLT blocks on a system call, all other threads in the same process are blocked"
+          "text": "One blocked KLT halts every thread in the process"
         },
         {
           "key": "C",
-          "text": "Switching between two KLTs in the same process requires a mode switch to the kernel"
+          "text": "KLTs cannot run in parallel across multiple CPUs"
         },
         {
           "key": "D",
@@ -303,18 +313,20 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
-      "explanationMarkdown": "Because the kernel creates, schedules and manages KLTs, transferring control from one thread to another inside the same process requires entering kernel mode. That makes KLT creation and switching slower than ULT management in user space.\n\nA, B and D are all false — they actually state the exact *advantages* of KLTs.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q006",
+      "explanationMarkdown": "Because the kernel schedules KLTs, switching between two threads in the same process requires a mode switch into kernel space, making switches slower than ULTs.",
+      "distractorRationales": {
+        "C": "Multicore parallelism is a primary advantage of KLTs.",
+        "B": "With KLTs, other threads of the process keep running when one blocks.",
+        "D": "Multithreaded kernel routines are a listed advantage of KLTs."
+      },
+      "trapTag": "klt-main-disadvantage-mode-switch",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-007",
@@ -346,27 +358,29 @@
         },
         {
           "key": "C",
-          "text": "Combined approach"
+          "text": "Single-threaded process per request"
         },
         {
           "key": "D",
-          "text": "Single-threaded process per request"
+          "text": "Combined approach"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
-      "explanationMarkdown": "In the combined approach, user-level threads map through a thread library to multiple kernel-level threads. Multiple threads from the same application can run in parallel across cores, and a blocking system call does not have to block the entire process, while still keeping much of the flexibility and speed of user-space management.\n\nA fails on both parallelism and blocking calls. B meets parallelism and non-blocking goals, but gives up fast user-space creation and application-specific scheduling. D loses the economy and resource sharing of threads.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q007",
+      "explanationMarkdown": "The combined (M:N) approach maps user threads to multiple kernel threads, delivering multicore parallelism, non-blocking progress, and lighter user-space scheduling.",
+      "distractorRationales": {
+        "A": "Pure ULTs lack multicore parallelism and block the whole process on I/O.",
+        "B": "Pure KLTs give up fast user-space creation and application-specific scheduling.",
+        "C": "One process per request sacrifices resource sharing and thread economy."
+      },
+      "trapTag": "combined-threading-model-fit",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-008",
@@ -390,42 +404,44 @@
       "options": [
         {
           "key": "A",
-          "text": "Nothing; Linux does not support kernel-level threads"
+          "text": "Nothing; Linux lacks support for kernel-level threads"
         },
         {
           "key": "B",
-          "text": "The candidate is confusing the two uses of \"many-to-one\": Linux allows many threads per process, but maps each user thread to its own kernel thread (one-to-one)"
+          "text": "Linux is 1:M, migrating threads between many processes"
         },
         {
           "key": "C",
-          "text": "Linux is one-to-many, where a single thread migrates across processes"
+          "text": "Linux is M:1 threads-to-process, but 1:1 user-to-kernel"
         },
         {
           "key": "D",
-          "text": "Linux is one-to-one for threads-to-processes, meaning each thread is a separate process with its own address space"
+          "text": "Linux maps every thread to its own separate process"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
-      "explanationMarkdown": "\"Many-to-one\" is used in two different senses:\n\n- **Threads to processes:** Linux is *many-to-one* (multiple threads can live in one process's address space).\n- **User threads to kernel threads:** Linux is *one-to-one* (each user thread has a corresponding kernel thread).\n\nThe candidate mixed up the two definitions. C describes Emerald, and D describes traditional UNIX.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q008",
+      "explanationMarkdown": "The term *many-to-one* has two meanings: many threads inside one process (Linux: yes) vs many user threads on one kernel thread (Linux: no, it is 1:1).",
+      "distractorRationales": {
+        "A": "Linux directly supports kernel-level threads in a 1:1 model.",
+        "B": "Thread migration across processes describes Emerald (1:M), not Linux.",
+        "D": "One thread per unique process describes traditional UNIX."
+      },
+      "trapTag": "two-meanings-of-many-to-one",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-009",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -442,11 +458,11 @@
       "options": [
         {
           "key": "A",
-          "text": "6 total processes; child receives its parent's PID"
+          "text": "8 total processes; child receives 0"
         },
         {
           "key": "B",
-          "text": "8 total processes; child receives 0"
+          "text": "6 total processes; child receives its parent's PID"
         },
         {
           "key": "C",
@@ -459,18 +475,20 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
-      "explanationMarkdown": "After $n$ consecutive `fork()` calls with no branching, there are $2^n$ total processes, of which $2^n - 1$ are new. For $n = 3$, that is $2^3 = 8$ total processes (7 newly created). In each call, `fork()` returns **0** to the child and the **child's PID** to the parent (or a negative value to the parent on failure).\n\nC gives the number of *new* processes, not the total. A uses $2n$ instead of $2^n$. D confuses the return value given to the parent with the one given to the child.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q009",
+      "explanationMarkdown": "Three unconditional `fork()` calls produce $2^3 = 8$ total processes (7 new). On success, `fork()` returns `0` to the child and the child's PID to the parent.",
+      "distractorRationales": {
+        "B": "This uses 2n instead of 2^n and misstates the child's return value.",
+        "C": "7 is the count of newly created children, excluding the original process.",
+        "D": "The parent gets the child's PID; the child always receives 0."
+      },
+      "trapTag": "three-forks-count-and-return",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-010",
@@ -494,35 +512,37 @@
       "options": [
         {
           "key": "A",
-          "text": "`fork()` must duplicate all four threads, or `exec()` will fail"
+          "text": "`fork()` must duplicate all four threads or `exec()` fails"
         },
         {
           "key": "B",
-          "text": "`exec()` replaces only the thread that called it; the other three threads keep running the old program"
+          "text": "`exec()` replaces only the caller thread, keeping the rest"
         },
         {
           "key": "C",
-          "text": "Duplicating only the calling thread is enough during `fork()`, because `exec()` replaces the entire process including all its threads"
+          "text": "`exec()` spawns a brand-new process running the old binary"
         },
         {
           "key": "D",
-          "text": "`exec()` creates a brand-new process and leaves the child running the old program"
+          "text": "Duplicating only the caller suffices since `exec()` wipes all"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
-      "explanationMarkdown": "When a thread invokes `fork()`, UNIX has two options: duplicate all threads, or duplicate only the calling thread. If `exec()` is called immediately afterwards, duplicating only the calling thread is sufficient because `exec()` replaces the entire process's memory space, including all threads.\n\nA is unnecessarily expensive for this pattern. B is wrong because `exec()` replaces the whole process, not one thread. D confuses `exec()` with `fork()`: `exec()` creates no new process.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q010",
+      "explanationMarkdown": "Because `exec()` replaces the entire process including all threads, duplicating only the calling thread during `fork()` avoids wasted work.",
+      "distractorRationales": {
+        "A": "UNIX allows duplicating only the calling thread, which is cheaper before `exec()`.",
+        "B": "`exec()` replaces the entire process address space and all its threads.",
+        "C": "`exec()` creates no process; it replaces the current process's program image."
+      },
+      "trapTag": "fork-then-exec-dup-one-thread",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-011",
@@ -546,35 +566,37 @@
       "options": [
         {
           "key": "A",
-          "text": "Asynchronous cancellation, because it waits for the worker to reach a safe checkpoint"
+          "text": "Deferred, because the thread checks and exits cleanly"
         },
         {
           "key": "B",
-          "text": "Deferred cancellation, because the target thread periodically checks whether it should terminate and can shut down in an orderly fashion"
+          "text": "Asynchronous, because it pauses at a safe checkpoint"
         },
         {
           "key": "C",
-          "text": "Asynchronous cancellation, because it guarantees the shared data structure stays consistent"
+          "text": "Asynchronous, because it protects shared consistency"
         },
         {
           "key": "D",
-          "text": "Deferred cancellation, because the main thread immediately kills the target thread without notifying it"
+          "text": "Deferred, because the main thread kills it instantly"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
-      "explanationMarkdown": "In deferred cancellation, the target thread periodically checks a flag to see if it should terminate, giving it a chance to finish critical updates and exit cleanly.\n\nA and D swap the two definitions. C is backwards: asynchronous cancellation terminates the target thread immediately, which can leave shared data in an inconsistent state.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q011",
+      "explanationMarkdown": "Deferred cancellation lets the target thread periodically check a flag and finish or unwind updates cleanly before exiting.",
+      "distractorRationales": {
+        "B": "Stopping at a safe checkpoint describes deferred cancellation, not asynchronous.",
+        "C": "Immediate termination can leave shared data corrupted or locks held.",
+        "D": "Instant termination without notification is asynchronous cancellation."
+      },
+      "trapTag": "deferred-vs-async-cancellation-safety",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-threads-med-012",
@@ -598,35 +620,37 @@
       "options": [
         {
           "key": "A",
-          "text": "Because threads have separate address spaces that can drift out of sync"
+          "text": "Separate address spaces can drift out of sync over time"
         },
         {
           "key": "B",
-          "text": "Because threads share the same address space and OS resources, so one thread modifying a resource affects the other threads"
+          "text": "The kernel refuses to schedule threads without a mutex"
         },
         {
           "key": "C",
-          "text": "Because the kernel cannot schedule threads without a lock"
+          "text": "Shared memory and resources let one thread affect others"
         },
         {
           "key": "D",
-          "text": "Because `fork()` automatically shares all local variables across threads"
+          "text": "`fork()` automatically shares every local stack variable"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
-      "explanationMarkdown": "Threads share the process's memory and resources such as open files. Any change made by one thread changes the environment seen by the other threads, so the same synchronization techniques used for processes are needed to coordinate access.\n\nA describes separate processes, not threads. C confuses CPU scheduling with application-level synchronization. D is false: `fork()` creates a copy of the address space for a new process, and local variables are on private stacks.",
-      "distractorRationales": {},
-      "trapTag": "legacy-threads-q012",
+      "explanationMarkdown": "Because threads share the process's address space and open files, concurrent updates require the same synchronization techniques used between processes.",
+      "distractorRationales": {
+        "A": "Threads of one process share a single address space rather than separate ones.",
+        "B": "CPU scheduling proceeds independently of application synchronization locks.",
+        "D": "`fork()` copies the address space into a new process, and stacks stay private."
+      },
+      "trapTag": "why-threads-need-sync",
       "tags": [
-        "threads",
-        "legacy-medium"
+        "threads"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     }
   ]
 }

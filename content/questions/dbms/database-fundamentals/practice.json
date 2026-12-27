@@ -12,7 +12,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -25,19 +24,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The data are related and have an implicit meaning"
+          "text": "Related facts carrying an implicit meaning"
         },
         {
           "key": "B",
-          "text": "The data are stored in SQL tables"
+          "text": "Records kept exclusively inside relational SQL tables"
         },
         {
           "key": "C",
-          "text": "The data are stored on a server"
+          "text": "Files hosted continuously on a dedicated remote server"
         },
         {
           "key": "D",
-          "text": "The data are larger than main memory"
+          "text": "Datasets larger than the host machine's main memory"
         }
       ],
       "answer": {
@@ -58,276 +57,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-database-fundamentals-prac-002",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is a **database management system**?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A diagram of entities and relationships"
-        },
-        {
-          "key": "B",
-          "text": "The description of the tables and their constraints"
-        },
-        {
-          "key": "C",
-          "text": "The data stored for one application"
-        },
-        {
-          "key": "D",
-          "text": "A collection of programs used to create and maintain databases"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "That is a conceptual design, not software.",
-        "B": "That is the schema.",
-        "C": "That is a database."
-      },
-      "explanationMarkdown": "A DBMS is general-purpose software for defining, constructing, manipulating and sharing databases.",
-      "trapTag": "dbms-vs-database",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-003",
-      "type": "MSQ_MULTI",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 75,
-      "stemMarkdown": "Which tasks does a DBMS support?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Defining the data types, structures and constraints"
-        },
-        {
-          "key": "B",
-          "text": "Compiling the operating system"
-        },
-        {
-          "key": "C",
-          "text": "Constructing the database on a storage medium"
-        },
-        {
-          "key": "D",
-          "text": "Querying and updating the data"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A",
-          "C",
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "B": "This has nothing to do with managing data."
-      },
-      "explanationMarkdown": "The fourth task is sharing: several users and programs can access the database at the same time.",
-      "trapTag": "dbms-functions",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-004",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "A designer states that `age` is an integer between 0 and 130. Which DBMS task is this?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Constructing"
-        },
-        {
-          "key": "B",
-          "text": "Defining"
-        },
-        {
-          "key": "C",
-          "text": "Sharing"
-        },
-        {
-          "key": "D",
-          "text": "Manipulating"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This means storing the data itself.",
-        "C": "This means allowing several users to access the data at once.",
-        "D": "This means querying and updating the data."
-      },
-      "explanationMarkdown": "Defining a database specifies the data types, structures and constraints.",
-      "trapTag": "defining-vs-constructing",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-005",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "A college loads its paper records of 5,000 students into empty tables. Which DBMS task is this?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Constructing"
-        },
-        {
-          "key": "B",
-          "text": "Defining"
-        },
-        {
-          "key": "C",
-          "text": "Abstracting"
-        },
-        {
-          "key": "D",
-          "text": "Sharing"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "The tables have already been specified.",
-        "C": "Hiding storage details is a property of the approach, not this task.",
-        "D": "Nothing is said about several users."
-      },
-      "explanationMarkdown": "Constructing a database means storing the data on a medium controlled by the DBMS.",
-      "trapTag": "loading-is-constructing",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-006",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "A new student row is inserted. What changes?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The database state only"
-        },
-        {
-          "key": "B",
-          "text": "The database schema only"
-        },
-        {
-          "key": "C",
-          "text": "Both the schema and the state"
-        },
-        {
-          "key": "D",
-          "text": "Neither"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "The description of the table is the same as before.",
-        "C": "The schema changes only when the structure changes.",
-        "D": "The data in the database are now different."
-      },
-      "explanationMarkdown": "Every insertion, deletion or update gives a new state. The schema is not expected to change often.",
-      "trapTag": "schema-vs-state",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-database-fundamentals-prac-007",
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
@@ -336,8 +65,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -349,19 +77,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Adding a `phone` column to the student table"
+          "text": "Adding a `phone` column to the `student` table"
         },
         {
           "key": "B",
-          "text": "Counting the students in each department"
+          "text": "Running a query to count students per department"
         },
         {
           "key": "C",
-          "text": "Correcting a student's name"
+          "text": "Updating a misspelled name in one student record"
         },
         {
           "key": "D",
-          "text": "Deleting all students who have graduated"
+          "text": "Deleting every row for students who have graduated"
         }
       ],
       "answer": {
@@ -386,11 +114,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -403,19 +130,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Intension: state. Extension: schema"
+          "text": "Intension: current rows; Extension: table design"
         },
         {
           "key": "B",
-          "text": "Intension: schema. Extension: state"
+          "text": "Intension: schema; Extension: current state"
         },
         {
           "key": "C",
-          "text": "Intension: snapshot. Extension: metadata"
+          "text": "Intension: snapshot; Extension: catalog metadata"
         },
         {
           "key": "D",
-          "text": "Intension: catalog. Extension: view"
+          "text": "Intension: catalog entry; Extension: user view"
         }
       ],
       "answer": {
@@ -430,168 +157,6 @@
       },
       "explanationMarkdown": "The intension is the description set at design time. The extension is the set of data at a particular moment.",
       "trapTag": "intension-extension",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-009",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "A schema has just been defined and no data have been loaded. What is the state of the database?",
-      "options": [
-        {
-          "key": "A",
-          "text": "An invalid state"
-        },
-        {
-          "key": "B",
-          "text": "The initial state"
-        },
-        {
-          "key": "C",
-          "text": "The empty state"
-        },
-        {
-          "key": "D",
-          "text": "There is no state until the first query"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "An empty database is allowed.",
-        "B": "This is reached when the data are first loaded.",
-        "D": "A state exists as soon as the schema is defined."
-      },
-      "explanationMarkdown": "Defining the schema gives the empty state. The first load of data gives the initial state.",
-      "trapTag": "empty-state",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-010",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Where does a DBMS keep the description of the schema and its constraints?",
-      "options": [
-        {
-          "key": "A",
-          "text": "In the first row of every table"
-        },
-        {
-          "key": "B",
-          "text": "In each application program"
-        },
-        {
-          "key": "C",
-          "text": "In the operating system's process table"
-        },
-        {
-          "key": "D",
-          "text": "In the DBMS catalog"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Rows hold data, not descriptions.",
-        "B": "Then a change of structure would mean changing every program.",
-        "C": "This describes processes."
-      },
-      "explanationMarkdown": "The description is called metadata. The DBMS software reads it from the catalog whenever it needs the schema.",
-      "trapTag": "metadata-catalog",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-011",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/database-concepts.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "The user of a student system asks for names and grades and never sees record formats or file locations. Which property of the database approach is this?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Data redundancy"
-        },
-        {
-          "key": "B",
-          "text": "Referential integrity"
-        },
-        {
-          "key": "C",
-          "text": "Data abstraction"
-        },
-        {
-          "key": "D",
-          "text": "Concurrency"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is unnecessary repetition of data.",
-        "B": "This keeps references between tables valid.",
-        "D": "This is access by several users at the same time."
-      },
-      "explanationMarkdown": "The database approach hides details of storage that users do not need.",
-      "trapTag": "data-abstraction",
       "tags": [
         "database-fundamentals"
       ],
@@ -619,19 +184,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A set of concepts for describing the structure of a database"
+          "text": "Concepts used to describe a database's structure"
         },
         {
           "key": "B",
-          "text": "A sample of the stored data"
+          "text": "A representative sample of rows loaded during testing"
         },
         {
           "key": "C",
-          "text": "A backup of the database"
+          "text": "A compressed backup snapshot stored off the primary disk"
         },
         {
           "key": "D",
-          "text": "The hardware on which the database runs"
+          "text": "The server hardware configuration running the DBMS"
         }
       ],
       "answer": {
@@ -656,11 +221,10 @@
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -673,19 +237,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It is also called a snapshot"
+          "text": "It is also called a snapshot or extension"
         },
         {
           "key": "B",
-          "text": "It is stored in the catalog as metadata"
+          "text": "It is stored inside the catalog as schema metadata"
         },
         {
           "key": "C",
-          "text": "It is fixed during database design"
+          "text": "It stays fixed once the database design is approved"
         },
         {
           "key": "D",
-          "text": "It changes with every insertion, deletion or update"
+          "text": "It changes on every insert, delete, or update"
         }
       ],
       "answer": {
@@ -710,10 +274,10 @@
       "type": "NUMERICAL",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -735,117 +299,9 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-database-fundamentals-prac-015",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/three-schema-architecture.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Which level of the three-schema architecture describes only the part of the database that one group of users needs?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Conceptual level"
-        },
-        {
-          "key": "B",
-          "text": "External level"
-        },
-        {
-          "key": "C",
-          "text": "Internal level"
-        },
-        {
-          "key": "D",
-          "text": "Catalog level"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "It describes the whole database for all users.",
-        "C": "It describes physical storage.",
-        "D": "This is not one of the three levels."
-      },
-      "explanationMarkdown": "The external, or view, level has several schemas. Each one hides the rest of the database.",
-      "trapTag": "external-level",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-database-fundamentals-prac-016",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/three-schema-architecture.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Indexes, record placement and access paths are described at which level?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Internal level"
-        },
-        {
-          "key": "B",
-          "text": "External level"
-        },
-        {
-          "key": "C",
-          "text": "Application level"
-        },
-        {
-          "key": "D",
-          "text": "Conceptual level"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "Users see only the data they need, not how they are stored.",
-        "C": "This is not one of the three levels.",
-        "D": "It says what is stored and how it is related, not how."
-      },
-      "explanationMarkdown": "The internal schema gives the complete details of storage and access paths.",
-      "trapTag": "internal-level",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-database-fundamentals-prac-017",
       "type": "MSQ_MULTI",
-      "difficulty": "EASY",
+      "difficulty": "MEDIUM",
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
@@ -864,23 +320,23 @@
       "options": [
         {
           "key": "A",
-          "text": "The report layout for each user group"
+          "text": "Custom report layouts tailored to each user group"
         },
         {
           "key": "B",
-          "text": "Relationships between entities"
+          "text": "Relationships connecting entities across the database"
         },
         {
           "key": "C",
-          "text": "Constraints on the data"
+          "text": "Constraints governing valid database states"
         },
         {
           "key": "D",
-          "text": "The disk blocks in which records are placed"
+          "text": "Physical disk blocks and record placement paths"
         },
         {
           "key": "E",
-          "text": "Entities and their data types"
+          "text": "Entities and their attribute data types"
         }
       ],
       "answer": {
@@ -902,60 +358,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-database-fundamentals-prac-018",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/database-fundamentals/three-schema-architecture.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is the main goal of the three-schema architecture?",
-      "options": [
-        {
-          "key": "A",
-          "text": "To store three copies of the data"
-        },
-        {
-          "key": "B",
-          "text": "To separate user applications from the physical database"
-        },
-        {
-          "key": "C",
-          "text": "To allow only three groups of users"
-        },
-        {
-          "key": "D",
-          "text": "To make every query run in three steps"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The levels are three descriptions of the same data, not copies.",
-        "C": "There can be many external schemas.",
-        "D": "The number of levels has nothing to do with query steps."
-      },
-      "explanationMarkdown": "A change at one level then need not affect the others.",
-      "trapTag": "architecture-goal",
-      "tags": [
-        "database-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-database-fundamentals-prac-019",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
@@ -964,8 +366,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -977,15 +378,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Logical data independence"
+          "text": "Logical data independence across user views"
         },
         {
           "key": "B",
-          "text": "Data redundancy"
+          "text": "Controlled data redundancy in base tables"
         },
         {
           "key": "C",
-          "text": "Referential integrity"
+          "text": "Referential integrity across related tables"
         },
         {
           "key": "D",
@@ -1018,8 +419,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1035,15 +435,15 @@
         },
         {
           "key": "B",
-          "text": "Physical data independence"
+          "text": "Physical data independence of storage paths"
         },
         {
           "key": "C",
-          "text": "A change of state only"
+          "text": "A state-only modification with fixed schema"
         },
         {
           "key": "D",
-          "text": "That the views store their own data"
+          "text": "Independent row copies stored inside each view"
         }
       ],
       "answer": {
@@ -1068,9 +468,8 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -1085,30 +484,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Programs depend directly on the logical structure of the data they use"
+          "text": "Physical storage structures rarely change after deployment"
         },
         {
           "key": "B",
-          "text": "The internal schema is visible to all users"
+          "text": "The internal schema is exposed directly to end users"
         },
         {
           "key": "C",
-          "text": "There is only one external schema"
+          "text": "Only one external schema can exist per database"
         },
         {
           "key": "D",
-          "text": "Physical storage never changes"
+          "text": "Apps reference logical tables and columns directly"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
+        "A": "Storage does change, for example when an index is added.",
         "B": "It is hidden from them.",
-        "C": "There are usually several.",
-        "D": "Storage does change, for example when an index is added."
+        "C": "There are usually several."
       },
       "explanationMarkdown": "A program refers to tables and columns, so changes to them are hard to hide. It does not refer to how they are stored.",
       "trapTag": "harder-independence",
@@ -1124,8 +523,8 @@
       "yieldTier": "P1",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1155,8 +554,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1168,19 +566,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Moving the data to a faster disk"
+          "text": "Migrating database files onto a faster SSD"
         },
         {
           "key": "B",
-          "text": "Removing a column that the programs read"
+          "text": "Dropping a column that existing queries select"
         },
         {
           "key": "C",
-          "text": "Changing a file from sequential to indexed organisation"
+          "text": "Switching a file from sequential to indexed storage"
         },
         {
           "key": "D",
-          "text": "Splitting a table that the programs name directly in their queries"
+          "text": "Splitting a table referenced directly by app queries"
         }
       ],
       "answer": {
@@ -1205,12 +603,11 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "SCENARIO_DEBUG",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1223,30 +620,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Different external schemas for clerks and managers"
+          "text": "Distinct internal schemas for clerks and managers"
         },
         {
           "key": "B",
-          "text": "One conceptual schema without the salary"
+          "text": "A single conceptual schema omitting salaries entirely"
         },
         {
           "key": "C",
-          "text": "Two separate databases with copied data"
+          "text": "Two separate databases with manually synced copies"
         },
         {
           "key": "D",
-          "text": "A different internal schema for each user"
+          "text": "Separate external schemas per role"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
+        "A": "The internal schema describes storage and not what users may see.",
         "B": "The manager would not be able to see it either.",
-        "C": "The copies would have to be kept the same by hand.",
-        "D": "The internal schema describes storage and not what users may see."
+        "C": "The copies would have to be kept the same by hand."
       },
       "explanationMarkdown": "An external schema shows a group the part that concerns it and hides everything else.",
       "trapTag": "sharing-and-views",
@@ -1260,7 +657,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "HARD",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
@@ -1277,19 +674,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Deleting all 200 rows"
+          "text": "Deleting all 200 rows while keeping the table"
         },
         {
           "key": "B",
-          "text": "Dropping the column `dept`"
+          "text": "Dropping the `dept` column"
         },
         {
           "key": "C",
-          "text": "Creating a view that shows only `name`"
+          "text": "Creating an external view showing only `name`"
         },
         {
           "key": "D",
-          "text": "Adding an index on `dept`"
+          "text": "Adding an internal index on the `dept` column"
         }
       ],
       "answer": {
@@ -1306,6 +703,577 @@
       "trapTag": "schema-evolution",
       "tags": [
         "database-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/database-concepts.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Two campus apps previously stored student records in shared flat files, causing conflicting updates and broken field types. Which advantage of moving to a **DBMS** directly addresses concurrent multi-user access?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Defining tighter attribute constraints only"
+        },
+        {
+          "key": "B",
+          "text": "Keeping an empty initial state until first query"
+        },
+        {
+          "key": "C",
+          "text": "Controlled data sharing across concurrent programs"
+        },
+        {
+          "key": "D",
+          "text": "Exposing physical file offsets directly to clients"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Defining constraints validates structure and types, but does not by itself coordinate concurrent updates from multiple programs.",
+        "B": "State lifecycle describes when data is loaded, not concurrent multi-user access.",
+        "D": "A DBMS hides physical storage details rather than exposing raw file offsets."
+      },
+      "explanationMarkdown": "Among the four core DBMS capabilities—defining, constructing, manipulating, and sharing—**sharing** explicitly coordinates concurrent access by multiple users and programs over the same database.",
+      "trapTag": "dbms-vs-filesystem-sharing",
+      "tags": [
+        "database-fundamentals",
+        "tradeoff"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/database-concepts.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A team creates all tables and constraints in a new database, but the initial data import script fails before inserting any rows. Another engineer queries a table and gets 0 rows with no error. Which statement accurately describes the database?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Neither schema nor state exists until rows are loaded"
+        },
+        {
+          "key": "B",
+          "text": "The schema is defined, and the state is currently empty"
+        },
+        {
+          "key": "C",
+          "text": "The catalog drops the schema metadata after the failed load"
+        },
+        {
+          "key": "D",
+          "text": "The database is stuck in an invalid initial state"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Defining tables immediately creates the schema and an empty state.",
+        "C": "A failed data load does not remove already committed schema metadata from the catalog.",
+        "D": "An empty table is a valid empty state; the initial state is reached once data is first loaded."
+      },
+      "explanationMarkdown": "Defining the database stores its schema (metadata) in the DBMS catalog and yields an **empty state**. The **initial state** begins only after the first data load succeeds.",
+      "trapTag": "empty-vs-initial-state",
+      "tags": [
+        "database-fundamentals",
+        "schema-state"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A team splits `full_name` into `first_name` and `last_name` in the base `users` table, while legacy payroll scripts must keep querying `full_name` unchanged. Which layer boundary lets the team shield those scripts?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internal-to-disk mapping via a new B-tree access path"
+        },
+        {
+          "key": "B",
+          "text": "Duplicating the raw file separately for the payroll team"
+        },
+        {
+          "key": "C",
+          "text": "An external schema mapping `first_name` and `last_name`"
+        },
+        {
+          "key": "D",
+          "text": "Removing schema constraints from the DBMS catalog"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Physical access paths lie below the conceptual schema and cannot hide logical column splits.",
+        "B": "File duplication creates inconsistency instead of providing logical data independence.",
+        "D": "Dropping constraints weakens data integrity without exposing the expected `full_name` attribute."
+      },
+      "explanationMarkdown": "Changing columns in the conceptual schema requires **logical data independence**, achieved by adapting the external (view) schema mapping so legacy applications continue seeing `full_name`.",
+      "trapTag": "logical-independence-view-mapping",
+      "tags": [
+        "database-fundamentals",
+        "three-schema"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/database-concepts.md",
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A deployment runs 10,000 `INSERT` statements, 200 `UPDATE` statements, and adds one secondary index on `orders(created_at)`. Which part of the three-schema architecture and catalog changes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Conceptual schema only, because `orders` gained rows"
+        },
+        {
+          "key": "B",
+          "text": "External schemas only, because query latency improved"
+        },
+        {
+          "key": "C",
+          "text": "Database state and the internal schema"
+        },
+        {
+          "key": "D",
+          "text": "Conceptual, external, and internal schemas equally"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Inserting and updating rows alters the state (extension), not the conceptual schema.",
+        "B": "Adding an index modifies storage access paths, not user-facing external views.",
+        "D": "Neither the conceptual structure nor the external views are changed by DML or indexes."
+      },
+      "explanationMarkdown": "The `INSERT`/`UPDATE` statements change only the **database state**, while adding an index changes the access path defined in the **internal schema**.",
+      "trapTag": "dml-and-index-level",
+      "tags": [
+        "database-fundamentals",
+        "three-schema"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/database-concepts.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two microservices parse the same CSV file independently. Service A hardcodes column index 3 as `phone`, so when Service B switches `phone` to column 4, Service A breaks. Why does a DBMS catalog prevent this failure mode?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It hardcodes column positions inside each app binary"
+        },
+        {
+          "key": "B",
+          "text": "It centralizes schema metadata outside application code"
+        },
+        {
+          "key": "C",
+          "text": "It prohibits schema modifications after the initial load"
+        },
+        {
+          "key": "D",
+          "text": "It merges both services into one monolithic runtime"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Embedding positions inside apps reproduces the exact coupling bug seen with CSVs.",
+        "C": "Schemas can evolve; metadata decoupling ensures apps do not parse physical layouts manually.",
+        "D": "Multiple independent programs still share the database without becoming one binary."
+      },
+      "explanationMarkdown": "A DBMS stores structural descriptions (**metadata**) in the **catalog** rather than duplicating file layouts inside every application, enabling **data abstraction**.",
+      "trapTag": "catalog-decoupling-vs-csv",
+      "tags": [
+        "database-fundamentals",
+        "metadata"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An engineer reorganizes a heavily queried table's storage layout and access paths to cut read latency by 80%. All existing queries still return identical rows without edits. What changed, and which abstraction stayed fixed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "External schema changed; internal schema stayed fixed"
+        },
+        {
+          "key": "B",
+          "text": "Conceptual schema changed; external schemas stayed fixed"
+        },
+        {
+          "key": "C",
+          "text": "Database state changed; internal schema stayed fixed"
+        },
+        {
+          "key": "D",
+          "text": "Internal schema changed; conceptual schema stayed fixed"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Storage layout and access paths belong to the internal level, not the external view level.",
+        "B": "Entities, types, and constraints were not altered—only physical organization changed.",
+        "C": "Reorganizing storage moves data physically without altering the logical set of stored facts."
+      },
+      "explanationMarkdown": "Storage structures and access paths live in the **internal schema**. Shielding the **conceptual schema** from those edits is **physical data independence**.",
+      "trapTag": "physical-reorg-boundary",
+      "tags": [
+        "database-fundamentals",
+        "three-schema"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-032",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/database-concepts.md",
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which pairings correctly match an operation to the primary schema or state component it modifies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "First bulk load into empty tables: initial state"
+        },
+        {
+          "key": "B",
+          "text": "Creating a user-specific view: external schema"
+        },
+        {
+          "key": "C",
+          "text": "Adding an access-path index: conceptual schema"
+        },
+        {
+          "key": "D",
+          "text": "Deleting expired log rows: database state only"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Indexes describe physical access paths, so they modify the internal schema, not the conceptual schema."
+      },
+      "explanationMarkdown": "Bulk loading produces the **initial state**, views define **external schemas**, row deletion updates only the **state**, and indexes belong strictly to the **internal schema**.",
+      "trapTag": "lifecycle-level-mapping",
+      "tags": [
+        "database-fundamentals",
+        "three-schema"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A team adds a new column `tax_id` (required, no default) to `customers`, keeping an external view with only `(id, name)` for a legacy billing service. Read queries keep working, but legacy `INSERT` requests fail. What does this illustrate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Physical data independence fails whenever a column is added"
+        },
+        {
+          "key": "B",
+          "text": "Logical data independence is harder for writes than reads"
+        },
+        {
+          "key": "C",
+          "text": "External schemas cannot hide columns from `SELECT` queries"
+        },
+        {
+          "key": "D",
+          "text": "A single database cannot serve both reads and writes safely"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Adding a logical column alters the conceptual schema, so physical data independence is not what is tested here.",
+        "C": "The read queries succeeded precisely because the external view hid `tax_id`.",
+        "D": "DBMS sharing supports concurrent reads and writes; the failure stems from a missing mandatory conceptual attribute."
+      },
+      "explanationMarkdown": "This is why **logical data independence** is harder than physical data independence: a view can easily omit new columns on read, but incoming writes still must satisfy the new conceptual schema constraint.",
+      "trapTag": "logical-di-write-break",
+      "tags": [
+        "database-fundamentals",
+        "tradeoff"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Compare two changes: (1) splitting `employee` into `emp_core` and `emp_payroll` in the conceptual schema, and (2) replacing a heap file with an indexed file in the internal schema. Which statement explains the difference in blast radius?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change (2) breaks all views because physical layout changed"
+        },
+        {
+          "key": "B",
+          "text": "Change (1) preserves apps automatically without view mappings"
+        },
+        {
+          "key": "C",
+          "text": "Change (1) risks breaking apps; change (2) stays hidden"
+        },
+        {
+          "key": "D",
+          "text": "Both changes alter only the extension, never the metadata"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Physical data independence absorbs file-organization changes without modifying views or apps.",
+        "B": "Without updated external-to-conceptual mappings, apps naming `employee` directly will break.",
+        "D": "Both changes alter schema metadata—change (1) conceptual, change (2) internal."
+      },
+      "explanationMarkdown": "Because applications depend directly on logical table structures, conceptual changes (**logical data independence**) have a far larger blast radius than storage reorganizations (**physical data independence**).",
+      "trapTag": "conceptual-vs-internal-blast-radius",
+      "tags": [
+        "database-fundamentals",
+        "three-schema"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-035",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/database-concepts.md",
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statements hold true for a production DBMS implementing the three-schema architecture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multiple external schemas can map onto one conceptual schema"
+        },
+        {
+          "key": "B",
+          "text": "Each user group needs a dedicated internal physical copy"
+        },
+        {
+          "key": "C",
+          "text": "Catalog metadata changes when constraints are altered"
+        },
+        {
+          "key": "D",
+          "text": "Logical data independence requires zero updates to mappings"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "There is a single internal schema and one stored database, not a copy per user group.",
+        "D": "External-to-conceptual mappings must be updated so that external views and apps stay unchanged."
+      },
+      "explanationMarkdown": "The three-schema architecture supports **many external schemas** over **one conceptual** and **one internal** schema. Keeping apps untouched during conceptual edits shifts the update work into the schema mappings, and altered constraints update catalog metadata.",
+      "trapTag": "three-schema-invariants",
+      "tags": [
+        "database-fundamentals",
+        "three-schema"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-database-fundamentals-prac-036",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/database-fundamentals/database-concepts.md",
+        "notes/dbms/database-fundamentals/three-schema-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "A database with an existing table `orders(id, amount)` undergoes these 6 operations in sequence:\n\n1. Create a user view `big_orders` on `orders`\n2. Add a physical index on `orders(amount)`\n3. Insert 50 rows into `orders`\n4. Add a `status` column to `orders`\n5. Drop the view `big_orders`\n6. Run a `SELECT` over `orders`\n\nHow many of these operations modify **either the conceptual schema or the internal schema**?",
+      "answer": {
+        "numericValue": 2,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Only operations **2** (index changes the **internal schema**) and **4** (adding a column changes the **conceptual schema**) count. Operations 1 and 5 modify only the **external** level, 3 changes the **state**, and 6 only reads.",
+      "trapTag": "count-conceptual-internal-changes",
+      "tags": [
+        "database-fundamentals",
+        "three-schema"
       ],
       "status": "IN_REVIEW"
     }

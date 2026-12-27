@@ -4,60 +4,6 @@
   "topic": "relational-algebra",
   "questions": [
     {
-      "id": "dbms-relational-algebra-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-algebra/select-and-project.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What does the operator σ (select) do?",
-      "options": [
-        {
-          "key": "A",
-          "text": "It keeps the tuples that satisfy a condition"
-        },
-        {
-          "key": "B",
-          "text": "It keeps the listed attributes"
-        },
-        {
-          "key": "C",
-          "text": "It renames attributes"
-        },
-        {
-          "key": "D",
-          "text": "It combines two relations"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "This is projection, π.",
-        "C": "This is rename, ρ.",
-        "D": "Select is unary. Joins and products combine relations."
-      },
-      "explanationMarkdown": "Select filters rows. The result has the same attributes as the input.",
-      "trapTag": "select-operator",
-      "tags": [
-        "relational-algebra"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-algebra-prac-002",
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
@@ -66,7 +12,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -118,8 +63,8 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -149,7 +94,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -208,7 +152,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -221,19 +164,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It changes the stored data"
+          "text": "It mutates stored rows inside base tables"
         },
         {
           "key": "B",
-          "text": "It describes only what is wanted"
+          "text": "It specifies only *what* result is desired"
         },
         {
           "key": "C",
-          "text": "It can contain loops and variables"
+          "text": "It supports loops and mutable variables"
         },
         {
           "key": "D",
-          "text": "An expression gives the sequence of operations that produces the result"
+          "text": "It states the sequence of operations"
         }
       ],
       "answer": {
@@ -260,9 +203,7 @@
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -275,7 +216,7 @@
       "options": [
         {
           "key": "A",
-          "text": "$\\pi_{a, b}(R)$"
+          "text": "$\\pi_{a, b}(R)$ over both columns"
         },
         {
           "key": "B",
@@ -329,19 +270,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Nothing is wrong"
+          "text": "Nothing: both expressions evaluate identically"
         },
         {
           "key": "B",
-          "text": "Selection cannot follow projection"
+          "text": "Selection may never be placed outside projection"
         },
         {
           "key": "C",
-          "text": "The projection removes all duplicate names"
+          "text": "Projection erroneously merges duplicate employee names"
         },
         {
           "key": "D",
-          "text": "`salary` is no longer present when the selection is applied"
+          "text": "`salary` was dropped before selection ran"
         }
       ],
       "answer": {
@@ -368,8 +309,8 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -399,7 +340,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -412,11 +352,11 @@
       "options": [
         {
           "key": "A",
-          "text": "a Cartesian product followed by a selection"
+          "text": "a Cartesian product then a selection"
         },
         {
           "key": "B",
-          "text": "a union followed by a projection"
+          "text": "a union followed directly by a projection"
         },
         {
           "key": "C",
@@ -424,7 +364,7 @@
         },
         {
           "key": "D",
-          "text": "a selection followed by a difference"
+          "text": "a selection followed by a set difference"
         }
       ],
       "answer": {
@@ -466,19 +406,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The Cartesian product"
+          "text": "The Cartesian product $R \\times S$"
         },
         {
           "key": "B",
-          "text": "An empty relation"
+          "text": "An empty relation with columns `(A, B, C, D)`"
         },
         {
           "key": "C",
-          "text": "An error"
+          "text": "A syntax error requiring an `ON` predicate"
         },
         {
           "key": "D",
-          "text": "The union of R and S"
+          "text": "The set union of tuples from `R` and `S`"
         }
       ],
       "answer": {
@@ -505,8 +445,8 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -536,7 +476,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -549,19 +488,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The natural join keeps unmatched tuples"
+          "text": "Only natural join retains unmatched dangling rows"
         },
         {
           "key": "B",
-          "text": "The equijoin keeps both B columns, and the natural join keeps one"
+          "text": "Equijoin keeps both `B` columns; natural keeps one"
         },
         {
           "key": "C",
-          "text": "They do not differ"
+          "text": "Both produce identical schemas and row sets"
         },
         {
           "key": "D",
-          "text": "The equijoin returns more tuples"
+          "text": "Equijoin always yields strictly more result tuples"
         }
       ],
       "answer": {
@@ -589,7 +528,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -619,7 +557,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -632,19 +569,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Which students have passed all the compulsory courses?"
+          "text": "Students who passed all core courses"
         },
         {
           "key": "B",
-          "text": "Which students have not passed any course?"
+          "text": "Students who have passed zero courses so far"
         },
         {
           "key": "C",
-          "text": "Which students have passed at least one course?"
+          "text": "Students who have passed at least one course"
         },
         {
           "key": "D",
-          "text": "How many courses has each student passed?"
+          "text": "Count of courses passed by each student"
         }
       ],
       "answer": {
@@ -672,7 +609,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -702,7 +638,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -715,19 +650,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The same number of tuples"
+          "text": "Identical tuple counts in both input relations"
         },
         {
           "key": "B",
-          "text": "A foreign key from one to the other"
+          "text": "A declared foreign key connecting `R` and `S`"
         },
         {
           "key": "C",
-          "text": "At least one common tuple"
+          "text": "At least one tuple shared by both relations"
         },
         {
           "key": "D",
-          "text": "The same number of attributes, with matching types"
+          "text": "Same column count with matching domains"
         }
       ],
       "answer": {
@@ -748,69 +683,13 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-algebra-prac-017",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-algebra/set-operators.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What does $R - S$ contain?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The tuples in both R and S"
-        },
-        {
-          "key": "B",
-          "text": "The tuples in R that are not in S"
-        },
-        {
-          "key": "C",
-          "text": "The tuples in exactly one of R and S"
-        },
-        {
-          "key": "D",
-          "text": "The tuples in S that are not in R"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is the intersection.",
-        "C": "This is $(R - S) \\cup (S - R)$.",
-        "D": "This is $S - R$."
-      },
-      "explanationMarkdown": "Difference has a direction. In general, $R - S \\neq S - R$.",
-      "trapTag": "difference-direction",
-      "tags": [
-        "relational-algebra"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-algebra-prac-018",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -823,11 +702,11 @@
       "options": [
         {
           "key": "A",
-          "text": "$(R - S) - R$"
+          "text": "$(R - S) - R$ (difference order flipped)"
         },
         {
           "key": "B",
-          "text": "$(R - S) - (S - R)$"
+          "text": "$(R - S) - (S - R)$ (symmetric drop)"
         },
         {
           "key": "C",
@@ -835,7 +714,7 @@
         },
         {
           "key": "D",
-          "text": "$S - (R - S)$"
+          "text": "$S - (R - S)$ (reverse subtraction)"
         }
       ],
       "answer": {
@@ -863,7 +742,6 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -893,7 +771,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -946,9 +823,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -960,7 +835,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Natural join"
+          "text": "Natural join on common columns"
         },
         {
           "key": "B",
@@ -968,11 +843,11 @@
         },
         {
           "key": "C",
-          "text": "Difference"
+          "text": "Set difference ($2025 - 2026$)"
         },
         {
           "key": "D",
-          "text": "Cartesian product"
+          "text": "Cartesian product of both tables"
         }
       ],
       "answer": {
@@ -1053,7 +928,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -1068,19 +942,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A relation can be used only once in an expression"
+          "text": "A relation cannot appear twice in one query"
         },
         {
           "key": "B",
-          "text": "Rename removes duplicate tuples"
+          "text": "Rename automatically eliminates duplicate tuples"
         },
         {
           "key": "C",
-          "text": "The product of a relation with itself is empty"
+          "text": "A relation crossed with itself is always empty"
         },
         {
           "key": "D",
-          "text": "Both operands have the same attribute names"
+          "text": "Both operands share identical attribute names"
         }
       ],
       "answer": {
@@ -1107,6 +981,7 @@
       "yieldTier": "P1",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -1180,6 +1055,588 @@
       "trapTag": "push-selection",
       "tags": [
         "relational-algebra"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "`Person(Id, Name, Hobby)` contains `(112, 'John', 'Stamps')`, `(113, 'John', 'Coins')`, and `(114, 'Mary', 'Painting')`. How many rows do $\\pi_{Id, Name}(Person)$ and $\\pi_{Name}(Person)$ return respectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 and 2 (both drop John)"
+        },
+        {
+          "key": "B",
+          "text": "3 and 3 (projection keeps bags)"
+        },
+        {
+          "key": "C",
+          "text": "3 and 2"
+        },
+        {
+          "key": "D",
+          "text": "2 and 3 (ID merges duplicates)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`(112, John)` and `(113, John)` differ on `Id`, so neither is a duplicate of the other.",
+        "B": "Relational algebra projection uses *set* semantics and eliminates duplicates (unlike SQL `SELECT` without `DISTINCT`).",
+        "D": "Adding `Id` cannot yield fewer distinct tuples than omitting `Id`."
+      },
+      "explanationMarkdown": "Because `Id` differs, $\\pi_{Id, Name}(Person)$ keeps all **3** tuples. Dropping `Id` in $\\pi_{Name}(Person)$ makes `'John'` repeat, so deduplication leaves **2** tuples (`John`, `Mary`).",
+      "trapTag": "projection-partial-duplicate-key",
+      "tags": [
+        "relational-algebra",
+        "project"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Relation `A(id, name)` and relation `B(emp_id, full_name)` both store `(INTEGER, VARCHAR)` pairs. How does SQL `UNION` handle this compared to strict relational-algebra union compatibility?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both fail unless column names match exactly"
+        },
+        {
+          "key": "B",
+          "text": "SQL concatenates columns side by side instead"
+        },
+        {
+          "key": "C",
+          "text": "SQL matches by position and keeps `A`'s names"
+        },
+        {
+          "key": "D",
+          "text": "SQL retains duplicate rows by default on `UNION`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Strict definitions require matching attribute names, whereas SQL compares column *positions* and compatible types.",
+        "B": "Side-by-side concatenation is a Cartesian product/join, not `UNION`.",
+        "D": "`UNION` deduplicates by default; only `UNION ALL` preserves duplicate rows."
+      },
+      "explanationMarkdown": "Strict RA union compatibility checks column count, names, and domains. SQL matches `UNION` columns **by position** and compatible types, naming output columns from the first query.",
+      "trapTag": "ra-vs-sql-union-compatibility",
+      "tags": [
+        "relational-algebra",
+        "set-operators"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-028",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which operators belong to the **fundamental** set of relational algebra operators (cannot be derived from the others)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Set difference ($-$)"
+        },
+        {
+          "key": "B",
+          "text": "Intersection ($\\cap$)"
+        },
+        {
+          "key": "C",
+          "text": "Cartesian product ($\\times$)"
+        },
+        {
+          "key": "D",
+          "text": "Division ($\\div$)"
+        },
+        {
+          "key": "E",
+          "text": "Rename ($\\rho$)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Intersection is derived: $R \\cap S = R - (R - S)$.",
+        "D": "Division is derived using $\\pi$, $\\times$, and $-$."
+      },
+      "explanationMarkdown": "The 6 fundamental operators are $\\sigma, \\pi, \\cup, -, \\times, \\rho$. Join ($\\bowtie$), intersection ($\\cap$), and division ($\\div$) are all derived operators.",
+      "trapTag": "fundamental-vs-derived-operators",
+      "tags": [
+        "relational-algebra",
+        "operators"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-029",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Relation `R(A, B, C)` and relation `S(B, C, D)` are joined on `R.B = S.B AND R.C = S.C`. How many **columns** does the **equijoin** result have minus the column count of the **natural join** result?",
+      "answer": {
+        "numericValue": 2,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The equijoin keeps both copies of `B` and `C` (`3 + 3 = 6` columns). The natural join removes the repeated common attributes (`6 - 2 = 4` columns). Difference: `6 - 4 = 2`.",
+      "trapTag": "equijoin-vs-natural-column-diff",
+      "tags": [
+        "relational-algebra",
+        "join",
+        "numerical"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A student computes $\\pi_{StuId, CourseCode}(Transcript) \\times \\pi_{ProfId, CourseCode}(Teaching)$. Why must $\\rho$ (rename) be applied before $\\times$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both projections share the attribute `CourseCode`"
+        },
+        {
+          "key": "B",
+          "text": "Cartesian product requires union-compatible schemas"
+        },
+        {
+          "key": "C",
+          "text": "Projections cannot serve as inputs to binary operators"
+        },
+        {
+          "key": "D",
+          "text": "Duplicate `StuId` values break the product operator"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Cartesian product explicitly does *not* require union compatibility.",
+        "C": "Every operator returns a relation and can be chained freely.",
+        "D": "Duplicate values across different tuples (after projection) are harmless; colliding *column names* are the issue."
+      },
+      "explanationMarkdown": "In relational algebra, a Cartesian product requires **disjoint attribute names**. Renaming one `CourseCode` via $\\rho$ resolves the collision.",
+      "trapTag": "cross-product-name-collision",
+      "tags": [
+        "relational-algebra",
+        "rename"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Table `R(x)` has rows `{1, 1, 2, 3}` and `S(x)` has rows `{1, 2, 4}` (bag/SQL tables). Compare SQL `EXCEPT` against `UNION ALL` in mapping to relational algebra set operators.",
+      "options": [
+        {
+          "key": "A",
+          "text": "`EXCEPT` keeps duplicates; `UNION ALL` removes them"
+        },
+        {
+          "key": "B",
+          "text": "Both keep duplicates by default in standard SQL"
+        },
+        {
+          "key": "C",
+          "text": "`EXCEPT` removes duplicates; `UNION ALL` keeps them"
+        },
+        {
+          "key": "D",
+          "text": "Both eliminate duplicates strictly like RA operators"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That reverses the two behaviors: `EXCEPT ALL` keeps duplicates, not `EXCEPT`.",
+        "B": "Plain `UNION`, `INTERSECT`, and `EXCEPT` all eliminate duplicates.",
+        "D": "`UNION ALL` explicitly preserves duplicate rows."
+      },
+      "explanationMarkdown": "In SQL, `UNION`, `INTERSECT`, and `EXCEPT` match relational algebra by **eliminating duplicates**. The `ALL` variants (`UNION ALL`, `INTERSECT ALL`, `EXCEPT ALL`) retain duplicates.",
+      "trapTag": "sql-set-op-dedup",
+      "tags": [
+        "relational-algebra",
+        "set-operators"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which operator sequence matches the SQL query `SELECT DISTINCT name FROM emp WHERE dept = 'CS'`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi_{name}(\\sigma_{dept = 'CS'}(emp))$"
+        },
+        {
+          "key": "B",
+          "text": "$\\sigma_{name}(\\pi_{dept = 'CS'}(emp))$"
+        },
+        {
+          "key": "C",
+          "text": "$\\sigma_{dept = 'CS'}(\\pi_{name}(emp))$"
+        },
+        {
+          "key": "D",
+          "text": "$\\pi_{dept, name}(\\sigma_{name}(emp))$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The symbols are swapped: $\\sigma$ filters rows by a predicate, $\\pi$ chooses columns.",
+        "C": "Projecting `name` first drops `dept`, so the selection cannot evaluate `dept = 'CS'`.",
+        "D": "Selection takes a Boolean condition, not a column list, and `dept` shouldn't be projected."
+      },
+      "explanationMarkdown": "Filter rows first with $\\sigma_{dept = 'CS'}(emp)$, then project unique `name` values with $\\pi_{name}(\\ldots)$.",
+      "trapTag": "sql-to-ra-basic",
+      "tags": [
+        "relational-algebra",
+        "sql-mapping"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md",
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Let `R(A, B) = {(1, 10)}` and `S(A, B) = {(1, 20)}`. Which statement about distributing projection $\\pi_A$ over set operators is proven by this counterexample?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi_A(R \\cup S) \\neq \\pi_A(R) \\cup \\pi_A(S)$"
+        },
+        {
+          "key": "B",
+          "text": "$\\pi_A(R - S)$ is always identical to $\\pi_A(R) - \\pi_A(S)$"
+        },
+        {
+          "key": "C",
+          "text": "$\\pi_A(R \\cap S) \\neq \\pi_A(R) \\cap \\pi_A(S)$"
+        },
+        {
+          "key": "D",
+          "text": "$\\pi_A$ never distributes over any set operator"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Projection *always* distributes over union: both sides equal `{1}`.",
+        "B": "Here $\\pi_A(R - S) = \\{1\\}$ whereas $\\pi_A(R) - \\pi_A(S) = \\emptyset$, so they differ.",
+        "D": "Projection always distributes over union ($\\cup$)."
+      },
+      "explanationMarkdown": "$R \\cap S = \\emptyset$ so $\\pi_A(R \\cap S) = \\emptyset$, whereas $\\pi_A(R) \\cap \\pi_A(S) = \\{1\\} \\cap \\{1\\} = \\{1\\}$. Projection distributes over $\\cup$, **not** over $\\cap$ or $-$.",
+      "trapTag": "project-over-intersect-trap",
+      "tags": [
+        "relational-algebra",
+        "equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In the fundamental-operator expansion of division:\n\n$$R \\div S = \\pi_A(R) - \\pi_A((\\pi_A(R) \\times S) - R)$$\n\nWhat does the subexpression $(\\pi_A(R) \\times S) - R$ compute?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every `(A, B)` pair that `A` actually holds in `R`"
+        },
+        {
+          "key": "B",
+          "text": "All missing `(A, B)` pairs disqualifying an `A` value"
+        },
+        {
+          "key": "C",
+          "text": "Extra `B` values in `R` that do not exist inside `S`"
+        },
+        {
+          "key": "D",
+          "text": "The intersection of all attributes shared by `R` and `S`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That is just `R` itself (projected onto matching `B`s), not the difference.",
+        "C": "Subtracting `R` from $\\pi_A(R) \\times S$ removes pairs present in `R`, never extra `B` values.",
+        "D": "The result holds pairs of schema `(A, B)`, not shared attributes."
+      },
+      "explanationMarkdown": "$\\pi_A(R) \\times S$ builds every **required** `(a, b)` combination. Subtracting `R` leaves the **missing** `(a, b)` pairs; projecting `A` flags the disqualified candidates so removing them from $\\pi_A(R)$ yields the winners.",
+      "trapTag": "division-derivation-meaning",
+      "tags": [
+        "relational-algebra",
+        "division"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-035",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "stemMarkdown": "`Emp(eid, dept_no)` has 50 tuples; `dept_no` is a **nullable** foreign key referencing `Dept(dept_no)` (which has 8 tuples, primary key `dept_no`). Suppose 10 employees have `dept_no = NULL`, and 3 departments have no employees. How many tuples does the **full outer natural join** `Emp ⟗ Dept` return?",
+      "answer": {
+        "numericValue": 53,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The 40 employees with valid `dept_no` each match exactly 1 department (`40` rows). The 10 employees with `NULL` do not match any department (`+10` rows). The 3 empty departments have no employees (`+3` rows). Total: `40 + 10 + 3 = 53`.",
+      "trapTag": "full-outer-join-fk-nulls",
+      "tags": [
+        "relational-algebra",
+        "join",
+        "numerical"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/select-and-project.md",
+        "notes/dbms/relational-algebra/cartesian-product-join-and-division.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "To optimize $\\pi_{ename}(Emp \\bowtie_{Emp.dno = Dept.dno} Dept)$ where `Emp` has 1M rows and 20 columns, a query optimizer pushes a projection onto `Emp` before the join. Which projection is **safe**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\pi_{ename}(Emp)$ (drop everything except output)"
+        },
+        {
+          "key": "B",
+          "text": "$\\pi_{ename, dno}(Emp)$"
+        },
+        {
+          "key": "C",
+          "text": "$\\pi_{dno}(Emp)$ (keep only the join key)"
+        },
+        {
+          "key": "D",
+          "text": "Pushing $\\pi$ below a join is never valid"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Dropping `dno` makes the join condition `Emp.dno = Dept.dno` impossible to evaluate.",
+        "C": "Dropping `ename` loses the column required by the final outer projection.",
+        "D": "Pushing projection below joins is a core optimization whenever join and output attributes are retained."
+      },
+      "explanationMarkdown": "Before a join, projection may drop unused columns as long as it keeps **both** the attributes referenced by the join condition (`dno`) and those needed later (`ename`).",
+      "trapTag": "push-projection-below-join",
+      "tags": [
+        "relational-algebra",
+        "optimization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-algebra-prac-037",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-algebra/set-operators.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Union-compatible relations `R` and `S` have `|R| = 12` and `|S| = 7` tuples. What is the **largest** possible number of tuples in `R - S` minus the **smallest** possible number of tuples in `R - S`?",
+      "answer": {
+        "numericValue": 7,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "If `R` and `S` are disjoint, `|R - S| = 12` (max). If `S ⊆ R`, `|R - S| = 12 - 7 = 5` (min). The range between max and min is `12 - 5 = 7`.",
+      "trapTag": "difference-cardinality-range",
+      "tags": [
+        "relational-algebra",
+        "set-operators",
+        "numerical"
       ],
       "status": "IN_REVIEW"
     }

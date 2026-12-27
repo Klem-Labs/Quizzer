@@ -146,22 +146,22 @@
         },
         {
           "key": "C",
-          "text": "The process as a single unit"
+          "text": "Each user thread separately"
         },
         {
           "key": "D",
-          "text": "Each user thread separately"
+          "text": "The process as a single unit"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "That describes kernel-level threads.",
         "B": "The library is ordinary user code inside the process, not something the kernel schedules on its own.",
-        "D": "The kernel does not know that these threads exist, so it cannot schedule them."
+        "C": "The kernel does not know that these threads exist, so it cannot schedule them."
       },
       "explanationMarkdown": "With pure user-level threads, all thread management happens in the application through a thread library. The kernel sees only the process.",
       "trapTag": "ult-kernel-awareness",
@@ -251,19 +251,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The combined approach, with user threads mapped to a smaller number of kernel threads"
+          "text": "Combined M:N mapping user threads onto fewer KLTs"
         },
         {
           "key": "B",
-          "text": "Pure user-level threads"
+          "text": "Pure user-level threads inside one kernel thread"
         },
         {
           "key": "C",
-          "text": "Eight separate processes"
+          "text": "Eight separate OS processes communicating via IPC"
         },
         {
           "key": "D",
-          "text": "One process with a single thread"
+          "text": "A single process containing one execution thread"
         }
       ],
       "answer": {
@@ -390,7 +390,7 @@
       "options": [
         {
           "key": "A",
-          "text": "It prints 15"
+          "text": "It prints 5"
         },
         {
           "key": "B",
@@ -398,7 +398,7 @@
         },
         {
           "key": "C",
-          "text": "It prints 5"
+          "text": "It prints 15"
         },
         {
           "key": "D",
@@ -407,11 +407,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "The child changes its own copy of `x`. The parent's copy does not change.",
+        "C": "The child changes its own copy of `x`. The parent's copy does not change.",
         "B": "`wait` returns when the child ends.",
         "D": "Only the parent reaches `printf`."
       },
@@ -477,114 +477,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "os-threads-prac-010",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/threads/threading-issues.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What does **deferred cancellation** of a thread mean?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The target ends only when the whole process ends"
-        },
-        {
-          "key": "B",
-          "text": "Another thread stops the target immediately"
-        },
-        {
-          "key": "C",
-          "text": "The target thread checks at intervals whether it should end, and ends itself"
-        },
-        {
-          "key": "D",
-          "text": "The kernel ends the target when its time slice runs out"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Then there would be no cancellation of a single thread at all.",
-        "B": "That is asynchronous cancellation.",
-        "D": "Time slices are about scheduling, not cancellation."
-      },
-      "explanationMarkdown": "With deferred cancellation the target thread can finish its current work and release resources before it ends. Asynchronous cancellation can stop it in the middle of an update.",
-      "trapTag": "deferred-cancellation",
-      "tags": [
-        "threads"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-threads-prac-011",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "OA_TRICK",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/threads/thread-basics.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Why do threads have no **suspended** state of their own?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A thread can never be blocked"
-        },
-        {
-          "key": "B",
-          "text": "Swapping out a process removes its address space, so all its threads go with it"
-        },
-        {
-          "key": "C",
-          "text": "Threads do not use main memory"
-        },
-        {
-          "key": "D",
-          "text": "Only the running thread is ever kept in memory"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Threads do block. Running, ready and blocked are their main states.",
-        "C": "Each thread has a stack and uses the memory of its process.",
-        "D": "Ready and blocked threads also stay in memory with their process."
-      },
-      "explanationMarkdown": "Suspension is about moving a process image out of main memory. The threads share that image, so it applies to the process as a whole.",
-      "trapTag": "thread-suspend-state",
-      "tags": [
-        "threads"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "os-threads-prac-012",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
@@ -610,7 +502,7 @@
         },
         {
           "key": "B",
-          "text": "The switch needs a mode switch into the kernel"
+          "text": "The address space has to be replaced"
         },
         {
           "key": "C",
@@ -618,18 +510,18 @@
         },
         {
           "key": "D",
-          "text": "The address space has to be replaced"
+          "text": "The switch needs a mode switch into the kernel"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Open files are shared by the threads and are not touched.",
         "C": "Swapping has nothing to do with a thread switch.",
-        "D": "Both threads use the same address space, so it stays in place."
+        "B": "Both threads use the same address space, so it stays in place."
       },
       "explanationMarkdown": "The kernel schedules kernel-level threads, so control must pass through it. User-level threads are switched by a library in user mode.",
       "trapTag": "klt-switch-cost",
@@ -687,6 +579,657 @@
       },
       "explanationMarkdown": "On one processor, threads help when some of them wait: another ready thread can use the CPU. They do not add computing power. Scalability for calculations needs more processors.",
       "trapTag": "multithreading-benefit",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Thread T1 opens a file and stores its descriptor in a global variable inside process P. Later, sibling thread T2 reads from that descriptor. Why does this work without IPC?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T1 and T2 share P's data section and open files"
+        },
+        {
+          "key": "B",
+          "text": "T1 and T2 share a single execution stack"
+        },
+        {
+          "key": "C",
+          "text": "The kernel copies all globals between processes"
+        },
+        {
+          "key": "D",
+          "text": "T2 shares T1's private CPU register set"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Each thread has its own execution stack; stacks are not shared.",
+        "C": "T1 and T2 live inside the same process, so no cross-process copy occurs.",
+        "D": "Register sets are private to each thread and saved per thread."
+      },
+      "explanationMarkdown": "Threads of the same process share code, data, heap, and OS resources such as open files, allowing direct sharing without interprocess copying.",
+      "trapTag": "threads-share-fd-and-globals",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which thread operation deallocates a thread's saved register context and execution stacks while leaving its parent process running?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spawn"
+        },
+        {
+          "key": "B",
+          "text": "Block"
+        },
+        {
+          "key": "C",
+          "text": "Unblock"
+        },
+        {
+          "key": "D",
+          "text": "Finish"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Spawn creates a new thread alongside a process or existing thread.",
+        "B": "Block preserves the thread's context while it waits for an event.",
+        "C": "Unblock moves a waiting thread back to the ready queue."
+      },
+      "explanationMarkdown": "The four basic thread operations are spawn, block, unblock, and finish. When a thread finishes, its register context and stacks are deallocated.",
+      "trapTag": "thread-finish-operation",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A process calls `pid_t r = fork();` and the OS fails to create a child process (for example, out of process slots). What value is assigned to `r` in the parent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "The parent's own PID"
+        },
+        {
+          "key": "C",
+          "text": "A negative integer"
+        },
+        {
+          "key": "D",
+          "text": "A positive placeholder PID"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`0` is returned only to a newly created child on success.",
+        "B": "`fork()` never returns the parent's own PID.",
+        "D": "A positive return value signals success and equals the new child's PID."
+      },
+      "explanationMarkdown": "`fork()` returns `0` to the child, the child's positive PID to the parent on success, and a negative value to the parent on failure (with no child created).",
+      "trapTag": "fork-failure-return-value",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A single-threaded process calls `exec()` successfully without calling `fork()` first. How many processes exist immediately after `exec()` succeeds?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 (the same process runs the new program)"
+        },
+        {
+          "key": "B",
+          "text": "2 (old program and new program run together)"
+        },
+        {
+          "key": "C",
+          "text": "0 (the old process exits without replacement)"
+        },
+        {
+          "key": "D",
+          "text": "2 (parent pauses until the child finishes)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`fork()` creates a second process; `exec()` does not.",
+        "C": "`exec()` replaces the memory image with the new program rather than exiting.",
+        "D": "Parent-child spawning happens via `fork()`, not standalone `exec()`."
+      },
+      "explanationMarkdown": "`exec()` creates no new process; it replaces the calling process's memory image with the new program.",
+      "trapTag": "exec-without-fork-process-count",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-018",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "language": "c",
+      "stemMarkdown": "Assume every `fork()` succeeds. How many times is `hi` printed?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    if (fork() && fork()) {\n        fork();\n    }\n    printf(\"hi\\n\");\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "8"
+        },
+        {
+          "key": "B",
+          "text": "6"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "4"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "8 assumes all three `fork()` calls run unconditionally in every process.",
+        "B": "6 ignores short-circuiting of `&&` when the first `fork()` returns 0.",
+        "C": "3 misses the child created by the `fork()` inside the `if` body."
+      },
+      "explanationMarkdown": "First `fork()`: child C1 gets `0`, short-circuits `&&`, prints `hi` (1). Parent P0 gets non-zero, runs second `fork()`: child C2 gets `0`, skips `if`, prints `hi` (2). Parent P0 enters `if`, runs third `fork()` creating C3; both P0 and C3 print `hi` (4 total).",
+      "trapTag": "fork-logical-and-short-circuit",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "On a uniprocessor, process P1 has threads A and B, and process P2 has thread C. Thread A blocks on disk I/O. Which statement is true about the next execution step?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A and B both become blocked because they share P1"
+        },
+        {
+          "key": "B",
+          "text": "Picking B stays in P1; picking C requires a process switch"
+        },
+        {
+          "key": "C",
+          "text": "Picking B and picking C carry identical switching overhead"
+        },
+        {
+          "key": "D",
+          "text": "The CPU must sit idle until A's disk I/O completes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Assuming kernel-supported threads, B remains ready when A blocks.",
+        "C": "Switching A → C changes address spaces and costs more than A → B.",
+        "D": "With ready threads B and C available, the CPU interleaves onto one of them."
+      },
+      "explanationMarkdown": "On a uniprocessor, interleaving lets another ready thread run when A blocks. Switching A → B stays inside P1, whereas A → C switches to P2's process context.",
+      "trapTag": "uniprocessor-thread-interleaving",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-020",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "language": "c",
+      "stemMarkdown": "Assume every `fork()` succeeds. What is guaranteed about the output?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    for (int i = 0; i < 2; i++) {\n        if (fork() == 0) {\n            printf(\"C\\n\");\n            break;\n        }\n        printf(\"P\\n\");\n    }\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 lines of P and 2 lines of C (3 processes total)"
+        },
+        {
+          "key": "B",
+          "text": "2 lines of P and 3 lines of C (4 processes total)"
+        },
+        {
+          "key": "C",
+          "text": "3 lines of P and 2 lines of C (4 processes total)"
+        },
+        {
+          "key": "D",
+          "text": "1 line of P and 3 lines of C (4 processes total)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Each child executes `break`, so children never loop to call `fork()` again.",
+        "C": "Only the single parent completes both iterations, printing P twice.",
+        "D": "The parent prints P once per iteration (twice), not once total."
+      },
+      "explanationMarkdown": "At `i = 0`, parent spawns C1; C1 prints `C` and breaks, parent prints `P`. At `i = 1`, only parent spawns C2; C2 prints `C` and breaks, parent prints `P`. Total: 3 processes, 2 `P` and 2 `C`.",
+      "trapTag": "fork-loop-child-break",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-021",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "language": "c",
+      "stemMarkdown": "Assume every `fork()` succeeds. How many times is `*` printed?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    if (fork() || fork()) {\n        fork();\n    }\n    printf(\"*\\n\");\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "4"
+        },
+        {
+          "key": "B",
+          "text": "6"
+        },
+        {
+          "key": "C",
+          "text": "5"
+        },
+        {
+          "key": "D",
+          "text": "8"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "4 misses one child from either the parent branch or the C1 branch.",
+        "B": "6 wrongly runs the second `fork()` inside the original parent too.",
+        "D": "8 ignores both short-circuiting and the false `(0 || 0)` grandchild path."
+      },
+      "explanationMarkdown": "First `fork()`: P0 gets non-zero, short-circuits `||`, enters `if`, and calls 3rd `fork()` → `{P0, C2}` (2). Child C1 gets `0`, runs 2nd `fork()`: C1 gets non-zero, enters `if`, calls 3rd `fork()` → `{C1, C4}` (2); grandchild C3 gets `0`, skips `if` → `{C3}` (1). Total = `5`.",
+      "trapTag": "fork-logical-or-short-circuit",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-022",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md",
+        "notes/os/threads/thread-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "language": "c",
+      "stemMarkdown": "Assume `fork()` succeeds and output is flushed on `\\n`. What exact lines are printed, in order?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n#include <sys/wait.h>\n\nint g = 1;\nint main(void) {\n    int l = 2;\n    if (fork() == 0) {\n        g += 3;\n        l += 4;\n        printf(\"%d %d\\n\", g, l);\n    } else {\n        wait(NULL);\n        printf(\"%d %d\\n\", g, l);\n    }\n    return 0;\n}\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "`4 6` then `4 2`"
+        },
+        {
+          "key": "B",
+          "text": "`4 6` then `1 2`"
+        },
+        {
+          "key": "C",
+          "text": "`1 2` then `4 6`"
+        },
+        {
+          "key": "D",
+          "text": "`4 6` then `4 6`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Unlike threads, a forked child does not share global variable `g` with its parent.",
+        "C": "`wait(NULL)` blocks the parent until the child prints and terminates.",
+        "D": "`fork()` duplicates the entire address space, isolating both `g` and `l`."
+      },
+      "explanationMarkdown": "`wait(NULL)` ensures the child prints first (`4 6`). Because `fork()` gives the child a separate copy of both global data and stack, the parent still prints `1 2`.",
+      "trapTag": "fork-global-vs-local-isolation",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/threading-issues.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A four-thread process runs on a UNIX variant where `fork()` duplicates **only the calling thread** (T1). At the moment T1 calls `fork()`, thread T2 holds a mutex protecting a shared allocator. The child skips `exec()` and calls `malloc()`, needing that mutex. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T2 in the parent releases the lock inside the child too"
+        },
+        {
+          "key": "B",
+          "text": "The kernel rejects `fork()` whenever any mutex is locked"
+        },
+        {
+          "key": "C",
+          "text": "The child automatically promotes itself to run T2's code"
+        },
+        {
+          "key": "D",
+          "text": "The child deadlocks forever because T2 does not exist in it"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Parent and child have separate address spaces, so T2's unlock only affects the parent.",
+        "B": "UNIX `fork()` does not inspect user-space mutexes before duplicating memory.",
+        "C": "A forked child duplicating only T1 has no T2 thread to finish or unlock the mutex."
+      },
+      "explanationMarkdown": "Duplicating only the calling thread copies the locked mutex state without copying T2. Since T2's future unlock happens only in the parent's address space, the child deadlocks unless it calls `exec()` right away.",
+      "trapTag": "fork-single-thread-mutex-deadlock",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A process runs 100 threads on a 4-core OS with **pure user-level threads (M:1)** versus **pure kernel-level threads (1:1)** versus **combined (M:4)**. Compare maximum parallel CPU cores used by this process and behavior when 1 thread issues a blocking `read()`.",
+      "options": [
+        {
+          "key": "A",
+          "text": "M:1 uses 1 core (all block); 1:1 and M:4 use 4 (others run)"
+        },
+        {
+          "key": "B",
+          "text": "M:1 and M:4 use 1 core; only 1:1 runs across 4 cores"
+        },
+        {
+          "key": "C",
+          "text": "All three use 4 cores; only M:1 blocks all 100 threads"
+        },
+        {
+          "key": "D",
+          "text": "M:1 uses 1 core (others run); 1:1 and M:4 block all 100"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The combined M:4 approach maps onto 4 kernel threads, so it uses all 4 cores.",
+        "C": "Pure M:1 exposes only 1 schedulable entity to the kernel, so it uses at most 1 core.",
+        "D": "This reverses blocking behavior between M:1 and kernel-backed models."
+      },
+      "explanationMarkdown": "Pure ULTs (M:1) run on at most 1 core and stall completely on a blocking syscall. Both 1:1 KLTs and combined M:4 keep other threads running and can saturate 4 cores.",
+      "trapTag": "ult-klt-combined-matrix",
+      "tags": [
+        "threads"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-threads-prac-025",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/threads/user-and-kernel-level-threads.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statements accurately describe classic thread-to-process or user-to-kernel thread relationships?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Traditional UNIX is 1:1 (each thread is its own process)"
+        },
+        {
+          "key": "B",
+          "text": "Linux maps all user threads onto a single kernel thread"
+        },
+        {
+          "key": "C",
+          "text": "Emerald exemplifies 1:M, allowing thread migration across processes"
+        },
+        {
+          "key": "D",
+          "text": "Windows NT and Solaris allow multiple threads in one process"
+        },
+        {
+          "key": "E",
+          "text": "Pure ULTs let the kernel schedule different threads on different CPUs"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Linux is M:1 for threads-to-processes, but 1:1 for user-to-kernel threads.",
+        "E": "The kernel is unaware of pure ULTs and cannot dispatch them across CPUs."
+      },
+      "explanationMarkdown": "Traditional UNIX used one thread per process (1:1); Windows NT/Solaris/Linux put many threads in one process (M:1 in that sense, while Linux is 1:1 user-to-kernel); Emerald migrated threads across processes (1:M).",
+      "trapTag": "thread-process-mapping-msq",
       "tags": [
         "threads"
       ],

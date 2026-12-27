@@ -196,7 +196,7 @@
         },
         {
           "key": "B",
-          "text": "The dispatcher may pick a process that cannot run yet"
+          "text": "A process that finishes its I/O can never run again"
         },
         {
           "key": "C",
@@ -204,75 +204,21 @@
         },
         {
           "key": "D",
-          "text": "A process that finishes its I/O can never run again"
+          "text": "The dispatcher may pick a process that cannot run yet"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "New processes join the not running state as usual.",
         "C": "One processor still runs one process at a time.",
-        "D": "It stays in the queue and will be selected later."
+        "B": "It stays in the queue and will be selected later."
       },
       "explanationMarkdown": "\"Not running\" mixes processes that are ready with processes that are blocked. The five-state model separates them, so the dispatcher looks only at ready ones.",
       "trapTag": "two-state-problem",
-      "tags": [
-        "processes"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-processes-prac-005",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/processes/process-and-pcb.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What makes it possible to interrupt a process and later resume it as if nothing had happened?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The information saved in its process control block"
-        },
-        {
-          "key": "B",
-          "text": "Its priority"
-        },
-        {
-          "key": "C",
-          "text": "The copy of its program file on disk"
-        },
-        {
-          "key": "D",
-          "text": "Its entry in the file table"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "Priority affects when it runs, not where it continues.",
-        "C": "The file holds the code, not the register contents or the program counter.",
-        "D": "File tables describe files, not the execution state of a process."
-      },
-      "explanationMarkdown": "The PCB holds the program counter, context data, state and other attributes. The OS restores them when the process is dispatched again.",
-      "trapTag": "pcb-purpose",
       "tags": [
         "processes"
       ],
@@ -413,11 +359,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Bounds violation"
+          "text": "Protection error"
         },
         {
           "key": "B",
-          "text": "Protection error"
+          "text": "Bounds violation"
         },
         {
           "key": "C",
@@ -430,11 +376,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "This is about accessing a memory location that is not allowed.",
+        "B": "This is about accessing a memory location that is not allowed.",
         "C": "This is about using an instruction reserved for the OS.",
         "D": "This is about data of the wrong type or data that was not initialised."
       },
@@ -494,60 +440,6 @@
       },
       "explanationMarkdown": "When the OS creates a process at the explicit request of another process, it is process spawning. The shell is the parent and the new process is the child.",
       "trapTag": "spawning",
-      "tags": [
-        "processes"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-processes-prac-010",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/processes/process-switching.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A clock interrupt arrives, and the OS decides that the current process may continue. What took place?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A mode switch, but no process switch"
-        },
-        {
-          "key": "B",
-          "text": "Both a mode switch and a process switch"
-        },
-        {
-          "key": "C",
-          "text": "A process switch, but no mode switch"
-        },
-        {
-          "key": "D",
-          "text": "Neither"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "The same process stays in the Running state.",
-        "C": "The interrupt handler runs in kernel mode, so the mode did change.",
-        "D": "Handling the interrupt required kernel mode."
-      },
-      "explanationMarkdown": "An interrupt always transfers control to the OS in kernel mode. It leads to a process switch only if a different process is dispatched.",
-      "trapTag": "interrupt-no-switch",
       "tags": [
         "processes"
       ],
@@ -628,19 +520,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Activate the Blocked/suspend process"
+          "text": "Activate the Blocked/suspend process first"
         },
         {
           "key": "B",
-          "text": "Swap out all processes and wait for an interrupt"
+          "text": "Swap out every process and wait on an IRQ"
         },
         {
           "key": "C",
-          "text": "Move a blocked process straight to Running"
+          "text": "Dispatch a blocked process straight to CPU"
         },
         {
           "key": "D",
-          "text": "Swap out a blocked process and activate the Ready/suspend process"
+          "text": "Swap out one blocked; activate Ready/suspend"
         }
       ],
       "answer": {
@@ -684,6 +576,633 @@
       },
       "explanationMarkdown": "Three processes are running, one on each processor. The other $12 - 3 = 9$ can all be ready if none of them is blocked.",
       "trapTag": "max-running",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A running process is preempted because a higher-priority process becomes runnable. Which state transition does the preempted process take in the five-state model?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Running → Blocked"
+        },
+        {
+          "key": "B",
+          "text": "Running → Exit"
+        },
+        {
+          "key": "C",
+          "text": "Running → New"
+        },
+        {
+          "key": "D",
+          "text": "Running → Ready"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "It is not waiting for I/O or any event, only for the CPU.",
+        "B": "Preemption pauses the process rather than terminating it.",
+        "C": "New is only for newly created, unadmitted processes."
+      },
+      "explanationMarkdown": "Preemption, time-slice expiry, and voluntary yielding all move a Running process back to **Ready**, since it only needs the CPU to resume.",
+      "trapTag": "preemption-running-to-ready",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-and-pcb.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Three terminal users simultaneously launch `/usr/bin/python3`. How many distinct programs and how many PCBs exist for these launches?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 program, 3 PCBs"
+        },
+        {
+          "key": "B",
+          "text": "3 programs, 1 PCB"
+        },
+        {
+          "key": "C",
+          "text": "3 programs, 3 PCBs"
+        },
+        {
+          "key": "D",
+          "text": "1 program, 1 PCB"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Each executing instance needs its own PCB, not one shared PCB.",
+        "C": "All three launches run the same single executable program file.",
+        "D": "A single PCB cannot track three independent execution states."
+      },
+      "explanationMarkdown": "A program is a passive file on disk (1 copy). Each execution is an independent process with its own PCB (3 PCBs).",
+      "trapTag": "one-program-many-pcbs",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-creation-and-termination.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "When the OS automatically launches a background spooling daemon on behalf of users rather than at a user command's explicit spawn request, which process-creation event is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "New batch job"
+        },
+        {
+          "key": "B",
+          "text": "Interactive logon"
+        },
+        {
+          "key": "C",
+          "text": "Created by OS to provide a service"
+        },
+        {
+          "key": "D",
+          "text": "Spawned by an existing user process"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Batch jobs arrive from a submitted job stream, not OS service setup.",
+        "B": "Interactive logon creates a session process when a user logs in.",
+        "D": "No existing user process explicitly requested the daemon via spawning."
+      },
+      "explanationMarkdown": "The four creation events are: new batch job, interactive logon, created by the OS to provide a service (such as printing), and spawned by an existing process.",
+      "trapTag": "os-service-process-creation",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/suspended-processes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Both `Ready/suspend` and `Blocked/suspend` reside on secondary memory. What separates the two states?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ready/suspend can be killed by its parent; Blocked/suspend cannot"
+        },
+        {
+          "key": "B",
+          "text": "Ready/suspend awaits no event; Blocked/suspend awaits an event"
+        },
+        {
+          "key": "C",
+          "text": "Ready/suspend keeps its stack in RAM; Blocked/suspend keeps none"
+        },
+        {
+          "key": "D",
+          "text": "Ready/suspend runs directly on disk; Blocked/suspend waits in RAM"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Parent termination is not what distinguishes Ready/suspend from Blocked/suspend.",
+        "C": "Both suspended states are swapped out to secondary memory.",
+        "D": "Processes cannot execute directly from disk; both live in secondary memory."
+      },
+      "explanationMarkdown": "A `Ready/suspend` process is ready to execute as soon as it is activated into RAM. A `Blocked/suspend` process is both on disk and waiting for an event.",
+      "trapTag": "ready-suspend-vs-blocked-suspend",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-switching.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A running program deliberately invokes an OS service to open a file, transferring control to kernel mode. Which mechanism is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "External I/O interrupt"
+        },
+        {
+          "key": "B",
+          "text": "Hardware clock interrupt"
+        },
+        {
+          "key": "C",
+          "text": "Supervisor call"
+        },
+        {
+          "key": "D",
+          "text": "Memory fault trap"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "An I/O interrupt comes asynchronously from an external device.",
+        "B": "A clock interrupt comes from the timer, not an explicit program request.",
+        "D": "A trap is triggered by an internal error or exception condition."
+      },
+      "explanationMarkdown": "A supervisor call (system call) is the deliberate request from a running program to invoke an OS service, which may even move the caller to Blocked.",
+      "trapTag": "supervisor-call-vs-trap-irq",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-019",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-and-pcb.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which fields inside a PCB belong strictly to the **process identification** group (not state information and not control information)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Identifier of the process itself"
+        },
+        {
+          "key": "B",
+          "text": "User identifier owning the process"
+        },
+        {
+          "key": "C",
+          "text": "Identifier of the parent process"
+        },
+        {
+          "key": "D",
+          "text": "User-visible CPU registers"
+        },
+        {
+          "key": "E",
+          "text": "Interprocess communication flags"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "D": "Register contents belong to process state information.",
+        "E": "IPC structures belong to process control information."
+      },
+      "explanationMarkdown": "Process identification contains the three identifiers: process ID, parent process ID, and user ID.",
+      "trapTag": "pcb-identification-group",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/suspended-processes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Trace process P in the seven-state model:\n\n1. Created (`New`), then admitted straight to disk due to low RAM.\n2. Activated into RAM, then dispatched to CPU.\n3. Issues a blocking disk read, then is swapped out to disk.\n4. The disk read finishes while RAM is still full.\n\nWhat is P's final state and how many state transitions occurred from `New` onward?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ready/suspend; 6 transitions"
+        },
+        {
+          "key": "B",
+          "text": "Ready; 6 transitions"
+        },
+        {
+          "key": "C",
+          "text": "Ready/suspend; 5 transitions"
+        },
+        {
+          "key": "D",
+          "text": "Blocked/suspend; 5 transitions"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "RAM is still full, so P cannot jump from Blocked/suspend straight to Ready.",
+        "C": "Counting carefully: New→R/S→R→Run→B→B/S→R/S is 6 edges, not 5.",
+        "D": "Once the disk read finishes, P leaves Blocked/suspend for Ready/suspend."
+      },
+      "explanationMarkdown": "Transitions: (1) New → Ready/suspend, (2) → Ready, (3) → Running, (4) → Blocked, (5) → Blocked/suspend, (6) → Ready/suspend. That is 6 transitions ending in `Ready/suspend`.",
+      "trapTag": "seven-state-trace-count",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-021",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-states.md",
+        "notes/os/processes/suspended-processes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A 4-CPU machine tracks 15 processes: 2 are in `New`, 1 is in `Exit`, 3 are in `Ready/suspend`, and 2 are in `Blocked/suspend`. At a moment when all 4 CPUs are busy, what is the **maximum** number of processes that can be in the in-memory `Ready` state?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Resident active processes = $15 - 2 - 1 - 3 - 2 = 7$. Since 4 are `Running` (one per CPU), at most $7 - 4 = 3$ can be `Ready` (when 0 are `Blocked` in RAM).",
+      "trapTag": "seven-state-max-ready-calc",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-creation-and-termination.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Three user processes abort for distinct reasons:\n\n- P1 reads an address outside its allocated segment.\n- P2 attempts to execute a non-existent machine opcode.\n- P3 attempts to execute an existing opcode reserved for kernel mode.\n\nWhich termination reasons match P1, P2, and P3 respectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Protection error, privileged instruction, invalid instruction"
+        },
+        {
+          "key": "B",
+          "text": "Bounds violation, privileged instruction, invalid instruction"
+        },
+        {
+          "key": "C",
+          "text": "Protection error, invalid instruction, privileged instruction"
+        },
+        {
+          "key": "D",
+          "text": "Bounds violation, invalid instruction, privileged instruction"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Memory address range errors are bounds violations, and P2/P3 are swapped.",
+        "B": "P2's opcode does not exist (invalid), while P3's exists for the OS (privileged).",
+        "C": "File/resource permission failures are protection errors; memory range is bounds."
+      },
+      "explanationMarkdown": "Disallowed memory access is a **bounds violation**. A non-existent instruction is an **invalid instruction**. An existing OS-only instruction is a **privileged instruction** error.",
+      "trapTag": "termination-triad-distinction",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-switching.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "While P1 runs in user mode:\n\n1. P1 calls a blocking `read()`, so the OS blocks P1, dispatches P2, and returns to user mode.\n2. Moments later a clock interrupt fires; the OS updates P2's accounting and resumes P2 in user mode.\n\nCounting each user↔kernel round-trip as one mode-switch pair, how many mode-switch pairs and how many process switches occurred?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 mode-switch pair and 1 process switch"
+        },
+        {
+          "key": "B",
+          "text": "2 mode-switch pairs and 1 process switch"
+        },
+        {
+          "key": "C",
+          "text": "2 mode-switch pairs and 2 process switches"
+        },
+        {
+          "key": "D",
+          "text": "1 mode-switch pair and 2 process switches"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The clock interrupt also entered kernel mode and returned to user mode.",
+        "C": "Event 2 kept P2 running, so it caused zero process switches.",
+        "D": "Both events crossed privilege levels, and only event 1 changed processes."
+      },
+      "explanationMarkdown": "Event 1 enters kernel mode, switches P1 → P2 (1 process switch), and returns to user mode (pair 1). Event 2 enters kernel mode, keeps P2 (0 process switches), and returns (pair 2).",
+      "trapTag": "count-mode-vs-process-switches",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/process-and-pcb.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "An OS moves from contiguous process images to paging/segmentation. What changes about how a process image is placed and tracked by the OS?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It can occupy multiple non-contiguous blocks, tracked across RAM and disk"
+        },
+        {
+          "key": "B",
+          "text": "The entire image must stay in RAM continuously with no disk copy"
+        },
+        {
+          "key": "C",
+          "text": "The OS no longer needs a primary process table or PCB per process"
+        },
+        {
+          "key": "D",
+          "text": "Process stacks and data stop being part of the logical process image"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Virtual memory/swapping still places parts or images on disk.",
+        "C": "The OS still tracks every process via the primary process table and PCB.",
+        "D": "The process image always includes program, data, stack, and attributes."
+      },
+      "explanationMarkdown": "Contiguous layout is only the simplest case. With paging or segmentation, a process image can span multiple blocks, and the OS tracks its locations on disk and in RAM.",
+      "trapTag": "noncontiguous-process-image",
+      "tags": [
+        "processes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-processes-prac-025",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/processes/suspended-processes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which transitions are **valid** in the seven-state process model (two suspend states)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "New → Ready/suspend (admit when RAM is tight)"
+        },
+        {
+          "key": "B",
+          "text": "Blocked/suspend → Ready (when its event completes)"
+        },
+        {
+          "key": "C",
+          "text": "Ready → Ready/suspend (suspend to free RAM)"
+        },
+        {
+          "key": "D",
+          "text": "Blocked/suspend → Running (urgent dispatch)"
+        },
+        {
+          "key": "E",
+          "text": "Blocked/suspend → Blocked (activate into RAM)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Event completion leaves the process on disk, so it moves to Ready/suspend.",
+        "D": "A process on disk waiting on an event can never jump straight to Running."
+      },
+      "explanationMarkdown": "Admitting into `Ready/suspend`, suspending `Ready → Ready/suspend`, and activating `Blocked/suspend → Blocked` are all legal transitions in the seven-state model.",
+      "trapTag": "seven-state-valid-transitions-msq",
       "tags": [
         "processes"
       ],

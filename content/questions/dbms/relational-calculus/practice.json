@@ -25,19 +25,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It works on files instead of relations"
+          "text": "It queries raw OS files instead of relational tables"
         },
         {
           "key": "B",
-          "text": "It can be used only with one relation"
+          "text": "It can reference at most one relation per query"
         },
         {
           "key": "C",
-          "text": "It can change stored data"
+          "text": "It modifies stored tuples directly in place"
         },
         {
           "key": "D",
-          "text": "It states what to retrieve, not the sequence of operations"
+          "text": "It states *what* to retrieve, not *how* to execute"
         }
       ],
       "answer": {
@@ -66,7 +66,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -120,7 +119,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -166,177 +164,13 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-calculus-prac-004",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "When is $\\exists x\\,(P(x))$ true?",
-      "options": [
-        {
-          "key": "A",
-          "text": "When $P(x)$ is true for every $x$"
-        },
-        {
-          "key": "B",
-          "text": "When $P(x)$ is false for some $x$"
-        },
-        {
-          "key": "C",
-          "text": "When $P(x)$ is true for at least one $x$"
-        },
-        {
-          "key": "D",
-          "text": "When $P(x)$ is true for exactly one $x$"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is $\\forall x\\,(P(x))$.",
-        "B": "This is the negation of the universal statement.",
-        "D": "There may be more than one."
-      },
-      "explanationMarkdown": "∃ is read as \"there exists\".",
-      "trapTag": "existential-meaning",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-calculus-prac-005",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Which formula says that **every** boat is red?",
-      "options": [
-        {
-          "key": "A",
-          "text": "$\\exists x\\,(x \\in Boats \\Rightarrow x.color = \\text{'Red'})$"
-        },
-        {
-          "key": "B",
-          "text": "$\\forall x\\,(x \\in Boats \\wedge x.color = \\text{'Red'})$"
-        },
-        {
-          "key": "C",
-          "text": "$\\forall x\\,(x \\in Boats \\Rightarrow x.color = \\text{'Red'})$"
-        },
-        {
-          "key": "D",
-          "text": "$\\exists x\\,(x \\in Boats \\wedge x.color = \\text{'Red'})$"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is already true if anything exists that is not a boat.",
-        "B": "This says that everything in the universe is a boat and is red.",
-        "D": "This says that some boat is red."
-      },
-      "explanationMarkdown": "∀ is normally used with ⇒, and ∃ with ∧.",
-      "trapTag": "universal-implication",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-calculus-prac-006",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Which formula says that **some** boat is red?",
-      "options": [
-        {
-          "key": "A",
-          "text": "$\\forall x\\,(x \\in Boats \\Rightarrow x.color = \\text{'Red'})$"
-        },
-        {
-          "key": "B",
-          "text": "$\\forall x\\,(x.color = \\text{'Red'} \\Rightarrow x \\in Boats)$"
-        },
-        {
-          "key": "C",
-          "text": "$\\exists x\\,(x \\in Boats \\wedge x.color = \\text{'Red'})$"
-        },
-        {
-          "key": "D",
-          "text": "$\\neg\\exists x\\,(x \\in Boats \\wedge x.color = \\text{'Red'})$"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This says that all boats are red.",
-        "B": "This says that only boats are red.",
-        "D": "This says that no boat is red."
-      },
-      "explanationMarkdown": "There must be a tuple that is in Boats and has the colour red.",
-      "trapTag": "some-red-boat",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-calculus-prac-007",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -350,7 +184,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Only the variables bound by ∀"
+          "text": "Only variables bound by a universal quantifier"
         },
         {
           "key": "B",
@@ -358,11 +192,11 @@
         },
         {
           "key": "C",
-          "text": "Any variable in the formula"
+          "text": "Every variable appearing anywhere in the formula"
         },
         {
           "key": "D",
-          "text": "Only the variables bound by ∃"
+          "text": "Only variables bound by an existential quantifier"
         }
       ],
       "answer": {
@@ -383,127 +217,14 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-calculus-prac-008",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/domain-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "In the query below, which variable is free?\n\n$$\\{\\langle I \\rangle \\mid \\exists F, L, S\\,(\\langle I, F, L, S \\rangle \\in Employee \\wedge S > 1000)\\}$$",
-      "options": [
-        {
-          "key": "A",
-          "text": "I"
-        },
-        {
-          "key": "B",
-          "text": "S"
-        },
-        {
-          "key": "C",
-          "text": "F and L"
-        },
-        {
-          "key": "D",
-          "text": "I and S"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "It is bound by ∃, although it is used in the condition.",
-        "C": "Both are bound by ∃.",
-        "D": "Only I is free."
-      },
-      "explanationMarkdown": "∃ binds F, L and S. The free variable I is listed on the left.",
-      "trapTag": "count-free-variables",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-calculus-prac-009",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Employee has the salaries 3000, 2000, 3000, 2000 and 1000, for five different employees. How many tuples does this query return?\n\n$$\\{E \\mid E \\in Employee \\wedge E.salary > 2000\\}$$",
-      "answer": {
-        "numericValue": 2,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "Only the two employees with 3000 satisfy the condition. A salary of exactly 2000 does not. The two tuples differ in other attributes, so both are returned.",
-      "trapTag": "trc-salary-count",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-calculus-prac-010",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/domain-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "R(A, B) = {(1, 5), (2, 5), (3, 7), (4, 9), (5, 9)}. How many tuples does this query return?\n\n$$\\{\\langle b \\rangle \\mid \\exists a\\,(\\langle a, b \\rangle \\in R)\\}$$",
-      "answer": {
-        "numericValue": 3,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "The result is the set of different B values: 5, 7 and 9.",
-      "trapTag": "drc-projection-duplicates",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-calculus-prac-011",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -553,7 +274,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -570,19 +291,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Its variable is not free"
+          "text": "The variable `t` is bound instead of remaining free"
         },
         {
           "key": "B",
-          "text": "Infinitely many tuples satisfy it"
+          "text": "Infinitely many tuples satisfy the query"
         },
         {
           "key": "C",
-          "text": "It reveals private data of employees"
+          "text": "It leaks restricted employee salary attributes"
         },
         {
           "key": "D",
-          "text": "It deletes the tuples of Employee"
+          "text": "It deletes non-matching tuples from `Employee`"
         }
       ],
       "answer": {
@@ -624,19 +345,19 @@
       "options": [
         {
           "key": "A",
-          "text": "They cannot be compared"
+          "text": "They operate on incompatible models and cannot compare"
         },
         {
           "key": "B",
-          "text": "They are equal"
+          "text": "They have equal expressive power"
         },
         {
           "key": "C",
-          "text": "Calculus can express more"
+          "text": "Safe calculus expresses strictly more queries"
         },
         {
           "key": "D",
-          "text": "Algebra can express more"
+          "text": "Relational algebra expresses strictly more queries"
         }
       ],
       "answer": {
@@ -661,11 +382,9 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "SCENARIO_DEBUG",
+      "interviewStyle": "SQL_PRACTICAL",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -678,19 +397,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Sailors who have reserved at least one boat"
+          "text": "Sailors who reserved at least one boat"
         },
         {
           "key": "B",
-          "text": "Boats that have been reserved by every sailor"
+          "text": "Boats that were reserved by every sailor"
         },
         {
           "key": "C",
-          "text": "Sailors who have reserved no boat"
+          "text": "Sailors who reserved zero boats overall"
         },
         {
           "key": "D",
-          "text": "Sailors who have reserved every boat"
+          "text": "Sailors who reserved every boat"
         }
       ],
       "answer": {
@@ -711,59 +430,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-calculus-prac-015",
-      "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 120,
-      "stemMarkdown": "How does the meaning change if the quantifiers are swapped to $\\exists R \\in Reserves\\,(\\forall B \\in Boats\\,(S.sid = R.sid \\wedge B.bid = R.bid))$?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Nothing changes"
-        },
-        {
-          "key": "B",
-          "text": "The query returns boats instead of sailors"
-        },
-        {
-          "key": "C",
-          "text": "Each boat may now have a different reservation"
-        },
-        {
-          "key": "D",
-          "text": "One single reservation would have to match every boat"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The order of ∀ and ∃ matters.",
-        "B": "The result is still about S.",
-        "C": "This is the meaning of the original order."
-      },
-      "explanationMarkdown": "With two or more boats, no reservation can have the `bid` of all of them, so no sailor qualifies.",
-      "trapTag": "quantifier-order",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-calculus-prac-016",
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
@@ -772,7 +438,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -819,119 +484,11 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-calculus-prac-017",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/domain-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "R(A, B) and S(B, C) are relations. Which query gives the natural join of R and S?",
-      "options": [
-        {
-          "key": "A",
-          "text": "$\\{\\langle a, b, c \\rangle \\mid \\langle a, b \\rangle \\in R \\wedge \\langle b, c \\rangle \\in S\\}$"
-        },
-        {
-          "key": "B",
-          "text": "$\\{\\langle a, b, c \\rangle \\mid \\langle a, b \\rangle \\in R \\vee \\langle b, c \\rangle \\in S\\}$"
-        },
-        {
-          "key": "C",
-          "text": "$\\{\\langle a, c \\rangle \\mid \\exists b\\,(\\langle a, b \\rangle \\in R \\wedge \\langle b, c \\rangle \\in S)\\}$"
-        },
-        {
-          "key": "D",
-          "text": "$\\{\\langle a, b, c \\rangle \\mid \\exists d\\,(\\langle a, b \\rangle \\in R \\wedge \\langle d, c \\rangle \\in S)\\}$"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "With OR, one missing value could be anything, so the query is unsafe.",
-        "C": "This removes B from the result.",
-        "D": "The B values are not compared, so this is a product."
-      },
-      "explanationMarkdown": "Using the same variable b in both places demands equal B values.",
-      "trapTag": "drc-join",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-calculus-prac-018",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Which formula is equivalent to $\\neg\\forall x\\,(P(x))$?",
-      "options": [
-        {
-          "key": "A",
-          "text": "$\\neg\\exists x\\,(P(x))$"
-        },
-        {
-          "key": "B",
-          "text": "$\\exists x\\,(\\neg P(x))$"
-        },
-        {
-          "key": "C",
-          "text": "$\\exists x\\,(P(x))$"
-        },
-        {
-          "key": "D",
-          "text": "$\\forall x\\,(\\neg P(x))$"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This also says that P is false for every x.",
-        "C": "This says that P holds for some x.",
-        "D": "This says that P is false for every x, which is stronger."
-      },
-      "explanationMarkdown": "\"Not all satisfy P\" means that at least one does not.",
-      "trapTag": "negation-of-forall",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-calculus-prac-019",
       "type": "MCQ_SINGLE",
       "difficulty": "HARD",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SQL_PRACTICAL",
       "tracks": [
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
@@ -947,19 +504,19 @@
       "options": [
         {
           "key": "A",
-          "text": "There is no boat for which there is a reservation by S"
+          "text": "No boat exists that S has reserved"
         },
         {
           "key": "B",
-          "text": "There is a boat for which there is a reservation by S"
+          "text": "Some boat exists that S has reserved"
         },
         {
           "key": "C",
-          "text": "There is no boat for which there is no reservation by S"
+          "text": "No boat exists that S has *not* reserved"
         },
         {
           "key": "D",
-          "text": "There is a boat for which there is no reservation by S"
+          "text": "Some boat exists that S has *not* reserved"
         }
       ],
       "answer": {
@@ -980,98 +537,13 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-calculus-prac-020",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Reserves(sid, bid) = {(1, 101), (1, 102), (2, 101), (3, 102), (3, 101), (4, 102)} and Boats has the bids 101 and 102. How many sailors from {1, 2, 3, 4} satisfy \"for all boats there is a reservation\"?",
-      "answer": {
-        "numericValue": 2,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "Sailors 1 and 3 have reserved both boats. Sailors 2 and 4 have reserved one each.",
-      "trapTag": "forall-count",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-calculus-prac-021",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What does $t.salary$, also written $t[salary]$, mean in a TRC query?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The table `salary` in schema t"
-        },
-        {
-          "key": "B",
-          "text": "The set of all salaries in the relation"
-        },
-        {
-          "key": "C",
-          "text": "The value of the attribute `salary` in tuple t"
-        },
-        {
-          "key": "D",
-          "text": "The number of tuples with a salary"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "`t` is a variable, not a schema.",
-        "B": "`t` stands for one tuple at a time.",
-        "D": "Nothing is counted."
-      },
-      "explanationMarkdown": "A tuple variable gives access to the fields of the tuple by name.",
-      "trapTag": "attribute-notation",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-calculus-prac-022",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1084,19 +556,19 @@
       "options": [
         {
           "key": "A",
-          "text": "∃ may not be used with a comparison"
+          "text": "Quantifier `∃` cannot wrap arithmetic comparisons"
         },
         {
           "key": "B",
-          "text": "`Employee` must be written on the left of the bar"
+          "text": "`Employee` belongs to the left side of the bar"
         },
         {
           "key": "C",
-          "text": "The result variable E is bound by ∃, but it must be free"
+          "text": "Result variable `E` is bound instead of free"
         },
         {
           "key": "D",
-          "text": "The query returns all attributes"
+          "text": "Tuple variables cannot return full table rows"
         }
       ],
       "answer": {
@@ -1117,122 +589,13 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-relational-calculus-prac-023",
-      "type": "MSQ_MULTI",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "The relation Boats is **empty**. Which formulas are true?",
-      "options": [
-        {
-          "key": "A",
-          "text": "$\\forall x \\in Boats\\,(x.color = \\text{'Red'})$"
-        },
-        {
-          "key": "B",
-          "text": "$\\exists x \\in Boats\\,(x.color = \\text{'Red'})$"
-        },
-        {
-          "key": "C",
-          "text": "$\\forall x \\in Boats\\,(x.color = \\text{'Blue'})$"
-        },
-        {
-          "key": "D",
-          "text": "$\\exists x \\in Boats\\,(x.color \\neq \\text{'Red'})$"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A",
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "B": "There is no boat at all, so none can be red.",
-        "D": "This also needs at least one boat."
-      },
-      "explanationMarkdown": "A statement about all elements of an empty set is true. An existence statement about it is false.",
-      "trapTag": "vacuous-truth",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "dbms-relational-calculus-prac-024",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/relational-calculus/domain-relational-calculus.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Which DRC query returns the names of employees in department 5, for Emp(id, name, dept)?",
-      "options": [
-        {
-          "key": "A",
-          "text": "$\\{\\langle n \\rangle \\mid \\exists i, d\\,(\\langle i, n, d \\rangle \\in Emp)\\}$"
-        },
-        {
-          "key": "B",
-          "text": "$\\{\\langle i \\rangle \\mid \\exists n, d\\,(\\langle i, n, d \\rangle \\in Emp \\wedge d = 5)\\}$"
-        },
-        {
-          "key": "C",
-          "text": "$\\{\\langle n \\rangle \\mid \\exists i, d\\,(\\langle i, n, d \\rangle \\in Emp \\wedge d = 5)\\}$"
-        },
-        {
-          "key": "D",
-          "text": "$\\{\\langle n, d \\rangle \\mid \\exists i\\,(\\langle i, n, d \\rangle \\in Emp \\wedge d = 5)\\}$"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This does not test the department.",
-        "B": "This returns ids, not names.",
-        "D": "This returns the department too."
-      },
-      "explanationMarkdown": "Only the name is free. The id and the department are bound by ∃.",
-      "trapTag": "drc-constant",
-      "tags": [
-        "relational-calculus"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-relational-calculus-prac-025",
       "type": "NUMERICAL",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SQL_PRACTICAL",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -1250,6 +613,709 @@
       "trapTag": "trc-join-count",
       "tags": [
         "relational-calculus"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In database interviews, why is **SQL** described as closer to **relational calculus** than to relational algebra?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SQL forces engineers to pick join algorithms"
+        },
+        {
+          "key": "B",
+          "text": "SQL eliminates all duplicate rows automatically"
+        },
+        {
+          "key": "C",
+          "text": "SQL relies strictly on domain variables per column"
+        },
+        {
+          "key": "D",
+          "text": "SQL specifies the desired result, not step order"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Choosing join algorithms and execution order is procedural—the query optimizer handles that by compiling SQL into relational algebra.",
+        "B": "Unlike relational calculus sets, SQL preserves duplicates unless `DISTINCT` is specified.",
+        "C": "SQL aliases rows like tuple variables (`FROM employee e`), not pure field-only domain variables."
+      },
+      "explanationMarkdown": "Relational calculus is **declarative** (non-procedural): users state *what* rows they want. SQL adopts that declarative style, while the engine translates it to relational algebra to execute.",
+      "trapTag": "sql-declarative-like-calculus",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SQL_PRACTICAL",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Which SQL clause directly corresponds to the existential quantifier `∃R ∈ Reserves (R.sid = S.sid ∧ R.bid = 103)` inside a TRC query over `Sailors S`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`WHERE EXISTS (SELECT 1 FROM Reserves R WHERE R.sid = S.sid AND R.bid = 103)`"
+        },
+        {
+          "key": "B",
+          "text": "`GROUP BY S.sid HAVING COUNT(*) > 103`"
+        },
+        {
+          "key": "C",
+          "text": "`WHERE NOT EXISTS (SELECT 1 FROM Reserves R WHERE R.bid = 103)`"
+        },
+        {
+          "key": "D",
+          "text": "`ORDER BY S.sid DESC` inside the outer query"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "That groups rows and checks counts against 103 rather than testing whether a matching reservation exists.",
+        "C": "That omits the `R.sid = S.sid` correlation and negates the existence check.",
+        "D": "`ORDER BY` only sorts output rows; it does not evaluate membership or existence."
+      },
+      "explanationMarkdown": "A correlated `EXISTS (SELECT 1 ...)` checks whether **at least one** tuple `R` satisfies the condition—the exact SQL counterpart of `∃R ∈ Reserves (...)`.",
+      "trapTag": "trc-exists-to-sql",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-028",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "language": "sql",
+      "stemMarkdown": "Consider the TRC query for names and ages of sailors rated above 8:\n\n$$\\{R \\mid \\exists S \\in Sailors\\,(S.rating > 8 \\wedge R.sname = S.sname \\wedge R.age = S.age)\\}$$\n\nGiven `Sailors(sid, sname, rating, age)` with rows `(1, 'Sam', 9, 30)`, `(2, 'Sam', 10, 30)`, and `(3, 'Bob', 7, 25)`, how many rows does the **TRC query** return vs `SELECT sname, age FROM Sailors WHERE rating > 8;`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TRC: 2 rows; SQL: 2 rows"
+        },
+        {
+          "key": "B",
+          "text": "TRC: 2 rows; SQL: 1 row"
+        },
+        {
+          "key": "C",
+          "text": "TRC: 1 row; SQL: 1 row"
+        },
+        {
+          "key": "D",
+          "text": "TRC: 1 row; SQL: 2 rows"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Relational calculus returns a mathematical *set*, collapsing the two identical `('Sam', 30)` tuples.",
+        "B": "That swaps set semantics (TRC) and bag semantics (SQL without `DISTINCT`).",
+        "C": "Plain SQL `SELECT` without `DISTINCT` preserves duplicates (bag semantics), so both rows appear."
+      },
+      "explanationMarkdown": "TRC queries produce a **set**—so duplicate `('Sam', 30)` merges into **1** row. Without `DISTINCT`, SQL returns **2** rows. Use `SELECT DISTINCT sname, age` to match TRC exactly.",
+      "trapTag": "trc-set-vs-sql-bag",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which TRC query is **unsafe** (can produce an infinite set of tuples over a finite database)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{t \\mid t \\in Emp \\wedge t.salary > 5000\\}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\{t \\mid t \\in Emp \\wedge t.dept \\neq 10\\}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\{t \\mid t \\in Emp \\vee t.salary = 5000\\}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\{t \\mid t \\in Emp \\wedge \\neg(t \\in Mgr)\\}$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Bounded by `t ∈ Emp`, so it can return at most `|Emp|` rows.",
+        "B": "Still bounded by `t ∈ Emp` even though it uses inequality.",
+        "D": "Negation is guarded by `t ∈ Emp`, which computes the finite set difference `Emp - Mgr`."
+      },
+      "explanationMarkdown": "The disjunction `t ∈ Emp ∨ t.salary = 5000` matches *every imaginable tuple* outside `Emp` that happens to have `salary = 5000`—an infinite set, making it **unsafe**.",
+      "trapTag": "unsafe-or-predicate",
+      "tags": [
+        "relational-calculus",
+        "query-safety"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SQL_PRACTICAL",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "To list employees who manage at least one department, someone replaces `WHERE EXISTS (SELECT 1 FROM dept d WHERE d.manager_no = e.eno)` with `FROM emp e INNER JOIN dept d ON d.manager_no = e.eno` (no `DISTINCT`). When do the two queries **disagree**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When an employee manages two or more departments"
+        },
+        {
+          "key": "B",
+          "text": "When an employee manages zero departments"
+        },
+        {
+          "key": "C",
+          "text": "When `dept` contains a row with a NULL name"
+        },
+        {
+          "key": "D",
+          "text": "Never: `EXISTS` and `INNER JOIN` are always identical"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Both queries omit employees who manage zero departments.",
+        "C": "Join equality depends only on `manager_no` and `eno`, not `d.name`.",
+        "D": "Without `DISTINCT`, `INNER JOIN` multiplies rows for one-to-many matches, while `EXISTS` returns each matching outer row once."
+      },
+      "explanationMarkdown": "Like TRC's `∃d ∈ dept (...)`, `EXISTS` acts as a semi-join: each qualifying employee appears **once**. An `INNER JOIN` without `DISTINCT` duplicates an employee once per department they manage.",
+      "trapTag": "exists-vs-join-duplicates",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SQL_PRACTICAL",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which SQL query faithfully translates the safe TRC query for sailors who have reserved **no** boat: $\\{S \\mid S \\in Sailors \\wedge \\neg\\exists R \\in Reserves\\,(R.sid = S.sid)\\}$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`SELECT * FROM Sailors S WHERE NOT EXISTS (SELECT 1 FROM Reserves R WHERE R.sid = S.sid);`"
+        },
+        {
+          "key": "B",
+          "text": "`SELECT * FROM Sailors S WHERE EXISTS (SELECT 1 FROM Reserves R WHERE R.sid <> S.sid);`"
+        },
+        {
+          "key": "C",
+          "text": "`SELECT * FROM Sailors S WHERE S.sid IN (SELECT R.sid FROM Reserves R);`"
+        },
+        {
+          "key": "D",
+          "text": "`SELECT * FROM Reserves R WHERE NOT EXISTS (SELECT 1 FROM Sailors S WHERE S.sid = R.sid);`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`R.sid <> S.sid` succeeds whenever *some other* sailor made a reservation, even if `S` reserved a boat too!",
+        "C": "That returns sailors who *have* reserved at least one boat.",
+        "D": "That flips the tables and returns orphaned reservations instead of sailors."
+      },
+      "explanationMarkdown": "Anchor the outer row with `FROM Sailors S` (matching `S ∈ Sailors`) and negate the correlated existence test with `NOT EXISTS (... WHERE R.sid = S.sid)`.",
+      "trapTag": "trc-not-exists-sql",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "SQL is declarative (calculus-like), yet every relational DBMS internally translates SQL into **relational algebra** before running it. What is the main architectural reason?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Algebra can express queries safe calculus cannot"
+        },
+        {
+          "key": "B",
+          "text": "Calculus works only with single-attribute domains"
+        },
+        {
+          "key": "C",
+          "text": "Calculus cannot represent multi-table joins"
+        },
+        {
+          "key": "D",
+          "text": "Algebra specifies an explicit plan to optimize"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Relational algebra and safe relational calculus have identical expressive power.",
+        "B": "TRC operates over full tuples, not just single attributes.",
+        "C": "TRC and DRC routinely express multi-table joins via shared keys/variables."
+      },
+      "explanationMarkdown": "Declarative calculus states *what* is desired without execution steps. Translating to procedural **relational algebra** gives the optimizer an operator tree it can reorder and execute efficiently.",
+      "trapTag": "why-sql-compiles-to-ra",
+      "tags": [
+        "relational-calculus",
+        "optimization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-033",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SQL_PRACTICAL",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md",
+        "notes/dbms/relational-calculus/domain-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statements comparing relational calculus, relational algebra, and SQL are **correct**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Safe TRC, safe DRC, and RA share equal expressive power"
+        },
+        {
+          "key": "B",
+          "text": "DRC uses explicit variables for each attribute value"
+        },
+        {
+          "key": "C",
+          "text": "SQL's `FROM` clause acts like a tuple range guard"
+        },
+        {
+          "key": "D",
+          "text": "Unsafe calculus queries always run faster than RA plans"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "D": "Unsafe queries can define infinite results and cannot be evaluated by a finite query plan."
+      },
+      "explanationMarkdown": "Safe TRC, safe DRC, and RA are relationally complete (equivalent power). DRC binds scalar field variables, and SQL's `FROM` clause restricts variables to finite stored relations—preventing unsafe queries.",
+      "trapTag": "rc-ra-sql-comparison",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SQL_PRACTICAL",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A TRC query selects sailors rated above 7 who reserved a `'Red'` boat:\n\n$$\\{S \\mid S \\in Sailors \\wedge S.rating > 7 \\wedge \\exists R \\in Reserves\\,(R.sid = S.sid \\wedge \\exists B \\in Boats\\,(B.bid = R.bid \\wedge B.color = \\text{'Red'}))\\}$$\n\nWhy does the equivalent SQL query using `INNER JOIN` across `Sailors`, `Reserves`, and `Boats` require `SELECT DISTINCT S.*`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Without `DISTINCT`, SQL drops sailors with rating 10"
+        },
+        {
+          "key": "B",
+          "text": "A sailor booking two red boats would appear twice"
+        },
+        {
+          "key": "C",
+          "text": "`INNER JOIN` ignores the `B.color = 'Red'` predicate"
+        },
+        {
+          "key": "D",
+          "text": "SQL requires `DISTINCT` on every three-table join"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`rating > 7` keeps rating 10 regardless of `DISTINCT`.",
+        "C": "`WHERE`/`ON` evaluates `B.color = 'Red'` whether or not `DISTINCT` is used.",
+        "D": "Three-table joins run cleanly without `DISTINCT`, just with bag multiplicity."
+      },
+      "explanationMarkdown": "TRC checks **existence** (`∃R ... ∃B ...`) and returns a set. In SQL, joining emits one row per qualifying `(Sailor, Reserve, Boat)` match, so `DISTINCT` restores set semantics.",
+      "trapTag": "nested-exists-vs-join-distinct",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-035",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "language": "sql",
+      "stemMarkdown": "Given `Sailors(sid)` = `{1, 2, 3}`, `Boats(bid)` = `{10, 20}`, and `Reserves(sid, bid)` = `{(1, 10), (1, 20), (2, 10), (3, 10), (3, 20), (3, 30)}`, what does this double-`NOT EXISTS` translation of `∀B ∈ Boats (∃R ∈ Reserves (...))` return?\n\n```sql\nSELECT S.sid FROM Sailors S\nWHERE NOT EXISTS (\n  SELECT 1 FROM Boats B\n  WHERE NOT EXISTS (\n    SELECT 1 FROM Reserves R\n    WHERE R.sid = S.sid AND R.bid = B.bid\n  )\n)\nORDER BY S.sid;\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1 only (3 has an extra boat 30)"
+        },
+        {
+          "key": "B",
+          "text": "1 and 3"
+        },
+        {
+          "key": "C",
+          "text": "1, 2, and 3 (every sailor appears)"
+        },
+        {
+          "key": "D",
+          "text": "Empty result set (0 rows)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Universal quantification requires reserving *every boat in `Boats`*; extra reservation `(3, 30)` does not disqualify sailor 3.",
+        "C": "For sailor 2, boat 20 has no matching row in `Reserves`, so the outer `NOT EXISTS` fails.",
+        "D": "Both sailors 1 and 3 satisfy the double negation across `{10, 20}`."
+      },
+      "explanationMarkdown": "Read literally: \"select sailors for whom there is **no boat** in `Boats` that they **failed to reserve**.\" Both `1` and `3` reserved `10` and `20`, returning **1 and 3**.",
+      "trapTag": "double-not-exists-trace",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence",
+        "sql-trace"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "An engineer tries to translate \"sailors who reserved **every Red boat**\" into SQL:\n\n```sql\nSELECT S.sid FROM Sailors S\nWHERE NOT EXISTS (\n  SELECT 1 FROM Boats B\n  WHERE B.color = 'Red'\n    AND NOT EXISTS (\n      SELECT 1 FROM Reserves R WHERE R.bid = B.bid\n    )\n);\n```\n\nWhy does this query return **wrong** results?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It forgets `R.sid = S.sid` inside the inner subquery"
+        },
+        {
+          "key": "B",
+          "text": "`B.color = 'Red'` belongs in the outer `WHERE` clause"
+        },
+        {
+          "key": "C",
+          "text": "SQL forbids nesting `NOT EXISTS` inside `NOT EXISTS`"
+        },
+        {
+          "key": "D",
+          "text": "It needs `SELECT *` instead of `SELECT 1` in subqueries"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`B` is not in scope in the outer query; filtering `B.color = 'Red'` inside the middle subquery is correct.",
+        "C": "Correlated nested `NOT EXISTS` is standard and supported by SQL engines.",
+        "D": "`EXISTS` ignores the column list; `SELECT 1` and `SELECT *` behave identically."
+      },
+      "explanationMarkdown": "Without `AND R.sid = S.sid`, the inner check only asks whether **anyone** reserved boat `B`! If every red boat was reserved by *some* sailor, the query mistakenly returns **every** sailor.",
+      "trapTag": "double-not-exists-missing-correlation",
+      "tags": [
+        "relational-calculus",
+        "sql-equivalence"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md",
+        "notes/dbms/relational-calculus/domain-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In pure TRC, `{S | ¬(S ∈ Sailors)}` is unsafe, yet SQL lets you write `WHERE NOT EXISTS (...)` freely. What SQL design rule keeps SQL negation **safe**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SQL limits `NOT EXISTS` to at most ten output rows"
+        },
+        {
+          "key": "B",
+          "text": "Every outer row must come from a finite `FROM` table"
+        },
+        {
+          "key": "C",
+          "text": "SQL converts `NOT EXISTS` into an inner join first"
+        },
+        {
+          "key": "D",
+          "text": "SQL refuses negation whenever NULL values appear"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "SQL places no arbitrary row cap on `NOT EXISTS` queries.",
+        "C": "Negation implements anti-join semantics, not inner join semantics.",
+        "D": "`NOT EXISTS` specifically handles NULLs safely (unlike `NOT IN`)."
+      },
+      "explanationMarkdown": "A SQL query's `FROM` clause plays the exact role of a TRC range guard (`S ∈ Sailors`): candidate output tuples can only come from finite stored relations, guaranteeing **domain-independent, finite results**.",
+      "trapTag": "sql-from-guards-safety",
+      "tags": [
+        "relational-calculus",
+        "query-safety"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-relational-calculus-prac-038",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/relational-calculus/tuple-relational-calculus.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which TRC queries are guaranteed to be **safe** (finite result for every finite database instance)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\{t \\mid t \\in A \\wedge \\neg(t \\in B)\\}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\{t \\mid \\neg(t \\in A) \\vee t \\in B\\}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\{t \\mid t \\in A \\vee t \\in B\\}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\{S \\mid \\forall B \\in Boats\\,(\\exists R \\in Reserves\\,(S.sid = R.sid \\wedge B.bid = R.bid))\\}$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Any tuple outside `A` satisfies `¬(t ∈ A)`, producing infinitely many tuples.",
+        "D": "Without `S ∈ Sailors`, if `Boats` is empty every imaginable tuple `S` in the universe satisfies the formula vacuously!"
+      },
+      "explanationMarkdown": "Option A is bounded by `A` (`A - B`), and Option C is bounded by `A ∪ B`. Option B has unguarded negation, and Option D omits the range guard `S ∈ Sailors` (a classic textbook bug noted in `tuple-relational-calculus.md`).",
+      "trapTag": "safe-vs-unsafe-msq",
+      "tags": [
+        "relational-calculus",
+        "query-safety"
       ],
       "status": "IN_REVIEW"
     }

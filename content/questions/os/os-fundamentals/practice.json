@@ -4,119 +4,6 @@
   "topic": "os-fundamentals",
   "questions": [
     {
-      "id": "os-os-fundamentals-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/os-fundamentals/os-roles-and-services.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is the **kernel** of an operating system?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The program in firmware that runs at power-up"
-        },
-        {
-          "key": "B",
-          "text": "All the software that comes with the computer"
-        },
-        {
-          "key": "C",
-          "text": "The text interface for entering commands"
-        },
-        {
-          "key": "D",
-          "text": "The part that stays in main memory and holds the most frequently used functions"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "That is the bootstrap program, which loads the kernel.",
-        "B": "That also includes utilities and applications.",
-        "C": "That is a shell, which is a user of kernel services."
-      },
-      "explanationMarkdown": "The kernel, or nucleus, contains the most frequently used functions of the OS. Other parts are loaded when needed.",
-      "trapTag": "kernel-definition",
-      "tags": [
-        "os-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-os-fundamentals-prac-002",
-      "type": "MSQ_MULTI",
-      "difficulty": "EASY",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/os-fundamentals/os-roles-and-services.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 75,
-      "stemMarkdown": "Which are the three stated objectives of an operating system?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Efficiency"
-        },
-        {
-          "key": "B",
-          "text": "Convenience"
-        },
-        {
-          "key": "C",
-          "text": "Compiling source code"
-        },
-        {
-          "key": "D",
-          "text": "Data mining"
-        },
-        {
-          "key": "E",
-          "text": "Ability to evolve"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A",
-          "B",
-          "E"
-        ]
-      },
-      "distractorRationales": {
-        "C": "A compiler does this. It is a utility program and not a goal of the OS itself.",
-        "D": "This is an application, not an objective of an OS."
-      },
-      "explanationMarkdown": "An OS makes the computer convenient to use, uses its resources efficiently, and allows new system functions to be added without interrupting service.",
-      "trapTag": "os-objectives",
-      "tags": [
-        "os-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "os-os-fundamentals-prac-003",
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
@@ -192,29 +79,29 @@
       "options": [
         {
           "key": "A",
-          "text": "It stays in user mode throughout"
+          "text": "Stays in user mode for the whole call"
         },
         {
           "key": "B",
-          "text": "It changes to kernel mode while the OS routine runs"
+          "text": "Switches to kernel mode only on an error"
         },
         {
           "key": "C",
-          "text": "It changes only if the call fails"
+          "text": "Switches to kernel mode for the OS routine"
         },
         {
           "key": "D",
-          "text": "It changes to kernel mode and stays there until the program ends"
+          "text": "Stays in kernel mode until the process exits"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "All system call routines run in kernel mode.",
-        "C": "The mode changes on every system call.",
+        "B": "The mode changes on every system call.",
         "D": "The mode returns to user mode when control goes back to the program."
       },
       "explanationMarkdown": "The system call is the interface to OS services. The mode bit in the PSW changes on entry and is restored on return.",
@@ -246,11 +133,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Socket"
+          "text": "Scheduling"
         },
         {
           "key": "B",
-          "text": "Scheduling"
+          "text": "Socket"
         },
         {
           "key": "C",
@@ -263,11 +150,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "These calls affect how processes get the CPU.",
+        "A": "These calls affect how processes get the CPU.",
         "C": "These calls create, end and control processes.",
         "D": "These calls work with files and directories."
       },
@@ -300,19 +187,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Keeping only one job in memory"
+          "text": "Keeping just one job resident in RAM"
         },
         {
           "key": "B",
-          "text": "Running without an operating system"
+          "text": "Executing directly without any OS"
         },
         {
           "key": "C",
-          "text": "A quick response for each interactive user"
+          "text": "Fast response for interactive users"
         },
         {
           "key": "D",
-          "text": "Using more than one CPU"
+          "text": "Splitting jobs across multiple CPUs"
         }
       ],
       "answer": {
@@ -327,60 +214,6 @@
       },
       "explanationMarkdown": "Multiprogramming keeps the CPU busy by switching when a job waits. Time sharing switches rapidly among users so that each one seems to have a computer of their own.",
       "trapTag": "multiprogramming-vs-timesharing",
-      "tags": [
-        "os-fundamentals"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-os-fundamentals-prac-007",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/os-fundamentals/evolution-of-os.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "In early **serial processing**, how did programs run?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Programs were sent to several CPUs"
-        },
-        {
-          "key": "B",
-          "text": "Several programs shared the CPU in turns"
-        },
-        {
-          "key": "C",
-          "text": "A monitor program ran batches of similar jobs one after another"
-        },
-        {
-          "key": "D",
-          "text": "The programmer used the hardware directly, with no operating system"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "That describes multiprocessing.",
-        "B": "That describes multiprogramming.",
-        "C": "That describes simple batch systems."
-      },
-      "explanationMarkdown": "Programs in machine code were loaded through input devices. Scheduling the machine and setting up each job wasted a lot of time.",
-      "trapTag": "serial-processing",
       "tags": [
         "os-fundamentals"
       ],
@@ -600,29 +433,29 @@
       "options": [
         {
           "key": "A",
-          "text": "It controls every resource except the processor"
+          "text": "It manages every device except the CPU"
         },
         {
           "key": "B",
-          "text": "It runs only once, when the computer starts"
+          "text": "It yields the CPU and relies on it to return"
         },
         {
           "key": "C",
-          "text": "It gives up the processor to other programs and depends on the processor to get it back"
+          "text": "It executes only once during system boot"
         },
         {
           "key": "D",
-          "text": "It never runs on the processor it manages"
+          "text": "It executes solely on an external controller"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "B"
         ]
       },
       "distractorRationales": {
         "A": "Managing processor time is one of its main tasks.",
-        "B": "It runs again on every interrupt, trap and system call.",
+        "C": "It runs again on every interrupt, trap and system call.",
         "D": "The OS is itself a program that the processor executes."
       },
       "explanationMarkdown": "The OS is ordinary software. It frequently hands over the processor and regains control through mechanisms such as interrupts.",
@@ -654,19 +487,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A microkernel where a user-mode server answers"
+          "text": "Microkernel where a user-mode server replies"
         },
         {
           "key": "B",
-          "text": "A process-based OS where a separate time service answers"
+          "text": "Process-based OS with a separate time daemon"
         },
         {
           "key": "C",
-          "text": "A design where a printer daemon answers"
+          "text": "Design routing queries to a helper process"
         },
         {
           "key": "D",
-          "text": "OS functions execute within user processes"
+          "text": "OS routines running inside the user process"
         }
       ],
       "answer": {
@@ -681,6 +514,682 @@
       },
       "explanationMarkdown": "When OS software runs in the context of the user process, the call switches to kernel mode and back within the same process.",
       "trapTag": "execution-model-cost",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A server has **two CPUs** and executes two independent jobs truly at the same instant, rather than interleaving them on one CPU. Which term describes this capability?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multiprocessing"
+        },
+        {
+          "key": "B",
+          "text": "Multiprogramming"
+        },
+        {
+          "key": "C",
+          "text": "Serial processing"
+        },
+        {
+          "key": "D",
+          "text": "Simple batching"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Multiprogramming shares a single CPU among jobs by switching on waits.",
+        "C": "Serial processing ran one job at a time with no operating system.",
+        "D": "Simple batching groups similar jobs to run sequentially on one machine."
+      },
+      "explanationMarkdown": "Multiprocessing uses multiple CPUs to run more than one job at the same time. Multiprogramming multiplexes a single CPU across multiple resident jobs.",
+      "trapTag": "multiprocessing-true-parallel",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Right after power-on, main memory is empty and no OS code is loaded yet. Why can the computer still initialize its CPU registers and load the OS kernel?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The shell runs first from disk to initialize RAM"
+        },
+        {
+          "key": "B",
+          "text": "The kernel stays powered inside CPU registers"
+        },
+        {
+          "key": "C",
+          "text": "The bootstrap code lives in non-volatile firmware"
+        },
+        {
+          "key": "D",
+          "text": "User utilities run directly on bare metal first"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The shell is a user-space program launched only after the OS kernel boots.",
+        "B": "CPU registers lose state on power-off and cannot hold the OS kernel.",
+        "D": "Utilities depend on OS services and cannot run before kernel startup."
+      },
+      "explanationMarkdown": "The bootstrap program is stored in firmware (EEPROM), so it survives power loss, initializes CPU registers, controllers, and memory, and loads the kernel.",
+      "trapTag": "bootstrap-cold-start",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-control-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A printer controller stops responding and the OS needs to inspect the status of active I/O devices and channels. Which control structure does it consult?",
+      "options": [
+        {
+          "key": "A",
+          "text": "File tables"
+        },
+        {
+          "key": "B",
+          "text": "I/O tables"
+        },
+        {
+          "key": "C",
+          "text": "Memory tables"
+        },
+        {
+          "key": "D",
+          "text": "Process tables"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "File tables track file existence, disk locations, and file attributes.",
+        "C": "Memory tables track main and secondary memory allocation.",
+        "D": "Process tables point to active process images and attributes."
+      },
+      "explanationMarkdown": "Among the four OS control structures (memory, I/O, file, process), I/O tables manage I/O devices and channels.",
+      "trapTag": "io-table-purpose",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/microkernels.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In a pure microkernel operating system, which component executes in **kernel mode**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Third-party device drivers and client apps"
+        },
+        {
+          "key": "B",
+          "text": "All file servers and device drivers"
+        },
+        {
+          "key": "C",
+          "text": "Every system service except user GUIs"
+        },
+        {
+          "key": "D",
+          "text": "Only the small core microkernel itself"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both clients and device drivers run in user mode in a microkernel.",
+        "B": "Moving drivers and file servers into user mode defines the microkernel split.",
+        "C": "Keeping nearly all services in kernel mode describes a monolithic kernel."
+      },
+      "explanationMarkdown": "Only the microkernel (basic memory management, IPC, basic scheduling) runs in kernel mode. Clients, drivers, and other services run in user mode.",
+      "trapTag": "microkernel-privilege-boundary",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A process invokes a system call to spawn a child and wait for it to finish, rather than opening a file or sending a network packet. Which category of system call is this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Process"
+        },
+        {
+          "key": "B",
+          "text": "Socket"
+        },
+        {
+          "key": "C",
+          "text": "File system"
+        },
+        {
+          "key": "D",
+          "text": "Scheduling"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Socket calls handle network connections and remote communication.",
+        "C": "File system calls create, open, read, write, and manage files.",
+        "D": "Scheduling calls adjust CPU scheduling attributes such as priority."
+      },
+      "explanationMarkdown": "Creating and synchronizing with child processes falls under process system calls, one of the six system call categories alongside file system, scheduling, IPC, socket, and miscellaneous.",
+      "trapTag": "process-syscall-category",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-019",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/evolution-of-os.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which statements accurately distinguish **time sharing** systems from **simple batch** systems?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Users receive interactive control rather than off-line debugging"
+        },
+        {
+          "key": "B",
+          "text": "The CPU switches rapidly so each user perceives a dedicated machine"
+        },
+        {
+          "key": "C",
+          "text": "Similar jobs are grouped together and users cannot affect running jobs"
+        },
+        {
+          "key": "D",
+          "text": "With n active users, each gets roughly 1/n capacity before overhead"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Grouping similar jobs without user control describes simple batch systems."
+      },
+      "explanationMarkdown": "Simple batch groups jobs with no interactive user control and off-line debugging. Time sharing rapidly slices CPU time across n active users for interactivity, giving ~1/n effective capacity each.",
+      "trapTag": "timesharing-vs-batch-msq",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A user program calls `open()` once to open a log file, then runs a local helper loop summing 10,000 integers already in its user array (with no interrupts). How many user-to-kernel mode switches occur?",
+      "options": [
+        {
+          "key": "A",
+          "text": "10,001, one per iteration plus open()"
+        },
+        {
+          "key": "B",
+          "text": "1, only when entering the open() syscall"
+        },
+        {
+          "key": "C",
+          "text": "0, because file calls stay in user mode"
+        },
+        {
+          "key": "D",
+          "text": "10,000, because loops need kernel checks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Summing integers in user memory executes unprivileged instructions only.",
+        "C": "All system calls, including file system calls, enter kernel mode.",
+        "D": "Ordinary arithmetic and loop branches never trap into kernel mode."
+      },
+      "explanationMarkdown": "`open()` is a system call and switches user → kernel mode once (returning to user mode when done). With no interrupts, the 10,000-element user loop stays entirely in user mode.",
+      "trapTag": "syscall-vs-loop-mode-switches",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/kernel-execution-models.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "An OS team wants **minimal coupling and clean module boundaries** across kernel services, even if invoking an OS service requires switching to a different process. Which OS execution model matches this trade-off best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "OS functions executing inside user processes"
+        },
+        {
+          "key": "B",
+          "text": "A single monolithic separate kernel block"
+        },
+        {
+          "key": "C",
+          "text": "A process-based OS using system processes"
+        },
+        {
+          "key": "D",
+          "text": "Direct user-mode access to control registers"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In-process OS calls avoid process switches but do not isolate modules as processes.",
+        "B": "A separate kernel runs outside all processes as a single kernel component.",
+        "D": "Exposing control registers to user mode breaks hardware privilege protection."
+      },
+      "explanationMarkdown": "A process-based OS structures OS services as separate system processes, encouraging modularity with minimal, clean interfaces at the cost of process switching between user and OS processes.",
+      "trapTag": "process-based-modularity-tradeoff",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-022",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/microkernels.md",
+        "notes/os/os-fundamentals/kernel-execution-models.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "Suppose one mode switch (either direction) costs `0.5` µs and switching to another process (including changing context) costs `4` µs. A client in a microkernel sends a request to a user-mode driver and gets a reply by passing messages through the microkernel:\n\n1. Client → microkernel (mode switch), then dispatch driver (process switch + return to user mode switch).\n2. Driver → microkernel (mode switch), then dispatch client (process switch + return to user mode switch).\n\nIgnoring message copy and work time, what is the total switching overhead in microseconds?",
+      "answer": {
+        "numericValue": 10,
+        "tolerance": 0,
+        "unit": "us"
+      },
+      "explanationMarkdown": "Each leg (request and reply) performs 2 mode switches (`0.5 + 0.5 = 1` µs) and 1 process switch (`4` µs), totaling `5` µs per leg. Two legs give `2 × 5 = 10` µs (compared with `1` µs for a single in-process syscall round-trip).",
+      "trapTag": "microkernel-ipc-overhead-calc",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-roles-and-services.md",
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A buggy user program enters `while (1) {}` and never makes another system call. In a time-sharing OS, why can other users still interact with the machine instead of hanging forever?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The hardware timer interrupts the CPU, restoring OS control"
+        },
+        {
+          "key": "B",
+          "text": "The OS polls the loop from a separate CPU on every system"
+        },
+        {
+          "key": "C",
+          "text": "User loops automatically drop into kernel mode after N ticks"
+        },
+        {
+          "key": "D",
+          "text": "The bootstrap firmware resets the CPU whenever a loop hangs"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "On a uniprocessor, the OS cannot execute in parallel with the stuck loop.",
+        "C": "User instructions do not self-escalate to kernel mode; an interrupt does.",
+        "D": "Firmware runs only at power-up/restart and does not schedule user loops."
+      },
+      "explanationMarkdown": "Because the OS is ordinary software that yields the CPU, it depends on processor hardware (such as a timer interrupt) to force a switch back to kernel mode and preempt runaway user loops.",
+      "trapTag": "os-regain-control-infinite-loop",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Processor X encodes **kernel mode = 0, user mode = 1** in its PSW mode bit, whereas Processor Y encodes **kernel mode = 1, user mode = 0**. A user program calls `read()` and then returns to user code. What mode-bit sequences occur?",
+      "options": [
+        {
+          "key": "A",
+          "text": "X: 0 → 1 → 0; Y: 1 → 0 → 1"
+        },
+        {
+          "key": "B",
+          "text": "X: 1 → 0 → 1; Y: 1 → 0 → 1"
+        },
+        {
+          "key": "C",
+          "text": "X: 0 → 1 → 0; Y: 0 → 1 → 0"
+        },
+        {
+          "key": "D",
+          "text": "X: 1 → 0 → 1; Y: 0 → 1 → 0"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This assumes user mode is 0 on X and 1 on Y, reversing both processors.",
+        "B": "Bit polarity depends on the processor, so X and Y flip in opposite directions.",
+        "C": "This keeps X and Y identical instead of using each processor's encoding."
+      },
+      "explanationMarkdown": "A system call always moves user → kernel → user. On X (user=1, kernel=0) that is `1 → 0 → 1`; on Y (user=0, kernel=1) that is `0 → 1 → 0`. Textbooks vary because the bit value is hardware-specific.",
+      "trapTag": "psw-mode-bit-polarity",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/os-control-structures.md",
+        "notes/os/os-fundamentals/os-roles-and-services.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "During a kernel refactor, a bug moves a process image from main memory to secondary memory and updates the **primary process table** pointer, but forgets to update the **memory tables**. What breaks first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The OS cannot identify which process exists in the primary table"
+        },
+        {
+          "key": "B",
+          "text": "The OS loses accurate tracking of free/used RAM and disk space"
+        },
+        {
+          "key": "C",
+          "text": "The firmware bootstrap can no longer read the EEPROM at restart"
+        },
+        {
+          "key": "D",
+          "text": "The OS loses the channel status needed to talk to the printer"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The primary process table pointer was updated, so lookup still finds the image.",
+        "C": "Firmware EEPROM is read-only during normal runtime and unrelated to swaps.",
+        "D": "Device and channel management lives in I/O tables, not memory tables."
+      },
+      "explanationMarkdown": "Memory tables track allocation of both main and secondary memory. Updating only the process table leaves stale RAM/disk allocation state, risking double-allocation or leaks.",
+      "trapTag": "stale-memory-table-bug",
+      "tags": [
+        "os-fundamentals"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-os-fundamentals-prac-026",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/os-fundamentals/microkernels.md",
+        "notes/os/os-fundamentals/execution-modes-and-system-calls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statements about **microkernel** and **monolithic kernel** architectures are correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Monolithic kernels run user apps and device drivers together in user mode"
+        },
+        {
+          "key": "B",
+          "text": "A microkernel keeps essentials like IPC and basic scheduling in kernel mode"
+        },
+        {
+          "key": "C",
+          "text": "User-mode drivers in a microkernel communicate via messages through the core"
+        },
+        {
+          "key": "D",
+          "text": "User-mode drivers can freely alter PSW control registers without trapping"
+        },
+        {
+          "key": "E",
+          "text": "Message passing adds overhead compared with in-kernel monolithic calls"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Monolithic kernels run device drivers and most OS services in kernel mode.",
+        "D": "Control-register writes are privileged and remain blocked in user mode."
+      },
+      "explanationMarkdown": "A microkernel retains only minimal core functions in kernel mode; drivers run in user mode and pass messages through the core, improving isolation at the cost of IPC overhead.",
+      "trapTag": "microkernel-architecture-msq",
       "tags": [
         "os-fundamentals"
       ],

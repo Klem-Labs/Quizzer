@@ -4,60 +4,6 @@
   "topic": "transactions",
   "questions": [
     {
-      "id": "dbms-transactions-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/transactions/transaction-basics.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is a **transaction**?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A copy of the database for recovery"
-        },
-        {
-          "key": "B",
-          "text": "Any single SQL statement"
-        },
-        {
-          "key": "C",
-          "text": "A lock on a data item"
-        },
-        {
-          "key": "D",
-          "text": "A logical unit of work that is either completed entirely or aborted"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "That is a backup.",
-        "B": "A transaction may have several statements.",
-        "C": "Locks are one way to control transactions."
-      },
-      "explanationMarkdown": "No intermediate state is acceptable. A transaction ends with COMMIT or ROLLBACK.",
-      "trapTag": "transaction-definition",
-      "tags": [
-        "transactions"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-transactions-prac-002",
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
@@ -65,9 +11,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -120,8 +64,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -166,60 +109,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-transactions-prac-004",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/transactions/transaction-basics.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Which ACID property demands that transactions running at the same time do not disturb each other?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Consistency"
-        },
-        {
-          "key": "B",
-          "text": "Durability"
-        },
-        {
-          "key": "C",
-          "text": "Atomicity"
-        },
-        {
-          "key": "D",
-          "text": "Isolation"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is about moving from one consistent state to another.",
-        "B": "This is about keeping committed results.",
-        "C": "This is about completing all operations or none."
-      },
-      "explanationMarkdown": "Concurrency control is responsible for isolation. Serializability belongs to it.",
-      "trapTag": "isolation-meaning",
-      "tags": [
-        "transactions"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-transactions-prac-005",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
@@ -227,9 +116,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -241,7 +128,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Recovery management"
+          "text": "Recovery manager"
         },
         {
           "key": "B",
@@ -249,11 +136,11 @@
         },
         {
           "key": "C",
-          "text": "The query optimiser"
+          "text": "Query optimizer"
         },
         {
           "key": "D",
-          "text": "The integrity constraints alone"
+          "text": "Schema validator"
         }
       ],
       "answer": {
@@ -274,60 +161,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-transactions-prac-006",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/transactions/transaction-basics.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What does `ROLLBACK` do?",
-      "options": [
-        {
-          "key": "A",
-          "text": "It makes the changes permanent"
-        },
-        {
-          "key": "B",
-          "text": "It aborts the transaction and undoes its changes"
-        },
-        {
-          "key": "C",
-          "text": "It undoes the last committed transaction"
-        },
-        {
-          "key": "D",
-          "text": "It restarts the database server"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is `COMMIT`.",
-        "C": "A committed transaction is not undone by ROLLBACK.",
-        "D": "It affects only the current transaction."
-      },
-      "explanationMarkdown": "After a rollback, the database is as if the transaction had never run.",
-      "trapTag": "rollback-effect",
-      "tags": [
-        "transactions"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-transactions-prac-007",
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
@@ -336,7 +169,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -386,12 +218,10 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -403,19 +233,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, because it accesses the database"
+          "text": "Yes, reading still accesses the database"
         },
         {
           "key": "B",
-          "text": "No, because it has only one statement"
+          "text": "No, it contains only one statement"
         },
         {
           "key": "C",
-          "text": "Yes, but only if it takes a write lock"
+          "text": "Yes, only if it acquires a write lock"
         },
         {
           "key": "D",
-          "text": "No, because it changes nothing"
+          "text": "No, because it modifies no rows"
         }
       ],
       "answer": {
@@ -443,9 +273,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -548,70 +376,15 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-transactions-prac-012",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/transactions/concurrency-problems.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is a **dirty read**?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Reading the same row twice with different results"
-        },
-        {
-          "key": "B",
-          "text": "Finding new rows when a query is repeated"
-        },
-        {
-          "key": "C",
-          "text": "Reading data that another transaction has written but not committed"
-        },
-        {
-          "key": "D",
-          "text": "Reading a row with a NULL value"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is an unrepeatable read.",
-        "B": "This is a phantom.",
-        "D": "This has nothing to do with concurrency."
-      },
-      "explanationMarkdown": "If the other transaction is rolled back, the value read never officially existed.",
-      "trapTag": "dirty-read-definition",
-      "tags": [
-        "transactions"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-transactions-prac-013",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -662,10 +435,8 @@
       "yieldTier": "P1",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -717,9 +488,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -731,19 +500,19 @@
       "options": [
         {
           "key": "A",
-          "text": "When it has carried out its last operation"
+          "text": "After running its final read/write operation"
         },
         {
           "key": "B",
-          "text": "When its effects are recorded in the log and are permanent"
+          "text": "After its commit record is durable in the log"
         },
         {
           "key": "C",
-          "text": "As soon as it starts"
+          "text": "Immediately when `BEGIN TRANSACTION` runs"
         },
         {
           "key": "D",
-          "text": "When it is rolled back"
+          "text": "Immediately after `ROLLBACK` begins"
         }
       ],
       "answer": {
@@ -771,7 +540,6 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -824,10 +592,8 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -839,19 +605,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Never, only the log is written"
+          "text": "Never; only the redo log reaches disk"
         },
         {
           "key": "B",
-          "text": "Always immediately"
+          "text": "Synchronously before `write_item` returns"
         },
         {
           "key": "C",
-          "text": "When the next transaction reads X"
+          "text": "Whenever another transaction reads X"
         },
         {
           "key": "D",
-          "text": "When the recovery manager decides to write the block back"
+          "text": "When the recovery manager flushes the block"
         }
       ],
       "answer": {
@@ -878,10 +644,8 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -893,19 +657,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The log is written after the transaction has ended"
+          "text": "Log records flush only after commit completes"
         },
         {
           "key": "B",
-          "text": "All data are written to disk at each commit"
+          "text": "All modified data pages flush on every commit"
         },
         {
           "key": "C",
-          "text": "The log record is written to disk before the changed data"
+          "text": "Log records flush before modified data pages"
         },
         {
           "key": "D",
-          "text": "The data are written to disk before the log record"
+          "text": "Modified data pages flush before log records"
         }
       ],
       "answer": {
@@ -932,7 +696,6 @@
       "yieldTier": "P1",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -987,9 +750,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1001,19 +762,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The block is written back to disk"
+          "text": "Flush the block back to persistent disk"
         },
         {
           "key": "B",
-          "text": "X is copied into the program variable"
+          "text": "Copy X from buffer into program variable"
         },
         {
           "key": "C",
-          "text": "The address of the disk block with X is found"
+          "text": "Locate the disk block address holding X"
         },
         {
           "key": "D",
-          "text": "The block is copied into a buffer"
+          "text": "Load the block into a memory buffer"
         }
       ],
       "answer": {
@@ -1036,13 +797,13 @@
     {
       "id": "dbms-transactions-prac-021",
       "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
+      "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1054,19 +815,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It means that concurrent transactions behave as in a serial order"
+          "text": "Concurrent runs behave like a serial schedule"
         },
         {
           "key": "B",
-          "text": "A transaction takes the database from one consistent state to another"
+          "text": "Transactions preserve valid states end to end"
         },
         {
           "key": "C",
-          "text": "The database is consistent at every moment within a transaction"
+          "text": "Constraints hold after every single SQL statement"
         },
         {
           "key": "D",
-          "text": "It is guaranteed by the DBMS even if the program is wrong"
+          "text": "DBMS blocks bugs in application business logic"
         }
       ],
       "answer": {
@@ -1087,45 +848,14 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-transactions-prac-022",
-      "type": "NUMERICAL",
-      "difficulty": "EASY",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/dbms/transactions/concurrency-problems.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "The stock is 35. T1 adds 100 and T2 subtracts 30. The two run one after the other. What is the stock at the end?",
-      "answer": {
-        "numericValue": 105,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "$35 + 100 - 30 = 105$, in either order.",
-      "trapTag": "serial-result",
-      "tags": [
-        "transactions"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "dbms-transactions-prac-023",
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1177,9 +907,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1191,19 +919,19 @@
       "options": [
         {
           "key": "A",
-          "text": "One transaction is always faster than two"
+          "text": "One transaction always uses fewer CPU cycles"
         },
         {
           "key": "B",
-          "text": "If only one is carried out, the data no longer match the real sale"
+          "text": "Running only one update leaves invalid state"
         },
         {
           "key": "C",
-          "text": "Two transactions cannot change two tables"
+          "text": "Two transactions cannot modify distinct tables"
         },
         {
           "key": "D",
-          "text": "An update is not allowed outside a transaction with two statements"
+          "text": "SQL forbids single-statement write transactions"
         }
       ],
       "answer": {
@@ -1224,40 +952,90 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "dbms-transactions-prac-025",
+      "id": "dbms-transactions-prac-026",
       "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
-        "notes/dbms/transactions/transaction-operations-and-states.md"
+        "notes/dbms/transactions/concurrency-problems.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What do transaction processing systems such as banking need most?",
+      "estimatedSec": 60,
+      "stemMarkdown": "Two users load seat `14A` and both see `available = true`. Both transactions execute `UPDATE seats SET booked_by = ?, available = false WHERE seat = '14A'` and commit, so the second user silently steals the seat. Which bug occurred?",
       "options": [
         {
           "key": "A",
-          "text": "Exclusive use by one user at a time"
+          "text": "Phantom read"
         },
         {
           "key": "B",
-          "text": "Long queries over historical data"
+          "text": "Lost update"
         },
         {
           "key": "C",
-          "text": "High availability and a fast response with many users at once"
+          "text": "Inconsistent retrieval"
         },
         {
           "key": "D",
-          "text": "Storage in main memory only"
+          "text": "Dirty read"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "No new row appeared during a repeated range query.",
+        "C": "No aggregate summary mixed old and new rows.",
+        "D": "Both users read the committed `available = true` value."
+      },
+      "explanationMarkdown": "Both transactions acted on the same stale committed read, so the second write overwrote the first user's booking — a classic lost update.",
+      "trapTag": "double-booking-lost-update",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A checkout script runs `UPDATE product SET qoh = qoh - 1` (auto-committed) and then crashes before running `INSERT INTO orders ...`. Which ACID property was broken by omitting an explicit transaction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Isolation"
+        },
+        {
+          "key": "B",
+          "text": "Durability"
+        },
+        {
+          "key": "C",
+          "text": "Atomicity"
+        },
+        {
+          "key": "D",
+          "text": "Serializability"
         }
       ],
       "answer": {
@@ -1266,12 +1044,725 @@
         ]
       },
       "distractorRationales": {
-        "A": "They serve hundreds of users at the same time.",
-        "B": "This describes analysis systems.",
-        "D": "Committed data must survive a failure."
+        "A": "No concurrent transaction interfered.",
+        "B": "The first update actually survived the crash.",
+        "D": "Serializability is about interleaving multiple transactions."
       },
-      "explanationMarkdown": "Examples are banking, credit card processing and supermarket checkouts.",
-      "trapTag": "tps-requirements",
+      "explanationMarkdown": "Because the two SQL statements ran as separate auto-committed transactions, only half the logical checkout took effect, breaking atomicity of the business operation.",
+      "trapTag": "autocommit-breaks-atomicity",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How do **atomicity** and **durability** differ when a failure occurs?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atomicity handles uncommitted work; durability protects committed work"
+        },
+        {
+          "key": "B",
+          "text": "Atomicity prevents deadlocks; durability speeds up concurrent reads"
+        },
+        {
+          "key": "C",
+          "text": "Atomicity protects committed work; durability rolls back aborted work"
+        },
+        {
+          "key": "D",
+          "text": "Atomicity handles integrity rules; durability isolates concurrent users"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Deadlocks and concurrency are unrelated to atomicity and durability.",
+        "C": "This reverses the two properties.",
+        "D": "That confuses consistency and isolation with atomicity and durability."
+      },
+      "explanationMarkdown": "If a crash happens before commit, atomicity ensures none of the transaction's partial effects survive. After commit, durability ensures all of its effects survive.",
+      "trapTag": "atomicity-vs-durability",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "An embedded SQL program runs two `UPDATE` statements without `COMMIT`, then exits abnormally due to an unhandled divide-by-zero exception. What happens to those updates?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They commit automatically because two statements ran"
+        },
+        {
+          "key": "B",
+          "text": "They stay uncommitted until the next user logs in"
+        },
+        {
+          "key": "C",
+          "text": "The DBMS aborts the transaction and rolls them back"
+        },
+        {
+          "key": "D",
+          "text": "Only the first statement is kept because it finished"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only *normal* program termination implicitly commits in embedded SQL.",
+        "B": "An abnormal termination ends the transaction immediately.",
+        "D": "Atomicity forbids keeping half of a transaction."
+      },
+      "explanationMarkdown": "In the SQL transaction model, abnormal program termination acts like `ROLLBACK`: all uncommitted changes of the transaction are undone.",
+      "trapTag": "abnormal-termination-rollback",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In a bank app, `T1` checks `SELECT balance FROM acc WHERE id = 1` (gets `1000`), sees `1000 >= 700`, and concurrently `T2` also reads `1000` and sees `1000 >= 700`. Both deduct `700` inside `UPDATE`s and commit. What root problem allowed the negative balance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lack of WAL flushing before updating buffer pages"
+        },
+        {
+          "key": "B",
+          "text": "Reading a stale snapshot before another update committed"
+        },
+        {
+          "key": "C",
+          "text": "T1 reading an uncommitted rollback value from T2"
+        },
+        {
+          "key": "D",
+          "text": "Inserting a brand-new account row inside T2"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "WAL governs crash recovery, not concurrent read/write races.",
+        "C": "Both read the initial committed balance of `1000`.",
+        "D": "No new row was inserted, so this is not a phantom."
+      },
+      "explanationMarkdown": "Without proper isolation/locking, both transactions checked the same committed `1000` balance and executed blind updates from it — a lost update / check-then-act race.",
+      "trapTag": "check-then-act-balance-bug",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A transaction finishes executing its last SQL statement and enters `PARTIALLY COMMITTED`, then power fails before its commit record reaches the disk log. What must happen on restart?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep the changes because all SQL statements finished"
+        },
+        {
+          "key": "B",
+          "text": "Re-run the last statement and mark it committed"
+        },
+        {
+          "key": "C",
+          "text": "Treat it as failed and undo any flushed writes"
+        },
+        {
+          "key": "D",
+          "text": "Leave the transaction paused in `PARTIALLY COMMITTED`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "No commit point was reached, so effects are not durable yet.",
+        "B": "The DBMS cannot re-execute client logic after a crash without a commit record.",
+        "D": "Uncommitted work must be resolved during crash recovery."
+      },
+      "explanationMarkdown": "A transaction becomes durable only at the commit point once the commit log record is safely persisted. Failing in `PARTIALLY COMMITTED` triggers rollback/undo.",
+      "trapTag": "crash-in-partially-committed",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A textbook scheme buffers all updates in memory and force-writes every dirty data page to disk during `COMMIT` so no undo or redo is needed. Why do real databases prefer Write-Ahead Logging (WAL) instead?",
+      "options": [
+        {
+          "key": "A",
+          "text": "WAL removes the need to ever write data pages to disk"
+        },
+        {
+          "key": "B",
+          "text": "Force-writing random data pages at commit is slow and memory-bound"
+        },
+        {
+          "key": "C",
+          "text": "WAL lets transactions skip writing commit records entirely"
+        },
+        {
+          "key": "D",
+          "text": "Force-writing data pages cannot survive power loss after commit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Data pages still flush to disk eventually in the background.",
+        "C": "WAL requires flushing commit log records sequentially to disk.",
+        "D": "Force-writing all pages before returning commit *is* durable, just slow."
+      },
+      "explanationMarkdown": "Appending small log records sequentially at commit is far faster than randomly flushing every touched data block, and avoids keeping huge uncommitted buffers pinned in RAM.",
+      "trapTag": "wal-vs-force-buffer",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-033",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Standard SQL `READ COMMITTED` forbids dirty reads, `REPEATABLE READ` also forbids unrepeatable reads, and `SERIALIZABLE` forbids all three read anomalies. Under `READ COMMITTED`, which anomalies can **still** happen?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dirty read of an uncommitted rollback"
+        },
+        {
+          "key": "B",
+          "text": "Unrepeatable read of the same row"
+        },
+        {
+          "key": "C",
+          "text": "Phantom row appearing in a repeated query"
+        },
+        {
+          "key": "D",
+          "text": "Reading a partially written disk sector"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`READ COMMITTED` explicitly prevents reading uncommitted writes.",
+        "D": "Disk-level torn pages are a recovery/storage concern, not SQL isolation anomalies."
+      },
+      "explanationMarkdown": "At `READ COMMITTED`, each query sees newly committed changes from other transactions. Thus a second read of the same row can change (unrepeatable read) and a repeated predicate query can return new rows (phantom).",
+      "trapTag": "read-committed-anomalies",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "`T1` computes `SUM(balance)` across accounts `A..D`. Concurrently, `T2` transfers `200` from `A` to `D` and commits. `T1` reads `A` *after* the debit and `D` *before* the credit. What error appears in `T1`'s report?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The total is `200` too low"
+        },
+        {
+          "key": "B",
+          "text": "The total is `200` too high"
+        },
+        {
+          "key": "C",
+          "text": "The total is `400` too low"
+        },
+        {
+          "key": "D",
+          "text": "The total is exact by luck"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "That occurs when `A` is read before the debit and `D` after the credit.",
+        "C": "Only one leg of `200` was missed, not `400`.",
+        "D": "Reading `A` post-debit and `D` pre-credit loses `200` from the sum."
+      },
+      "explanationMarkdown": "This is an inconsistent retrieval: `T1` mixed post-update `A` (`−200`) with pre-update `D` (`+0`), undercounting the true invariant sum by `200`.",
+      "trapTag": "inconsistent-retrieval-low",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md",
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "An on-call table requires at least one doctor `on_call = true`. Initially Alice and Bob are both on call. `T1` reads both rows, sees 2 on call, and updates Alice to `false`. Concurrently `T2` reads both rows, sees 2 on call, and updates Bob to `false`. Both commit, leaving 0 doctors on call. What makes this bug subtle?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is a dirty read of Alice's uncommitted flag"
+        },
+        {
+          "key": "B",
+          "text": "Both transactions updated *different* rows, yet broke a cross-row invariant"
+        },
+        {
+          "key": "C",
+          "text": "Database durability failed after `T1` and `T2` committed"
+        },
+        {
+          "key": "D",
+          "text": "No transaction executed `BEGIN` before reading the table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both read the committed initial state before either updated anything.",
+        "C": "Both committed updates persisted accurately — the schedule wasn't serializable.",
+        "D": "Even inside explicit transactions, weak isolation permits this interleaving."
+      },
+      "explanationMarkdown": "Because `T1` and `T2` write disjoint rows, row-level lost-update checks do not catch the conflict. The resulting state violates the application invariant and cannot arise from any serial execution (`T1,T2` or `T2,T1`).",
+      "trapTag": "write-skew-cross-row",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md",
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A buggy storage engine writes modified page `P` (changed by uncommitted `T1` from `X=10` to `X=99`) to disk *before* writing `T1`'s undo log record, and crashes right then. Which ACID property breaks on restart?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atomicity, because `X=99` has no undo record to revert it"
+        },
+        {
+          "key": "B",
+          "text": "Durability, because committed `T1` lost its `X=99` update"
+        },
+        {
+          "key": "C",
+          "text": "Isolation, because `T2` read `X=99` before the crash"
+        },
+        {
+          "key": "D",
+          "text": "Consistency, because the SQL syntax bypassed `CHECK` rules"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`T1` never committed, so `X=99` was *not* supposed to survive.",
+        "C": "No second transaction `T2` ran before the crash.",
+        "D": "The failure is purely in WAL ordering during crash recovery."
+      },
+      "explanationMarkdown": "Violating Write-Ahead Logging lets an uncommitted change land on disk with no log entry recording the before-image `10`, making it impossible to undo `T1` and breaking atomicity.",
+      "trapTag": "wal-violation-atomicity",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md",
+        "notes/dbms/transactions/transaction-operations-and-states.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "`T1` updates `X` from `50` to `80` and receives `COMMIT OK` while the modified block is still only in main-memory buffers (WAL commit record IS on disk). The server loses power before the block flushes. What happens on recovery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`X` stays `50` permanently because the disk block never updated"
+        },
+        {
+          "key": "B",
+          "text": "Recovery replays the WAL redo entry and restores `X` to `80`"
+        },
+        {
+          "key": "C",
+          "text": "Recovery rolls back `T1` and notifies the client to retry"
+        },
+        {
+          "key": "D",
+          "text": "The DBMS marks the database corrupt and restores yesterday's tape"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That would violate durability for a committed transaction.",
+        "C": "A committed transaction is never rolled back.",
+        "D": "WAL redo handles exactly this crash window without a backup restore."
+      },
+      "explanationMarkdown": "Because `T1`'s WAL record (including its commit record) reached disk, recovery redoes `T1` to bring `X` back to `80`, guaranteeing durability without flushing every data block at commit.",
+      "trapTag": "wal-redo-durability",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A booking service uses SQL `REPEATABLE READ` (forbids dirty and unrepeatable reads, allows phantoms). A transaction checks `SELECT COUNT(*) FROM seats WHERE flight = 'AI101'` (gets `179 < 180`), pauses, and another transaction inserts seat #180 and commits. Running the same `COUNT(*)` again returns `180`. What anomaly happened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lost update"
+        },
+        {
+          "key": "B",
+          "text": "Dirty read"
+        },
+        {
+          "key": "C",
+          "text": "Phantom read"
+        },
+        {
+          "key": "D",
+          "text": "Unrepeatable read"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The first transaction did not overwrite anyone's write.",
+        "B": "The newly inserted row was already committed.",
+        "D": "No existing row's column value changed; a brand-new matching row appeared."
+      },
+      "explanationMarkdown": "Re-executing a predicate query and seeing a newly inserted matching row is a phantom read, which in standard SQL definitions requires `SERIALIZABLE` to prevent.",
+      "trapTag": "phantom-count-booking",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md",
+        "notes/dbms/transactions/transaction-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Initial `X = 100`. `T1` writes `X = 200` (uncommitted). `T2` overwrites `X = 300` and commits. Then `T1` aborts and recovery naively restores `T1`'s before-image `X = 100`. What happened?",
+      "options": [
+        {
+          "key": "A",
+          "text": "T2's committed write `300` was silently erased by T1's rollback"
+        },
+        {
+          "key": "B",
+          "text": "T1's rollback failed because `X` could only move forward to `300`"
+        },
+        {
+          "key": "C",
+          "text": "Only T1's uncommitted write was removed, leaving `X = 300` intact"
+        },
+        {
+          "key": "D",
+          "text": "A phantom row appeared when `X` dropped back to `100`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Naive undo blindly overwrote `X` with `T1`'s saved old value `100`.",
+        "C": "That is the *desired* result, not what naive restoration to `100` did.",
+        "D": "No row was inserted or deleted."
+      },
+      "explanationMarkdown": "Overwriting uncommitted data (a dirty write) lets `T1`'s undo wipe out `T2`'s already-committed update `300` — violating `T2`'s durability.",
+      "trapTag": "dirty-write-undo-bug",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-040",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "stemMarkdown": "Account `A = 500`, `B = 500`. `T1` transfers `100` from `A` to `B` (`A=400, B=600`) and then **rolls back**. Before `T1` rolls back, `T2` reads `B = 600` (dirty read), adds `50` interest (`650`), writes `B = 650`, and commits. Meanwhile `A` is restored to `500` on `T1`'s rollback. What is `A + B` right after both finish (true serial total without `T1` is `1050`)?",
+      "answer": {
+        "numericValue": 1150,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "`T1`'s rollback restores `A` to `500`, leaving `B = 650` because `T2` committed on top of `T1`'s uncommitted `600`. Thus `A + B = 500 + 650 = 1150`, creating `100` out of thin air.",
+      "trapTag": "dirty-read-money-creation",
+      "tags": [
+        "transactions"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "dbms-transactions-prac-041",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/dbms/transactions/transaction-basics.md",
+        "notes/dbms/transactions/concurrency-problems.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "During a debit-to-credit transfer inside one transaction (`A = A - 100; B = B + 100; COMMIT`), a developer adds an assertion after *every* SQL statement checking `SUM(balance) == total`. Why is that assertion flawed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Intermediate states inside a transaction may temporarily break invariants"
+        },
+        {
+          "key": "B",
+          "text": "Aggregate queries are forbidden inside write transactions in SQL"
+        },
+        {
+          "key": "C",
+          "text": "A single transaction can hold locks on only one table row at a time"
+        },
+        {
+          "key": "D",
+          "text": "`COMMIT` ignores changes made before the first `SELECT` check"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "SQL allows reads and aggregates inside a transaction.",
+        "C": "Transactions routinely lock multiple rows (`A` and `B`).",
+        "D": "`COMMIT` persists all statements in the transaction regardless of `SELECT`."
+      },
+      "explanationMarkdown": "Consistency guarantees the database moves from one consistent state to another *at transaction boundaries*. Between the debit and credit, `SUM(balance)` is temporarily `100` short, which is normal as long as isolation hides it.",
+      "trapTag": "intermediate-state-consistency",
       "tags": [
         "transactions"
       ],
