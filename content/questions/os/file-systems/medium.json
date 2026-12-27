@@ -22,7 +22,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nIn the layered file system architecture, which layer is responsible for starting and terminating file I/O, selecting the device, and scheduling disk access to optimize performance?",
+      "stemMarkdown": "In the layered file system architecture, which layer is responsible for starting and terminating file I/O, selecting the device, and scheduling disk access to optimize performance?",
       "options": [
         {
           "key": "A",
@@ -46,22 +46,24 @@
           "C"
         ]
       },
-      "explanationMarkdown": "The basic I/O supervisor is part of the OS. It initiates and terminates file I/O, maintains control structures, selects the device, and schedules access to optimize performance.\n\nThe basic file system is the commonly confused neighbour: it exchanges, places, and buffers blocks in main memory, but does not schedule device access. Device drivers communicate directly with peripheral hardware, and logical I/O works with records rather than physical devices.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q001",
+      "explanationMarkdown": "The basic I/O supervisor is part of the OS. It initiates and terminates file I/O, maintains control structures, selects the device, and schedules access to optimize performance.",
+      "distractorRationales": {
+        "A": "Device drivers sit lower and communicate directly with peripheral hardware to start/complete device ops.",
+        "B": "The basic file system exchanges, places, and buffers blocks, rather than scheduling device access.",
+        "D": "Logical I/O provides record-level access to user applications, not device selection or scheduling."
+      },
+      "trapTag": "basic-io-supervisor-role",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-002",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -74,7 +76,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA direct access file contains fixed-size 64-byte records. The first record is numbered record 1, and bytes within the file are numbered starting from 0. What is the logical byte location of the first byte of record 15?",
+      "stemMarkdown": "A direct access file contains fixed-size 64-byte records. The first record is numbered record 1, and bytes within the file are numbered starting from 0. What is the logical byte location of the first byte of record 15?",
       "options": [
         {
           "key": "A",
@@ -98,22 +100,24 @@
           "A"
         ]
       },
-      "explanationMarkdown": "Because records are numbered from 1, there are 14 complete records before record 15:\n\n14 × 64 = 896\n\nBecause bytes are numbered from 0, the first byte of record 15 is at offset **896**.\n\nB (897) is the answer if bytes are also numbered starting from 1. C (960) is 15 × 64, which is the offset of record 16 (or the byte right after record 15). D adds 1 to that mistake.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q002",
+      "explanationMarkdown": "With 1-indexed records, there are `14` full records before record 15 (`14 × 64 = 896`). With 0-indexed bytes, record 15 starts at byte **896**.",
+      "distractorRationales": {
+        "B": "897 applies only if bytes are also 1-indexed instead of starting at byte 0.",
+        "C": "960 (`15 × 64`) is the starting byte of record 16, off by one record.",
+        "D": "961 combines both off-by-one errors (15 full records plus 1-based bytes)."
+      },
+      "trapTag": "record-byte-offset-indexing",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-003",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -126,7 +130,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nAn application needs fast lookup of individual variable-length records using several different key fields. Timeliness is critical, and the file is rarely processed sequentially from start to finish. Which file organization fits best?",
+      "stemMarkdown": "An application needs fast lookup of individual variable-length records using several different key fields. Timeliness is critical, and the file is rarely processed sequentially from start to finish. Which file organization fits best?",
       "options": [
         {
           "key": "A",
@@ -150,22 +154,24 @@
           "C"
         ]
       },
-      "explanationMarkdown": "An indexed file drops sequential ordering, supports variable-length records, and maintains multiple indexes on different key fields (exhaustive or partial) for timely access to single records.\n\nAn indexed sequential file keeps fixed-length records in key order and indexes a single key, which suits mixed batch and single-record workloads. A sequential file is for batch processing in key order, and a pile has no index or structure and requires an exhaustive search.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q003",
+      "explanationMarkdown": "An indexed file drops sequential ordering, supports variable-length records, and maintains multiple indexes on different key fields (exhaustive or partial) for fast single-record lookup.",
+      "distractorRationales": {
+        "A": "Sequential files fix record length and store records in one key order for batch scans.",
+        "B": "Indexed sequential files keep fixed-length records in key order and index a single key.",
+        "D": "A pile has no index or structure and forces exhaustive sequential search."
+      },
+      "trapTag": "indexed-file-multi-key",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-004",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -178,7 +184,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nIn a multi-user system, Alice and Bob can both create a file named `notes.txt` without colliding. However, when Alice tries to create a second file named `notes.txt` for a different project, the system rejects it. Which directory structure is this system using?",
+      "stemMarkdown": "In a multi-user system, Alice and Bob can both create a file named `notes.txt` without colliding. However, when Alice tries to create a second file named `notes.txt` for a different project, the system rejects it. Which directory structure is this system using?",
       "options": [
         {
           "key": "A",
@@ -194,7 +200,7 @@
         },
         {
           "key": "D",
-          "text": "Root-only flat directory"
+          "text": "Flat shared-root directory"
         }
       ],
       "answer": {
@@ -202,15 +208,17 @@
           "B"
         ]
       },
-      "explanationMarkdown": "A two-level directory has a master directory with one directory per user. It resolves naming conflicts *between* users, but each user's directory is still a simple flat list, so one user cannot have two files with the same name.\n\nA single-level directory (and a flat root-only directory) would reject Bob's `notes.txt` as well. A tree-structured directory allows Alice to create subdirectories and store two files named `notes.txt` in different directories.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q004",
+      "explanationMarkdown": "A two-level directory gives each user one flat directory under a master directory. That resolves name conflicts between users, but not within a single user's own files.",
+      "distractorRationales": {
+        "A": "A single-level directory would reject Bob's `notes.txt` too because all users share one list.",
+        "C": "A tree-structured directory lets Alice store two `notes.txt` files in separate subdirectories.",
+        "D": "A flat shared-root directory shares one global namespace and cannot isolate Alice and Bob."
+      },
+      "trapTag": "two-level-per-user-limit",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-005",
@@ -230,7 +238,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA sequential file stores 100 fixed-length records of 150 bytes each using fixed blocking with a block size of 1024 bytes. How much space is wasted inside each full block, and how many blocks are needed to store all 100 records?",
+      "stemMarkdown": "A sequential file stores 100 fixed-length records of 150 bytes each using fixed blocking with a block size of 1024 bytes. How much space is wasted inside each full block, and how many blocks are needed to store all 100 records?",
       "options": [
         {
           "key": "A",
@@ -254,22 +262,24 @@
           "B"
         ]
       },
-      "explanationMarkdown": "Under fixed blocking, each block holds an integral number of records:\n\n- Records per block = ⌊1024 / 150⌋ = 6\n- Bytes used per full block = 6 × 150 = 900 bytes\n- Waste per full block = 1024 − 900 = **124 bytes**\n- Blocks needed for 100 records = ⌈100 / 6⌉ = **17 blocks** (16 full blocks hold 96 records, and the 17th block holds the remaining 4 records)\n\nA (15 blocks) ignores blocking waste and computes ⌈15,000 / 1024⌉ = 15. C miscalculates the remainder inside each block. D gets the record count per block wrong.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q005",
+      "explanationMarkdown": "Records per block = `⌊1024 / 150⌋ = 6` (`6 × 150 = 900` bytes used). Waste per full block = `1024 − 900 = 124` bytes. Total blocks = `⌈100 / 6⌉ = 17` blocks (16 full blocks + 4 records in block 17).",
+      "distractorRationales": {
+        "A": "15 blocks (`⌈15000 / 1024⌉`) ignores the 124 bytes wasted inside every unspanned block.",
+        "C": "Six 150-byte records occupy 900 bytes, leaving 124 unused bytes per full block, not 100.",
+        "D": "Six records fit in 1024 bytes (not fewer), giving 124 bytes wasted and 17 blocks total."
+      },
+      "trapTag": "fixed-blocking-waste-and-count",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-006",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -282,23 +292,23 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA system stores variable-length records whose sizes occasionally exceed the disk block size. Which blocking method handles this while eliminating wasted space inside blocks, and what is its main cost?",
+      "stemMarkdown": "A system stores variable-length records whose sizes occasionally exceed the disk block size. Which blocking method handles this while eliminating wasted space inside blocks, and what is its main cost?",
       "options": [
         {
           "key": "A",
-          "text": "Fixed blocking; it requires compaction when records shrink"
+          "text": "Fixed blocking; needs compaction whenever records shrink"
         },
         {
           "key": "B",
-          "text": "Variable-length unspanned blocking; it wastes space in most blocks"
+          "text": "Variable unspanned; wastes leftover space in most blocks"
         },
         {
           "key": "C",
-          "text": "Variable-length spanned blocking; a record split across two blocks requires two I/O operations"
+          "text": "Variable spanned; split records need two I/O operations"
         },
         {
           "key": "D",
-          "text": "Variable-length spanned blocking; it limits every record to at most one block"
+          "text": "Variable spanned; caps every record to one disk block"
         }
       ],
       "answer": {
@@ -306,22 +316,24 @@
           "C"
         ]
       },
-      "explanationMarkdown": "Variable-length spanned blocking packs records back-to-back with no unused space inside blocks and allows records to span across block boundaries, removing the block-size limit on record length. The trade-off is that reading or writing a spanned record requires multiple I/O operations (two I/O operations when it spans two blocks).\n\nBoth fixed blocking and variable-length unspanned blocking limit records to the size of a single block and leave wasted space inside blocks. D states the opposite of how spanned blocking works.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q006",
+      "explanationMarkdown": "Variable-length spanned blocking packs records with zero waste inside blocks and lets records span across block boundaries, at the cost of extra I/O (two operations when a record spans two blocks).",
+      "distractorRationales": {
+        "A": "Fixed blocking requires equal-size records and cannot hold records larger than a block.",
+        "B": "Unspanned blocking caps every record at one block size and leaves trailing waste.",
+        "D": "Spanned blocking removes the one-block size limit by splitting records across blocks."
+      },
+      "trapTag": "spanned-blocking-tradeoff",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-007",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -334,7 +346,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA file system uses linked (chained) allocation with 512-byte blocks. Each block reserves 4 bytes for the pointer to the next block. What is the usable data per block, and what is the minimum number of blocks needed to store a 12,800-byte file?",
+      "stemMarkdown": "A file system uses linked (chained) allocation with 512-byte blocks. Each block reserves 4 bytes for the pointer to the next block. What is the usable data per block, and what is the minimum number of blocks needed to store a 12,800-byte file?",
       "options": [
         {
           "key": "A",
@@ -358,67 +370,17 @@
           "D"
         ]
       },
-      "explanationMarkdown": "Because each block holds a 4-byte link pointer:\n\n- Usable data per block = 512 − 4 = **508 bytes**\n- Minimum blocks needed = ⌈12,800 / 508⌉ = ⌈25.197⌉ = **26 blocks** (25 blocks hold only 25 × 508 = 12,700 bytes, leaving 100 bytes for block 26)\n\nA divides 12,800 by 512 exactly and gets 25 blocks, forgetting the pointer overhead inside every block. B computes the usable space correctly but forgets to recalculate the block count using 508.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q007",
-      "tags": [
-        "file-systems",
-        "legacy-medium"
-      ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
-    },
-    {
-      "id": "os-file-systems-med-008",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/file-systems/free-space-management.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA 64 GB disk is divided into 4 kB blocks and uses a bit table (bitmap) with 1 bit per block to track free space. How much memory is required to hold the bitmap?",
-      "options": [
-        {
-          "key": "A",
-          "text": "256 kB"
-        },
-        {
-          "key": "B",
-          "text": "2 MB"
-        },
-        {
-          "key": "C",
-          "text": "4 MB"
-        },
-        {
-          "key": "D",
-          "text": "16 MB"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
+      "explanationMarkdown": "Each block stores `512 − 4 = 508` usable data bytes. Therefore `⌈12,800 / 508⌉ = ⌈25.197⌉ = 26` blocks are required.",
+      "distractorRationales": {
+        "A": "This forgets the 4-byte link pointer reserved inside every allocated block.",
+        "B": "Usable space is 508 bytes, so 25 blocks hold only 12,700 bytes — short by 100 bytes.",
+        "C": "This keeps the block size at 512 bytes while still bumping the count to 26."
       },
-      "explanationMarkdown": "Using the bitmap size formula:\n\n$$\\frac{\\text{Disk size (in bytes)}}{8 \\times \\text{block size}} = \\frac{64 \\times 2^{30}}{8 \\times 4 \\times 2^{10}} = \\frac{2^{36}}{2^{3} \\times 2^{12}} = 2^{21}\\text{ bytes} = \\mathbf{2\\text{ MB}}$$\n\nEquivalently, the disk has 2³⁶ / 2¹² = 2²⁴ blocks, which needs 2²⁴ bits = 2²⁴ / 8 = 2²¹ bytes = 2 MB.\n\nD (16 MB) is the number of *blocks* in millions (2²⁴ bytes) — what you get if you forget to divide by 8 bits per byte. C (4 MB) corresponds to a 2 kB block size. A (256 kB) divides by 8 once too often.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q008",
+      "trapTag": "chained-pointer-overhead",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-009",
@@ -438,7 +400,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA UNIX-like file system uses 2 kB blocks and 4-byte block addresses. Each i-node contains 10 direct pointers, 1 single indirect pointer, and 1 double indirect pointer (no triple indirect pointer). What is the maximum file size?",
+      "stemMarkdown": "A UNIX-like file system uses 2 kB blocks (1 kB = 1024 bytes) and 4-byte block addresses. Each i-node contains 10 direct pointers, 1 single indirect pointer, and 1 double indirect pointer (no triple indirect pointer). What is the maximum file size?",
       "options": [
         {
           "key": "A",
@@ -462,15 +424,17 @@
           "C"
         ]
       },
-      "explanationMarkdown": "First find how many block addresses fit in one pointer block:\n\n- Addresses per block = 2048 / 4 = 512 = 2⁹\n\nNow sum the data blocks reachable from each level:\n\n| Level | Data blocks | Size |\n| --- | --- | --- |\n| Direct | 10 | 20 kB |\n| Single indirect | 512 | 1024 kB = 1 MB |\n| Double indirect | 512 × 512 = 262,144 | 524,288 kB = 512 MB |\n\nTotal = 512 MB + 1 MB + 20 kB = **513 MB + 20 kB** (262,666 blocks).\n\nA uses 8-byte addresses (256 pointers per block) instead of 4-byte addresses: (10 + 256 + 256²) × 2 kB = 128 MB + 532 kB. B counts only the double indirect blocks and omits the direct and single indirect levels.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q009",
+      "explanationMarkdown": "Addresses per block = `2048 / 4 = 512`. Capacity breakdown:\n\n- Direct: `10 × 2 kB = 20 kB`\n- Single indirect: `512 × 2 kB = 1 MB`\n- Double indirect: `512² × 2 kB = 512 MB`\n\nTotal = **513 MB + 20 kB**.",
+      "distractorRationales": {
+        "A": "This assumes 8-byte pointers (256 pointers/block) instead of 4-byte pointers (512 pointers/block).",
+        "B": "512 MB counts only the double indirect level and omits the direct (20 kB) and single indirect (1 MB) blocks.",
+        "D": "Single indirect holds `512 × 2 kB = 1 MB` (not 512 kB), and direct holds 20 kB."
+      },
+      "trapTag": "inode-max-size-double",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-010",
@@ -490,7 +454,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA FreeBSD-style file system uses 4 kB blocks and 64-bit (8-byte) block addresses, so each pointer block holds 512 addresses. The i-node (12 direct, 1 single indirect, 1 double indirect, and 1 triple indirect pointer) is **already in memory**. A process reads 1 byte at offset 100,000 (bytes numbered from 0). How many disk block accesses are needed?",
+      "stemMarkdown": "A FreeBSD-style file system uses 4 kB blocks (1 kB = 1024 bytes) and 64-bit (8-byte) block addresses, so each pointer block holds 512 addresses. The i-node (12 direct, 1 single indirect, 1 double indirect, and 1 triple indirect pointer) is **already in memory**. A process reads 1 byte at offset 100,000 (bytes numbered from 0). How many disk block accesses are needed?",
       "options": [
         {
           "key": "A",
@@ -514,22 +478,24 @@
           "B"
         ]
       },
-      "explanationMarkdown": "Find which logical block of the file contains byte offset 100,000:\n\n$$\\lfloor 100{,}000 / 4096 \\rfloor = 24$$\n\n(Block 24 covers bytes 98,304 to 102,399.)\n\n- Direct pointers cover blocks 0 to 11 (12 blocks).\n- The single indirect block covers blocks 12 to 523 (512 blocks).\n\nBlock 24 falls in the single indirect range. Because the i-node is already in memory, reading that byte takes **2 disk accesses**: one to read the single indirect pointer block, and one to read data block 24.\n\nA (1 access) would only be true for blocks 0–11. C (3 accesses) is what you get if you also count reading the i-node from disk or mistakenly place block 24 in the double indirect range. D (4 accesses) is for the triple indirect range.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q010",
+      "explanationMarkdown": "Byte 100,000 lies in logical block `⌊100,000 / 4096⌋ = 24`. Direct pointers cover blocks 0–11 and single indirect covers blocks 12–523, so block 24 takes **2 disk accesses** (single indirect block + data block).",
+      "distractorRationales": {
+        "A": "1 access covers only direct blocks 0–11 (bytes 0 to 49,151).",
+        "C": "3 accesses applies to double-indirect blocks or if the i-node itself still needed a disk read.",
+        "D": "4 accesses applies only to triple-indirect blocks far past block 523."
+      },
+      "trapTag": "inode-offset-single-indirect",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-011",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -542,7 +508,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nA workload creates large files whose maximum sizes are unknown at creation time, and frequently performs random reads into the middle of those files. Which file allocation method best fits this workload?",
+      "stemMarkdown": "A workload creates large files whose maximum sizes are unknown at creation time, and frequently performs random reads into the middle of those files. Which file allocation method best fits this workload?",
       "options": [
         {
           "key": "A",
@@ -566,15 +532,17 @@
           "C"
         ]
       },
-      "explanationMarkdown": "Indexed allocation with fixed-size blocks grows dynamically without knowing the file's maximum size in advance, avoids external fragmentation, and supports fast direct (random) access through the index block.\n\nContiguous allocation and preallocated extents (A and D) require knowing the maximum size up front and suffer from external fragmentation, needing compaction. Linked allocation (B) grows dynamically without external fragmentation, but random access is slow because the OS must follow the chain from the start.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q011",
+      "explanationMarkdown": "Indexed allocation with fixed-size blocks supports dynamic growth, avoids external fragmentation, and delivers fast direct (random) access through the index block.",
+      "distractorRationales": {
+        "A": "Contiguous allocation requires knowing max size up front and suffers external fragmentation.",
+        "B": "Linked allocation grows dynamically but makes random reads slow by walking pointers.",
+        "D": "Preallocated contiguous extents require upfront sizing and still fragment externally."
+      },
+      "trapTag": "indexed-allocation-random-read",
       "tags": [
-        "file-systems",
-        "legacy-medium"
+        "file-systems"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-file-systems-med-012",
@@ -594,23 +562,23 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "> *Assumption:* Unless a question says otherwise, use binary units (1 kB = 1024 bytes, 1 MB = 1024 kB, 1 GB = 1024 MB).\n\nImmediately after formatting a volume with NTFS, which of the following lists the four volume regions in order, and what is a key capability NTFS adds over FAT?",
+      "stemMarkdown": "Immediately after formatting a volume with NTFS, which of the following lists the four volume regions in order, and what is a key capability NTFS adds over FAT?",
       "options": [
         {
           "key": "A",
-          "text": "Master file table, partition boot sector, system files, file area; supports file-system recovery on large disks"
+          "text": "MFT, boot sector, system files, file area; large-disk recovery"
         },
         {
           "key": "B",
-          "text": "Partition boot sector, master file table, system files, file area; supports file-system recovery and permissions on individual files"
+          "text": "Boot sector, MFT, system files, file area; recovery and file ACLs"
         },
         {
           "key": "C",
-          "text": "Partition boot sector, system files, master file table, file area; eliminates the need for directory metadata"
+          "text": "Boot sector, system files, MFT, file area; drops metadata"
         },
         {
           "key": "D",
-          "text": "Boot loader, FAT table, system files, file area; stores all file attributes in linked data blocks"
+          "text": "Boot loader, FAT table, system files, file area; linked blocks"
         }
       ],
       "answer": {
@@ -618,15 +586,123 @@
           "B"
         ]
       },
-      "explanationMarkdown": "An NTFS volume is laid out in order as:\n\n**Partition boot sector → Master file table (MFT) → System files → File area**\n\nThe MFT holds information about every file and folder on the volume. Compared with FAT, NTFS adds file-system recovery on very large hard disks and security features including access control, ownership privileges, and permissions on individual files.\n\nA swaps the first two regions. C swaps the MFT and system files and falsely claims metadata is eliminated. D describes FAT-style structures rather than NTFS.",
-      "distractorRationales": {},
-      "trapTag": "legacy-file-systems-q012",
+      "explanationMarkdown": "Formatted NTFS volumes contain, in order: **Partition boot sector → Master file table (MFT) → System files → File area**. Over FAT, NTFS adds recovery on large disks and permissions/access control on individual files.",
+      "distractorRationales": {
+        "A": "This swaps the partition boot sector and master file table (MFT).",
+        "C": "This swaps the MFT with system files and falsely claims NTFS removes directory metadata.",
+        "D": "This describes FAT-style structures rather than NTFS."
+      },
+      "trapTag": "ntfs-layout-and-features",
+      "tags": [
+        "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-med-013",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-allocation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In **indexed allocation**, what changes when the index table stores **variable-length portions** `(start, length)` instead of individual block pointers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fewer index entries are needed, but external fragmentation can return"
+        },
+        {
+          "key": "B",
+          "text": "Files must stay strictly fixed in size from creation time"
+        },
+        {
+          "key": "C",
+          "text": "Random access becomes sequential pointer-chasing across blocks"
+        },
+        {
+          "key": "D",
+          "text": "Every data block must reserve space for a next-block pointer"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Indexed allocation can still grow dynamically by adding new portion entries.",
+        "C": "The index still supports direct access without chasing per-block links.",
+        "D": "Next-block pointers inside every data block belong to chained allocation, not indexed."
+      },
+      "explanationMarkdown": "Grouping contiguous blocks into variable-length portions shrinks the index block, but unlike single-block indexing, variable-size allocation can introduce some external fragmentation.",
+      "trapTag": "indexed-variable-portions-tradeoff",
       "tags": [
         "file-systems",
-        "legacy-medium"
+        "file-allocation"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-med-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/free-space-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Comparing **chained free portions** with a **bit table** (bitmap) for free-space management, when does a bit table win?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When zero extra memory overhead is strictly mandatory"
+        },
+        {
+          "key": "B",
+          "text": "When quickly finding one free block or contiguous free run"
+        },
+        {
+          "key": "C",
+          "text": "When volumes span non-consecutive sectors across disks"
+        },
+        {
+          "key": "D",
+          "text": "When avoiding any metadata update during block deletion"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Chained free portions win on space overhead because pointers live inside the free regions themselves.",
+        "C": "Volumes logically group non-consecutive sectors independently of the free-space tracking structure.",
+        "D": "Both schemes must update free-space metadata whenever blocks are freed."
+      },
+      "explanationMarkdown": "A bit table uses 1 bit per block and makes it fast to locate a single free block or a contiguous group of free blocks. Chained free portions have negligible overhead but fragment the disk and slow single-block allocation/deletion.",
+      "trapTag": "bitmap-vs-chained-free-space",
+      "tags": [
+        "file-systems",
+        "free-space"
+      ],
+      "status": "IN_REVIEW"
     }
   ]
 }

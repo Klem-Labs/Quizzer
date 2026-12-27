@@ -9,10 +9,11 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -24,19 +25,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Grant read and write rights on both files for the whole run to avoid permission changes"
+          "text": "Keep read and write rights on both files for the whole run"
         },
         {
           "key": "B",
-          "text": "Grant only the rights it currently requires to complete its task, limiting damage if it becomes faulty"
+          "text": "Hold only the rights needed for each phase of the task"
         },
         {
           "key": "C",
-          "text": "Grant ownership of both files so the process can manage its own access matrix entry"
+          "text": "Assign file ownership so it edits its own matrix row"
         },
         {
           "key": "D",
-          "text": "Store both files in the same protection domain so every user can read them by default"
+          "text": "Place both files in one public read-all protection domain"
         }
       ],
       "answer": {
@@ -44,75 +45,27 @@
           "B"
         ]
       },
-      "explanationMarkdown": "The need-to-know principle limits a process to the resources it currently requires, reducing the damage a faulty process can cause.\n\nA and C grant more privilege than needed. D conflates domains with public read access.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q001",
-      "tags": [
-        "protection-and-security",
-        "legacy-medium"
-      ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
-    },
-    {
-      "id": "os-protection-and-security-med-002",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/protection-domains.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "An operating system decomposes the access matrix by **columns** to store permissions. What structure does this produce, and how does it support lookup?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Capability tickets, grouped per user to show every object a user can access"
-        },
-        {
-          "key": "B",
-          "text": "Protection domains, stored in user-writable memory for fast switching"
-        },
-        {
-          "key": "C",
-          "text": "Access control lists, grouped per object to show which subjects have rights on it"
-        },
-        {
-          "key": "D",
-          "text": "Audit logs, grouped per action to trace changes to an entity"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
+      "explanationMarkdown": "The need-to-know principle ensures a process holds only the resources currently required for its task, limiting blast radius if it crashes or is compromised.",
+      "distractorRationales": {
+        "A": "Keeping write access after startup leaves unnecessary privilege if the process misbehaves.",
+        "C": "Granting ownership lets a faulty process escalate its own access rights.",
+        "D": "A public domain exposes both files to unrelated users instead of isolating them."
       },
-      "explanationMarkdown": "Decomposing the access matrix by columns yields access control lists (ACLs), one per object.\n\nA describes row decomposition (capability tickets). B is wrong because tickets must be kept inaccessible to users, and domains are sets of `<object-name, rights-set>` pairs. D describes accountability records.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q002",
+      "trapTag": "need-to-know-phased-rights",
       "tags": [
-        "protection-and-security",
-        "legacy-medium"
+        "protection-and-security"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-protection-and-security-med-003",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -124,19 +77,19 @@
       "options": [
         {
           "key": "A",
-          "text": "To prevent users from forging or altering their own access rights"
+          "text": "To stop users forging or altering their access rights"
         },
         {
           "key": "B",
-          "text": "To allow default rights to be assigned to unlisted users"
+          "text": "To assign default permissions to unlisted subjects"
         },
         {
           "key": "C",
-          "text": "To ensure objects are deleted automatically when a process exits"
+          "text": "To delete objects automatically when a process exits"
         },
         {
           "key": "D",
-          "text": "To let processes share the same matrix column without locking"
+          "text": "To share matrix columns safely without locking"
         }
       ],
       "answer": {
@@ -144,25 +97,28 @@
           "A"
         ]
       },
-      "explanationMarkdown": "Capability tickets represent a user's authorized rights; if users could modify them, they could grant themselves unauthorized access.\n\nB is a feature of ACLs. C and D are unrelated to protecting ticket integrity.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q003",
+      "explanationMarkdown": "If user code could inspect and rewrite capability tickets directly, it could forge extra privileges to any protected object. The OS keeps tickets in protected kernel memory.",
+      "distractorRationales": {
+        "B": "Default rights for unlisted users are a feature of ACLs, not ticket protection.",
+        "C": "Object lifetimes are separate from keeping capability tokens tamper-proof.",
+        "D": "Locking matrix columns is unrelated to storing user capability tickets safely."
+      },
+      "trapTag": "capability-tamper-protection",
       "tags": [
-        "protection-and-security",
-        "legacy-medium"
+        "protection-and-security"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-protection-and-security-med-004",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -194,125 +150,27 @@
           "D"
         ]
       },
-      "explanationMarkdown": "Accountability requires that actions of an entity can be traced uniquely to that entity.\n\nConfidentiality concerns unauthorized disclosure, integrity concerns improper modification, and availability concerns timely and reliable access.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q004",
-      "tags": [
-        "protection-and-security",
-        "legacy-medium"
-      ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
-    },
-    {
-      "id": "os-protection-and-security-med-005",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/security-objectives.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A student's exam grades are viewed by an unauthorized person, and then altered without permission. Which pair of objectives from the CIA triad is broken, in that order?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Availability, then confidentiality"
-        },
-        {
-          "key": "B",
-          "text": "Confidentiality, then integrity"
-        },
-        {
-          "key": "C",
-          "text": "Integrity, then authenticity"
-        },
-        {
-          "key": "D",
-          "text": "Confidentiality, then accountability"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
+      "explanationMarkdown": "Accountability requires tracing every action uniquely to the entity responsible for it. Without audit attribution, authorized changes cannot be traced.",
+      "distractorRationales": {
+        "A": "Confidentiality was preserved because the update never leaked to unauthorized viewers.",
+        "B": "Integrity was preserved because an authorized clerk made a correct update.",
+        "C": "Availability was unaffected because the payroll system remained reachable."
       },
-      "explanationMarkdown": "Unauthorized viewing violates confidentiality; unauthorized modification violates integrity.\n\nA swaps in availability. C and D include objectives outside the core CIA triad and mislabel the actions.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q005",
+      "trapTag": "accountability-audit-gap",
       "tags": [
-        "protection-and-security",
-        "legacy-medium"
+        "protection-and-security"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
-    },
-    {
-      "id": "os-protection-and-security-med-006",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/threats-and-attacks.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Even though messages between two offices are encrypted, an observer tracks who communicates with whom, how often, and the length of each message. Which attack is this?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Traffic analysis (a passive attack)"
-        },
-        {
-          "key": "B",
-          "text": "Interception (an active attack)"
-        },
-        {
-          "key": "C",
-          "text": "Replay (an active attack)"
-        },
-        {
-          "key": "D",
-          "text": "Falsification (a passive attack)"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "explanationMarkdown": "Traffic analysis monitors communication patterns without altering data, making it a passive attack.\n\nB and D misclassify passive/active categories. C is an active attack involving retransmission of captured data.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q006",
-      "tags": [
-        "protection-and-security",
-        "legacy-medium"
-      ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-protection-and-security-med-007",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -332,7 +190,7 @@
         },
         {
           "key": "C",
-          "text": "Inference, under unauthorized disclosure"
+          "text": "Inference, under disclosure"
         },
         {
           "key": "D",
@@ -344,265 +202,283 @@
           "B"
         ]
       },
-      "explanationMarkdown": "Repudiation is falsely denying responsibility for an act, which falls under deception.\n\nMasquerade poses as an authorized entity. Inference deduces sensitive data indirectly. Obstruction hinders system service delivery.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q007",
+      "explanationMarkdown": "Repudiation is falsely denying responsibility for an action already performed, categorized under deception threats to integrity.",
+      "distractorRationales": {
+        "A": "Masquerade poses as another authorized entity (and falls under deception, not usurpation).",
+        "C": "Inference deduces hidden data indirectly from communication characteristics.",
+        "D": "Obstruction hinders service delivery, threatening availability rather than non-repudiation."
+      },
+      "trapTag": "repudiation-vs-deception",
       "tags": [
-        "protection-and-security",
-        "legacy-medium"
+        "protection-and-security"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
-      "id": "os-protection-and-security-med-008",
+      "id": "os-protection-and-security-med-013",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "A security engineer must list **everyone** who can write to `payroll.db` and grant unlisted employees a default read-only role. Which access-matrix decomposition fits best?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capability tickets, kept per user"
+        },
+        {
+          "key": "B",
+          "text": "Access control lists, kept per object"
+        },
+        {
+          "key": "C",
+          "text": "Encrypted audit logs, kept per action"
+        },
+        {
+          "key": "D",
+          "text": "Protection domain pairs in user RAM"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "With capability tickets, auditing one file requires scanning every user's ticket list.",
+        "C": "Audit logs trace past actions rather than storing current access-control defaults.",
+        "D": "Access-control state must stay OS-protected, never writable in user RAM."
+      },
+      "explanationMarkdown": "Decomposing the access matrix by columns gives one ACL per object, making per-file audits and default rights for unlisted users straightforward.",
+      "trapTag": "acl-per-object-audit",
+      "tags": [
+        "protection-and-security",
+        "access-matrix"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-med-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Given this access matrix:\n\n| User | File 1 | File 2 | File 3 |\n| --- | --- | --- | --- |\n| Alice | Own, R, W | — | Own, R |\n| Bob | R | Own, R, W | W |\n| Carol | R, W | R | — |\n\nWhich entry appears in **File 3's ACL** and in **Bob's capability tickets**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "File 3 ACL lists Carol; Bob's tickets list File 1 as R, W"
+        },
+        {
+          "key": "B",
+          "text": "File 3 ACL lists Alice and Bob; Bob's tickets list File 3 as W"
+        },
+        {
+          "key": "C",
+          "text": "File 3 ACL lists Bob only; Bob's tickets exclude File 2"
+        },
+        {
+          "key": "D",
+          "text": "File 3 ACL mirrors Bob's row; Bob's tickets mirror File 1's column"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Carol has no rights on File 3, and Bob has only R (not W) on File 1.",
+        "C": "Alice owns and reads File 3, and Bob owns File 2 so it belongs in Bob's tickets.",
+        "D": "ACLs come from columns (per object) while capability tickets come from rows (per user)."
+      },
+      "explanationMarkdown": "Column `File 3` yields ACL `Alice: Own, R → Bob: W`. Row `Bob` yields capability tickets `File 1: R → File 2: Own, R, W → File 3: W`.",
+      "trapTag": "access-matrix-row-vs-column",
+      "tags": [
+        "protection-and-security",
+        "access-matrix"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-med-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 80,
+      "stemMarkdown": "A buggy report generator running as an authorized local process accidentally overwrites another tenant's temp file on the same OS host. There is no external attacker. What failed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internal protection domains granted overly broad `<object, rights>` pairs"
+        },
+        {
+          "key": "B",
+          "text": "Passive network encryption failed to hide packet sizes on the wire"
+        },
+        {
+          "key": "C",
+          "text": "Replay protection allowed old packets to open the file"
+        },
+        {
+          "key": "D",
+          "text": "A clandestine outsider disabled network firewall logging"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is a local access-control bug, not network traffic analysis.",
+        "C": "No network message was captured or replayed between systems.",
+        "D": "No external intruder or suppressed audit collection occurred."
+      },
+      "explanationMarkdown": "Protection controls internal access of processes to system objects via domains (`<object-name, rights-set>`). Applying least privilege prevents a buggy process from modifying files it does not need.",
+      "trapTag": "protection-vs-security-local-bug",
+      "tags": [
+        "protection-and-security",
+        "protection-domains"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-med-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/os/protection-and-security/threats-and-attacks.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "How do passive and active attacks primarily differ in terms of difficulty and best defence?",
+      "estimatedSec": 85,
+      "stemMarkdown": "A team enables encryption on all internal traffic and assumes confidentiality leaks are impossible. A competitor still deduces a merger announcement by watching message sizes and timing spikes. Which threat succeeded?",
       "options": [
         {
           "key": "A",
-          "text": "Passive attacks are hard to detect, so prevention is preferred; active attacks are hard to prevent, so detection and recovery are key"
+          "text": "Direct interception modifying payloads in transit"
         },
         {
           "key": "B",
-          "text": "Passive attacks alter data, so recovery is preferred; active attacks only monitor data, so encryption is preferred"
+          "text": "Traffic analysis and inference, a passive attack"
         },
         {
           "key": "C",
-          "text": "Both are equally easy to detect using basic audit logs"
+          "text": "Masquerade, forging the sender identity"
         },
         {
           "key": "D",
-          "text": "Active attacks cannot affect communication lines, only local hardware"
+          "text": "Repudiation, denying a signed announcement"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
-      "explanationMarkdown": "Passive attacks do not modify data, so they are difficult to detect and best countered by prevention. Active attacks are difficult to prevent completely, so detection and recovery are essential.\n\nB reverses the two. C and D contradict the properties of network attacks.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q008",
+      "distractorRationales": {
+        "A": "Encryption stopped payload reading, and no data were modified in transit.",
+        "C": "No fake identity was assumed by the observer.",
+        "D": "No party falsely denied sending a message."
+      },
+      "explanationMarkdown": "Traffic analysis observes who talks to whom, how often, and message sizes even when encrypted. Inference draws conclusions indirectly from those patterns without reading payloads.",
+      "trapTag": "encrypted-traffic-analysis-inference",
       "tags": [
         "protection-and-security",
-        "legacy-medium"
+        "threats"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
-      "id": "os-protection-and-security-med-009",
+      "id": "os-protection-and-security-med-017",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/os/protection-and-security/intruders.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "An employee uses their own legitimate account to access confidential records they are not authorized to read. How is this intruder classified?",
+      "estimatedSec": 85,
+      "stemMarkdown": "During an incident review, engineers discover that an insider seized supervisory privileges and turned off audit collection for 10 minutes to hide unauthorized access. Which intruder type does this describe?",
       "options": [
         {
           "key": "A",
-          "text": "Masquerader"
+          "text": "Masquerader, because only outsiders use fake logins"
         },
         {
           "key": "B",
-          "text": "Misfeasor"
+          "text": "Misfeasor, because insiders can never evade logs"
         },
         {
           "key": "C",
-          "text": "Clandestine user"
+          "text": "Clandestine user, who evades auditing via admin control"
         },
         {
           "key": "D",
-          "text": "External hacker"
+          "text": "Status hacker, who ignores internal audit systems"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
-      "explanationMarkdown": "A misfeasor is a legitimate user who accesses unauthorized resources or misuses granted privileges.\n\nA masquerader is an unauthorized outsider using someone else's account. A clandestine user seizes supervisory control to evade auditing.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q009",
-      "tags": [
-        "protection-and-security",
-        "legacy-medium"
-      ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
-    },
-    {
-      "id": "os-protection-and-security-med-010",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/intruders.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What distinguishes a clandestine user from a masquerader and a misfeasor?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A clandestine user can only be an insider"
-        },
-        {
-          "key": "B",
-          "text": "A clandestine user seizes supervisory control to evade auditing and access controls"
-        },
-        {
-          "key": "C",
-          "text": "A clandestine user steals credentials purely for status rather than financial gain"
-        },
-        {
-          "key": "D",
-          "text": "A clandestine user never accesses protected files"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
+      "distractorRationales": {
+        "A": "A masquerader is an unauthorized outsider using another user's account, without necessarily disabling audits.",
+        "B": "A misfeasor misuses their own legitimate account rights without seizing supervisory control to suppress auditing.",
+        "D": "Hackers describes motivation (thrill/status), not the supervisory audit-evasion category."
       },
-      "explanationMarkdown": "A clandestine user gains supervisory control and uses it to suppress audit collection or evade controls, and may be either an insider or an outsider.\n\nA is incorrect because outsiders can also be clandestine users. C confuses intruder categories with motivation.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q010",
+      "explanationMarkdown": "A clandestine user — who may be either an insider or an outsider — seizes supervisory control specifically to evade access controls and suppress audit collection.",
+      "trapTag": "clandestine-user-audit-evasion",
       "tags": [
         "protection-and-security",
-        "legacy-medium"
+        "intruders"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
-    },
-    {
-      "id": "os-protection-and-security-med-011",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/malware.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Which statement accurately contrasts a virus with a worm?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A virus requires a host program and replicates; a worm is independent and replicates across network connections"
-        },
-        {
-          "key": "B",
-          "text": "A virus does not replicate; a worm requires a host program"
-        },
-        {
-          "key": "C",
-          "text": "Both are non-replicating programs triggered by a predefined condition"
-        },
-        {
-          "key": "D",
-          "text": "A worm only executes when a user opens an apparently useful program"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "explanationMarkdown": "Both replicate, but a virus needs a host program to infect whereas a worm spreads independently across networks.\n\nB reverses their properties. C describes logic bombs and backdoors. D describes a Trojan horse.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q011",
-      "tags": [
-        "protection-and-security",
-        "legacy-medium"
-      ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
-    },
-    {
-      "id": "os-protection-and-security-med-012",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/malware.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "How does a metamorphic virus differ from a polymorphic virus?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A metamorphic virus does not have an infection mechanism"
-        },
-        {
-          "key": "B",
-          "text": "A polymorphic virus changes its appearance on each infection, while a metamorphic virus rewrites its code body and may alter behaviour"
-        },
-        {
-          "key": "C",
-          "text": "A polymorphic virus cannot execute a payload"
-        },
-        {
-          "key": "D",
-          "text": "A metamorphic virus is classified as mobile code rather than malware"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "explanationMarkdown": "Polymorphic viruses change how they look each time they infect, whereas metamorphic viruses rewrite themselves completely and may change behaviour.\n\nA and C are false because both are still viruses with infection mechanisms and payloads. D is wrong because mobile code is not inherently malicious.",
-      "distractorRationales": {},
-      "trapTag": "legacy-protection-and-security-q012",
-      "tags": [
-        "protection-and-security",
-        "legacy-medium"
-      ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     }
   ]
 }

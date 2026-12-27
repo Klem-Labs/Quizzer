@@ -34,36 +34,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "os-io-and-disk-scheduling-prac-002",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "A disk has cylinders 0 to 199. The head is at 53 and moves towards **higher** numbers. The queue is `98, 183, 37, 122, 14, 124, 65, 67`. What is the total head movement with **LOOK**, in cylinders?",
-      "answer": {
-        "numericValue": 299,
-        "tolerance": 0,
-        "unit": "cylinders"
-      },
-      "explanationMarkdown": "The head goes up to the last request at 183 and then down to 14: $(183 - 53) + (183 - 14) = 130 + 169 = 299$.",
-      "trapTag": "look-total",
-      "tags": [
-        "io-and-disk-scheduling"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "os-io-and-disk-scheduling-prac-003",
       "type": "NUMERICAL",
       "difficulty": "EASY",
@@ -88,36 +58,6 @@
       },
       "explanationMarkdown": "One revolution takes $60{,}000 / 15{,}000 = 4$ ms. On average the head waits half a revolution, which is 2 ms.",
       "trapTag": "rotational-delay",
-      "tags": [
-        "io-and-disk-scheduling"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-io-and-disk-scheduling-prac-004",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/io-and-disk-scheduling/disk-performance.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "A disk has an average seek time of 5 ms, an average rotational delay of 4 ms, and 400 sectors per track. A file has 100 sectors that are scattered at random over the disk. About how long does it take to read the file, in milliseconds? Give a value within 1 ms.",
-      "answer": {
-        "numericValue": 902,
-        "tolerance": 1.0,
-        "unit": "ms"
-      },
-      "explanationMarkdown": "The rotational delay of 4 ms means that a revolution takes 8 ms, so one sector takes $8/400 = 0.02$ ms. Each sector needs $5 + 4 + 0.02 = 9.02$ ms, and 100 sectors need 902 ms.",
-      "trapTag": "random-vs-sequential",
       "tags": [
         "io-and-disk-scheduling"
       ],
@@ -172,36 +112,6 @@
       },
       "explanationMarkdown": "SSTF always chooses the nearest request. A distant one can be passed over again and again.",
       "trapTag": "sstf-starvation",
-      "tags": [
-        "io-and-disk-scheduling"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-io-and-disk-scheduling-prac-006",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/io-and-disk-scheduling/io-buffering.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Reading a block from a device takes 80 ms, computing on it takes 30 ms, and copying it from the system buffer to user memory takes 4 ms. What is the execution time per block with a **single** buffer, in milliseconds?",
-      "answer": {
-        "numericValue": 84,
-        "tolerance": 0,
-        "unit": "ms"
-      },
-      "explanationMarkdown": "With a single buffer the time is $\\max(C, T) + M = \\max(30, 80) + 4 = 84$ ms.",
-      "trapTag": "single-buffer-time",
       "tags": [
         "io-and-disk-scheduling"
       ],
@@ -533,6 +443,518 @@
       "trapTag": "lfu-burst-problem",
       "tags": [
         "io-and-disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-system-structure.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "Which statement accurately separates a **buffer** from a **cache** in the kernel I/O subsystem?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A buffer may hold the only copy in transit; a cache duplicates stored data"
+        },
+        {
+          "key": "B",
+          "text": "A cache always resides on disk; a buffer resides inside the printer"
+        },
+        {
+          "key": "C",
+          "text": "A buffer serializes whole print jobs; a cache handles errors"
+        },
+        {
+          "key": "D",
+          "text": "Both are identical terms for temporary device reservation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Both typically reside in main memory; neither is tied to a printer.",
+        "C": "Serializing whole jobs for a single-job device is spooling, not buffering.",
+        "D": "Buffering, caching, spooling, and reservation are distinct kernel I/O services."
+      },
+      "explanationMarkdown": "A buffer manages data in transit and may hold the only copy, whereas a cache holds a faster copy of data whose primary copy lives elsewhere.",
+      "trapTag": "buffer-vs-cache-vs-spool",
+      "tags": [
+        "io-and-disk-scheduling",
+        "io-subsystem"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-performance.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 45,
+      "stemMarkdown": "On a spinning hard disk, what is the difference between **seek time** and **rotational delay**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Seek moves the arm to the track; rotation waits for the sector"
+        },
+        {
+          "key": "B",
+          "text": "Seek waits for the sector; rotation transfers the bytes"
+        },
+        {
+          "key": "C",
+          "text": "Seek measures transfer rate; rotation counts active cylinders"
+        },
+        {
+          "key": "D",
+          "text": "Both measure byte transfer speed after the head is aligned"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "That confuses seek time with rotational delay and rotational delay with transfer time.",
+        "C": "Seek time is a latency component in ms, not a bandwidth or cylinder count.",
+        "D": "Byte transfer after alignment is transfer time, a separate term."
+      },
+      "explanationMarkdown": "Average disk access time sums three parts: seek time (moving the arm to the track), rotational delay (waiting for the sector to spin under the head), and transfer time (reading/writing bytes).",
+      "trapTag": "seek-vs-rotational-delay",
+      "tags": [
+        "io-and-disk-scheduling",
+        "disk-performance"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 45,
+      "stemMarkdown": "Which RAID level is guaranteed to survive the **simultaneous failure of any two disks**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RAID 3"
+        },
+        {
+          "key": "B",
+          "text": "RAID 4"
+        },
+        {
+          "key": "C",
+          "text": "RAID 5"
+        },
+        {
+          "key": "D",
+          "text": "RAID 6"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "RAID 3 stores single parity (`N + 1` disks) and survives only one disk failure.",
+        "B": "RAID 4 stores single dedicated parity and survives only one disk failure.",
+        "C": "RAID 5 stores single distributed parity and survives only one disk failure."
+      },
+      "explanationMarkdown": "RAID 6 stores dual distributed redundancy (`N + 2` disks, check blocks P and Q), allowing recovery from any two simultaneous disk failures.",
+      "trapTag": "raid6-two-disk-failure",
+      "tags": [
+        "io-and-disk-scheduling",
+        "raid"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-017",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "In a five-disk **RAID 5** array operating in degraded mode, disk `X1` has failed. The surviving 4-bit strips (in decimal) are `X0 = 10` (`1010`), `X2 = 6` (`0110`), `X3 = 3` (`0011`), and parity `P = 12` (`1100`). What decimal value is reconstructed for `X1`?",
+      "answer": {
+        "numericValue": 3,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "In parity RAID, the failed strip is the bitwise XOR of all surviving strips and parity: `X1 = 10 ⊕ 6 ⊕ 3 ⊕ 12 = 12 ⊕ 3 ⊕ 12 = 3` (`0011`). Check: `10 ⊕ 3 ⊕ 6 ⊕ 3 = 12`.",
+      "trapTag": "raid-degraded-xor-recovery",
+      "tags": [
+        "io-and-disk-scheduling",
+        "raid"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A write-heavy backend database serves many concurrent random small writes across `N + 1` disks and requires surviving a single disk failure. Why is **RAID 5** strongly preferred over **RAID 4**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RAID 5 eliminates the parity update reads completely"
+        },
+        {
+          "key": "B",
+          "text": "RAID 5 spreads parity so writes avoid one bottleneck disk"
+        },
+        {
+          "key": "C",
+          "text": "RAID 5 exposes more usable capacity than RAID 4"
+        },
+        {
+          "key": "D",
+          "text": "RAID 5 tolerates two concurrent disk failures"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Small writes in RAID 5 still require the 2-read, 2-write parity update.",
+        "C": "Both RAID 4 and RAID 5 consume exactly one disk's worth of capacity for parity (`N + 1` disks).",
+        "D": "Dual disk failure tolerance requires RAID 6 (`N + 2` disks), not RAID 5."
+      },
+      "explanationMarkdown": "In RAID 4, every write must update the single dedicated parity disk, serializing concurrent small writes. RAID 5 distributes parity blocks across all disks so unrelated writes can run in parallel.",
+      "trapTag": "raid5-vs-raid4-concurrent-writes",
+      "tags": [
+        "io-and-disk-scheduling",
+        "raid"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-019",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/raid.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statements are **true** regarding RAID availability and redundancy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RAID 0 has lower availability than a single disk"
+        },
+        {
+          "key": "B",
+          "text": "RAID 1 offers higher availability than RAID 5, lower than RAID 6"
+        },
+        {
+          "key": "C",
+          "text": "RAID 2 requires `N + m` disks using Hamming codes"
+        },
+        {
+          "key": "D",
+          "text": "RAID 3 lets disks serve unrelated small requests independently"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "D": "RAID 3 uses bit-interleaved parallel access, engaging every disk per request; independent access starts at RAID 4."
+      },
+      "explanationMarkdown": "Any single disk failure breaks RAID 0, lowering availability below one drive. RAID 1 outranks parity levels 2–5 (below RAID 6), and RAID 2 uses Hamming-code check disks (`N + m`).",
+      "trapTag": "raid-availability-facts",
+      "tags": [
+        "io-and-disk-scheduling",
+        "raid"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-scheduling.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 115,
+      "stemMarkdown": "The disk head starts at cylinder **`50`** with pending queue **`40, 62, 10`**. What is the total head movement under **SSTF**, and how does it compare with the minimum possible order?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSTF moves 64 cylinders; it equals the global minimum"
+        },
+        {
+          "key": "B",
+          "text": "SSTF moves 92 cylinders; visiting 62 first takes 64"
+        },
+        {
+          "key": "C",
+          "text": "SSTF moves 82 cylinders; visiting 10 first takes 64"
+        },
+        {
+          "key": "D",
+          "text": "SSTF moves 92 cylinders; no order beats 92"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "From 50, SSTF picks 40 (distance 10) before 62 (distance 12), incurring extra backtracking.",
+        "C": "`50 → 40 → 10 → 62` sums to `10 + 30 + 52 = 92`, not 82.",
+        "D": "Going `50 → 62 → 40 → 10` totals `12 + 22 + 30 = 64`, beating SSTF by 28 cylinders."
+      },
+      "explanationMarkdown": "SSTF is greedy: `50 → 40` (10) `→ 10` (30) `→ 62` (52) = **92 cylinders**. Reversing to service the closer end first (`50 → 62 → 40 → 10`) takes `12 + 22 + 30 = 64` cylinders — proving SSTF does not always minimize total seek distance.",
+      "trapTag": "sstf-not-globally-optimal",
+      "tags": [
+        "io-and-disk-scheduling",
+        "disk-scheduling"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/disk-cache.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A 4-block disk cache uses **two-section frequency-based replacement** (`New` = top 2 slots, `Old` = bottom 2 slots). Starting stack (MRU → LRU) is `[A(1), B(1), C(1), D(2)]`. Requests arrive: **`A, C, A, E`**. Which block is evicted when `E` misses, and what is `C`'s count?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evicts `D`; `C` has count `1`"
+        },
+        {
+          "key": "B",
+          "text": "Evicts `B`; `C` has count `2`"
+        },
+        {
+          "key": "C",
+          "text": "Evicts `B`; `C` has count `1`"
+        },
+        {
+          "key": "D",
+          "text": "Evicts `A`; `C` has count `2`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`C` was hit in the Old section so its count bumped to 2, and `D(2)` outlives `B(1)`.",
+        "C": "Because `C` was in the Old section when hit, its count incremented from 1 to 2.",
+        "D": "`A` sits in the New section, so it is ineligible for eviction."
+      },
+      "explanationMarkdown": "Trace:\n\n1. Hit `A` (in New): count stays 1 → `[A(1), B(1), C(1), D(2)]`.\n2. Hit `C` (in Old): count becomes 2, moves to top → `[C(2), A(1), B(1), D(2)]`.\n3. Hit `A` (in New): count stays 1, moves to top → `[A(1), C(2), B(1), D(2)]`.\n4. Miss `E`: insert `E(1)` at top; Old section has `B(1), D(2)`, so evict **`B(1)`**.",
+      "trapTag": "fbr-cache-trace",
+      "tags": [
+        "io-and-disk-scheduling",
+        "disk-cache"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-buffering.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "A device produces rapid bursts of blocks that outpace a two-buffer setup temporarily, while an IPC channel between two processes has a strict RAM budget. Which buffering pair fits **each** requirement?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Double buffering for bursts; automatic buffering for strict RAM"
+        },
+        {
+          "key": "B",
+          "text": "Circular buffering for bursts; explicit buffering for strict RAM"
+        },
+        {
+          "key": "C",
+          "text": "No buffering for bursts; circular buffering for strict RAM"
+        },
+        {
+          "key": "D",
+          "text": "Single buffering for bursts; automatic buffering for strict RAM"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Two buffers cannot absorb large rapid bursts, and automatic buffering wastes memory via large queues.",
+        "C": "Unbuffered I/O stalls on every block; circular buffering is for device burst smoothing.",
+        "D": "Single buffering adds copy time `M` and stalls during bursts; automatic buffering wastes memory."
+      },
+      "explanationMarkdown": "Circular buffering uses more than two buffers (like a bounded-buffer producer-consumer ring) to absorb I/O bursts. Explicit buffering fixes queue length so memory waste is bounded, blocking senders if full.",
+      "trapTag": "circular-and-explicit-buffering",
+      "tags": [
+        "io-and-disk-scheduling",
+        "buffering"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-io-and-disk-scheduling-prac-023",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/io-and-disk-scheduling/io-system-structure.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "Which statements are **true** across the three logical I/O structures (local peripheral device, communication port, file system)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All three end with device I/O, scheduling/control, and hardware"
+        },
+        {
+          "key": "B",
+          "text": "Efficiency and generality are the two primary OS I/O design goals"
+        },
+        {
+          "key": "C",
+          "text": "Directory management appears in the communication port stack"
+        },
+        {
+          "key": "D",
+          "text": "Logical I/O handles open/read/write without device control details"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Directory management belongs to the file system structure; communication ports use a communication architecture stack."
+      },
+      "explanationMarkdown": "All three logical structures share the bottom three layers (device I/O, scheduling and control, hardware) and differ only in the upper abstraction layers.",
+      "trapTag": "logical-io-structures-invariants",
+      "tags": [
+        "io-and-disk-scheduling",
+        "io-subsystem"
       ],
       "status": "IN_REVIEW"
     }

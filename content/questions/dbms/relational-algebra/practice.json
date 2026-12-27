@@ -352,19 +352,19 @@
       "options": [
         {
           "key": "A",
-          "text": "a Cartesian product then a selection"
+          "text": "a Cartesian product then selection"
         },
         {
           "key": "B",
-          "text": "a union followed directly by a projection"
+          "text": "a union then projection"
         },
         {
           "key": "C",
-          "text": "a projection followed by a Cartesian product"
+          "text": "a projection then Cartesian product"
         },
         {
           "key": "D",
-          "text": "a selection followed by a set difference"
+          "text": "a selection then set difference"
         }
       ],
       "answer": {
@@ -410,15 +410,15 @@
         },
         {
           "key": "B",
-          "text": "An empty relation with columns `(A, B, C, D)`"
+          "text": "An empty relation"
         },
         {
           "key": "C",
-          "text": "A syntax error requiring an `ON` predicate"
+          "text": "A syntax error"
         },
         {
           "key": "D",
-          "text": "The set union of tuples from `R` and `S`"
+          "text": "The union of `R` and `S`"
         }
       ],
       "answer": {
@@ -488,19 +488,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Only natural join retains unmatched dangling rows"
+          "text": "Natural join keeps unmatched rows"
         },
         {
           "key": "B",
-          "text": "Equijoin keeps both `B` columns; natural keeps one"
+          "text": "Equijoin keeps both `B`s; natural keeps one"
         },
         {
           "key": "C",
-          "text": "Both produce identical schemas and row sets"
+          "text": "They produce identical results"
         },
         {
           "key": "D",
-          "text": "Equijoin always yields strictly more result tuples"
+          "text": "Equijoin returns more tuples"
         }
       ],
       "answer": {
@@ -573,15 +573,15 @@
         },
         {
           "key": "B",
-          "text": "Students who have passed zero courses so far"
+          "text": "Students who passed no courses"
         },
         {
           "key": "C",
-          "text": "Students who have passed at least one course"
+          "text": "Students who passed at least one"
         },
         {
           "key": "D",
-          "text": "Count of courses passed by each student"
+          "text": "How many courses each passed"
         }
       ],
       "answer": {
@@ -650,19 +650,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Identical tuple counts in both input relations"
+          "text": "Same number of tuples"
         },
         {
           "key": "B",
-          "text": "A declared foreign key connecting `R` and `S`"
+          "text": "A foreign key between them"
         },
         {
           "key": "C",
-          "text": "At least one tuple shared by both relations"
+          "text": "At least one common tuple"
         },
         {
           "key": "D",
-          "text": "Same column count with matching domains"
+          "text": "Same column count and matching types"
         }
       ],
       "answer": {
@@ -702,11 +702,11 @@
       "options": [
         {
           "key": "A",
-          "text": "$(R - S) - R$ (difference order flipped)"
+          "text": "$(R - S) - R$"
         },
         {
           "key": "B",
-          "text": "$(R - S) - (S - R)$ (symmetric drop)"
+          "text": "$(R - S) - (S - R)$"
         },
         {
           "key": "C",
@@ -714,7 +714,7 @@
         },
         {
           "key": "D",
-          "text": "$S - (R - S)$ (reverse subtraction)"
+          "text": "$S - (R - S)$"
         }
       ],
       "answer": {
@@ -1079,11 +1079,11 @@
       "options": [
         {
           "key": "A",
-          "text": "2 and 2 (both drop John)"
+          "text": "2 and 2"
         },
         {
           "key": "B",
-          "text": "3 and 3 (projection keeps bags)"
+          "text": "3 and 3"
         },
         {
           "key": "C",
@@ -1091,7 +1091,7 @@
         },
         {
           "key": "D",
-          "text": "2 and 3 (ID merges duplicates)"
+          "text": "2 and 3"
         }
       ],
       "answer": {
@@ -1132,19 +1132,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Both fail unless column names match exactly"
+          "text": "Both fail unless names match"
         },
         {
           "key": "B",
-          "text": "SQL concatenates columns side by side instead"
+          "text": "SQL joins columns side by side"
         },
         {
           "key": "C",
-          "text": "SQL matches by position and keeps `A`'s names"
+          "text": "SQL matches columns by position"
         },
         {
           "key": "D",
-          "text": "SQL retains duplicate rows by default on `UNION`"
+          "text": "SQL keeps duplicates by default"
         }
       ],
       "answer": {
@@ -1275,19 +1275,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Both projections share the attribute `CourseCode`"
+          "text": "Both share the attribute `CourseCode`"
         },
         {
           "key": "B",
-          "text": "Cartesian product requires union-compatible schemas"
+          "text": "Products need union compatibility"
         },
         {
           "key": "C",
-          "text": "Projections cannot serve as inputs to binary operators"
+          "text": "Projections cannot feed products"
         },
         {
           "key": "D",
-          "text": "Duplicate `StuId` values break the product operator"
+          "text": "Duplicate `StuId` breaks products"
         }
       ],
       "answer": {
@@ -1328,19 +1328,19 @@
       "options": [
         {
           "key": "A",
-          "text": "`EXCEPT` keeps duplicates; `UNION ALL` removes them"
+          "text": "`EXCEPT` keeps duplicates; `UNION ALL` drops"
         },
         {
           "key": "B",
-          "text": "Both keep duplicates by default in standard SQL"
+          "text": "Both keep duplicates by default"
         },
         {
           "key": "C",
-          "text": "`EXCEPT` removes duplicates; `UNION ALL` keeps them"
+          "text": "`EXCEPT` drops duplicates; `UNION ALL` keeps"
         },
         {
           "key": "D",
-          "text": "Both eliminate duplicates strictly like RA operators"
+          "text": "Both drop duplicates by default"
         }
       ],
       "answer": {
@@ -1491,19 +1491,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Every `(A, B)` pair that `A` actually holds in `R`"
+          "text": "Pairs present in `R` itself"
         },
         {
           "key": "B",
-          "text": "All missing `(A, B)` pairs disqualifying an `A` value"
+          "text": "Missing pairs disqualifying an `A` value"
         },
         {
           "key": "C",
-          "text": "Extra `B` values in `R` that do not exist inside `S`"
+          "text": "Extra `B` values not inside `S`"
         },
         {
           "key": "D",
-          "text": "The intersection of all attributes shared by `R` and `S`"
+          "text": "Shared attributes of `R` and `S`"
         }
       ],
       "answer": {
@@ -1577,7 +1577,7 @@
       "options": [
         {
           "key": "A",
-          "text": "$\\pi_{ename}(Emp)$ (drop everything except output)"
+          "text": "$\\pi_{ename}(Emp)$"
         },
         {
           "key": "B",
@@ -1585,11 +1585,11 @@
         },
         {
           "key": "C",
-          "text": "$\\pi_{dno}(Emp)$ (keep only the join key)"
+          "text": "$\\pi_{dno}(Emp)$"
         },
         {
           "key": "D",
-          "text": "Pushing $\\pi$ below a join is never valid"
+          "text": "Never valid before a join"
         }
       ],
       "answer": {

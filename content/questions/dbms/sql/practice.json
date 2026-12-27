@@ -1542,15 +1542,15 @@
       "options": [
         {
           "key": "A",
-          "text": "1 (`'abcd'` only)"
+          "text": "1"
         },
         {
           "key": "B",
-          "text": "5 (all rows including `NULL`)"
+          "text": "5"
         },
         {
           "key": "C",
-          "text": "3 (`'ab'`, `'abc'`, `'abcd'`)"
+          "text": "3"
         },
         {
           "key": "D",
@@ -1597,11 +1597,11 @@
       "options": [
         {
           "key": "A",
-          "text": "`'Dan'` (highest salary 90)"
+          "text": "`'Dan'`"
         },
         {
           "key": "B",
-          "text": "`'Anu'` (lowest CS salary)"
+          "text": "`'Anu'`"
         },
         {
           "key": "C",
@@ -1609,7 +1609,7 @@
         },
         {
           "key": "D",
-          "text": "`'Cat'` (filtered out incorrectly)"
+          "text": "`'Cat'`"
         }
       ],
       "answer": {
@@ -1710,11 +1710,11 @@
       "options": [
         {
           "key": "A",
-          "text": "1 (only customer 1 matches)"
+          "text": "1"
         },
         {
           "key": "B",
-          "text": "2 (customers 1 and 2)"
+          "text": "2"
         },
         {
           "key": "C",
@@ -1722,7 +1722,7 @@
         },
         {
           "key": "D",
-          "text": "0 (invalid predicate in `ON`)"
+          "text": "0"
         }
       ],
       "answer": {
@@ -1988,15 +1988,15 @@
       "options": [
         {
           "key": "A",
-          "text": "1 (only the surviving original row)"
+          "text": "1"
         },
         {
           "key": "B",
-          "text": "0 (view breaks after base table delete)"
+          "text": "0"
         },
         {
           "key": "C",
-          "text": "3 (includes newly inserted row 4)"
+          "text": "3"
         },
         {
           "key": "D",
@@ -2043,7 +2043,7 @@
       "options": [
         {
           "key": "A",
-          "text": "1 (statement-level fires only once)"
+          "text": "1"
         },
         {
           "key": "B",
@@ -2051,11 +2051,11 @@
         },
         {
           "key": "C",
-          "text": "3 (`100` also satisfies condition)"
+          "text": "3"
         },
         {
           "key": "D",
-          "text": "4 (every inserted row gets logged)"
+          "text": "4"
         }
       ],
       "answer": {
@@ -2314,7 +2314,7 @@
       "options": [
         {
           "key": "A",
-          "text": "0 rows (NULL poisons `NOT EXISTS`)"
+          "text": "0 rows"
         },
         {
           "key": "B",
@@ -2322,7 +2322,7 @@
         },
         {
           "key": "C",
-          "text": "1 only (NULL matches 1)"
+          "text": "1 only"
         },
         {
           "key": "D",

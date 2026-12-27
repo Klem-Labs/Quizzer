@@ -25,19 +25,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It queries raw OS files instead of relational tables"
+          "text": "It uses raw OS files, not tables"
         },
         {
           "key": "B",
-          "text": "It can reference at most one relation per query"
+          "text": "It handles only one relation"
         },
         {
           "key": "C",
-          "text": "It modifies stored tuples directly in place"
+          "text": "It modifies stored tuples in place"
         },
         {
           "key": "D",
-          "text": "It states *what* to retrieve, not *how* to execute"
+          "text": "It states *what*, not *how* to fetch"
         }
       ],
       "answer": {
@@ -184,19 +184,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Only variables bound by a universal quantifier"
+          "text": "Only variables bound by ∀"
         },
         {
           "key": "B",
-          "text": "Only the free variables of the formula"
+          "text": "Only the free variables"
         },
         {
           "key": "C",
-          "text": "Every variable appearing anywhere in the formula"
+          "text": "Any variable in the formula"
         },
         {
           "key": "D",
-          "text": "Only variables bound by an existential quantifier"
+          "text": "Only variables bound by ∃"
         }
       ],
       "answer": {
@@ -690,7 +690,7 @@
       "options": [
         {
           "key": "A",
-          "text": "`WHERE EXISTS (SELECT 1 FROM Reserves R WHERE R.sid = S.sid AND R.bid = 103)`"
+          "text": "`EXISTS (SELECT 1 FROM Reserves R WHERE R.sid = S.sid AND R.bid = 103)`"
         },
         {
           "key": "B",
@@ -698,7 +698,7 @@
         },
         {
           "key": "C",
-          "text": "`WHERE NOT EXISTS (SELECT 1 FROM Reserves R WHERE R.bid = 103)`"
+          "text": "`NOT EXISTS (SELECT 1 FROM Reserves R WHERE R.bid = 103)`"
         },
         {
           "key": "D",

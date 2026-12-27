@@ -608,6 +608,791 @@
         "memory-management"
       ],
       "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "In the standard address-binding pipeline, what kind of addresses does a compiler typically produce from symbolic source names?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Physical MAR addresses"
+        },
+        {
+          "key": "B",
+          "text": "Relocatable addresses"
+        },
+        {
+          "key": "C",
+          "text": "Segment base addresses"
+        },
+        {
+          "key": "D",
+          "text": "Absolute hardware addresses"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The MAR holds final physical addresses seen by the memory unit at run time.",
+        "C": "Segment bases are stored in the OS segment table, not emitted for every source variable.",
+        "D": "The linkage editor or loader normally binds relocatable addresses to absolute ones."
+      },
+      "explanationMarkdown": "Symbolic source addresses are usually translated by the compiler into relocatable addresses, and then the linkage editor or loader binds those into absolute addresses.",
+      "trapTag": "compiler-relocatable-addresses",
+      "tags": [
+        "memory-management",
+        "address-binding"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-015",
+      "type": "MSQ_MULTI",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/memory-requirements.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which levels in the classic memory hierarchy are **volatile** (lose their contents when power is removed)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CPU registers"
+        },
+        {
+          "key": "B",
+          "text": "Magnetic disk"
+        },
+        {
+          "key": "C",
+          "text": "Cache memory"
+        },
+        {
+          "key": "D",
+          "text": "Main memory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Magnetic disks (and magnetic tapes) are non-volatile secondary storage."
+      },
+      "explanationMarkdown": "Registers, cache, and main memory are volatile. Magnetic disk and magnetic tape retain data without power and are non-volatile.",
+      "trapTag": "volatile-memory-levels",
+      "tags": [
+        "memory-management",
+        "hierarchy"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/memory-requirements.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 55,
+      "stemMarkdown": "Two cooperating worker processes must read and write the same configuration buffer without exposing their private stacks to each other. Which pair of memory-management requirements is balanced here?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Relocation and logical organization"
+        },
+        {
+          "key": "B",
+          "text": "Physical organization and overlaying"
+        },
+        {
+          "key": "C",
+          "text": "Sharing and protection"
+        },
+        {
+          "key": "D",
+          "text": "Relocation and physical organization"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Relocation moves processes; it does not grant controlled joint access to one buffer.",
+        "B": "Overlaying manages fitting large modules into limited memory, not inter-process buffers.",
+        "D": "Physical organization deals with main-to-secondary memory transfers, not access isolation."
+      },
+      "explanationMarkdown": "Memory management must provide protection against unwanted interference while keeping enough flexibility for controlled sharing between cooperating processes.",
+      "trapTag": "sharing-vs-protection",
+      "tags": [
+        "memory-management",
+        "requirements"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 55,
+      "stemMarkdown": "Which statement describes an advantage of **fixed partitioning** over dynamic partitioning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It eliminates internal fragmentation completely"
+        },
+        {
+          "key": "B",
+          "text": "It lets active process count grow without limit"
+        },
+        {
+          "key": "C",
+          "text": "It is simple to implement with low OS overhead"
+        },
+        {
+          "key": "D",
+          "text": "It lets programs larger than a partition load natively"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Fixed partitioning suffers from internal fragmentation whenever a process is smaller than its partition.",
+        "B": "The number of partitions fixes the maximum number of active processes.",
+        "D": "Programs larger than a partition require overlaying under equal-size fixed partitioning."
+      },
+      "explanationMarkdown": "Fixed partitioning trades memory efficiency and flexibility for simplicity and low OS overhead.",
+      "trapTag": "fixed-partition-advantage",
+      "tags": [
+        "memory-management",
+        "fixed-partitioning"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/buddy-system.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 55,
+      "stemMarkdown": "A buddy allocator manages 1 MB with minimum block size `32 KB`. A process requests `12 KB`. What block size does it receive, and how much internal fragmentation results?",
+      "options": [
+        {
+          "key": "A",
+          "text": "16 KB allocated; 4 KB wasted"
+        },
+        {
+          "key": "B",
+          "text": "32 KB allocated; 20 KB wasted"
+        },
+        {
+          "key": "C",
+          "text": "12 KB allocated; 0 KB wasted"
+        },
+        {
+          "key": "D",
+          "text": "64 KB allocated; 52 KB wasted"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "16 KB is below the system's minimum block size of 32 KB.",
+        "C": "Buddy allocators never allocate non-power-of-two exact sizes.",
+        "D": "32 KB already holds 12 KB, so doubling to 64 KB is unnecessary."
+      },
+      "explanationMarkdown": "Even though 12 KB rounds to 16 KB mathematically, the allocator enforces its minimum block size $2^L = 32$ KB, leaving `32 − 12 = 20 KB` of internal fragmentation.",
+      "trapTag": "buddy-min-block-floor",
+      "tags": [
+        "memory-management",
+        "buddy-system"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "During simple paging address translation, which part of the logical address passes directly into the physical address **unchanged**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The page number"
+        },
+        {
+          "key": "B",
+          "text": "The page offset"
+        },
+        {
+          "key": "C",
+          "text": "The page table index"
+        },
+        {
+          "key": "D",
+          "text": "The base register value"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The page number is replaced by the corresponding frame number from the page table.",
+        "C": "The page table index is the page number, which is mapped to a frame number.",
+        "D": "Simple paging combines frame bits with the offset rather than adding a segment base."
+      },
+      "explanationMarkdown": "Because pages and frames have identical size, the offset inside a page equals the offset inside its frame and stays unchanged.",
+      "trapTag": "paging-offset-unchanged",
+      "tags": [
+        "memory-management",
+        "paging"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 55,
+      "stemMarkdown": "What two values does each entry in a process's **segment table** store?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frame number and offset"
+        },
+        {
+          "key": "B",
+          "text": "Page number and buddy size"
+        },
+        {
+          "key": "C",
+          "text": "Base physical address and limit"
+        },
+        {
+          "key": "D",
+          "text": "Virtual page count and hash chain"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A page table entry holds a frame number; offsets come from the logical address.",
+        "B": "Buddy sizes belong to the buddy allocator, not segment tables.",
+        "D": "Hash chaining is used in inverted page tables, not segment tables."
+      },
+      "explanationMarkdown": "Each segment table entry stores the segment's starting physical address (base) and its length (limit) so hardware can validate `offset < length` and add `base + offset`.",
+      "trapTag": "segment-table-entry-fields",
+      "tags": [
+        "memory-management",
+        "segmentation"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-021",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "language": "c",
+      "stemMarkdown": "A paging simulator uses 4 KB pages (`PAGE_SHIFT = 12`). Page table `pt` maps `pt[0]=5, pt[1]=8, pt[2]=0x0B, pt[3]=1`.\n\n```c\nunsigned int la = 0x2A3F;\nunsigned int page = la >> 12;\nunsigned int offset = la & 0x0FFF;\nunsigned int pa = (pt[page] << 12) | offset;\nprintf(\"0x%X\\n\", pa);\n```\n\nWhat does this code print?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`0xB2A3F`"
+        },
+        {
+          "key": "B",
+          "text": "`0xBA3F`"
+        },
+        {
+          "key": "C",
+          "text": "`0x2A3F`"
+        },
+        {
+          "key": "D",
+          "text": "`0x8A3F`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This appends the entire logical address instead of masking to the lower 12 offset bits.",
+        "C": "This keeps page `2` instead of replacing it with frame `pt[2] = 0xB`.",
+        "D": "This mistakenly reads `pt[1] = 8` instead of `pt[2] = 0xB`."
+      },
+      "explanationMarkdown": "`0x2A3F >> 12` extracts page `2`. `0x2A3F & 0x0FFF` keeps the 12-bit offset `0xA3F`. Since `pt[2] = 0x0B`, shifting left 12 bits gives `0xB000`, and ORing with `0xA3F` yields `0xBA3F` (47,679 decimal).",
+      "trapTag": "paging-bitmask-translation",
+      "tags": [
+        "memory-management",
+        "paging",
+        "bit-ops"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/address-binding.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "A service runs cleanly when loaded at base `0x10000`, then crashes with an illegal-memory fault immediately after the OS swaps it out and reloads it at `0x40000` without recompiling or adjusting embedded pointers. Which binding mode caused the crash?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Execution-time binding using an MMU base register"
+        },
+        {
+          "key": "B",
+          "text": "Load-time binding updated correctly during reload"
+        },
+        {
+          "key": "C",
+          "text": "Static binding with raw addresses frozen before swap-out"
+        },
+        {
+          "key": "D",
+          "text": "Dynamic paging where offsets stay invariant across frames"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "With execution-time binding, the MMU transparently remaps logical addresses after updating the base register.",
+        "B": "Proper load-time relocation adjusts embedded references when reloaded; the stem specifies they were not adjusted.",
+        "D": "Paging lets frames move freely without invalidating logical addresses inside the process."
+      },
+      "explanationMarkdown": "If addresses were bound before execution (compile-time or un-relocated load-time), moving the running image to `0x40000` leaves old absolute references pointing into `0x10000`. Moving an active process safely requires execution-time binding via the MMU.",
+      "trapTag": "frozen-pointer-relocation-crash",
+      "tags": [
+        "memory-management",
+        "address-binding"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/memory-requirements.md",
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A system wants 10 processes to share one read-only math library module while keeping each process's writable state isolated, without wasting internal fragmentation. Which property of **segmentation** directly enables this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Splitting programs into equal fixed frames for trivial placement"
+        },
+        {
+          "key": "B",
+          "text": "Grouping code and data into logical modules with per-segment rights"
+        },
+        {
+          "key": "C",
+          "text": "Concatenating frame bits with offsets to remove limit checks"
+        },
+        {
+          "key": "D",
+          "text": "Using one global address space with no per-process table"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Fixed-size frames describe paging, which creates small internal fragmentation and lacks logical module boundaries.",
+        "C": "Bit concatenation without limit checks describes paging, not segmentation.",
+        "D": "Segmentation maintains a segment table per process so shared modules can carry per-process rights."
+      },
+      "explanationMarkdown": "Because segmentation aligns with logical modules, each segment has its own base, length, and protection rights — letting processes share the read-only library segment while isolating writable segments, with zero internal fragmentation (at the cost of external fragmentation).",
+      "trapTag": "segmentation-sharing-protection",
+      "tags": [
+        "memory-management",
+        "segmentation"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/fixed-and-dynamic-partitioning.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "In dynamic partitioning, comparing **first fit** and **next fit** over a long workload, what typical downside does **next fit** exhibit?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It must scan from address 0 on every allocation, slowing lookups"
+        },
+        {
+          "key": "B",
+          "text": "It tends to break up the large free block at the end of memory"
+        },
+        {
+          "key": "C",
+          "text": "It requires equal-size partitions configured at boot time"
+        },
+        {
+          "key": "D",
+          "text": "It creates internal fragmentation inside every allocated block"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Scanning from address 0 is first fit; next fit resumes from the previous allocation cursor.",
+        "C": "Next fit is a dynamic partitioning policy, not a fixed-partition scheme.",
+        "D": "Dynamic partitioning allocates exact requested sizes, avoiding internal fragmentation."
+      },
+      "explanationMarkdown": "Because next fit continues from its last allocation pointer instead of restarting at the beginning, it frequently allocates from the tail of memory, tending to fragment the largest free region faster than first fit (which keeps smaller allocations clustered early, leaving the tail intact).",
+      "trapTag": "next-fit-tail-fragmentation",
+      "tags": [
+        "memory-management",
+        "placement-algorithms"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-025",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/buddy-system.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "In a 1 MB buddy system (addresses `0` to `1024 KB`), a free `64 KB` block starts at address `256 KB`. What is the starting address, in KB, of its **exact buddy** block?",
+      "answer": {
+        "numericValue": 320,
+        "tolerance": 0,
+        "unit": "KB"
+      },
+      "explanationMarkdown": "For a block of size $s$ starting at address $a$, its buddy starts at $a \\oplus s$. Here $256 \\oplus 64 = 320$ KB. Both `[256K, 320K)` and `[320K, 384K)` came from splitting the 128 KB parent block `[256K, 384K)`.",
+      "trapTag": "buddy-xor-address",
+      "tags": [
+        "memory-management",
+        "buddy-system"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-026",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/buddy-system.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which statements are **true** of a classic binary buddy memory allocator?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It can suffer from internal fragmentation due to power-of-two rounding"
+        },
+        {
+          "key": "B",
+          "text": "It can suffer from external fragmentation when free neighbours are non-buddies"
+        },
+        {
+          "key": "C",
+          "text": "Any two adjacent free blocks of equal size are always merged immediately"
+        },
+        {
+          "key": "D",
+          "text": "It keeps separate hole lists indexed by block size powers of two"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Equal-size free neighbours merge only if they originated from splitting the same parent block."
+      },
+      "explanationMarkdown": "The buddy system compromises between fixed and dynamic partitioning: rounding up causes internal fragmentation, unmergeable equal neighbours cause external fragmentation, and hole lists per size $2^i$ enable fast splitting and coalescing.",
+      "trapTag": "buddy-dual-fragmentation",
+      "tags": [
+        "memory-management",
+        "buddy-system"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 115,
+      "stemMarkdown": "A system averages `n` active processes in memory under simple paging with page size `P`. Ignoring page-table memory, roughly how much **total internal fragmentation** across all processes is expected on average?",
+      "options": [
+        {
+          "key": "A",
+          "text": "About $n \\times P$, because every page stays half empty"
+        },
+        {
+          "key": "B",
+          "text": "About $n \\times (P / 2)$, from each process's last page"
+        },
+        {
+          "key": "C",
+          "text": "About $P / 2$ total, shared across all processes"
+        },
+        {
+          "key": "D",
+          "text": "Zero, because paging eliminates all fragmentation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only each process's final page can be partially filled; earlier pages are completely full.",
+        "C": "Each process has its own final page, so expected waste scales with $n$, not once for the system.",
+        "D": "Paging eliminates external fragmentation, not internal fragmentation."
+      },
+      "explanationMarkdown": "Only the last page of each process can be partly empty, wasting on average $P / 2$ bytes per process, or roughly $n \\times P / 2$ across $n$ processes. Smaller pages lower internal waste but grow page tables.",
+      "trapTag": "average-internal-frag-per-process",
+      "tags": [
+        "memory-management",
+        "paging"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-memory-management-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/memory-management/segmentation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "A buggy CPU simulator translates segmented logical address `(seg=1, off=752)` where segment 1 has `base=8224` and `limit=1950` by **concatenating** `base` and `off` bits instead of **adding** them. Why does that produce the wrong physical address?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Concatenation works only when base is aligned to a power-of-two segment"
+        },
+        {
+          "key": "B",
+          "text": "Segment bases are arbitrary byte addresses, so translation requires addition"
+        },
+        {
+          "key": "C",
+          "text": "Offsets must be checked against total RAM size before concatenating"
+        },
+        {
+          "key": "D",
+          "text": "Segmentation divides addresses into equal-size pages before lookup"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Variable-size segments are placed in dynamic partitions without fixed power-of-two alignment rules.",
+        "C": "Bounds checking compares the offset to the segment limit, not to total RAM size.",
+        "D": "Pure segmentation uses variable-size segments directly without paging."
+      },
+      "explanationMarkdown": "Unlike paging (where frame bases sit on exact multiples of page size $2^n$), a segment base can be any physical byte address (like 8224). Thus `PA = base + offset = 8224 + 752 = 8976`, not bit concatenation.",
+      "trapTag": "segmentation-addition-not-concat",
+      "tags": [
+        "memory-management",
+        "segmentation"
+      ],
+      "status": "IN_REVIEW"
     }
   ]
 }

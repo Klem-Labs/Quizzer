@@ -23,11 +23,11 @@
       "options": [
         {
           "key": "A",
-          "text": "The set of values permitted for `grade`"
+          "text": "The values permitted for `grade`"
         },
         {
           "key": "B",
-          "text": "The age property describing a student"
+          "text": "The age property of a student"
         },
         {
           "key": "C",
@@ -35,7 +35,7 @@
         },
         {
           "key": "D",
-          "text": "The enrollment link joining student and course"
+          "text": "A student taking a course"
         }
       ],
       "answer": {
@@ -344,15 +344,15 @@
         },
         {
           "key": "B",
-          "text": "No key, since weak entities cannot be identified"
+          "text": "Nothing, weak entities have no key"
         },
         {
           "key": "C",
-          "text": "`P-no` alone as its primary key"
+          "text": "`P-no` alone"
         },
         {
           "key": "D",
-          "text": "`L-no` alone as its primary key"
+          "text": "`L-no` alone"
         }
       ],
       "answer": {
@@ -392,7 +392,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Always partially, as owners are optional"
+          "text": "Always partially"
         },
         {
           "key": "B",
@@ -400,11 +400,11 @@
         },
         {
           "key": "C",
-          "text": "Totally only for one-to-one mappings"
+          "text": "Totally only for 1:1 mappings"
         },
         {
           "key": "D",
-          "text": "Never, since it uses a partial key"
+          "text": "It does not take part"
         }
       ],
       "answer": {
@@ -445,15 +445,15 @@
       "options": [
         {
           "key": "A",
-          "text": "2 (binary)"
+          "text": "2"
         },
         {
           "key": "B",
-          "text": "Depends on the total number of patients"
+          "text": "Depends on number of patients"
         },
         {
           "key": "C",
-          "text": "1 (unary)"
+          "text": "1"
         },
         {
           "key": "D",
@@ -655,19 +655,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Each loan has at most one customer"
+          "text": "A loan has at most one customer"
         },
         {
           "key": "B",
-          "text": "Each customer holds exactly one active loan"
+          "text": "Each customer has exactly one loan"
         },
         {
           "key": "C",
-          "text": "Both sides permit arbitrarily many associations"
+          "text": "Both sides have multiple partners"
         },
         {
           "key": "D",
-          "text": "Each customer has at most one loan"
+          "text": "A customer has at most one loan"
         }
       ],
       "answer": {
@@ -1059,7 +1059,7 @@
       "options": [
         {
           "key": "A",
-          "text": "On the `PROJECT` entity set directly"
+          "text": "On `PROJECT`"
         },
         {
           "key": "B",
@@ -1067,11 +1067,11 @@
         },
         {
           "key": "C",
-          "text": "Duplicated on both entity types equally"
+          "text": "On both entity types"
         },
         {
           "key": "D",
-          "text": "On the `EMPLOYEE` entity set directly"
+          "text": "On `EMPLOYEE`"
         }
       ],
       "answer": {
@@ -1327,19 +1327,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Binary relationships cannot represent many-to-many links"
+          "text": "Binary links lack M:N support"
         },
         {
           "key": "B",
-          "text": "Ternary links avoid creating any primary keys"
+          "text": "Ternary links need no primary keys"
         },
         {
           "key": "C",
-          "text": "Degree 3 always needs fewer relationship instances"
+          "text": "Degree 3 guarantees fewer rows"
         },
         {
           "key": "D",
-          "text": "Binary links lose which job belongs to which branch"
+          "text": "Binary links lose job-branch pairing"
         }
       ],
       "answer": {
@@ -1434,19 +1434,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Combining both entity sets into one table"
+          "text": "Combining both into one table"
         },
         {
           "key": "B",
-          "text": "Splitting `DOG` into a separate weak entity per breed"
+          "text": "Splitting `DOG` into a weak entity"
         },
         {
           "key": "C",
-          "text": "Deleting the primary key from both tables"
+          "text": "Dropping keys from both tables"
         },
         {
           "key": "D",
-          "text": "Storing a multivalued dog array inside `OWNER`"
+          "text": "Storing a dog array in `OWNER`"
         }
       ],
       "answer": {
@@ -1488,19 +1488,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Double lines denote total participation of managers"
+          "text": "Double lines mark total participation"
         },
         {
           "key": "B",
-          "text": "One line handles inserts and the second handles deletes"
+          "text": "One for inserts, one for deletes"
         },
         {
           "key": "C",
-          "text": "Each line represents a distinct role in the link"
+          "text": "Each line represents a distinct role"
         },
         {
           "key": "D",
-          "text": "Unary relationships must be drawn as weak entities"
+          "text": "Unary links require weak entities"
         }
       ],
       "answer": {
@@ -1603,19 +1603,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Single diamond and dashed key on `LOAN` are required"
+          "text": "Single diamond and dashed key on `LOAN`"
         },
         {
           "key": "B",
-          "text": "Weak entity needs double rectangle and double line"
+          "text": "Double rectangle and double line on `PAYMENT`"
         },
         {
           "key": "C",
-          "text": "`P-no` needs solid underline and `Amount` a double ellipse"
+          "text": "Solid underline on `P-no`, double ellipse on `Amount`"
         },
         {
           "key": "D",
-          "text": "`LOAN` needs a double rectangle and double line too"
+          "text": "Double rectangle and double line on `LOAN`"
         }
       ],
       "answer": {

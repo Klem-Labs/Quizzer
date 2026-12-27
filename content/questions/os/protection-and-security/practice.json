@@ -62,7 +62,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -79,19 +79,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Capability tickets, because they are kept for each user"
+          "text": "Capability tickets, stored per user"
         },
         {
           "key": "B",
-          "text": "Both are equally easy"
+          "text": "Both require scanning every object"
         },
         {
           "key": "C",
-          "text": "Neither records rights for a user"
+          "text": "Neither maps rights back to a user"
         },
         {
           "key": "D",
-          "text": "Access control lists, because they are kept for each file"
+          "text": "Access control lists, stored per file"
         }
       ],
       "answer": {
@@ -283,7 +283,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -300,19 +300,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A logic bomb"
+          "text": "Logic bomb"
         },
         {
           "key": "B",
-          "text": "A backdoor"
+          "text": "Backdoor"
         },
         {
           "key": "C",
-          "text": "A worm"
+          "text": "Worm"
         },
         {
           "key": "D",
-          "text": "A bot"
+          "text": "Bot"
         }
       ],
       "answer": {
@@ -327,60 +327,6 @@
       },
       "explanationMarkdown": "A logic bomb stays dormant until a predefined condition is met and then carries out an unauthorised act.",
       "trapTag": "logic-bomb",
-      "tags": [
-        "protection-and-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-protection-and-security-prac-007",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/malware.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "In which phase does a virus copy itself into other programs?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Propagation phase"
-        },
-        {
-          "key": "B",
-          "text": "Triggering phase"
-        },
-        {
-          "key": "C",
-          "text": "Execution phase"
-        },
-        {
-          "key": "D",
-          "text": "Dormant phase"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "The virus is activated by some event.",
-        "C": "The payload is carried out.",
-        "D": "The virus is idle."
-      },
-      "explanationMarkdown": "The phases are dormant, propagation, triggering and execution. Not all viruses have a dormant phase.",
-      "trapTag": "virus-phases",
       "tags": [
         "protection-and-security"
       ],
@@ -408,19 +354,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It replicates itself"
+          "text": "It replicates across machines"
         },
         {
           "key": "B",
-          "text": "It is activated only by a date or another condition"
+          "text": "It triggers only on a date"
         },
         {
           "key": "C",
-          "text": "It does not need a host program"
+          "text": "It runs without a host program"
         },
         {
           "key": "D",
-          "text": "It must be attached to another program in order to run"
+          "text": "It must modify a host program"
         }
       ],
       "answer": {
@@ -489,60 +435,6 @@
       },
       "explanationMarkdown": "Availability means timely and reliable access to information. This is a denial of service attack.",
       "trapTag": "availability-breach",
-      "tags": [
-        "protection-and-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-protection-and-security-prac-010",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/protection-and-security/threats-and-attacks.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "An attacker takes control of an office computer and uses it to send spam. Which class of threat is this?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Unauthorised disclosure"
-        },
-        {
-          "key": "B",
-          "text": "Deception"
-        },
-        {
-          "key": "C",
-          "text": "Disruption"
-        },
-        {
-          "key": "D",
-          "text": "Usurpation"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The attack is about control, not about reading sensitive data.",
-        "B": "No authorised entity is deceived with false data or a false identity.",
-        "C": "The system continues to operate. It is used by the wrong party."
-      },
-      "explanationMarkdown": "Usurpation results in control of system services or functions by an unauthorised entity. Its attacks are misappropriation and misuse.",
-      "trapTag": "usurpation",
       "tags": [
         "protection-and-security"
       ],
@@ -678,19 +570,19 @@
       "options": [
         {
           "key": "A",
-          "text": "An observer can still learn from the number and length of encrypted messages"
+          "text": "Observers can still inspect encrypted message lengths and frequency"
         },
         {
           "key": "B",
-          "text": "Encryption can prevent the release of message contents"
+          "text": "Encryption blocks the direct release of message contents"
         },
         {
           "key": "C",
-          "text": "Passive attacks are best handled by detecting them and recovering"
+          "text": "Passive attacks leave traces, so detection beats prevention"
         },
         {
           "key": "D",
-          "text": "Encryption alone prevents an attacker from delaying or replaying messages"
+          "text": "Encryption alone stops attackers from replaying old messages"
         }
       ],
       "answer": {
@@ -707,6 +599,275 @@
       "trapTag": "defence-against-passive",
       "tags": [
         "protection-and-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/security-objectives.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 55,
+      "stemMarkdown": "A forged email claiming to come from the company's IT director passes through an internal mail server that never verifies sender identity. Which security objective is directly broken?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Availability"
+        },
+        {
+          "key": "B",
+          "text": "Authenticity"
+        },
+        {
+          "key": "C",
+          "text": "Confidentiality"
+        },
+        {
+          "key": "D",
+          "text": "Accountability"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The mail server remained online and reachable.",
+        "C": "No secret data were disclosed to an unauthorized viewer.",
+        "D": "The primary failure is trusting an unverified sender identity, not missing post-hoc edit logs."
+      },
+      "explanationMarkdown": "Authenticity means verifying that an entity or message is genuine and trustworthy. Sending under a false identity directly breaches authenticity.",
+      "trapTag": "authenticity-spoofed-sender",
+      "tags": [
+        "protection-and-security",
+        "security-objectives"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "An OS stores permissions for `10,000` files and `500` users. Compare revoking (1) **one user's access to one file**, and (2) **all of one departing user's rights across all files** under ACLs vs capability tickets.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Op 1 is fast in ACLs; Op 2 is fast in capability tickets"
+        },
+        {
+          "key": "B",
+          "text": "Op 1 is fast in tickets; Op 2 is fast in ACLs"
+        },
+        {
+          "key": "C",
+          "text": "Both ops scan all 10,000 files in either design"
+        },
+        {
+          "key": "D",
+          "text": "Both ops touch only one list in either design"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This reverses the two structures: ACLs are per-file and capability tickets are per-user.",
+        "C": "Op 2 avoids scanning all 10,000 files when rights live per user as capability tickets.",
+        "D": "ACLs require scanning all files for Op 2, and tickets require checking all users to audit one file."
+      },
+      "explanationMarkdown": "ACLs index by object (1 file list to update in Op 1, 10,000 lists in Op 2). Capability tickets index by subject (1 user row to wipe in Op 2).",
+      "trapTag": "acl-vs-ticket-revocation-cost",
+      "tags": [
+        "protection-and-security",
+        "access-matrix"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-016",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/threats-and-attacks.md",
+        "notes/os/protection-and-security/security-objectives.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "When hardening an internal messaging gateway against **active and passive attacks**, which statements hold true?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Encryption helps prevent passive release of message contents"
+        },
+        {
+          "key": "B",
+          "text": "Active attacks are hard to prevent fully, so detection and recovery matter"
+        },
+        {
+          "key": "C",
+          "text": "Denial of service is a passive attack because data stay unchanged"
+        },
+        {
+          "key": "D",
+          "text": "Replay attacks can still succeed on encrypted messages without freshness"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Denial of service is an active attack threatening availability, not a passive monitoring attack."
+      },
+      "explanationMarkdown": "Passive attacks leave no alteration trace, so prevention (like encryption) is primary. Active attacks (replay, masquerade, modification, DoS) require detection and recovery too, and encryption alone does not prevent replay.",
+      "trapTag": "hardening-active-vs-passive",
+      "tags": [
+        "protection-and-security",
+        "threats"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/malware.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Incident triage finds three artifacts: `X` spreads standalone over network connections; `Y` stays idle inside payroll code until a specific date; `Z` pretends to be a calculator while silently opening a hidden task. Which mapping matches `(X, Y, Z)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Worm, logic bomb, Trojan horse"
+        },
+        {
+          "key": "B",
+          "text": "Virus, backdoor, logic bomb"
+        },
+        {
+          "key": "C",
+          "text": "Trojan horse, worm, virus"
+        },
+        {
+          "key": "D",
+          "text": "Worm, Trojan horse, backdoor"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A virus needs a host program, and a backdoor bypasses login controls rather than waiting for a date trigger.",
+        "C": "Trojan horses do not self-propagate standalone across networks.",
+        "D": "This swaps `Y` (condition-triggered logic bomb) and `Z` (seemingly useful Trojan horse)."
+      },
+      "explanationMarkdown": "By host dependence and replication: `X` is a standalone replicating **worm**; `Y` is a non-replicating, trigger-activated **logic bomb**; `Z` is a useful-looking **Trojan horse**.",
+      "trapTag": "malware-triage-triad",
+      "tags": [
+        "protection-and-security",
+        "malware"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-protection-and-security-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/protection-and-security/protection-domains.md",
+        "notes/os/protection-and-security/security-objectives.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Every CI deploy runner shares one admin token holding persistent `Own, R, W` rights on all production config files, even when jobs only read one service's config. Which **two** goals are violated together?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Availability and non-repudiation"
+        },
+        {
+          "key": "B",
+          "text": "Least privilege and accountability"
+        },
+        {
+          "key": "C",
+          "text": "Confidentiality and availability"
+        },
+        {
+          "key": "D",
+          "text": "Traffic analysis defense and integrity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Availability is not broken here; the risks are excess rights and unattributable shared actions.",
+        "C": "Nothing indicates downtime or an actual secret disclosure yet.",
+        "D": "Traffic analysis concerns encrypted network metadata, not shared local admin tokens."
+      },
+      "explanationMarkdown": "Granting persistent `Own, R, W` on every config breaks **least privilege** / need-to-know. Sharing one token breaks **accountability**, because actions cannot be traced uniquely to the runner or entity that performed them.",
+      "trapTag": "shared-admin-least-priv-accountability",
+      "tags": [
+        "protection-and-security",
+        "protection-domains",
+        "security-objectives"
       ],
       "status": "IN_REVIEW"
     }

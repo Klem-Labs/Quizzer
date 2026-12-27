@@ -586,6 +586,772 @@
         "virtual-memory"
       ],
       "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "How does a process's **resident set** differ from its **working set**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resident set is on disk; working set is in CPU cache"
+        },
+        {
+          "key": "B",
+          "text": "Resident set is in memory now; working set was used recently"
+        },
+        {
+          "key": "C",
+          "text": "Resident set counts pages; working set counts disk blocks"
+        },
+        {
+          "key": "D",
+          "text": "Resident set is fixed at boot; working set is shared globally"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both sets refer to pages of a process, not CPU cache lines or disk-only backups.",
+        "C": "Both measure sets of pages of the process, not disk blocks.",
+        "D": "A process's resident set can vary over time, and a working set is defined per process."
+      },
+      "explanationMarkdown": "The resident set is the portion of a process actually loaded in main memory. The working set is the set of distinct pages the process referenced within its recent virtual-time window.",
+      "trapTag": "resident-vs-working-set",
+      "tags": [
+        "virtual-memory",
+        "working-set"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "A memory reference misses in the **TLB**. Which outcome can still happen immediately afterward?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The page is found resident in RAM after one page-table lookup"
+        },
+        {
+          "key": "B",
+          "text": "The OS immediately terminates the process for invalid access"
+        },
+        {
+          "key": "C",
+          "text": "A page fault is guaranteed because the TLB mirrors all RAM"
+        },
+        {
+          "key": "D",
+          "text": "The entire page table must be flushed from memory"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A TLB miss is normal; termination happens only for an invalid virtual address.",
+        "C": "The TLB caches only recently used entries, not every resident page in main memory.",
+        "D": "A miss simply updates the TLB with the fetched entry; it never flushes the page table."
+      },
+      "explanationMarkdown": "A TLB miss does not imply a page fault. The hardware indexes the page table in memory; if the present bit is 1, the page is already in RAM and the TLB entry is updated.",
+      "trapTag": "tlb-miss-not-page-fault",
+      "tags": [
+        "virtual-memory",
+        "tlb"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "Why does single-level paging **without a TLB** roughly double memory access time?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Every reference reads both the page table and the data from RAM"
+        },
+        {
+          "key": "B",
+          "text": "Every page must be fetched from disk twice before execution"
+        },
+        {
+          "key": "C",
+          "text": "Offsets are multiplied by two during hardware decoding"
+        },
+        {
+          "key": "D",
+          "text": "CPU registers are disabled whenever virtual memory is active"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Once resident in RAM, a page is not read from disk on every access.",
+        "C": "Offsets are appended directly without doubling.",
+        "D": "Virtual memory leaves CPU registers operating at full speed."
+      },
+      "explanationMarkdown": "Without a TLB, translating a virtual address needs one main-memory access for the page table entry plus a second main-memory access for the requested word.",
+      "trapTag": "no-tlb-doubles-access",
+      "tags": [
+        "virtual-memory",
+        "tlb"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-table-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 55,
+      "stemMarkdown": "A hierarchical (two-level) page table still maps the exact same maximum number of virtual pages as a single-level table. How does it save memory?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It stores only one entry per physical frame across processes"
+        },
+        {
+          "key": "B",
+          "text": "Unused inner tables need not exist and active ones can be paged"
+        },
+        {
+          "key": "C",
+          "text": "It shrinks each page offset to zero bits"
+        },
+        {
+          "key": "D",
+          "text": "It compresses every frame number into a single present bit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "One entry per physical frame describes an inverted page table, not a hierarchical one.",
+        "C": "Page offset bits stay determined solely by page size.",
+        "D": "Entries still store full frame numbers and control bits."
+      },
+      "explanationMarkdown": "Hierarchical page tables save memory because inner tables covering unused virtual address regions are never allocated, and rarely used inner tables can be paged out.",
+      "trapTag": "hierarchical-pt-sparsity",
+      "tags": [
+        "virtual-memory",
+        "page-tables"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 45,
+      "stemMarkdown": "Why is the **Optimal** page replacement algorithm used mainly as a benchmark rather than in real operating systems?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It suffers from Belady's anomaly on larger RAM sizes"
+        },
+        {
+          "key": "B",
+          "text": "It needs future knowledge of the page reference string"
+        },
+        {
+          "key": "C",
+          "text": "It generates more page faults than FIFO on typical loops"
+        },
+        {
+          "key": "D",
+          "text": "It only works with fixed partitions of equal size"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Optimal is a stack algorithm and never shows Belady's anomaly.",
+        "C": "Optimal achieves the lowest possible page fault count for any fixed frame count.",
+        "D": "Optimal applies to standard paged virtual memory, not fixed partitioning."
+      },
+      "explanationMarkdown": "Evicting the page unused for the longest time in the future requires knowing upcoming references, which an OS cannot know at run time.",
+      "trapTag": "optimal-requires-future",
+      "tags": [
+        "virtual-memory",
+        "page-replacement"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "In **page buffering**, when a victim page is replaced and its modified bit is **1**, which list receives it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The free page list"
+        },
+        {
+          "key": "B",
+          "text": "The TLB eviction list"
+        },
+        {
+          "key": "C",
+          "text": "The modified page list"
+        },
+        {
+          "key": "D",
+          "text": "The locked frame list"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Unmodified (clean) replaced pages go to the free page list.",
+        "B": "The TLB holds address translations, not evicted victim pages.",
+        "D": "Locked frames hold pinned pages that cannot be evicted at all."
+      },
+      "explanationMarkdown": "Page buffering places clean evicted pages on the free page list and dirty (modified) evicted pages on the modified page list so writes can be batched efficiently.",
+      "trapTag": "page-buffering-lists",
+      "tags": [
+        "virtual-memory",
+        "page-replacement"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/resident-set-and-working-set.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "At the same virtual time $t$, how does the working set $W(t, \\Delta + 1)$ always compare with $W(t, \\Delta)$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It is strictly smaller"
+        },
+        {
+          "key": "B",
+          "text": "It is always a superset (non-decreasing size)"
+        },
+        {
+          "key": "C",
+          "text": "It contains only newly faulted pages"
+        },
+        {
+          "key": "D",
+          "text": "It can drop pages that appeared at time $t$"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Expanding the window never removes previously referenced pages.",
+        "C": "The working set records every distinct referenced page in the window, hits and faults alike.",
+        "D": "Reference $t$ stays inside both windows."
+      },
+      "explanationMarkdown": "Widening the lookback window by one reference includes every page in $W(t, \\Delta)$ plus at most one earlier page, so $W(t, \\Delta + 1) \\supseteq W(t, \\Delta)$.",
+      "trapTag": "working-set-monotonicity",
+      "tags": [
+        "virtual-memory",
+        "working-set"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/thrashing-and-load-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 55,
+      "stemMarkdown": "A monitoring dashboard shows **low CPU utilization**. What signal separates **thrashing** from having **too few resident processes**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sustained heavy paging-device queue activity"
+        },
+        {
+          "key": "B",
+          "text": "Empty ready queue with zero disk I/O"
+        },
+        {
+          "key": "C",
+          "text": "Large numbers of completely free frames in RAM"
+        },
+        {
+          "key": "D",
+          "text": "High TLB hit ratio across running jobs"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Low disk I/O indicates processes simply waiting on normal I/O or too little load, not thrashing.",
+        "C": "Thrashing happens when frames are severely oversubscribed, not abundant.",
+        "D": "A high TLB hit ratio reflects healthy locality, not constant page swapping."
+      },
+      "explanationMarkdown": "Low CPU utilization can occur either with too few processes or during thrashing. Thrashing is unmistakably flagged by high paging-device activity and soaring page fault rates.",
+      "trapTag": "low-cpu-thrashing-signal",
+      "tags": [
+        "virtual-memory",
+        "thrashing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-022",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/tlb-and-effective-access-time.md",
+        "notes/os/virtual-memory/page-table-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A two-level paging system (no page faults) has TLB access time `10 ns` and memory access time `100 ns`. What **minimum TLB hit ratio**, in percent, keeps effective memory access time at or below `150 ns`?",
+      "answer": {
+        "numericValue": 80,
+        "tolerance": 0,
+        "unit": "%"
+      },
+      "explanationMarkdown": "Hit time = `10 + 100 = 110 ns`; miss time = `10 + 300 = 310 ns`. Solve `110h + 310(1 − h) ≤ 150` → `310 − 200h ≤ 150` → `200h ≥ 160` → `h ≥ 0.80` (**80%**).",
+      "trapTag": "two-level-min-tlb-hit",
+      "tags": [
+        "virtual-memory",
+        "tlb",
+        "emat"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-023",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-table-structures.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A 32-bit OS uses 4 KB pages, 4-byte PTEs, and a **two-level** page table (10-bit outer index, 10-bit inner index, 12-bit offset). A sparse process maps only 3 pages: 1 code page, 1 heap page, and 1 stack page, each under a **different** outer-table entry. How many KB do its active page tables occupy?",
+      "answer": {
+        "numericValue": 16,
+        "tolerance": 0,
+        "unit": "KB"
+      },
+      "explanationMarkdown": "The outer page table always takes `1024 × 4 = 4 KB`. Each of the 3 distinct outer entries points to one inner page table of `1024 × 4 = 4 KB`. Total = `4 + 3 × 4 = 16 KB` (versus 4 MB for a flat single-level table).",
+      "trapTag": "sparse-two-level-footprint",
+      "tags": [
+        "virtual-memory",
+        "page-tables"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Trace the **Clock** algorithm on 4 frames starting at `pointer = 0`: `[P0:1, P1:0, P2:1, P3:1]` (format `page:useBit`). The references arrive in order: **`P4, P2, P5, P6`**. Which pages are evicted, in order, and which frame holds `P6`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Evicts `P1, P0, P2`; `P6` lands in Frame 2"
+        },
+        {
+          "key": "B",
+          "text": "Evicts `P1, P2, P3`; `P6` lands in Frame 3"
+        },
+        {
+          "key": "C",
+          "text": "Evicts `P0, P1, P2`; `P6` lands in Frame 2"
+        },
+        {
+          "key": "D",
+          "text": "Evicts `P1, P0, P3`; `P6` lands in Frame 3"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "After replacing `P1`, pointer is at 2; `P5` clears `P2` and `P3` before evicting `P0`, not `P2`.",
+        "C": "`P0` gets a second chance (its bit is cleared from 1 to 0), so `P1` is evicted first.",
+        "D": "When `P6` arrives, pointer is at Frame 1 (`P4:1`); it clears `P4` to 0 and evicts `P2:0` at Frame 2."
+      },
+      "explanationMarkdown": "Step-by-step trace:\n\n1. `P4` (miss): `P0:1→0` (ptr 1), evict `P1:0` → `[P0:0, P4:1, P2:1, P3:1]`, ptr = 2.\n2. `P2` (hit): `P2` stays `1`, ptr stays 2.\n3. `P5` (miss): `P2:1→0`, `P3:1→0`, evict `P0:0` → `[P5:1, P4:1, P2:0, P3:0]`, ptr = 1.\n4. `P6` (miss): `P4:1→0`, evict `P2:0` → `[P5:1, P4:0, P6:1, P3:0]`, ptr = 3.",
+      "trapTag": "clock-4-frame-trace",
+      "tags": [
+        "virtual-memory",
+        "page-replacement",
+        "clock"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-025",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/page-replacement.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A VM simulator tests the reference string `3, 2, 1, 0, 3, 2, 4, 3, 2, 1, 0, 4` with 3 frames and then 4 frames. What happens to the page-fault count under **FIFO** and **LRU**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FIFO drops 10→8; LRU rises 9→10"
+        },
+        {
+          "key": "B",
+          "text": "FIFO rises 9→10; LRU drops 10→8"
+        },
+        {
+          "key": "C",
+          "text": "Both FIFO and LRU stay constant at 9"
+        },
+        {
+          "key": "D",
+          "text": "FIFO rises 9→10; LRU also rises 9→10"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This swaps FIFO and LRU; LRU cannot increase faults when frames grow.",
+        "C": "FIFO changes from 9 to 10 faults and LRU improves from 10 to 8 faults.",
+        "D": "LRU is a stack algorithm, so adding a frame can never increase its fault count."
+      },
+      "explanationMarkdown": "On `3, 2, 1, 0, 3, 2, 4, 3, 2, 1, 0, 4`, FIFO triggers **9** faults with 3 frames and **10** with 4 (Belady's anomaly). LRU drops from **10** faults (3 frames) to **8** faults (4 frames).",
+      "trapTag": "fresh-belady-fifo-vs-lru",
+      "tags": [
+        "virtual-memory",
+        "page-replacement",
+        "belady"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/resident-set-and-working-set.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A **VSWS** policy uses parameters `M = 4` (min interval), `L = 10` (max interval), and `Q = 3` (allowed faults). After the previous sample at `t = 0`, the process hits its 3rd page fault at **`t = 2`**. When does the OS suspend the process to scan use bits?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediately at `t = 2`"
+        },
+        {
+          "key": "B",
+          "text": "Wait until elapsed time reaches `M = 4`"
+        },
+        {
+          "key": "C",
+          "text": "Wait until elapsed time reaches `L = 10`"
+        },
+        {
+          "key": "D",
+          "text": "Only after `Q = 3` more faults occur"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "VSWS scans immediately on the Q-th fault only when elapsed time is already at least M.",
+        "C": "L is the maximum cap when fewer than Q faults occur before t = 10.",
+        "D": "The fault threshold Q = 3 has already been reached; the OS only waits for minimum duration M."
+      },
+      "explanationMarkdown": "In VSWS, if Q faults occur before elapsed time hits L, the OS checks elapsed time against M: since `2 < 4`, it waits until `t = 4` before suspending and scanning use bits.",
+      "trapTag": "vsws-min-interval-wait",
+      "tags": [
+        "virtual-memory",
+        "working-set",
+        "vsws"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/segmentation-with-paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Two processes share a large code module in a **combined segmentation and paging** OS without copying data frames. How do their tables represent this sharing?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both segment tables point to the shared segment's page table"
+        },
+        {
+          "key": "B",
+          "text": "One global segment replaces both processes' private stack tables"
+        },
+        {
+          "key": "C",
+          "text": "Both processes concatenate virtual addresses into one segment ID"
+        },
+        {
+          "key": "D",
+          "text": "The OS allocates one contiguous physical partition for both"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Processes keep separate segment tables and private segments alongside the shared entry.",
+        "C": "Virtual addresses keep their three-part `(seg#, page#, offset)` layout per process.",
+        "D": "Paging removes the need for contiguous physical storage even for shared segments."
+      },
+      "explanationMarkdown": "Combined segmentation and paging gives each process a segment table and each segment its own page table. Multiple segment tables can point to the same segment page table, sharing frames safely with zero external fragmentation.",
+      "trapTag": "combined-seg-paging-sharing",
+      "tags": [
+        "virtual-memory",
+        "segmentation-with-paging"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-virtual-memory-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/virtual-memory/demand-paging.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "A process on a heavily loaded server generates a valid memory reference whose **page table page** is currently swapped out to disk, and whose **target data page** is also not in RAM. How many page faults can this single reference trigger?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero, because page tables are never stored in virtual memory"
+        },
+        {
+          "key": "B",
+          "text": "One, because both pages load in a single fixed frame"
+        },
+        {
+          "key": "C",
+          "text": "Two: one for the page table page, then one for the data page"
+        },
+        {
+          "key": "D",
+          "text": "An invalid-address trap that terminates the process"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Large page tables are often themselves paged in virtual memory.",
+        "B": "The page table page and data page occupy separate frames and fault separately.",
+        "D": "Both pages are valid virtual pages, so this causes faults rather than termination."
+      },
+      "explanationMarkdown": "When page tables themselves live in virtual memory, a single reference can trigger two sequential page faults: first to bring in the missing page-table page, and second to bring in the target data page.",
+      "trapTag": "double-page-fault-pt-paged",
+      "tags": [
+        "virtual-memory",
+        "demand-paging"
+      ],
+      "status": "IN_REVIEW"
     }
   ]
 }

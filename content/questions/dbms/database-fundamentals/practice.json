@@ -24,19 +24,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Related facts carrying an implicit meaning"
+          "text": "Related data with an implicit meaning"
         },
         {
           "key": "B",
-          "text": "Records kept exclusively inside relational SQL tables"
+          "text": "Data stored inside relational SQL tables"
         },
         {
           "key": "C",
-          "text": "Files hosted continuously on a dedicated remote server"
+          "text": "Data hosted on a dedicated server"
         },
         {
           "key": "D",
-          "text": "Datasets larger than the host machine's main memory"
+          "text": "Data larger than main memory"
         }
       ],
       "answer": {
@@ -77,19 +77,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Adding a `phone` column to the `student` table"
+          "text": "Adding a `phone` column to `student`"
         },
         {
           "key": "B",
-          "text": "Running a query to count students per department"
+          "text": "Counting students in each department"
         },
         {
           "key": "C",
-          "text": "Updating a misspelled name in one student record"
+          "text": "Correcting a student's name"
         },
         {
           "key": "D",
-          "text": "Deleting every row for students who have graduated"
+          "text": "Deleting students who have graduated"
         }
       ],
       "answer": {
@@ -184,19 +184,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Concepts used to describe a database's structure"
+          "text": "Concepts describing a database's structure"
         },
         {
           "key": "B",
-          "text": "A representative sample of rows loaded during testing"
+          "text": "A sample of the stored database rows"
         },
         {
           "key": "C",
-          "text": "A compressed backup snapshot stored off the primary disk"
+          "text": "A compressed backup copy of the database"
         },
         {
           "key": "D",
-          "text": "The server hardware configuration running the DBMS"
+          "text": "The hardware running the DBMS server"
         }
       ],
       "answer": {
@@ -378,15 +378,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Logical data independence across user views"
+          "text": "Logical data independence"
         },
         {
           "key": "B",
-          "text": "Controlled data redundancy in base tables"
+          "text": "Data redundancy"
         },
         {
           "key": "C",
-          "text": "Referential integrity across related tables"
+          "text": "Referential integrity"
         },
         {
           "key": "D",
@@ -435,15 +435,15 @@
         },
         {
           "key": "B",
-          "text": "Physical data independence of storage paths"
+          "text": "Physical data independence"
         },
         {
           "key": "C",
-          "text": "A state-only modification with fixed schema"
+          "text": "A change of state only"
         },
         {
           "key": "D",
-          "text": "Independent row copies stored inside each view"
+          "text": "Views storing their own copies"
         }
       ],
       "answer": {
@@ -484,19 +484,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Physical storage structures rarely change after deployment"
+          "text": "Physical storage rarely changes after setup"
         },
         {
           "key": "B",
-          "text": "The internal schema is exposed directly to end users"
+          "text": "The internal schema is visible to all users"
         },
         {
           "key": "C",
-          "text": "Only one external schema can exist per database"
+          "text": "There is only one external schema per database"
         },
         {
           "key": "D",
-          "text": "Apps reference logical tables and columns directly"
+          "text": "Apps depend directly on logical table structures"
         }
       ],
       "answer": {
@@ -620,19 +620,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Distinct internal schemas for clerks and managers"
+          "text": "A separate internal schema per user"
         },
         {
           "key": "B",
-          "text": "A single conceptual schema omitting salaries entirely"
+          "text": "One conceptual schema omitting salary"
         },
         {
           "key": "C",
-          "text": "Two separate databases with manually synced copies"
+          "text": "Two databases with manually synced copies"
         },
         {
           "key": "D",
-          "text": "Separate external schemas per role"
+          "text": "Different external schemas for each role"
         }
       ],
       "answer": {
@@ -674,7 +674,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Deleting all 200 rows while keeping the table"
+          "text": "Deleting all 200 rows"
         },
         {
           "key": "B",
@@ -682,11 +682,11 @@
         },
         {
           "key": "C",
-          "text": "Creating an external view showing only `name`"
+          "text": "Creating a view with only `name`"
         },
         {
           "key": "D",
-          "text": "Adding an internal index on the `dept` column"
+          "text": "Adding an index on `dept`"
         }
       ],
       "answer": {
@@ -727,19 +727,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Defining tighter attribute constraints only"
+          "text": "Tighter attribute constraints on types"
         },
         {
           "key": "B",
-          "text": "Keeping an empty initial state until first query"
+          "text": "Keeping an empty state until first query"
         },
         {
           "key": "C",
-          "text": "Controlled data sharing across concurrent programs"
+          "text": "Controlled sharing across concurrent users"
         },
         {
           "key": "D",
-          "text": "Exposing physical file offsets directly to clients"
+          "text": "Exposing raw file offsets to clients"
         }
       ],
       "answer": {
@@ -781,19 +781,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Neither schema nor state exists until rows are loaded"
+          "text": "Neither schema nor state exists yet"
         },
         {
           "key": "B",
-          "text": "The schema is defined, and the state is currently empty"
+          "text": "Schema is defined, and state is currently empty"
         },
         {
           "key": "C",
-          "text": "The catalog drops the schema metadata after the failed load"
+          "text": "The catalog drops metadata after the failure"
         },
         {
           "key": "D",
-          "text": "The database is stuck in an invalid initial state"
+          "text": "The database is in an invalid initial state"
         }
       ],
       "answer": {
@@ -889,11 +889,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Conceptual schema only, because `orders` gained rows"
+          "text": "Conceptual schema only, since rows increased"
         },
         {
           "key": "B",
-          "text": "External schemas only, because query latency improved"
+          "text": "External schemas only, since queries sped up"
         },
         {
           "key": "C",
@@ -901,7 +901,7 @@
         },
         {
           "key": "D",
-          "text": "Conceptual, external, and internal schemas equally"
+          "text": "Conceptual, external, and internal schemas"
         }
       ],
       "answer": {
@@ -943,19 +943,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It hardcodes column positions inside each app binary"
+          "text": "It stores column offsets in each binary"
         },
         {
           "key": "B",
-          "text": "It centralizes schema metadata outside application code"
+          "text": "It keeps schema metadata outside app code"
         },
         {
           "key": "C",
-          "text": "It prohibits schema modifications after the initial load"
+          "text": "It freezes schemas after the initial load"
         },
         {
           "key": "D",
-          "text": "It merges both services into one monolithic runtime"
+          "text": "It merges both services into one runtime"
         }
       ],
       "answer": {
@@ -996,19 +996,19 @@
       "options": [
         {
           "key": "A",
-          "text": "External schema changed; internal schema stayed fixed"
+          "text": "External changed; internal stayed fixed"
         },
         {
           "key": "B",
-          "text": "Conceptual schema changed; external schemas stayed fixed"
+          "text": "Conceptual changed; external stayed fixed"
         },
         {
           "key": "C",
-          "text": "Database state changed; internal schema stayed fixed"
+          "text": "State changed; internal stayed fixed"
         },
         {
           "key": "D",
-          "text": "Internal schema changed; conceptual schema stayed fixed"
+          "text": "Internal changed; conceptual stayed fixed"
         }
       ],
       "answer": {
@@ -1105,19 +1105,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Physical data independence fails whenever a column is added"
+          "text": "Physical DI breaks on any new column"
         },
         {
           "key": "B",
-          "text": "Logical data independence is harder for writes than reads"
+          "text": "Logical DI is harder for writes than reads"
         },
         {
           "key": "C",
-          "text": "External schemas cannot hide columns from `SELECT` queries"
+          "text": "External views cannot hide columns on read"
         },
         {
           "key": "D",
-          "text": "A single database cannot serve both reads and writes safely"
+          "text": "One database cannot mix reads and writes"
         }
       ],
       "answer": {

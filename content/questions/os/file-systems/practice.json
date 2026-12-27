@@ -363,36 +363,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "os-file-systems-prac-009",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/file-systems/record-blocking.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "A file has 1,000 fixed-length records of 120 bytes. Blocks are 1,000 bytes and records are not split between blocks. How many blocks does the file need?",
-      "answer": {
-        "numericValue": 125,
-        "tolerance": 0,
-        "unit": "blocks"
-      },
-      "explanationMarkdown": "Each block holds $\\lfloor 1000/120 \\rfloor = 8$ records, so the file needs $1000/8 = 125$ blocks.",
-      "trapTag": "blocking-factor",
-      "tags": [
-        "file-systems"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "os-file-systems-prac-010",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
@@ -604,6 +574,520 @@
       "trapTag": "allocation-choice",
       "tags": [
         "file-systems"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 45,
+      "stemMarkdown": "In a UNIX file system, where is a file's **name** stored?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Inside the i-node header"
+        },
+        {
+          "key": "B",
+          "text": "Inside the directory entry"
+        },
+        {
+          "key": "C",
+          "text": "Inside the first data block"
+        },
+        {
+          "key": "D",
+          "text": "Inside the triple indirect block"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The i-node stores attributes, permissions, size, and block pointers — not the file name.",
+        "C": "Data blocks contain file contents only, not naming metadata.",
+        "D": "Indirect blocks hold pointers to further index or data blocks."
+      },
+      "explanationMarkdown": "A UNIX i-node does not store the file name. The directory entry maps the human-readable file name to its i-node number.",
+      "trapTag": "inode-no-filename",
+      "tags": [
+        "file-systems",
+        "inodes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-concepts.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 45,
+      "stemMarkdown": "How does a **record** differ from a **block** in file systems?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A record is the hardware unit; a block is a single field"
+        },
+        {
+          "key": "B",
+          "text": "A record is a logical program unit; a block is the disk transfer unit"
+        },
+        {
+          "key": "C",
+          "text": "A record always equals 512 bytes; a block holds one database"
+        },
+        {
+          "key": "D",
+          "text": "Records exist only in NTFS; blocks exist only in UNIX"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That swaps the two terms; fields sit inside records, and blocks are the disk transfer unit.",
+        "C": "Record sizes depend on application data, and blocks are OS/disk transfer units.",
+        "D": "Both concepts apply across file systems in general."
+      },
+      "explanationMarkdown": "Programs work with logical units called records (collections of fields), while the OS and disk transfer data in physical units called blocks.",
+      "trapTag": "record-vs-block",
+      "tags": [
+        "file-systems",
+        "concepts"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/free-space-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "What is the role of the **disk allocation table** compared with the **file allocation table**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It maps symbolic file names to user IDs"
+        },
+        {
+          "key": "B",
+          "text": "It tracks which disk blocks are free for allocation"
+        },
+        {
+          "key": "C",
+          "text": "It stores the backup copies of deleted directories"
+        },
+        {
+          "key": "D",
+          "text": "It lists every file's encrypted permission matrix"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Name-to-file mapping belongs to directories, not the disk allocation table.",
+        "C": "Deleted directory recovery is unrelated to free-block tracking.",
+        "D": "Access rights are managed by ACLs or protection metadata, not free-space tables."
+      },
+      "explanationMarkdown": "The file allocation table tracks which blocks belong to each file; the disk allocation table tracks which blocks on the disk remain free.",
+      "trapTag": "fat-vs-disk-allocation-table",
+      "tags": [
+        "file-systems",
+        "free-space"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-allocation.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 50,
+      "stemMarkdown": "Why is **linked (chained) allocation** poorly suited for random (direct) access to the middle of a large file?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It forces traversing block pointers sequentially from the start"
+        },
+        {
+          "key": "B",
+          "text": "It suffers heavy external fragmentation between adjacent files"
+        },
+        {
+          "key": "C",
+          "text": "It requires knowing the maximum file size at creation time"
+        },
+        {
+          "key": "D",
+          "text": "It stores an entire index block for every single data block"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Linked allocation eliminates external fragmentation by using individual free blocks.",
+        "C": "Linked allocation grows dynamically without needing upfront size declarations.",
+        "D": "Index blocks belong to indexed allocation, not linked allocation."
+      },
+      "explanationMarkdown": "Because each block points only to the next block in the chain, reaching the $k$-th block requires following pointers sequentially across the disk, harming locality and direct access.",
+      "trapTag": "linked-allocation-no-direct-access",
+      "tags": [
+        "file-systems",
+        "file-allocation"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A FreeBSD-style i-node (12 direct, 1 single, 1 double, 1 triple indirect pointer) is already in memory on a file system with **4 kB blocks** and **8-byte pointers** (`512` addresses/block). A process reads 1 byte at byte offset **`3,000,000`** (0-indexed). Which pointer level handles it, and how many disk block accesses are needed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Single indirect; 2 disk accesses"
+        },
+        {
+          "key": "B",
+          "text": "Double indirect; 3 disk accesses"
+        },
+        {
+          "key": "C",
+          "text": "Triple indirect; 4 disk accesses"
+        },
+        {
+          "key": "D",
+          "text": "Double indirect; 2 disk accesses"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Single indirect covers blocks 12 to 523 (ending at byte 2,146,303), short of byte 3,000,000.",
+        "C": "Triple indirect starts only after `12 + 512 + 512² = 262,668` blocks (> 1 GB).",
+        "D": "With double indirection, reading data needs 3 disk accesses: double block, single block, then data block."
+      },
+      "explanationMarkdown": "Logical block = `⌊3,000,000 / 4096⌋ = 732`. Direct covers `0–11`; single indirect covers `12–523` (bytes up to `2,146,303`). Block `732` lands in the double indirect range, needing **3 disk accesses** (double indirect block → single indirect block → data block).",
+      "trapTag": "inode-byte-offset-double-indirect",
+      "tags": [
+        "file-systems",
+        "inodes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-019",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A UNIX-like file system uses **8 kB blocks** (1 kB = 1024 bytes) and **8-byte block addresses**. An i-node holds 12 direct, 1 single indirect, 1 double indirect, and 1 triple indirect pointer. Ignoring the tiny direct/single/double contributions, how many **TB** (where 1 TB = $2^{40}$ bytes) can the **triple indirect pointer alone** address?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0,
+        "unit": "TB"
+      },
+      "explanationMarkdown": "Addresses per block = `8192 / 8 = 1024 = 2^{10}`. The triple indirect level addresses $(2^{10})^3 = 2^{30}$ data blocks. Multiplying by block size $8\\text{ kB} = 2^{13}$ bytes gives $2^{43}$ bytes = **8 TB**.",
+      "trapTag": "inode-triple-indirect-tb",
+      "tags": [
+        "file-systems",
+        "inodes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-020",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/unix-inodes.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "Which statements are **true** about a FreeBSD-style UNIX i-node?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It stores permissions, timestamps, size, and reference count"
+        },
+        {
+          "key": "B",
+          "text": "It stores the file's human-readable path name directly"
+        },
+        {
+          "key": "C",
+          "text": "A file of 10 blocks needs only direct pointers and 1 access per block once loaded"
+        },
+        {
+          "key": "D",
+          "text": "File blocks on disk must occupy contiguous sector numbers"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "File names live in directory entries, not inside the i-node.",
+        "D": "i-nodes use dynamic indexed block allocation, so data blocks need not be contiguous."
+      },
+      "explanationMarkdown": "An i-node holds metadata (mode, owners, timestamps, size, counts) and block pointers (12 direct + 3 indirect levels), never the file name. Small files stay inside the 12 direct pointers for fast 1-access reads.",
+      "trapTag": "inode-contents-and-locality",
+      "tags": [
+        "file-systems",
+        "inodes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/directories.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Process 1 locks record `A` then waits for record `B` in a shared file; Process 2 locks record `B` then waits for record `A`. Both processes hang permanently. Which file-sharing issue occurred, and what classic OS concern does it illustrate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Single-level directory collision; needs user subdirectories"
+        },
+        {
+          "key": "B",
+          "text": "Simultaneous record locking; deadlock in concurrent updates"
+        },
+        {
+          "key": "C",
+          "text": "Execution-right leakage; allows copying the shared binary"
+        },
+        {
+          "key": "D",
+          "text": "Append-only violation; overwrites bytes inside record A"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Directory naming rules do not cause two processes holding record locks to wait forever.",
+        "C": "Access rights govern whether a user may read or execute a file, not lock ordering.",
+        "D": "The hang happens because of circular waiting on locks, not because of an append policy."
+      },
+      "explanationMarkdown": "File sharing raises two issues: access rights and simultaneous access. Allowing fine-grained record locking avoids locking the whole file, but requires handling readers-writers coordination and deadlock.",
+      "trapTag": "file-record-lock-deadlock",
+      "tags": [
+        "file-systems",
+        "file-sharing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-organization.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Compare a **sequential file** with a **direct (hashed) file** for an interactive order-lookup service that fetches one record by `order_id` millions of times a day. Which drawback rules out a sequential file?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sequential files cannot store fixed-length records reliably"
+        },
+        {
+          "key": "B",
+          "text": "New records stage in a log file for batch merging, hurting interactive lookups"
+        },
+        {
+          "key": "C",
+          "text": "Sequential files require hashing keys into an overflow table on collisions"
+        },
+        {
+          "key": "D",
+          "text": "Sequential files drop the key field and rely on exhaustive pile scans"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Sequential files explicitly use fixed-format, fixed-length records.",
+        "C": "Hash tables with overflow tables belong to direct (hashed) files, not sequential files.",
+        "D": "Sequential files require a key field and maintain records in key order."
+      },
+      "explanationMarkdown": "Sequential files suit batch workloads because updates queue in a transaction log file and merge later. Direct/hashed files compute a block address directly from the key (using an overflow table on collisions), delivering fast single-record interactive lookup.",
+      "trapTag": "sequential-vs-hashed-oltp",
+      "tags": [
+        "file-systems",
+        "file-organization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-file-systems-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/file-systems/file-system-architecture.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "In the file-management pipeline from a user command down to secondary storage, where is the boundary between **file management concerns** and **operating system concerns**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Before directory management; everything below is OS only"
+        },
+        {
+          "key": "B",
+          "text": "At blocking records into main memory buffers and onward to disk"
+        },
+        {
+          "key": "C",
+          "text": "Inside the user application, before calling any access method"
+        },
+        {
+          "key": "D",
+          "text": "Only inside the device driver layer talking to disk platters"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Directory management, access control, and access methods are file management concerns.",
+        "C": "Access methods turning operations into record manipulation are still file management concerns.",
+        "D": "Disk scheduling, file allocation, and free-storage management above the driver are OS concerns too."
+      },
+      "explanationMarkdown": "Steps up through directory lookup, access control, and record-level access methods are file management concerns. Blocking records into main memory buffers, disk scheduling, file allocation, and free-space management are OS concerns.",
+      "trapTag": "file-mgmt-vs-os-boundary",
+      "tags": [
+        "file-systems",
+        "architecture"
       ],
       "status": "IN_REVIEW"
     }
