@@ -23,7 +23,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Atomicity"
+          "text": "Isolation"
         },
         {
           "key": "B",
@@ -35,18 +35,18 @@
         },
         {
           "key": "D",
-          "text": "Isolation"
+          "text": "Atomicity"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
         "B": "This protects transactions that have committed. This one had not.",
         "C": "The structure of the database has not changed.",
-        "D": "No other transaction is involved."
+        "A": "No other transaction is involved."
       },
       "explanationMarkdown": "All operations of a transaction are completed, or none of them has an effect.",
       "trapTag": "atomicity-example",
@@ -128,7 +128,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Recovery manager"
+          "text": "Schema validator"
         },
         {
           "key": "B",
@@ -140,18 +140,18 @@
         },
         {
           "key": "D",
-          "text": "Schema validator"
+          "text": "Recovery manager"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
         "B": "This is responsible for isolation.",
         "C": "This chooses an efficient plan.",
-        "D": "They help with consistency."
+        "A": "They help with consistency."
       },
       "explanationMarkdown": "Recovery undoes the changes of failed transactions and keeps those of committed ones.",
       "trapTag": "component-responsibility",
@@ -233,7 +233,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, reading still accesses the database"
+          "text": "No, because it modifies no rows"
         },
         {
           "key": "B",
@@ -245,18 +245,18 @@
         },
         {
           "key": "D",
-          "text": "No, because it modifies no rows"
+          "text": "Yes, reading still accesses the database"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
         "B": "One statement can be a transaction.",
         "C": "Reading does not need one.",
-        "D": "A transaction may consist of reads only."
+        "A": "A transaction may consist of reads only."
       },
       "explanationMarkdown": "A read-only transaction leaves the database in the same consistent state.",
       "trapTag": "readonly-transaction",
@@ -400,7 +400,7 @@
         },
         {
           "key": "B",
-          "text": "A phantom"
+          "text": "A dirty read"
         },
         {
           "key": "C",
@@ -408,18 +408,18 @@
         },
         {
           "key": "D",
-          "text": "A dirty read"
+          "text": "A phantom"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "This is a change in the value of the same row.",
         "C": "No update was overwritten.",
-        "D": "The new row may have been committed."
+        "B": "The new row may have been committed."
       },
       "explanationMarkdown": "Another transaction inserted a row that satisfies the condition.",
       "trapTag": "phantom-vs-unrepeatable",

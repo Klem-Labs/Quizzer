@@ -85,22 +85,22 @@
         },
         {
           "key": "C",
-          "text": "Page"
+          "text": "Field"
         },
         {
           "key": "D",
-          "text": "Field"
+          "text": "Page"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "The rows are different, so there is no conflict.",
         "B": "Both of these levels would block one of them.",
-        "D": "The fields belong to different rows."
+        "C": "The fields belong to different rows."
       },
       "explanationMarkdown": "A page lock covers all rows on the page.",
       "trapTag": "page-level-locking",
@@ -345,15 +345,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Basic 2PL"
+          "text": "Basic 2PL locks"
         },
         {
           "key": "B",
-          "text": "Strict 2PL"
+          "text": "Strict 2PL locks"
         },
         {
           "key": "C",
-          "text": "Rigorous 2PL"
+          "text": "Rigorous 2PL locks"
         },
         {
           "key": "D",
@@ -456,7 +456,7 @@
         },
         {
           "key": "B",
-          "text": "T5 waits"
+          "text": "T9 is aborted"
         },
         {
           "key": "C",
@@ -464,18 +464,18 @@
         },
         {
           "key": "D",
-          "text": "T9 is aborted"
+          "text": "T5 waits"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "At most one transaction is aborted.",
         "C": "This happens when the requester is younger.",
-        "D": "This happens under wound-wait."
+        "B": "This happens under wound-wait."
       },
       "explanationMarkdown": "In wait-die, an older transaction may wait for a younger one. A younger one dies.",
       "trapTag": "wait-die",
@@ -613,19 +613,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Timestamps must repeat across transactions"
+          "text": "Two transactions must share equal timestamps"
         },
         {
           "key": "B",
-          "text": "It must always execute before every peer"
+          "text": "It must serialize ahead of every other peer"
         },
         {
           "key": "C",
-          "text": "The lock manager cannot issue new ones"
+          "text": "The lock manager refuses to issue new values"
         },
         {
           "key": "D",
-          "text": "It grows relatively older, ending starvation"
+          "text": "It grows oldest, preventing starvation"
         }
       ],
       "answer": {
@@ -722,7 +722,7 @@
         },
         {
           "key": "B",
-          "text": "T is aborted"
+          "text": "The write of transaction 12 is undone"
         },
         {
           "key": "C",
@@ -730,18 +730,18 @@
         },
         {
           "key": "D",
-          "text": "The write of transaction 12 is undone"
+          "text": "T is aborted"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Timestamp ordering does not wait.",
         "C": "A younger transaction has already written X.",
-        "D": "Only T is affected."
+        "B": "Only T is affected."
       },
       "explanationMarkdown": "10 < 12, so T is too late: it should have read the value before the write.",
       "trapTag": "read-too-late",
@@ -771,19 +771,19 @@
       "options": [
         {
           "key": "A",
-          "text": "The write is ignored"
+          "text": "The obsolete write is silently skipped"
         },
         {
           "key": "B",
-          "text": "T is aborted because X has been read"
+          "text": "T aborts because X was read earlier"
         },
         {
           "key": "C",
-          "text": "X is written, and write_TS(X) becomes 15"
+          "text": "X written; write_TS(X) set to 15"
         },
         {
           "key": "D",
-          "text": "X is written, and read_TS(X) becomes 15"
+          "text": "X written; read_TS(X) set to 15"
         }
       ],
       "answer": {
@@ -880,7 +880,7 @@
         },
         {
           "key": "B",
-          "text": "Systems forbidding any aborts"
+          "text": "Workloads forbidding any restarts"
         },
         {
           "key": "C",
@@ -888,7 +888,7 @@
         },
         {
           "key": "D",
-          "text": "Read-heavy load with rare conflicts"
+          "text": "Mostly reads with rare conflicts"
         }
       ],
       "answer": {
@@ -1091,11 +1091,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Field-level locking"
+          "text": "Field-level locking mode"
         },
         {
           "key": "B",
-          "text": "Row-level locking"
+          "text": "Row-level locking mode"
         },
         {
           "key": "C",
@@ -1103,7 +1103,7 @@
         },
         {
           "key": "D",
-          "text": "Page-level locking"
+          "text": "Page-level locking mode"
         }
       ],
       "answer": {
@@ -1199,15 +1199,15 @@
         },
         {
           "key": "B",
-          "text": "2PL runs only on clusters; 2PC runs on a single disk"
+          "text": "2PL runs only across clusters; 2PC runs on a single disk"
         },
         {
           "key": "C",
-          "text": "2PL handles local locking; 2PC optimizes index scans"
+          "text": "2PL manages row locking; 2PC tunes secondary index scans"
         },
         {
           "key": "D",
-          "text": "2PL controls concurrency; 2PC coordinates distributed commit"
+          "text": "2PL handles concurrency; 2PC handles atomic commit"
         }
       ],
       "answer": {
@@ -1353,19 +1353,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, locks always prevent non-serializable schedules"
+          "text": "Yes, locks alone always prevent non-serializable schedules"
         },
         {
           "key": "B",
-          "text": "No, unlocking too early can still interleave conflicts into a cycle"
+          "text": "No, early unlock still permits cyclic interleaving"
         },
         {
           "key": "C",
-          "text": "Yes, as long as transactions never run on the same row"
+          "text": "Yes, provided transactions update distinct table rows only"
         },
         {
           "key": "D",
-          "text": "No, only because binary locks were not used instead"
+          "text": "No, only because binary locks were skipped for reads here"
         }
       ],
       "answer": {
@@ -1460,19 +1460,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Rigorous holds *all* locks until end; strict holds only *exclusive* locks"
+          "text": "Rigorous holds all locks; strict holds exclusive only"
         },
         {
           "key": "B",
-          "text": "Strict avoids deadlocks; rigorous still permits deadlocks"
+          "text": "Strict eliminates deadlocks; rigorous still allows deadlocks"
         },
         {
           "key": "C",
-          "text": "Rigorous allows early shared unlocks; strict bans every early unlock"
+          "text": "Rigorous releases shared locks early; strict holds all locks"
         },
         {
           "key": "D",
-          "text": "Strict acquires all locks upfront; rigorous acquires locks lazily"
+          "text": "Strict grabs all locks upfront; rigorous grabs locks lazily"
         }
       ],
       "answer": {
@@ -1513,11 +1513,11 @@
       "options": [
         {
           "key": "A",
-          "text": "It aborts transactions whenever two reads overlap"
+          "text": "It aborts transactions whenever two reads overlap on X"
         },
         {
           "key": "B",
-          "text": "It may still unlock modified exclusive items before commit"
+          "text": "Exclusive locks may still unlock before commit"
         },
         {
           "key": "C",
@@ -1525,7 +1525,7 @@
         },
         {
           "key": "D",
-          "text": "It gives every restarted transaction a newer timestamp"
+          "text": "It assigns every restarted transaction a newer timestamp"
         }
       ],
       "answer": {
@@ -1673,7 +1673,7 @@
       "options": [
         {
           "key": "A",
-          "text": "`T12` waits until `T4` commits"
+          "text": "`T12` waits safely until `T4` commits"
         },
         {
           "key": "B",
@@ -1681,7 +1681,7 @@
         },
         {
           "key": "C",
-          "text": "`T12` is aborted and restarts with `TS=12`"
+          "text": "`T12` aborts, keeping `TS=12`"
         },
         {
           "key": "D",
@@ -2040,19 +2040,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Follows basic 2PL; still suffers cascading rollback of `T2`"
+          "text": "Obeys basic 2PL; `T2` still cascades on abort"
         },
         {
           "key": "B",
-          "text": "Violates basic 2PL; still prevents cascading rollback"
+          "text": "Violates basic 2PL; prevents cascading rollbacks"
         },
         {
           "key": "C",
-          "text": "Follows strict 2PL; triggers a deadlock with `T2`"
+          "text": "Obeys strict 2PL; causes deadlock with `T2`"
         },
         {
           "key": "D",
-          "text": "Violates basic 2PL; causes `T2` to ignore `T1`'s abort"
+          "text": "Violates basic 2PL; `T2` ignores `T1`'s abort"
         }
       ],
       "answer": {
@@ -2096,7 +2096,7 @@
         },
         {
           "key": "B",
-          "text": "`T2` aborts unnecessarily even though no cycle exists"
+          "text": "`T2` aborts despite no cycle existing"
         },
         {
           "key": "C",
@@ -2172,19 +2172,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Because `T` can read an uncommitted write from an older transaction"
+          "text": "`T` can read an older tx's uncommitted write"
         },
         {
           "key": "B",
-          "text": "Because transactions can wait in cycles on shared locks"
+          "text": "Transactions can wait in cycles on shared locks"
         },
         {
           "key": "C",
-          "text": "Because `read_TS(X)` is decremented whenever a read aborts"
+          "text": "`read_TS(X)` drops whenever a read aborts early"
         },
         {
           "key": "D",
-          "text": "Because Thomas' write rule forces readers to overwrite data"
+          "text": "Thomas' write rule forces readers to overwrite X"
         }
       ],
       "answer": {
@@ -2225,11 +2225,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Optimistic concurrency control"
+          "text": "Optimistic concurrency control (OCC)"
         },
         {
           "key": "B",
-          "text": "Basic two-phase locking (or strict 2PL)"
+          "text": "Basic or strict two-phase locking"
         },
         {
           "key": "C",
@@ -2237,7 +2237,7 @@
         },
         {
           "key": "D",
-          "text": "No concurrency control at all"
+          "text": "Skipping concurrency control entirely"
         }
       ],
       "answer": {

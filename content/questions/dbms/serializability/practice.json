@@ -114,22 +114,22 @@
         },
         {
           "key": "C",
-          "text": "T1 → T2"
+          "text": "T2 → T1"
         },
         {
           "key": "D",
-          "text": "T2 → T1"
+          "text": "T1 → T2"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "One of the two operations is a write, so they conflict.",
         "B": "One pair of operations gives one edge.",
-        "D": "The edge starts at the transaction whose operation comes first."
+        "C": "The edge starts at the transaction whose operation comes first."
       },
       "explanationMarkdown": "In an equivalent serial schedule, T1 must come before T2.",
       "trapTag": "precedence-edge",
@@ -1292,11 +1292,11 @@
         ]
       },
       "distractorRationales": {
-        "A": "`R1–W2` and `R2–W1` create a cycle, and `W2` waits for `C1` (strict holds on `X`, wait: check strict!).",
+        "A": "`R1(X)–W2(X)` and `R2(X)–W1(X)` create a cycle, so it is not conflict serializable.",
         "C": "Nobody reads uncommitted writes, so recoverability holds.",
         "D": "Strict always implies cascadeless, and the schedule has a cycle."
       },
-      "explanationMarkdown": "Neither transaction reads uncommitted data (cascadeless, and in fact even strict since `W2` runs after `C1`). Yet `R1(X)→W2(X)` and `R2(X)→W1(X)` create a cycle: it is a lost update, proving strict/recoverable ≠ serializable.",
+      "explanationMarkdown": "Neither transaction reads uncommitted data (cascadeless, and even strict since `W2(X)` executes after `C1`). Yet `R1(X)–W2(X)` and `R2(X)–W1(X)` form a cycle (lost update), proving strictness does not imply serializability.",
       "trapTag": "strict-yet-not-serializable",
       "tags": [
         "serializability"

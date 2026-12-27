@@ -128,7 +128,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Ordering key of the file"
+          "text": "Any integer-typed column"
         },
         {
           "key": "B",
@@ -136,7 +136,7 @@
         },
         {
           "key": "C",
-          "text": "Any integer-typed column"
+          "text": "Ordering key of the file"
         },
         {
           "key": "D",
@@ -145,13 +145,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "This is a clustering index.",
-        "C": "The type does not matter.",
-        "D": "This is a secondary index."
+        "D": "This is a secondary index.",
+        "A": "The type does not matter."
       },
       "explanationMarkdown": "A primary index has one entry for each block, so it is sparse.",
       "trapTag": "primary-index-definition",
@@ -237,7 +237,7 @@
         },
         {
           "key": "B",
-          "text": "File isn't sorted on it, so every row needs an entry"
+          "text": "Nullable values prevent block anchors from working"
         },
         {
           "key": "C",
@@ -245,18 +245,18 @@
         },
         {
           "key": "D",
-          "text": "Nullable values prevent block anchors from working"
+          "text": "File isn't sorted on it, so every row needs an entry"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "They are larger, because they have more entries.",
         "C": "The entries of the index are sorted.",
-        "D": "This is not the reason."
+        "B": "This is not the reason."
       },
       "explanationMarkdown": "With only one entry for each block, there would be no way to find the other records of the block.",
       "trapTag": "secondary-dense",
@@ -426,7 +426,7 @@
         },
         {
           "key": "B",
-          "text": "Inner nodes omit data pointers"
+          "text": "Inner nodes drop duplicate row keys"
         },
         {
           "key": "C",
@@ -434,18 +434,18 @@
         },
         {
           "key": "D",
-          "text": "Inner nodes drop duplicate row keys"
+          "text": "Inner nodes omit data pointers"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "A node corresponds to one block in both trees.",
         "C": "Both are balanced.",
-        "D": "Every record can be reached from a leaf."
+        "B": "Every record can be reached from a leaf."
       },
       "explanationMarkdown": "More keys in a node mean a higher branching factor and fewer levels.",
       "trapTag": "bplus-lower-height",
@@ -560,7 +560,7 @@
         },
         {
           "key": "B",
-          "text": "Root [5], leaves [1, 5], [8]"
+          "text": "Root [8], leaves [1, 5], [8]"
         },
         {
           "key": "C",
@@ -568,18 +568,18 @@
         },
         {
           "key": "D",
-          "text": "Root [8], leaves [1, 5], [8]"
+          "text": "Root [5], leaves [1, 5], [8]"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "The key 5 must stay in a leaf.",
         "C": "A leaf holds at most 2 entries.",
-        "D": "The separator is the last key of the left leaf, 5."
+        "B": "The separator is the last key of the left leaf, 5."
       },
       "explanationMarkdown": "The first $\\lceil 3/2 \\rceil = 2$ entries stay in the left leaf, and 5 is copied to the new root.",
       "trapTag": "bplus-insert-result",
@@ -642,7 +642,7 @@
         },
         {
           "key": "B",
-          "text": "Borrow/redistribute with sibling"
+          "text": "Increase overall height by one"
         },
         {
           "key": "C",
@@ -650,18 +650,18 @@
         },
         {
           "key": "D",
-          "text": "Increase overall height by one"
+          "text": "Borrow/redistribute with sibling"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "This is done when a node has too many entries.",
         "C": "The changes are local.",
-        "D": "The tree may lose a level, but it does not gain one."
+        "B": "The tree may lose a level, but it does not gain one."
       },
       "explanationMarkdown": "If the sibling has no entries to spare, the two leaves are merged, and the parent may then have too few.",
       "trapTag": "underflow-handling",
@@ -695,7 +695,7 @@
         },
         {
           "key": "B",
-          "text": "Fewer levels, fewer disk reads"
+          "text": "B-trees store keys in random order"
         },
         {
           "key": "C",
@@ -703,18 +703,18 @@
         },
         {
           "key": "D",
-          "text": "B-trees store keys in random order"
+          "text": "Fewer levels, fewer disk reads"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "They need more, but comparisons in memory are cheap.",
         "C": "It can, but it may need a disk access at each of many levels.",
-        "D": "The keys in each node are ordered."
+        "B": "The keys in each node are ordered."
       },
       "explanationMarkdown": "A node with hundreds of keys fills one block. A binary node has only two children.",
       "trapTag": "btree-vs-bst",

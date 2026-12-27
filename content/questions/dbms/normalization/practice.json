@@ -162,11 +162,11 @@
         },
         {
           "key": "B",
-          "text": "Deletion anomaly"
+          "text": "Insertion anomaly"
         },
         {
           "key": "C",
-          "text": "Insertion anomaly"
+          "text": "Deletion anomaly"
         },
         {
           "key": "D",
@@ -175,13 +175,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "Here no copy of a value is left unchanged.",
-        "C": "Here nothing is being added.",
-        "D": "No foreign key is mentioned."
+        "D": "No foreign key is mentioned.",
+        "B": "Here nothing is being added."
       },
       "explanationMarkdown": "Facts about two different things are stored in one row, so deleting one deletes the other.",
       "trapTag": "deletion-anomaly",
@@ -214,7 +214,7 @@
         },
         {
           "key": "B",
-          "text": "Insertion anomaly"
+          "text": "Updation anomaly"
         },
         {
           "key": "C",
@@ -222,18 +222,18 @@
         },
         {
           "key": "D",
-          "text": "Updation anomaly"
+          "text": "Insertion anomaly"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Nothing is being deleted.",
         "C": "This is a kind of dependency, not a problem with inserting.",
-        "D": "No existing value is being changed."
+        "B": "No existing value is being changed."
       },
       "explanationMarkdown": "One fact cannot be stored without another, because both are in the same table.",
       "trapTag": "insertion-anomaly",
@@ -371,7 +371,7 @@
         },
         {
           "key": "B",
-          "text": "1NF"
+          "text": "2NF"
         },
         {
           "key": "C",
@@ -379,18 +379,18 @@
         },
         {
           "key": "D",
-          "text": "2NF"
+          "text": "1NF"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "A relation in 3NF must also be in 2NF.",
         "C": "`StudentID` is a determinant but not a super key.",
-        "D": "`StudentName` depends on only part of the key."
+        "B": "`StudentName` depends on only part of the key."
       },
       "explanationMarkdown": "A partial dependency violates 2NF.",
       "trapTag": "partial-dependency",
@@ -423,7 +423,7 @@
         },
         {
           "key": "B",
-          "text": "2NF"
+          "text": "1NF"
         },
         {
           "key": "C",
@@ -431,18 +431,18 @@
         },
         {
           "key": "D",
-          "text": "1NF"
+          "text": "2NF"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "`DeptName` depends on the key through `DeptID`.",
         "C": "`DeptID` is a determinant but not a super key.",
-        "D": "The key is a single attribute, so there are no partial dependencies."
+        "B": "The key is a single attribute, so there are no partial dependencies."
       },
       "explanationMarkdown": "EmpID → DeptID → DeptName is a transitive dependency, which violates 3NF.",
       "trapTag": "transitive-dependency",
@@ -898,19 +898,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Denormalize all tables back into 1NF"
+          "text": "Drop back to 1NF and keep duplicate rows"
         },
         {
           "key": "B",
-          "text": "Keep 3NF and accept limited FD redundancy"
+          "text": "Keep 3NF and accept limited redundancy"
         },
         {
           "key": "C",
-          "text": "Drop the cross-table constraint check"
+          "text": "Drop the integrity check on inserts"
         },
         {
           "key": "D",
-          "text": "Use a lossy split that preserves the FD"
+          "text": "Use a lossy split that keeps the FD"
         }
       ],
       "answer": {
@@ -1107,15 +1107,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, because no current row violates it"
+          "text": "Yes, because no current row violates that rule"
         },
         {
           "key": "B",
-          "text": "Yes, because `City` determines at least one row"
+          "text": "Yes, because every city maps to one airport row"
         },
         {
           "key": "C",
-          "text": "No, sample rows can disprove but never prove an FD"
+          "text": "No, rows can disprove but never prove an FD"
         },
         {
           "key": "D",
@@ -1163,15 +1163,15 @@
         },
         {
           "key": "B",
-          "text": "A superkey, because dropping either still leaves a key"
+          "text": "A superkey, because either column alone is a key"
         },
         {
           "key": "C",
-          "text": "Neither a superkey nor a candidate key"
+          "text": "Neither a superkey nor a valid candidate key"
         },
         {
           "key": "D",
-          "text": "A foreign key referencing the user entity"
+          "text": "A foreign key referencing the user record itself"
         }
       ],
       "answer": {
@@ -1292,19 +1292,19 @@
       "options": [
         {
           "key": "A",
-          "text": "2 rows; the original `Dept` mapping was preserved exactly"
+          "text": "2 rows; the original `Dept` mapping stays intact"
         },
         {
           "key": "B",
-          "text": "4 rows; `Loc` is not a key in either table, causing spurious rows"
+          "text": "4 rows; joining on non-key `Loc` creates fake rows"
         },
         {
           "key": "C",
-          "text": "3 rows; `E1` loses its department because of a null join key"
+          "text": "3 rows; `E1` drops out due to a null join attribute"
         },
         {
           "key": "D",
-          "text": "0 rows; joining on a non-key column always drops matches"
+          "text": "0 rows; joining on a non-key column finds no match"
         }
       ],
       "answer": {
@@ -1502,19 +1502,19 @@
       "options": [
         {
           "key": "A",
-          "text": "When all attributes together form the only candidate key"
+          "text": "When all columns together form the sole candidate key"
         },
         {
           "key": "B",
-          "text": "When two attributes form a trivial functional dependency"
+          "text": "When two attributes form a trivial FD inside the table"
         },
         {
           "key": "C",
-          "text": "When overlapping candidate keys hide a non-key determinant"
+          "text": "When overlapping keys hide a non-key determinant"
         },
         {
           "key": "D",
-          "text": "When the table contains only two columns total"
+          "text": "When the table contains only two atomic attributes"
         }
       ],
       "answer": {
@@ -1555,19 +1555,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Repeating groups inside the `OrderID` column"
+          "text": "Repeating groups inside the `OrderID` column values"
         },
         {
           "key": "B",
-          "text": "Partial dependency on part of a composite key"
+          "text": "Partial dependency on part of a composite primary key"
         },
         {
           "key": "C",
-          "text": "Transitive dependency causing duplicated city updates"
+          "text": "Transitive FD causing duplicate city/state updates"
         },
         {
           "key": "D",
-          "text": "Independent multivalued facts causing row explosions"
+          "text": "Independent multivalued facts creating row explosion"
         }
       ],
       "answer": {
@@ -1607,19 +1607,19 @@
       "options": [
         {
           "key": "A",
-          "text": "`Projects(ProjectNum, MgrID, Dept)` and `Equipment(PropID, Equipment, Dept)`"
+          "text": "`Projects(ProjectNum, MgrID, Dept)`, `Equipment(PropID, Equipment, Dept)`"
         },
         {
           "key": "B",
-          "text": "`DeptProjects(Dept, ProjectNum)` and `ProjectEquip(ProjectNum, PropID)`"
+          "text": "`DeptProjects(Dept, ProjectNum)`, `ProjectEquip(ProjectNum, PropID, MgrID)`"
         },
         {
           "key": "C",
-          "text": "`MgrEquip(MgrID, PropID)` and `DeptAll(Dept, ProjectNum, Equipment)`"
+          "text": "`MgrEquip(MgrID, PropID, Dept)`, `DeptAll(Dept, ProjectNum, Equipment, MgrID)`"
         },
         {
           "key": "D",
-          "text": "`Projects(ProjectNum, MgrID)` and `Equipment(PropID, Equipment)`"
+          "text": "`Projects(ProjectNum, MgrID, PropID)`, `Equipment(PropID, Equipment, MgrID)`"
         }
       ],
       "answer": {
@@ -1659,15 +1659,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, because `Student` is not a superkey"
+          "text": "Yes, because `Student` alone is not a superkey"
         },
         {
           "key": "B",
-          "text": "No, because `Student ∪ Course` covers every attribute"
+          "text": "No, `Student ∪ Course` covers every attribute"
         },
         {
           "key": "C",
-          "text": "Yes, because a student can take multiple courses"
+          "text": "Yes, because a student may take several courses"
         },
         {
           "key": "D",
@@ -1712,19 +1712,19 @@
       "options": [
         {
           "key": "A",
-          "text": "BCNF and dependency-preserving, but lossy"
+          "text": "BCNF and dependency-preserving, yet a lossy join"
         },
         {
           "key": "B",
-          "text": "Lossless and dependency-preserving, but only 3NF"
+          "text": "Lossless and dependency-preserving, yet only 3NF"
         },
         {
           "key": "C",
-          "text": "Lossless and BCNF, but loses `{City, Street} → Zip`"
+          "text": "Lossless BCNF, loses `{City, Street} → Zip`"
         },
         {
           "key": "D",
-          "text": "Lossy and fails to reach BCNF on `R1`"
+          "text": "Lossy join and fails to reach BCNF on `R1` table"
         }
       ],
       "answer": {
@@ -1876,19 +1876,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Joining on `Product` invents `(Lori, Jeans, Wrangler)`"
+          "text": "Join on `Product` invents `(Lori, Jeans, Wrangler)`"
         },
         {
           "key": "B",
-          "text": "Joining on `Product` drops `(Chris, Shirts, Levi)`"
+          "text": "Join on `Product` drops `(Chris, Shirts, Levi)` row"
         },
         {
           "key": "C",
-          "text": "The table already violates 2NF on `Buyer → Product`"
+          "text": "The table already breaks 2NF via `Buyer → Product`"
         },
         {
           "key": "D",
-          "text": "Any table with 3 keys cannot be split into 2 tables"
+          "text": "Any 3-key table cannot decompose into 2 projections"
         }
       ],
       "answer": {
@@ -2142,11 +2142,11 @@
       "options": [
         {
           "key": "A",
-          "text": "`D1` removes redundancy and checks both FDs locally"
+          "text": "`D1` removes redundancy and keeps both FDs inside one table"
         },
         {
           "key": "B",
-          "text": "`D1` eliminates `Zip → City` anomalies but needs cross-table checks for `{City, Street} → Zip`"
+          "text": "`D1` hits BCNF but needs cross-table check for `{City, Street} → Zip`"
         },
         {
           "key": "C",
@@ -2154,7 +2154,7 @@
         },
         {
           "key": "D",
-          "text": "`D1` is lossy, so reads can return nonexistent street addresses"
+          "text": "`D1` is a lossy split, so joins return nonexistent street addresses"
         }
       ],
       "answer": {
@@ -2195,19 +2195,19 @@
       "options": [
         {
           "key": "A",
-          "text": "BCNF checks only single-attribute keys, not 3-column keys"
+          "text": "BCNF inspects only single-column keys, not 3-column keys"
         },
         {
           "key": "B",
-          "text": "BCNF ignores non-trivial MVDs that are not functional dependencies"
+          "text": "BCNF ignores non-trivial MVDs that aren't FDs"
         },
         {
           "key": "C",
-          "text": "BCNF allows partial dependencies when columns are prime"
+          "text": "BCNF allows partial FDs whenever columns are all prime"
         },
         {
           "key": "D",
-          "text": "BCNF enforces only 1NF atomicity on text columns"
+          "text": "BCNF enforces only 1NF atomicity on text-typed columns"
         }
       ],
       "answer": {

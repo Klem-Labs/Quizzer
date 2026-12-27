@@ -24,7 +24,7 @@
       "options": [
         {
           "key": "A",
-          "text": "When the file is sorted"
+          "text": "When the file records must stay sorted"
         },
         {
           "key": "B",
@@ -32,22 +32,22 @@
         },
         {
           "key": "C",
-          "text": "When a record can be larger than a block"
+          "text": "When every record has equal byte length"
         },
         {
           "key": "D",
-          "text": "When all records have the same length"
+          "text": "When a record can exceed block size"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Sorting does not require records to be split.",
         "B": "This is the normal case for unspanned files.",
-        "D": "Unspanned records are usual in this case."
+        "C": "Unspanned records are usual in this case."
       },
       "explanationMarkdown": "Part of the record is stored in one block and the rest in another, which is found through a pointer.",
       "trapTag": "spanned-need",
@@ -106,7 +106,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Unordered, appended roughly as inserted"
+          "text": "No set order; appended as inserted"
         },
         {
           "key": "B",
@@ -114,11 +114,11 @@
         },
         {
           "key": "C",
-          "text": "Physically sorted by primary key"
+          "text": "Physically sorted by the primary key"
         },
         {
           "key": "D",
-          "text": "Placed by a hash function bucket"
+          "text": "Placed into buckets via hash value"
         }
       ],
       "answer": {
@@ -212,30 +212,30 @@
       "options": [
         {
           "key": "A",
-          "text": "An ordering key field"
+          "text": "A unique ordering key field"
         },
         {
           "key": "B",
-          "text": "A unique primary key"
+          "text": "A unique primary key field"
         },
         {
           "key": "C",
-          "text": "A non-key ordering field"
+          "text": "A static hash key field"
         },
         {
           "key": "D",
-          "text": "A static hash key field"
+          "text": "A non-key ordering field"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Its values would have to be unique.",
         "B": "A primary key has no repeated values.",
-        "D": "The records are ordered and not hashed."
+        "C": "The records are ordered and not hashed."
       },
       "explanationMarkdown": "An ordering key is an ordering field that is also a key.",
       "trapTag": "ordering-field-vs-key",
@@ -346,15 +346,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Reduces clustering on patterned keys"
+          "text": "Spreads patterned keys evenly"
         },
         {
           "key": "B",
-          "text": "Modulo requires a prime divisor"
+          "text": "Modulo needs a prime divisor"
         },
         {
           "key": "C",
-          "text": "Shrinks array memory allocation"
+          "text": "Shrinks array allocation size"
         },
         {
           "key": "D",
@@ -516,22 +516,22 @@
         },
         {
           "key": "C",
-          "text": "When overflowing bucket has `d' = d`"
+          "text": "When half the buckets are empty"
         },
         {
           "key": "D",
-          "text": "When half the buckets are empty"
+          "text": "When overflowing bucket has `d' = d`"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "This is never the case.",
         "B": "If the local depth is smaller, only the bucket is split.",
-        "D": "No overflow has occurred."
+        "C": "No overflow has occurred."
       },
       "explanationMarkdown": "The directory has no further bit with which to tell the two halves apart, so it needs one more.",
       "trapTag": "directory-doubling",
@@ -911,11 +911,11 @@
         },
         {
           "key": "B",
-          "text": "512 blocks on average"
+          "text": "512 blocks on average linear"
         },
         {
           "key": "C",
-          "text": "1,024 blocks (full linear scan)"
+          "text": "1,024 blocks (full scan)"
         },
         {
           "key": "D",
@@ -959,11 +959,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Track spans all platters; cylinder is one circle"
+          "text": "Track spans all platters; cylinder is one circle on one"
         },
         {
           "key": "B",
-          "text": "Track is one circle on one surface; cylinder stacks matching tracks"
+          "text": "Track is one circle; cylinder stacks matching tracks"
         },
         {
           "key": "C",
@@ -1019,7 +1019,7 @@
         },
         {
           "key": "C",
-          "text": "No, a file can be physically ordered on one field only"
+          "text": "No, one file supports one physical order only"
         },
         {
           "key": "D",
@@ -1063,7 +1063,7 @@
       "options": [
         {
           "key": "A",
-          "text": "It loses all stored data when power is removed"
+          "text": "It loses all stored data whenever power is removed"
         },
         {
           "key": "B",
@@ -1075,7 +1075,7 @@
         },
         {
           "key": "D",
-          "text": "Updating data requires erasing and rewriting an entire block"
+          "text": "Updates must erase and rewrite a whole block"
         }
       ],
       "answer": {
@@ -1119,7 +1119,7 @@
         },
         {
           "key": "B",
-          "text": "Random reads pay seek and rotational delay on every block"
+          "text": "Random reads pay seek and rotation per block"
         },
         {
           "key": "C",
@@ -1221,19 +1221,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It slows down because jumping to block `mid` requires traversal"
+          "text": "Slows down; jumping to `mid` needs traversal"
         },
         {
           "key": "B",
-          "text": "It runs faster because linked blocks skip inter-block gaps"
+          "text": "Speeds up because linked blocks skip inter-block gaps"
         },
         {
           "key": "C",
-          "text": "It remains `log2 b` accesses with zero extra overhead"
+          "text": "Stays `log2 b` accesses with zero extra seek overhead"
         },
         {
           "key": "D",
-          "text": "It automatically converts the file into a static hash table"
+          "text": "Automatically converts the file into a static hash table"
         }
       ],
       "answer": {
@@ -1325,15 +1325,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Hash value and table load factor"
+          "text": "Hash value and table load factor ratio"
         },
         {
           "key": "B",
-          "text": "Cylinder count and platter RPM"
+          "text": "Cylinder count and platter RPM rating"
         },
         {
           "key": "C",
-          "text": "Block address and relative record position"
+          "text": "Block address and slot position"
         },
         {
           "key": "D",
@@ -1377,7 +1377,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Avoiding both excessive empty slots and heavy collision spikes"
+          "text": "Balancing empty slots against collision spikes"
         },
         {
           "key": "B",
@@ -1385,11 +1385,11 @@
         },
         {
           "key": "C",
-          "text": "Making `M` a power of 2 without changing memory usage"
+          "text": "Making `M` a power of 2 without changing total memory usage"
         },
         {
           "key": "D",
-          "text": "Eliminating overflow chains even if `r` later triples"
+          "text": "Eliminating overflow chains even if `r` later triples again"
         }
       ],
       "answer": {
@@ -1461,7 +1461,7 @@
         },
         {
           "key": "B",
-          "text": "Directory stays 8; both new buckets have `d' = 2` and 2 pointers each"
+          "text": "Directory stays 8; split buckets get `d'=2`, 2 ptrs each"
         },
         {
           "key": "C",
@@ -1469,7 +1469,7 @@
         },
         {
           "key": "D",
-          "text": "Directory stays 8; all existing buckets rehash into 2 buckets"
+          "text": "Directory stays 8; all existing buckets rehash into 2"
         }
       ],
       "answer": {
