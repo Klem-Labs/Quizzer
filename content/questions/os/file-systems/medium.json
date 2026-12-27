@@ -26,31 +26,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Device drivers"
+          "text": "Logical I/O"
         },
         {
           "key": "B",
-          "text": "Basic file system"
+          "text": "Device drivers"
         },
         {
           "key": "C",
-          "text": "Basic I/O supervisor"
+          "text": "Basic file system"
         },
         {
           "key": "D",
-          "text": "Logical I/O"
+          "text": "Basic I/O supervisor"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "The basic I/O supervisor is part of the OS. It initiates and terminates file I/O, maintains control structures, selects the device, and schedules access to optimize performance.",
       "distractorRationales": {
-        "A": "Device drivers sit lower and communicate directly with peripheral hardware to start/complete device ops.",
-        "B": "The basic file system exchanges, places, and buffers blocks, rather than scheduling device access.",
-        "D": "Logical I/O provides record-level access to user applications, not device selection or scheduling."
+        "A": "Logical I/O provides record-level access to user applications, not device selection or scheduling.",
+        "B": "Device drivers sit lower and communicate directly with peripheral hardware to start/complete device ops.",
+        "C": "The basic file system exchanges, places, and buffers blocks, rather than scheduling device access."
       },
       "trapTag": "basic-io-supervisor-role",
       "tags": [
@@ -80,31 +80,31 @@
       "options": [
         {
           "key": "A",
-          "text": "896"
-        },
-        {
-          "key": "B",
-          "text": "897"
-        },
-        {
-          "key": "C",
           "text": "960"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "961"
+        },
+        {
+          "key": "C",
+          "text": "896"
+        },
+        {
+          "key": "D",
+          "text": "897"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "With 1-indexed records, there are `14` full records before record 15 (`14 × 64 = 896`). With 0-indexed bytes, record 15 starts at byte **896**.",
       "distractorRationales": {
-        "B": "897 applies only if bytes are also 1-indexed instead of starting at byte 0.",
-        "C": "960 (`15 × 64`) is the starting byte of record 16, off by one record.",
-        "D": "961 combines both off-by-one errors (15 full records plus 1-based bytes)."
+        "A": "960 (`15 × 64`) is the starting byte of record 16, off by one record.",
+        "B": "961 combines both off-by-one errors (15 full records plus 1-based bytes).",
+        "D": "897 applies only if bytes are also 1-indexed instead of starting at byte 0."
       },
       "trapTag": "record-byte-offset-indexing",
       "tags": [
@@ -138,11 +138,11 @@
         },
         {
           "key": "B",
-          "text": "Indexed sequential file"
+          "text": "Indexed file"
         },
         {
           "key": "C",
-          "text": "Indexed file"
+          "text": "Indexed sequential file"
         },
         {
           "key": "D",
@@ -151,13 +151,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "B"
         ]
       },
       "explanationMarkdown": "An indexed file drops sequential ordering, supports variable-length records, and maintains multiple indexes on different key fields (exhaustive or partial) for fast single-record lookup.",
       "distractorRationales": {
         "A": "Sequential files fix record length and store records in one key order for batch scans.",
-        "B": "Indexed sequential files keep fixed-length records in key order and index a single key.",
+        "C": "Indexed sequential files keep fixed-length records in key order and index a single key.",
         "D": "A pile has no index or structure and forces exhaustive sequential search."
       },
       "trapTag": "indexed-file-multi-key",
@@ -188,11 +188,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Single-level directory"
+          "text": "Flat shared-root directory"
         },
         {
           "key": "B",
-          "text": "Two-level directory"
+          "text": "Single-level directory"
         },
         {
           "key": "C",
@@ -200,19 +200,19 @@
         },
         {
           "key": "D",
-          "text": "Flat shared-root directory"
+          "text": "Two-level directory"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "explanationMarkdown": "A two-level directory gives each user one flat directory under a master directory. That resolves name conflicts between users, but not within a single user's own files.",
       "distractorRationales": {
-        "A": "A single-level directory would reject Bob's `notes.txt` too because all users share one list.",
-        "C": "A tree-structured directory lets Alice store two `notes.txt` files in separate subdirectories.",
-        "D": "A flat shared-root directory shares one global namespace and cannot isolate Alice and Bob."
+        "A": "A flat shared-root directory shares one global namespace and cannot isolate Alice and Bob.",
+        "B": "A single-level directory would reject Bob's `notes.txt` too because all users share one list.",
+        "C": "A tree-structured directory lets Alice store two `notes.txt` files in separate subdirectories."
       },
       "trapTag": "two-level-per-user-limit",
       "tags": [
@@ -304,23 +304,23 @@
         },
         {
           "key": "C",
-          "text": "Variable spanned; split records need two I/O operations"
+          "text": "Variable spanned; caps every record to one disk block"
         },
         {
           "key": "D",
-          "text": "Variable spanned; caps every record to one disk block"
+          "text": "Variable spanned; split records need two I/O operations"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "Variable-length spanned blocking packs records with zero waste inside blocks and lets records span across block boundaries, at the cost of extra I/O (two operations when a record spans two blocks).",
       "distractorRationales": {
         "A": "Fixed blocking requires equal-size records and cannot hold records larger than a block.",
         "B": "Unspanned blocking caps every record at one block size and leaves trailing waste.",
-        "D": "Spanned blocking removes the one-block size limit by splitting records across blocks."
+        "C": "Spanned blocking removes the one-block size limit by splitting records across blocks."
       },
       "trapTag": "spanned-blocking-tradeoff",
       "tags": [
@@ -350,31 +350,31 @@
       "options": [
         {
           "key": "A",
-          "text": "512 bytes and 25 blocks"
-        },
-        {
-          "key": "B",
-          "text": "508 bytes and 25 blocks"
-        },
-        {
-          "key": "C",
           "text": "512 bytes and 26 blocks"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "508 bytes and 26 blocks"
+        },
+        {
+          "key": "C",
+          "text": "512 bytes and 25 blocks"
+        },
+        {
+          "key": "D",
+          "text": "508 bytes and 25 blocks"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "explanationMarkdown": "Each block stores `512 − 4 = 508` usable data bytes. Therefore `⌈12,800 / 508⌉ = ⌈25.197⌉ = 26` blocks are required.",
       "distractorRationales": {
-        "A": "This forgets the 4-byte link pointer reserved inside every allocated block.",
-        "B": "Usable space is 508 bytes, so 25 blocks hold only 12,700 bytes — short by 100 bytes.",
-        "C": "This keeps the block size at 512 bytes while still bumping the count to 26."
+        "A": "This keeps the block size at 512 bytes while still bumping the count to 26.",
+        "C": "This forgets the 4-byte link pointer reserved inside every allocated block.",
+        "D": "Usable space is 508 bytes, so 25 blocks hold only 12,700 bytes — short by 100 bytes."
       },
       "trapTag": "chained-pointer-overhead",
       "tags": [
@@ -404,15 +404,15 @@
       "options": [
         {
           "key": "A",
-          "text": "128 MB + 532 kB"
+          "text": "513 MB + 20 kB"
         },
         {
           "key": "B",
-          "text": "512 MB"
+          "text": "128 MB + 532 kB"
         },
         {
           "key": "C",
-          "text": "513 MB + 20 kB"
+          "text": "512 MB"
         },
         {
           "key": "D",
@@ -421,13 +421,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "explanationMarkdown": "Addresses per block = `2048 / 4 = 512`. Capacity breakdown:\n\n- Direct: `10 × 2 kB = 20 kB`\n- Single indirect: `512 × 2 kB = 1 MB`\n- Double indirect: `512² × 2 kB = 512 MB`\n\nTotal = **513 MB + 20 kB**.",
       "distractorRationales": {
-        "A": "This assumes 8-byte pointers (256 pointers/block) instead of 4-byte pointers (512 pointers/block).",
-        "B": "512 MB counts only the double indirect level and omits the direct (20 kB) and single indirect (1 MB) blocks.",
+        "B": "This assumes 8-byte pointers (256 pointers/block) instead of 4-byte pointers (512 pointers/block).",
+        "C": "512 MB counts only the double indirect level and omits the direct (20 kB) and single indirect (1 MB) blocks.",
         "D": "Single indirect holds `512 × 2 kB = 1 MB` (not 512 kB), and direct holds 20 kB."
       },
       "trapTag": "inode-max-size-double",
@@ -458,31 +458,31 @@
       "options": [
         {
           "key": "A",
-          "text": "1"
+          "text": "4"
         },
         {
           "key": "B",
-          "text": "2"
+          "text": "1"
         },
         {
           "key": "C",
-          "text": "3"
+          "text": "2"
         },
         {
           "key": "D",
-          "text": "4"
+          "text": "3"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "explanationMarkdown": "Byte 100,000 lies in logical block `⌊100,000 / 4096⌋ = 24`. Direct pointers cover blocks 0–11 and single indirect covers blocks 12–523, so block 24 takes **2 disk accesses** (single indirect block + data block).",
       "distractorRationales": {
-        "A": "1 access covers only direct blocks 0–11 (bytes 0 to 49,151).",
-        "C": "3 accesses applies to double-indirect blocks or if the i-node itself still needed a disk read.",
-        "D": "4 accesses applies only to triple-indirect blocks far past block 523."
+        "A": "4 accesses applies only to triple-indirect blocks far past block 523.",
+        "B": "1 access covers only direct blocks 0–11 (bytes 0 to 49,151).",
+        "D": "3 accesses applies to double-indirect blocks or if the i-node itself still needed a disk read."
       },
       "trapTag": "inode-offset-single-indirect",
       "tags": [
@@ -512,15 +512,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Contiguous allocation"
+          "text": "Indexed allocation (fixed blocks)"
         },
         {
           "key": "B",
-          "text": "Linked (chained) allocation"
+          "text": "Contiguous allocation (fixed start)"
         },
         {
           "key": "C",
-          "text": "Indexed allocation with fixed-size blocks"
+          "text": "Linked (chained) allocation"
         },
         {
           "key": "D",
@@ -529,13 +529,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "explanationMarkdown": "Indexed allocation with fixed-size blocks supports dynamic growth, avoids external fragmentation, and delivers fast direct (random) access through the index block.",
       "distractorRationales": {
-        "A": "Contiguous allocation requires knowing max size up front and suffers external fragmentation.",
-        "B": "Linked allocation grows dynamically but makes random reads slow by walking pointers.",
+        "B": "Contiguous allocation requires knowing max size up front and suffers external fragmentation.",
+        "C": "Linked allocation grows dynamically but makes random reads slow by walking pointers.",
         "D": "Preallocated contiguous extents require upfront sizing and still fragment externally."
       },
       "trapTag": "indexed-allocation-random-read",
@@ -566,31 +566,31 @@
       "options": [
         {
           "key": "A",
-          "text": "MFT, boot sector, system files, file area; large-disk recovery"
-        },
-        {
-          "key": "B",
-          "text": "Boot sector, MFT, system files, file area; recovery and file ACLs"
-        },
-        {
-          "key": "C",
           "text": "Boot sector, system files, MFT, file area; drops metadata"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "Boot loader, FAT table, system files, file area; linked blocks"
+        },
+        {
+          "key": "C",
+          "text": "Boot sector, MFT, system files, file area; recovery and file ACLs"
+        },
+        {
+          "key": "D",
+          "text": "MFT, boot sector, system files, file area; large-disk recovery"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "explanationMarkdown": "Formatted NTFS volumes contain, in order: **Partition boot sector → Master file table (MFT) → System files → File area**. Over FAT, NTFS adds recovery on large disks and permissions/access control on individual files.",
       "distractorRationales": {
-        "A": "This swaps the partition boot sector and master file table (MFT).",
-        "C": "This swaps the MFT with system files and falsely claims NTFS removes directory metadata.",
-        "D": "This describes FAT-style structures rather than NTFS."
+        "A": "This swaps the MFT with system files and falsely claims NTFS removes directory metadata.",
+        "B": "This describes FAT-style structures rather than NTFS.",
+        "D": "This swaps the partition boot sector and master file table (MFT)."
       },
       "trapTag": "ntfs-layout-and-features",
       "tags": [
@@ -618,7 +618,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Fewer index entries are needed, but external fragmentation can return"
+          "text": "Smaller index, yet external fragmentation returns"
         },
         {
           "key": "B",
@@ -671,30 +671,30 @@
       "options": [
         {
           "key": "A",
-          "text": "When zero extra memory overhead is strictly mandatory"
-        },
-        {
-          "key": "B",
-          "text": "When quickly finding one free block or contiguous free run"
-        },
-        {
-          "key": "C",
           "text": "When volumes span non-consecutive sectors across disks"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "When avoiding any metadata update during block deletion"
+        },
+        {
+          "key": "C",
+          "text": "When zero extra memory overhead is strictly mandatory"
+        },
+        {
+          "key": "D",
+          "text": "When quickly finding one free block or contiguous free run"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "Chained free portions win on space overhead because pointers live inside the free regions themselves.",
-        "C": "Volumes logically group non-consecutive sectors independently of the free-space tracking structure.",
-        "D": "Both schemes must update free-space metadata whenever blocks are freed."
+        "A": "Volumes logically group non-consecutive sectors independently of the free-space tracking structure.",
+        "B": "Both schemes must update free-space metadata whenever blocks are freed.",
+        "C": "Chained free portions win on space overhead because pointers live inside the free regions themselves."
       },
       "explanationMarkdown": "A bit table uses 1 bit per block and makes it fast to locate a single free block or a contiguous group of free blocks. Chained free portions have negligible overhead but fragment the disk and slow single-block allocation/deletion.",
       "trapTag": "bitmap-vs-chained-free-space",

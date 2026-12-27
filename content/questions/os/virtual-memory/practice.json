@@ -280,15 +280,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Optimal"
+          "text": "FIFO"
         },
         {
           "key": "B",
-          "text": "Neither FIFO nor any other policy"
+          "text": "Optimal"
         },
         {
           "key": "C",
-          "text": "FIFO"
+          "text": "Neither FIFO nor any other policy"
         },
         {
           "key": "D",
@@ -297,12 +297,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "It has the same inclusion property, so more frames never hurt.",
-        "B": "FIFO shows this effect, known as Belady's anomaly.",
+        "B": "It has the same inclusion property, so more frames never hurt.",
+        "C": "FIFO shows this effect, known as Belady's anomaly.",
         "D": "With LRU, the pages held in $n$ frames are always also held in $n + 1$ frames."
       },
       "explanationMarkdown": "For the string `1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5`, FIFO causes 9 faults with three frames and 10 with four.",
@@ -393,15 +393,15 @@
       "options": [
         {
           "key": "A",
-          "text": "{1, 2}"
+          "text": "{1, 2, 3}"
         },
         {
           "key": "B",
-          "text": "{1, 2, 3, 4}"
+          "text": "{1, 2}"
         },
         {
           "key": "C",
-          "text": "{1, 2, 3}"
+          "text": "{1, 2, 3, 4}"
         },
         {
           "key": "D",
@@ -410,12 +410,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "The window of 4 also includes the reference to page 3.",
-        "B": "Page 4 was last used outside the window.",
+        "B": "The window of 4 also includes the reference to page 3.",
+        "C": "Page 4 was last used outside the window.",
         "D": "The working set looks only at past references."
       },
       "explanationMarkdown": "The last four references are 3, 2, 2 and 1, so the working set is {1, 2, 3}.",
@@ -447,11 +447,11 @@
       "options": [
         {
           "key": "A",
-          "text": "The number of pages in the virtual address space of each process"
+          "text": "The number of entries in the TLB"
         },
         {
           "key": "B",
-          "text": "The number of entries in the TLB"
+          "text": "The number of frames in main memory"
         },
         {
           "key": "C",
@@ -459,18 +459,18 @@
         },
         {
           "key": "D",
-          "text": "The number of frames in main memory"
+          "text": "The number of pages in the virtual address space of each process"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "distractorRationales": {
-        "A": "This determines the size of an ordinary page table.",
-        "B": "The TLB is a separate hardware cache.",
-        "C": "There is one table for the whole system, and it does not grow with processes."
+        "A": "The TLB is a separate hardware cache.",
+        "C": "There is one table for the whole system, and it does not grow with processes.",
+        "D": "This determines the size of an ordinary page table."
       },
       "explanationMarkdown": "An inverted table has one entry for each real page frame. A hash of the page number is used to find the entry.",
       "trapTag": "inverted-table-size",
@@ -563,22 +563,22 @@
         },
         {
           "key": "C",
-          "text": "Taking a frame from another process changes how many frames each process has"
+          "text": "A global victim page can never be written back"
         },
         {
           "key": "D",
-          "text": "A global victim page can never be written back"
+          "text": "Stealing a frame changes each process's frame count"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Both use the same paging hardware.",
         "B": "Pages are replaced, but only among the process's own frames.",
-        "D": "A modified page is written back under any scope."
+        "C": "A modified page is written back under any scope."
       },
       "explanationMarkdown": "With global scope, the victim may belong to any process, so resident set sizes vary. That contradicts a fixed number of frames.",
       "trapTag": "allocation-scope",
@@ -608,30 +608,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Resident set is on disk; working set is in CPU cache"
-        },
-        {
-          "key": "B",
           "text": "Resident set is in memory now; working set was used recently"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Resident set counts pages; working set counts disk blocks"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Resident set is fixed at boot; working set is shared globally"
+        },
+        {
+          "key": "D",
+          "text": "Resident set is on disk; working set is in CPU cache"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Both sets refer to pages of a process, not CPU cache lines or disk-only backups.",
-        "C": "Both measure sets of pages of the process, not disk blocks.",
-        "D": "A process's resident set can vary over time, and a working set is defined per process."
+        "B": "Both measure sets of pages of the process, not disk blocks.",
+        "C": "A process's resident set can vary over time, and a working set is defined per process.",
+        "D": "Both sets refer to pages of a process, not CPU cache lines or disk-only backups."
       },
       "explanationMarkdown": "The resident set is the portion of a process actually loaded in main memory. The working set is the set of distinct pages the process referenced within its recent virtual-time window.",
       "trapTag": "resident-vs-working-set",
@@ -662,30 +662,30 @@
       "options": [
         {
           "key": "A",
-          "text": "The page is found resident in RAM after one page-table lookup"
+          "text": "The entire page table must be flushed from memory"
         },
         {
           "key": "B",
-          "text": "The OS immediately terminates the process for invalid access"
+          "text": "Page is resident in RAM after a table lookup"
         },
         {
           "key": "C",
-          "text": "A page fault is guaranteed because the TLB mirrors all RAM"
+          "text": "The OS immediately terminates the process for invalid access"
         },
         {
           "key": "D",
-          "text": "The entire page table must be flushed from memory"
+          "text": "A page fault is guaranteed because the TLB mirrors all RAM"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "A TLB miss is normal; termination happens only for an invalid virtual address.",
-        "C": "The TLB caches only recently used entries, not every resident page in main memory.",
-        "D": "A miss simply updates the TLB with the fetched entry; it never flushes the page table."
+        "A": "A miss simply updates the TLB with the fetched entry; it never flushes the page table.",
+        "C": "A TLB miss is normal; termination happens only for an invalid virtual address.",
+        "D": "The TLB caches only recently used entries, not every resident page in main memory."
       },
       "explanationMarkdown": "A TLB miss does not imply a page fault. The hardware indexes the page table in memory; if the present bit is 1, the page is already in RAM and the TLB entry is updated.",
       "trapTag": "tlb-miss-not-page-fault",
@@ -716,15 +716,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Every reference reads both the page table and the data from RAM"
-        },
-        {
-          "key": "B",
           "text": "Every page must be fetched from disk twice before execution"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Offsets are multiplied by two during hardware decoding"
+        },
+        {
+          "key": "C",
+          "text": "Each access reads both page table and data in RAM"
         },
         {
           "key": "D",
@@ -733,12 +733,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
-        "B": "Once resident in RAM, a page is not read from disk on every access.",
-        "C": "Offsets are appended directly without doubling.",
+        "A": "Once resident in RAM, a page is not read from disk on every access.",
+        "B": "Offsets are appended directly without doubling.",
         "D": "Virtual memory leaves CPU registers operating at full speed."
       },
       "explanationMarkdown": "Without a TLB, translating a virtual address needs one main-memory access for the page table entry plus a second main-memory access for the requested word.",
@@ -770,30 +770,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It stores only one entry per physical frame across processes"
-        },
-        {
-          "key": "B",
-          "text": "Unused inner tables need not exist and active ones can be paged"
-        },
-        {
-          "key": "C",
           "text": "It shrinks each page offset to zero bits"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "It compresses every frame number into a single present bit"
+        },
+        {
+          "key": "C",
+          "text": "It stores only one entry per physical frame across processes"
+        },
+        {
+          "key": "D",
+          "text": "Unused inner tables stay unallocated or paged out"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "One entry per physical frame describes an inverted page table, not a hierarchical one.",
-        "C": "Page offset bits stay determined solely by page size.",
-        "D": "Entries still store full frame numbers and control bits."
+        "A": "Page offset bits stay determined solely by page size.",
+        "B": "Entries still store full frame numbers and control bits.",
+        "C": "One entry per physical frame describes an inverted page table, not a hierarchical one."
       },
       "explanationMarkdown": "Hierarchical page tables save memory because inner tables covering unused virtual address regions are never allocated, and rarely used inner tables can be paged out.",
       "trapTag": "hierarchical-pt-sparsity",
@@ -824,30 +824,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It suffers from Belady's anomaly on larger RAM sizes"
-        },
-        {
-          "key": "B",
           "text": "It needs future knowledge of the page reference string"
         },
         {
+          "key": "B",
+          "text": "It only works with fixed partitions of equal size"
+        },
+        {
           "key": "C",
-          "text": "It generates more page faults than FIFO on typical loops"
+          "text": "It suffers from Belady's anomaly on larger RAM sizes"
         },
         {
           "key": "D",
-          "text": "It only works with fixed partitions of equal size"
+          "text": "It generates more page faults than FIFO on typical loops"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Optimal is a stack algorithm and never shows Belady's anomaly.",
-        "C": "Optimal achieves the lowest possible page fault count for any fixed frame count.",
-        "D": "Optimal applies to standard paged virtual memory, not fixed partitioning."
+        "B": "Optimal applies to standard paged virtual memory, not fixed partitioning.",
+        "C": "Optimal is a stack algorithm and never shows Belady's anomaly.",
+        "D": "Optimal achieves the lowest possible page fault count for any fixed frame count."
       },
       "explanationMarkdown": "Evicting the page unused for the longest time in the future requires knowing upcoming references, which an OS cannot know at run time.",
       "trapTag": "optimal-requires-future",
@@ -936,11 +936,11 @@
         },
         {
           "key": "B",
-          "text": "It is always a superset (non-decreasing size)"
+          "text": "It contains only newly faulted pages"
         },
         {
           "key": "C",
-          "text": "It contains only newly faulted pages"
+          "text": "It is always a superset (non-decreasing size)"
         },
         {
           "key": "D",
@@ -949,12 +949,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "Expanding the window never removes previously referenced pages.",
-        "C": "The working set records every distinct referenced page in the window, hits and faults alike.",
+        "B": "The working set records every distinct referenced page in the window, hits and faults alike.",
         "D": "Reference $t$ stays inside both windows."
       },
       "explanationMarkdown": "Widening the lookback window by one reference includes every page in $W(t, \\Delta)$ plus at most one earlier page, so $W(t, \\Delta + 1) \\supseteq W(t, \\Delta)$.",
@@ -986,30 +986,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Sustained heavy paging-device queue activity"
+          "text": "High TLB hit ratio across running jobs"
         },
         {
           "key": "B",
-          "text": "Empty ready queue with zero disk I/O"
+          "text": "Sustained heavy paging-device queue activity"
         },
         {
           "key": "C",
-          "text": "Large numbers of completely free frames in RAM"
+          "text": "Empty ready queue with zero disk I/O"
         },
         {
           "key": "D",
-          "text": "High TLB hit ratio across running jobs"
+          "text": "Large numbers of completely free frames in RAM"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "Low disk I/O indicates processes simply waiting on normal I/O or too little load, not thrashing.",
-        "C": "Thrashing happens when frames are severely oversubscribed, not abundant.",
-        "D": "A high TLB hit ratio reflects healthy locality, not constant page swapping."
+        "A": "A high TLB hit ratio reflects healthy locality, not constant page swapping.",
+        "C": "Low disk I/O indicates processes simply waiting on normal I/O or too little load, not thrashing.",
+        "D": "Thrashing happens when frames are severely oversubscribed, not abundant."
       },
       "explanationMarkdown": "Low CPU utilization can occur either with too few processes or during thrashing. Thrashing is unmistakably flagged by high paging-device activity and soaring page fault rates.",
       "trapTag": "low-cpu-thrashing-signal",
@@ -1162,26 +1162,26 @@
         },
         {
           "key": "B",
-          "text": "FIFO rises 9→10; LRU drops 10→8"
-        },
-        {
-          "key": "C",
           "text": "Both FIFO and LRU stay constant at 9"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "FIFO rises 9→10; LRU also rises 9→10"
+        },
+        {
+          "key": "D",
+          "text": "FIFO rises 9→10; LRU drops 10→8"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "This swaps FIFO and LRU; LRU cannot increase faults when frames grow.",
-        "C": "FIFO changes from 9 to 10 faults and LRU improves from 10 to 8 faults.",
-        "D": "LRU is a stack algorithm, so adding a frame can never increase its fault count."
+        "B": "FIFO changes from 9 to 10 faults and LRU improves from 10 to 8 faults.",
+        "C": "LRU is a stack algorithm, so adding a frame can never increase its fault count."
       },
       "explanationMarkdown": "On `3, 2, 1, 0, 3, 2, 4, 3, 2, 1, 0, 4`, FIFO triggers **9** faults with 3 frames and **10** with 4 (Belady's anomaly). LRU drops from **10** faults (3 frames) to **8** faults (4 frames).",
       "trapTag": "fresh-belady-fifo-vs-lru",
@@ -1217,11 +1217,11 @@
         },
         {
           "key": "B",
-          "text": "Wait until elapsed time reaches `M = 4`"
+          "text": "Wait until elapsed time reaches `L = 10`"
         },
         {
           "key": "C",
-          "text": "Wait until elapsed time reaches `L = 10`"
+          "text": "Wait until elapsed time reaches `M = 4`"
         },
         {
           "key": "D",
@@ -1230,12 +1230,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "VSWS scans immediately on the Q-th fault only when elapsed time is already at least M.",
-        "C": "L is the maximum cap when fewer than Q faults occur before t = 10.",
+        "B": "L is the maximum cap when fewer than Q faults occur before t = 10.",
         "D": "The fault threshold Q = 3 has already been reached; the OS only waits for minimum duration M."
       },
       "explanationMarkdown": "In VSWS, if Q faults occur before elapsed time hits L, the OS checks elapsed time against M: since `2 < 4`, it waits until `t = 4` before suspending and scanning use bits.",
@@ -1267,30 +1267,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Both segment tables point to the shared segment's page table"
+          "text": "The OS allocates one contiguous physical partition for both"
         },
         {
           "key": "B",
-          "text": "One global segment replaces both processes' private stack tables"
+          "text": "Both segment tables point to the shared segment's page table"
         },
         {
           "key": "C",
-          "text": "Both processes concatenate virtual addresses into one segment ID"
+          "text": "One global segment replaces both processes' private stack tables"
         },
         {
           "key": "D",
-          "text": "The OS allocates one contiguous physical partition for both"
+          "text": "Both processes concatenate virtual addresses into one segment ID"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "Processes keep separate segment tables and private segments alongside the shared entry.",
-        "C": "Virtual addresses keep their three-part `(seg#, page#, offset)` layout per process.",
-        "D": "Paging removes the need for contiguous physical storage even for shared segments."
+        "A": "Paging removes the need for contiguous physical storage even for shared segments.",
+        "C": "Processes keep separate segment tables and private segments alongside the shared entry.",
+        "D": "Virtual addresses keep their three-part `(seg#, page#, offset)` layout per process."
       },
       "explanationMarkdown": "Combined segmentation and paging gives each process a segment table and each segment its own page table. Multiple segment tables can point to the same segment page table, sharing frames safely with zero external fragmentation.",
       "trapTag": "combined-seg-paging-sharing",
@@ -1320,30 +1320,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Zero, because page tables are never stored in virtual memory"
-        },
-        {
-          "key": "B",
           "text": "One, because both pages load in a single fixed frame"
         },
         {
+          "key": "B",
+          "text": "An invalid-address trap that terminates the process"
+        },
+        {
           "key": "C",
-          "text": "Two: one for the page table page, then one for the data page"
+          "text": "Zero, because page tables are never stored in virtual memory"
         },
         {
           "key": "D",
-          "text": "An invalid-address trap that terminates the process"
+          "text": "Two: one for the page table page, then one for the data page"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "Large page tables are often themselves paged in virtual memory.",
-        "B": "The page table page and data page occupy separate frames and fault separately.",
-        "D": "Both pages are valid virtual pages, so this causes faults rather than termination."
+        "A": "The page table page and data page occupy separate frames and fault separately.",
+        "B": "Both pages are valid virtual pages, so this causes faults rather than termination.",
+        "C": "Large page tables are often themselves paged in virtual memory."
       },
       "explanationMarkdown": "When page tables themselves live in virtual memory, a single reference can trigger two sequential page faults: first to bring in the missing page-table page, and second to bring in the target data page.",
       "trapTag": "double-page-fault-pt-paged",

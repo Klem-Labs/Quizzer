@@ -80,31 +80,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Physical organization of modules across memory tiers"
-        },
-        {
-          "key": "B",
           "text": "Logical organization of programs into modules"
         },
         {
+          "key": "B",
+          "text": "Protection against cross-process interference"
+        },
+        {
           "key": "C",
-          "text": "Relocation for position-independent execution"
+          "text": "Physical organization of modules across memory tiers"
         },
         {
           "key": "D",
-          "text": "Protection against cross-process interference"
+          "text": "Relocation for position-independent execution"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "explanationMarkdown": "Logical organization treats programs and data as modules rather than one flat byte array, enabling independent compilation, per-module protection, and sharing across processes.\n\nPhysical organization is a separate requirement covering data movement between main and secondary memory.",
       "distractorRationales": {
-        "A": "Physical organization manages moving data between main and secondary memory, not module structure.",
-        "C": "Relocation lets a process run from any physical starting address, regardless of modularity.",
-        "D": "Protection isolates processes; module-level rights are a benefit enabled by logical organization."
+        "B": "Protection isolates processes; module-level rights are a benefit enabled by logical organization.",
+        "C": "Physical organization manages moving data between main and secondary memory, not module structure.",
+        "D": "Relocation lets a process run from any physical starting address, regardless of modularity."
       },
       "trapTag": "logical-vs-physical-organization",
       "tags": [
@@ -134,31 +134,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Internal fragmentation is 4.8 MB; the 4.5 MB process cannot fit"
-        },
-        {
-          "key": "B",
-          "text": "External fragmentation is 4.8 MB; compaction makes room for 4.5 MB"
-        },
-        {
-          "key": "C",
           "text": "Internal fragmentation is 8.8 MB; the 4.5 MB process fits in 4 MB"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "Internal fragmentation is 4.8 MB; coalescing frees a 4.5 MB slot"
+        },
+        {
+          "key": "C",
+          "text": "Internal fragmentation is 4.8 MB; the 4.5 MB process cannot fit"
+        },
+        {
+          "key": "D",
+          "text": "External fragmentation is 4.8 MB; compaction makes room for 4.5 MB"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "Internal fragmentation inside the three occupied partitions is:\n\n- 4 − 1.5 = 2.5 MB\n- 4 − 3.2 = 0.8 MB\n- 4 − 2.5 = 1.5 MB\n\nTotal internal fragmentation is 4.8 MB. Even with one 4 MB partition still free, the 4.5 MB process exceeds the fixed partition size and cannot load without overlaying.",
       "distractorRationales": {
-        "B": "Waste inside allocated fixed partitions is internal fragmentation, and compaction does not apply.",
-        "C": "The empty 4 MB partition is free, not internal waste, and 4.5 MB exceeds the 4 MB partition size.",
-        "D": "Coalescing merges adjacent free holes, not unused space trapped inside allocated partitions."
+        "A": "The empty 4 MB partition is free, not internal waste, and 4.5 MB exceeds the 4 MB partition size.",
+        "B": "Coalescing merges adjacent free holes, not unused space trapped inside allocated partitions.",
+        "D": "Waste inside allocated fixed partitions is internal fragmentation, and compaction does not apply."
       },
       "trapTag": "fixed-partition-waste-vs-fit",
       "tags": [
@@ -188,31 +188,31 @@
       "options": [
         {
           "key": "A",
-          "text": "24M, 14M, 20M"
-        },
-        {
-          "key": "B",
           "text": "24M, 20M, 14M"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "20M, 14M, 24M"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "24M, 14M, 30M"
+        },
+        {
+          "key": "D",
+          "text": "24M, 14M, 20M"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "explanationMarkdown": "| Algorithm | Block chosen | Left over |\n| --- | --- | --- |\n| First fit (from start) | 24M | 12M |\n| Best fit (smallest ≥ 12M) | 14M | 2M |\n| Next fit (starting at 9M) | 20M | 8M |\n\nWorst fit would select the largest block, 30M.",
       "distractorRationales": {
-        "B": "This swaps best fit (14M) and next fit (20M).",
-        "C": "First fit always scans from the start of memory, not from where the last allocation occurred.",
-        "D": "30M is chosen by worst fit, whereas next fit takes 20M as the first suitable block starting at 9M."
+        "A": "This swaps best fit (14M) and next fit (20M).",
+        "B": "First fit always scans from the start of memory, not from where the last allocation occurred.",
+        "C": "30M is chosen by worst fit, whereas next fit takes 20M as the first suitable block starting at 9M."
       },
       "trapTag": "first-best-next-fit-trace",
       "tags": [
@@ -243,31 +243,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Coalescing forms 60 KB; compaction then forms 100 KB"
+          "text": "Neither works because dynamic partition sizes are fixed"
         },
         {
           "key": "B",
-          "text": "Compaction forms 60 KB; coalescing then forms 100 KB"
+          "text": "Coalescing forms 60 KB; compaction then forms 100 KB"
         },
         {
           "key": "C",
-          "text": "Coalescing alone forms 100 KB with no process movement"
+          "text": "Compaction forms 60 KB; coalescing then forms 100 KB"
         },
         {
           "key": "D",
-          "text": "Neither works because dynamic partition sizes are fixed"
+          "text": "Coalescing alone forms 100 KB with no process movement"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "explanationMarkdown": "Coalescing merges holes that are already adjacent (20 + 15 + 25 = 60 KB) without moving any process. Combining the 60 KB hole with the separated 40 KB hole requires compaction to relocate the running process, which needs dynamic relocation hardware.",
       "distractorRationales": {
-        "B": "This swaps the two terms: adjacent holes merge via coalescing, separated holes need compaction.",
-        "C": "Coalescing cannot merge across an active process sitting between the 60 KB and 40 KB holes.",
-        "D": "Partition sizes are fixed only in static partitioning; dynamic partitioning supports both operations."
+        "A": "Partition sizes are fixed only in static partitioning; dynamic partitioning supports both operations.",
+        "C": "This swaps the two terms: adjacent holes merge via coalescing, separated holes need compaction.",
+        "D": "Coalescing cannot merge across an active process sitting between the 60 KB and 40 KB holes."
       },
       "trapTag": "coalescing-vs-compaction",
       "tags": [
@@ -297,31 +297,31 @@
       "options": [
         {
           "key": "A",
-          "text": "198 KB waste; one 64 KB free block"
-        },
-        {
-          "key": "B",
-          "text": "198 KB waste; two 32 KB free blocks"
-        },
-        {
-          "key": "C",
           "text": "64 KB waste; one 64 KB free block"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "262 KB waste; no free blocks left"
+        },
+        {
+          "key": "C",
+          "text": "198 KB waste; one 64 KB free block"
+        },
+        {
+          "key": "D",
+          "text": "198 KB waste; two 32 KB free blocks"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "Each request is rounded up to the smallest power of 2 that fits:\n\n| Step | Request | Block given | Internal waste | Layout after step |\n| --- | --- | --- | --- | --- |\n| Start | | | | 512K free |\n| A | 70K | 128K | 58K | A 128K, 128K free, 256K free |\n| B | 130K | 256K | 126K | A 128K, 128K free, B 256K |\n| C | 50K | 64K | 14K | A 128K, C 64K, 64K free, B 256K |\n\nTotal internal fragmentation = 58 + 126 + 14 = 198 KB, and one 64 KB free block remains.",
       "distractorRationales": {
-        "B": "The remaining 64 KB block is never split because no 32 KB request arrived.",
-        "C": "64 KB is the leftover free block, not the sum of rounding waste inside A, B, and C.",
-        "D": "This wrongly counts the unallocated 64 KB free block as internal fragmentation (198 + 64 = 262)."
+        "A": "64 KB is the leftover free block, not the sum of rounding waste inside A, B, and C.",
+        "B": "This wrongly counts the unallocated 64 KB free block as internal fragmentation (198 + 64 = 262).",
+        "D": "The remaining 64 KB block is never split because no 32 KB request arrived."
       },
       "trapTag": "buddy-fragmentation-and-remainder",
       "tags": [
@@ -405,7 +405,7 @@
       "options": [
         {
           "key": "A",
-          "text": "`18956`"
+          "text": "`19052`"
         },
         {
           "key": "B",
@@ -417,19 +417,19 @@
         },
         {
           "key": "D",
-          "text": "`19052`"
+          "text": "`18956`"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "explanationMarkdown": "With a page size of 2 KB = 2048 bytes:\n\n- Page number = ⌊4620 / 2048⌋ = **2**\n- Offset = 4620 − (2 × 2048) = **524**\n\nFrom the page table, page 2 maps to frame **9**. Keeping the offset unchanged gives `9 × 2048 + 524 = 18432 + 524 = 18956`.",
       "distractorRationales": {
+        "A": "This mixes binary frame sizing (2048) with a decimal offset remainder (`9 × 2048 + 620`).",
         "B": "This mistakenly treats 2 KB as 2000 bytes (`9 × 2000 + 620`).",
-        "C": "This leaves the logical address untranslated instead of replacing page 2 with frame 9.",
-        "D": "This mixes binary frame sizing (2048) with a decimal offset remainder (`9 × 2048 + 620`)."
+        "C": "This leaves the logical address untranslated instead of replacing page 2 with frame 9."
       },
       "trapTag": "paging-decimal-translation",
       "tags": [
@@ -459,31 +459,31 @@
       "options": [
         {
           "key": "A",
-          "text": "8 bits, 256 pages, 2 KB internal fragmentation"
-        },
-        {
-          "key": "B",
-          "text": "12 bits, 4096 pages, 2 KB internal fragmentation"
-        },
-        {
-          "key": "C",
           "text": "8 bits, 256 pages, 0 KB internal fragmentation"
         },
         {
-          "key": "D",
+          "key": "B",
+          "text": "8 bits, 256 pages, 2 KB internal fragmentation"
+        },
+        {
+          "key": "C",
           "text": "8 bits, 256 pages, 6 KB internal fragmentation"
+        },
+        {
+          "key": "D",
+          "text": "12 bits, 4096 pages, 2 KB internal fragmentation"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "explanationMarkdown": "A 4 KB ($2^{12}$) page needs 12 offset bits, leaving `20 − 12 = 8` bits for the page number, which yields $2^8 = 256$ logical pages.\n\nA 10 KB process occupies 3 pages (12 KB allocated), leaving `12 − 10 = 2 KB` of internal fragmentation in its final page.",
       "distractorRationales": {
-        "B": "This swaps the page-number bits (8) and offset bits (12).",
-        "C": "Simple paging still incurs internal fragmentation in the partially filled last page of a process.",
-        "D": "A 10 KB process uses three 4 KB pages (12 KB), leaving 2 KB unused, not 6 KB."
+        "A": "Simple paging still incurs internal fragmentation in the partially filled last page of a process.",
+        "C": "A 10 KB process uses three 4 KB pages (12 KB), leaving 2 KB unused, not 6 KB.",
+        "D": "This swaps the page-number bits (8) and offset bits (12)."
       },
       "trapTag": "page-bits-and-last-page-waste",
       "tags": [
@@ -626,7 +626,7 @@
         },
         {
           "key": "B",
-          "text": "Yes; D loads non-contiguously into frames 3, 4, 8 and 9"
+          "text": "Yes; D uses non-contiguous frames 3, 4, 8, 9"
         },
         {
           "key": "C",
@@ -728,30 +728,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Overlays require hardware segmentation to swap modules"
+          "text": "Overlays disable volatile caching inside CPU registers"
         },
         {
           "key": "B",
-          "text": "Overlays stop programs from sharing code modules safely"
+          "text": "Overlays require hardware segmentation to swap modules"
         },
         {
           "key": "C",
-          "text": "Programmers cannot know available memory size or placement ahead of time"
+          "text": "Overlays stop programs from sharing code modules safely"
         },
         {
           "key": "D",
-          "text": "Overlays disable volatile caching inside CPU registers"
+          "text": "Free memory size and placement are unknown ahead of time"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "Overlaying is a manual programmer technique, not a hardware-segmentation requirement.",
-        "B": "The main issue is burdening programmers with memory limits and wasted effort, not prohibiting sharing.",
-        "D": "Register caching operates independently of how modules are overlaid in main memory."
+        "A": "Register caching operates independently of how modules are overlaid in main memory.",
+        "B": "Overlaying is a manual programmer technique, not a hardware-segmentation requirement.",
+        "C": "The main issue is burdening programmers with memory limits and wasted effort, not prohibiting sharing."
       },
       "explanationMarkdown": "In multiprogramming, a programmer cannot predict how much main memory will be free or where the program will be placed. Assigning modules to the same region manually wastes programmer effort, so physical organization between main and secondary memory should be handled by the OS.",
       "trapTag": "manual-overlaying-drawback",
@@ -782,7 +782,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Each job is locked to its smallest-fit queue despite idle larger partitions"
+          "text": "Jobs stay stuck in one queue despite idle larger slots"
         },
         {
           "key": "B",
@@ -891,30 +891,30 @@
       "options": [
         {
           "key": "A",
-          "text": "One each of 64 KB, 128 KB, 256 KB, and 512 KB"
+          "text": "One each of 32 KB, 64 KB, 128 KB, 256 KB, and 512 KB"
         },
         {
           "key": "B",
-          "text": "One 960 KB block and one 4 KB remainder"
+          "text": "One each of 64 KB, 128 KB, 256 KB, and 512 KB"
         },
         {
           "key": "C",
-          "text": "Two 64 KB blocks, one 256 KB block, and one 512 KB block"
+          "text": "One 960 KB block and one 4 KB remainder"
         },
         {
           "key": "D",
-          "text": "One each of 32 KB, 64 KB, 128 KB, 256 KB, and 512 KB"
+          "text": "Two 64 KB blocks, one 256 KB block, and one 512 KB block"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "The buddy system only maintains power-of-two blocks, never a 960 KB or 4 KB chunk.",
-        "C": "A 60 KB request rounds up to 64 KB, consuming one of the two 64 KB buddies (total here would be 896 KB, missing 64 KB).",
-        "D": "The sum of these free blocks plus 60 KB exceeds 1 MB; the 64 KB block is never split to 32 KB."
+        "A": "The sum of these free blocks plus 60 KB exceeds 1 MB; the 64 KB block is never split to 32 KB.",
+        "C": "The buddy system only maintains power-of-two blocks, never a 960 KB or 4 KB chunk.",
+        "D": "A 60 KB request rounds up to 64 KB, consuming one of the two 64 KB buddies (total here would be 896 KB, missing 64 KB)."
       },
       "explanationMarkdown": "Splitting 1024 KB down to serve 60 KB (which rounds up to 64 KB) goes:\n\n1. `1024K → 512K + 512K free`\n2. `512K → 256K + 256K free`\n3. `256K → 128K + 128K free`\n4. `128K → 64K (allocated) + 64K free`\n\nThe free lists contain one block each of `64K, 128K, 256K, 512K` (sum = 960 KB).",
       "trapTag": "buddy-split-free-lists",

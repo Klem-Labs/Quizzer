@@ -26,31 +26,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Whether the modified bit `M` is set to 1"
+          "text": "Whether the page number also appears inside the TLB"
         },
         {
           "key": "B",
-          "text": "Whether a free frame is currently available in RAM"
-        },
-        {
-          "key": "C",
           "text": "Whether the page is valid in the process address space"
         },
         {
+          "key": "C",
+          "text": "Whether the modified bit `M` is set to 1"
+        },
+        {
           "key": "D",
-          "text": "Whether the page number also appears inside the TLB"
+          "text": "Whether a free frame is currently available in RAM"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "B"
         ]
       },
       "explanationMarkdown": "A page fault involves a *valid* page that is simply not in main memory; the OS fetches it and resumes execution. An invalid address is an error that terminates or traps the process.",
       "distractorRationales": {
-        "A": "The modified bit only indicates whether a resident page must be written back on eviction.",
-        "B": "Free-frame availability decides whether replacement is needed, not whether the access is legal.",
-        "D": "A TLB miss occurs for valid pages too; the TLB never determines address validity."
+        "A": "A TLB miss occurs for valid pages too; the TLB never determines address validity.",
+        "C": "The modified bit only indicates whether a resident page must be written back on eviction.",
+        "D": "Free-frame availability decides whether replacement is needed, not whether the access is legal."
       },
       "trapTag": "page-fault-vs-invalid-address",
       "tags": [
@@ -80,7 +80,7 @@
       "options": [
         {
           "key": "A",
-          "text": "110 ns"
+          "text": "125 ns"
         },
         {
           "key": "B",
@@ -88,23 +88,23 @@
         },
         {
           "key": "C",
-          "text": "125 ns"
+          "text": "135 ns"
         },
         {
           "key": "D",
-          "text": "135 ns"
+          "text": "110 ns"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "explanationMarkdown": "With hit ratio $h = 0.9$, TLB lookup $c = 15$ ns, and memory access $m = 100$ ns:\n\n$$\\text{EMAT} = 0.9(15 + 100) + 0.1(15 + 200) = 103.5 + 21.5 = 125\\text{ ns}$$",
       "distractorRationales": {
-        "A": "This drops the 15 ns TLB lookup time completely (`0.9 × 100 + 0.1 × 200`).",
         "B": "This charges the TLB lookup only on a hit, forgetting it is also checked on a miss.",
-        "D": "This charges `c + 3m` on a miss, which applies to a two-level page table, not a single-level one."
+        "C": "This charges `c + 3m` on a miss, which applies to a two-level page table, not a single-level one.",
+        "D": "This drops the 15 ns TLB lookup time completely (`0.9 × 100 + 0.1 × 200`)."
       },
       "trapTag": "tlb-emat-single-level",
       "tags": [
@@ -138,11 +138,11 @@
         },
         {
           "key": "B",
-          "text": "$1.25 \\times 10^{-5}$"
+          "text": "$2.5 \\times 10^{-5}$"
         },
         {
           "key": "C",
-          "text": "$2.5 \\times 10^{-5}$"
+          "text": "$1.25 \\times 10^{-5}$"
         },
         {
           "key": "D",
@@ -151,13 +151,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "explanationMarkdown": "Converting to nanoseconds ($s = 8{,}000{,}000$ ns, $m = 100$ ns):\n\n$$p \\times 8{,}000{,}000 + (1 - p) \\times 100 \\le 200$$\n$$p \\le \\frac{100}{7{,}999{,}900} \\approx 1.25 \\times 10^{-5}$$\n\nThat is roughly 1 fault per 80,000 memory references.",
       "distractorRationales": {
         "A": "This is off by a factor of 10 (`10 / 8,000,000` instead of `100 / 8,000,000`).",
-        "C": "This solves `p × 8,000,000 ≤ 200`, ignoring the `(1 − p) × 100` base memory access time.",
+        "B": "This solves `p × 8,000,000 ≤ 200`, ignoring the `(1 − p) × 100` base memory access time.",
         "D": "This mixes milliseconds with microseconds (off by a factor of 1,000)."
       },
       "trapTag": "max-page-fault-rate",
@@ -188,31 +188,31 @@
       "options": [
         {
           "key": "A",
-          "text": "1 MB"
-        },
-        {
-          "key": "B",
           "text": "2 MB"
         },
         {
+          "key": "B",
+          "text": "16 MB"
+        },
+        {
           "key": "C",
-          "text": "4 MB"
+          "text": "1 MB"
         },
         {
           "key": "D",
-          "text": "16 MB"
+          "text": "4 MB"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "A 4 KB ($2^{12}$) page leaves `32 − 12 = 20` bits for the page number. Total table size = $2^{20} \\times 4 = 2^{22}$ bytes = **4 MB**.",
       "distractorRationales": {
-        "A": "This is the entry count ($2^{20}$) without multiplying by the 4-byte entry size.",
-        "B": "This mistakenly assumes 2-byte page table entries instead of 4 bytes.",
-        "D": "This corresponds to a 1 KB page size ($2^{22}$ entries × 4 bytes)."
+        "A": "This mistakenly assumes 2-byte page table entries instead of 4 bytes.",
+        "B": "This corresponds to a 1 KB page size ($2^{22}$ entries × 4 bytes).",
+        "C": "This is the entry count ($2^{20}$) without multiplying by the 4-byte entry size."
       },
       "trapTag": "single-level-pt-size-32bit",
       "tags": [
@@ -242,15 +242,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Inverted page table; process ID"
-        },
-        {
-          "key": "B",
           "text": "Hierarchical page table; process ID"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Inverted page table; modified bit"
+        },
+        {
+          "key": "C",
+          "text": "Inverted page table; process ID"
         },
         {
           "key": "D",
@@ -259,13 +259,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "An inverted page table keeps one entry per physical frame across the whole system, so size tracks physical RAM. Because multiple processes reuse the same virtual page numbers, each entry stores the process ID alongside the page number, control bits, and chain pointer.",
       "distractorRationales": {
-        "B": "Hierarchical page tables remain per-process and still scale with virtual address space.",
-        "C": "The modified bit tracks dirty pages; it cannot distinguish which process owns a virtual page.",
+        "A": "Hierarchical page tables remain per-process and still scale with virtual address space.",
+        "B": "The modified bit tracks dirty pages; it cannot distinguish which process owns a virtual page.",
         "D": "A single-level table is per-process and grows with virtual address space; chain pointers only resolve hash collisions."
       },
       "trapTag": "inverted-pt-pid-field",
@@ -296,31 +296,31 @@
       "options": [
         {
           "key": "A",
-          "text": "10, 9, 7"
+          "text": "10, 9, 6"
         },
         {
           "key": "B",
-          "text": "9, 10, 7"
+          "text": "10, 9, 7"
         },
         {
           "key": "C",
-          "text": "10, 8, 7"
+          "text": "9, 10, 7"
         },
         {
           "key": "D",
-          "text": "10, 9, 6"
+          "text": "10, 8, 7"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "explanationMarkdown": "- **FIFO (10 faults):** faults at `7, 0, 1, 2, 3, 0, 4, 2, 3, 0` (hits only on the 1st repeat `0` and final `3`).\n- **LRU (9 faults):** at reference `0` (position 7), `0` stays resident because `2` was least recently used, saving 1 fault.\n- **Optimal (7 faults):** evicts `0` when `4` arrives, making `2` and `3` hits later.\n\nSo FIFO = 10, LRU = 9, Optimal = 7.",
       "distractorRationales": {
-        "B": "This swaps the FIFO (10) and LRU (9) fault counts.",
-        "C": "LRU refreshes page 0 once, saving 1 fault over FIFO (9 faults total, not 8).",
-        "D": "Optimal still incurs 7 faults; evicting page 0 at reference 4 leaves 0 faulting later."
+        "A": "Optimal still incurs 7 faults; evicting page 0 at reference 4 leaves 0 faulting later.",
+        "C": "This swaps the FIFO (10) and LRU (9) fault counts.",
+        "D": "LRU refreshes page 0 once, saving 1 fault over FIFO (9 faults total, not 8)."
       },
       "trapTag": "fifo-lru-optimal-compare",
       "tags": [
@@ -350,31 +350,31 @@
       "options": [
         {
           "key": "A",
-          "text": "LRU faults can grow on loops, whereas FIFO is monotonic"
+          "text": "FIFO lacks the stack inclusion property of LRU and Optimal"
         },
         {
           "key": "B",
-          "text": "FIFO lacks the stack inclusion property that LRU and Optimal keep"
-        },
-        {
-          "key": "C",
           "text": "Optimal cuts faults below compulsory misses as frames grow"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Global replacement lets processes steal frames during spikes"
+        },
+        {
+          "key": "D",
+          "text": "LRU faults can grow on loops, whereas FIFO is monotonic"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "explanationMarkdown": "LRU and Optimal are stack algorithms: the set of pages held with $n$ frames is always a subset of those held with $n + 1$ frames. FIFO lacks this inclusion property, so adding a frame can occasionally increase faults.",
       "distractorRationales": {
-        "A": "That reverses the fact: LRU is a stack algorithm and never suffers Belady's anomaly.",
-        "C": "Even Optimal cannot avoid initial compulsory faults when a page is first referenced.",
-        "D": "Cross-process frame stealing causes thrashing, which is distinct from Belady's anomaly."
+        "B": "Even Optimal cannot avoid initial compulsory faults when a page is first referenced.",
+        "C": "Cross-process frame stealing causes thrashing, which is distinct from Belady's anomaly.",
+        "D": "That reverses the fact: LRU is a stack algorithm and never suffers Belady's anomaly."
       },
       "trapTag": "stack-inclusion-belady",
       "tags": [
@@ -404,31 +404,31 @@
       "options": [
         {
           "key": "A",
-          "text": "`B` is replaced; use bits are `A: 0, D: 1, C: 0`"
-        },
-        {
-          "key": "B",
-          "text": "`B` is replaced; use bits are `A: 1, D: 1, C: 1`"
-        },
-        {
-          "key": "C",
           "text": "`A` is replaced; use bits are `D: 1, B: 0, C: 0`"
         },
         {
-          "key": "D",
+          "key": "B",
+          "text": "`B` is replaced; use bits are `A: 0, D: 1, C: 0`"
+        },
+        {
+          "key": "C",
           "text": "`C` is replaced; use bits are `A: 0, B: 0, D: 1`"
+        },
+        {
+          "key": "D",
+          "text": "`B` is replaced; use bits are `A: 1, D: 1, C: 1`"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "explanationMarkdown": "With all use bits equal to 1, the pointer sweeps a full circle clearing each bit: `B: 1→0`, `C: 1→0`, `A: 1→0`, then stops back at Frame 2 (`B`), which now has use bit 0. It replaces `B` with `D` (use bit = 1) and advances the pointer to Frame 3.",
       "distractorRationales": {
-        "B": "The clock sweep clears each visited frame's use bit from 1 to 0, not keeping them at 1.",
-        "C": "The scan starts at Frame 2 (`B`), not Frame 1 (`A`).",
-        "D": "After wrapping around, Frame 2 (`B`) is the first 0 encountered, not Frame 3 (`C`)."
+        "A": "The scan starts at Frame 2 (`B`), not Frame 1 (`A`).",
+        "C": "After wrapping around, Frame 2 (`B`) is the first 0 encountered, not Frame 3 (`C`).",
+        "D": "The clock sweep clears each visited frame's use bit from 1 to 0, not keeping them at 1."
       },
       "trapTag": "clock-all-ones-sweep",
       "tags": [
@@ -458,15 +458,15 @@
       "options": [
         {
           "key": "A",
-          "text": "In the segment table entry; base points to the segment data"
+          "text": "In the page table entry; base points to the segment's page table"
         },
         {
           "key": "B",
-          "text": "In the page table entry; base points to the first data frame"
+          "text": "In the segment table entry; base points to the segment data"
         },
         {
           "key": "C",
-          "text": "In the page table entry; base points to the segment's page table"
+          "text": "In the page table entry; base points to the first data frame"
         },
         {
           "key": "D",
@@ -475,13 +475,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "explanationMarkdown": "In combined segmentation and paging, individual pages are loaded and replaced, so `P` and `M` live in the page table entry. The segment table entry's base locates that segment's page table.",
       "distractorRationales": {
-        "A": "That describes pure virtual segmentation, not combined segmentation with paging.",
-        "B": "The base points to the segment's page table, not directly to its physical data frame.",
+        "B": "That describes pure virtual segmentation, not combined segmentation with paging.",
+        "C": "The base points to the segment's page table, not directly to its physical data frame.",
         "D": "Pages, not whole segments, are loaded and evicted, and there is one page table per segment."
       },
       "trapTag": "seg-paging-pm-bits",
@@ -512,7 +512,7 @@
       "options": [
         {
           "key": "A",
-          "text": "`{7}` and `{1, 5, 6, 7}`"
+          "text": "`{7, 7, 7, 7}` and `{1, 5, 6, 7}`"
         },
         {
           "key": "B",
@@ -520,23 +520,23 @@
         },
         {
           "key": "C",
-          "text": "`{7}` and `{1, 5, 6}`"
+          "text": "`{7}` and `{1, 5, 6, 7}`"
         },
         {
           "key": "D",
-          "text": "`{7, 7, 7, 7}` and `{1, 5, 6, 7}`"
+          "text": "`{7}` and `{1, 5, 6}`"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "Counting the last 4 references ending at $t$:\n\n- `W(8, 4)`: references 5–8 are `7, 7, 7, 7` → `{7}`.\n- `W(11, 4)`: references 8–11 are `7, 5, 1, 6` → `{1, 5, 6, 7}`.",
       "distractorRationales": {
+        "A": "A working set contains distinct page numbers without duplicates.",
         "B": "At `t = 8`, the last 4 references (5–8) are all `7`; page `5` is at `t = 4`, outside the window.",
-        "C": "At `t = 11`, the window covers references 8–11 (`7, 5, 1, 6`), which includes page `7`.",
-        "D": "A working set contains distinct page numbers without duplicates."
+        "D": "At `t = 11`, the window covers references 8–11 (`7, 5, 1, 6`), which includes page `7`."
       },
       "trapTag": "working-set-window-distinct",
       "tags": [
@@ -570,27 +570,27 @@
         },
         {
           "key": "B",
-          "text": "Drops pages with use bit 0 and clears remaining use bits"
-        },
-        {
-          "key": "C",
           "text": "Keeps the frame count fixed and evicts via FIFO"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Suspends the process and swaps all pages to disk"
+        },
+        {
+          "key": "D",
+          "text": "Drops use-bit-0 pages and clears remaining use bits"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "explanationMarkdown": "When time since the last fault exceeds $F$, faults are infrequent enough to shrink the resident set: PFF discards pages whose use bit is 0 and resets the remaining pages' use bits to 0.",
       "distractorRationales": {
         "A": "Adding a frame happens when elapsed time between faults is less than $F$ (faults arriving too fast).",
-        "C": "PFF dynamically resizes the resident set instead of holding it fixed.",
-        "D": "Low fault frequency means the process has plenty of frames, not that it must be suspended."
+        "B": "PFF dynamically resizes the resident set instead of holding it fixed.",
+        "C": "Low fault frequency means the process has plenty of frames, not that it must be suspended."
       },
       "trapTag": "pff-shrink-branch",
       "tags": [
@@ -736,22 +736,22 @@
         },
         {
           "key": "C",
-          "text": "Page tables grow much larger and may themselves trigger page faults"
+          "text": "Processes can no longer run larger than physical RAM"
         },
         {
           "key": "D",
-          "text": "Processes can no longer run larger than physical RAM"
+          "text": "Page tables grow much larger and may themselves trigger page faults"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Any fixed page size avoids external fragmentation; shrinking pages does not reintroduce it.",
         "B": "Rotational storage actually favors larger pages for efficient block transfers, not smaller ones.",
-        "D": "Virtual memory still runs processes larger than RAM regardless of page size."
+        "C": "Virtual memory still runs processes larger than RAM regardless of page size."
       },
       "explanationMarkdown": "Smaller pages reduce internal fragmentation but multiply the number of page table entries (8× here). Large page tables may themselves be partially paged out, causing extra faults and hurting rotational disk transfer efficiency.",
       "trapTag": "small-page-size-tradeoff",
@@ -814,7 +814,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Multiple virtual addresses can hash to the same slot, requiring chaining"
+          "text": "The TLB refuses to cache entries produced by an inverted page table"
         },
         {
           "key": "B",
@@ -822,22 +822,22 @@
         },
         {
           "key": "C",
-          "text": "Inverted tables store modified pages on disk inside the swap area"
+          "text": "Keys can collide in the hash table, needing chain walks"
         },
         {
           "key": "D",
-          "text": "The TLB refuses to cache entries produced by an inverted page table"
+          "text": "Inverted tables store modified pages on disk inside the swap area"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
+        "A": "TLBs routinely cache inverted-table translations to avoid hashing on every reference.",
         "B": "An inverted page table is one system-wide table; there are no per-process hierarchical tables.",
-        "C": "Modified pages live in frames or swap space; the inverted table itself tracks frame ownership.",
-        "D": "TLBs routinely cache inverted-table translations to avoid hashing on every reference."
+        "D": "Modified pages live in frames or swap space; the inverted table itself tracks frame ownership."
       },
       "explanationMarkdown": "The virtual page number is hashed into the fixed-size inverted table ($2^M$ entries, one per frame). Hash collisions force following a chain pointer until both the page number and process ID match.",
       "trapTag": "inverted-table-hash-collision",
@@ -871,26 +871,26 @@
         },
         {
           "key": "B",
-          "text": "It batches modified-page write-outs before frames are urgently needed"
-        },
-        {
-          "key": "C",
           "text": "It guarantees a modified page never has to be written to disk"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "It removes the need for a page replacement policy altogether"
+        },
+        {
+          "key": "D",
+          "text": "It batches dirty-page writes before frames run out"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Pre-cleaning still relies on the modified bit to identify which pages need writing back.",
-        "C": "Modified pages must still reach disk before their frames are reused; pre-cleaning just writes earlier.",
-        "D": "The OS still needs a replacement policy to pick victim frames when memory fills."
+        "B": "Modified pages must still reach disk before their frames are reused; pre-cleaning just writes earlier.",
+        "C": "The OS still needs a replacement policy to pick victim frames when memory fills."
       },
       "explanationMarkdown": "Demand cleaning writes a dirty page only when it is picked as a victim, stalling eviction. Pre-cleaning writes dirty pages in batches before their frames are needed.",
       "trapTag": "demand-vs-precleaning",

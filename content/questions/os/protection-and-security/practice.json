@@ -25,11 +25,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Repudiation"
+          "text": "Least privilege"
         },
         {
           "key": "B",
-          "text": "Least privilege"
+          "text": "Repudiation"
         },
         {
           "key": "C",
@@ -42,11 +42,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "That is a false denial of an action.",
+        "B": "That is a false denial of an action.",
         "C": "That is about tracing actions to the one who carried them out.",
         "D": "That is about reliable access to information."
       },
@@ -79,15 +79,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Capability tickets, stored per user"
-        },
-        {
-          "key": "B",
           "text": "Both require scanning every object"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Neither maps rights back to a user"
+        },
+        {
+          "key": "C",
+          "text": "Capability tickets, stored per user"
         },
         {
           "key": "D",
@@ -96,12 +96,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
-        "B": "Each structure makes a different question easy to answer.",
-        "C": "Capability tickets do exactly this.",
+        "A": "Each structure makes a different question easy to answer.",
+        "B": "Capability tickets do exactly this.",
         "D": "Every file's list would have to be searched for the user."
       },
       "explanationMarkdown": "Tickets come from the rows of the access matrix, one row for each user. Lists come from the columns, one for each object.",
@@ -192,11 +192,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Replay"
+          "text": "Traffic analysis"
         },
         {
           "key": "B",
-          "text": "Traffic analysis"
+          "text": "Replay"
         },
         {
           "key": "C",
@@ -209,11 +209,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "The attacker did more than observe.",
+        "A": "The attacker did more than observe.",
         "C": "The data in the message are genuine. They are only used at the wrong time.",
         "D": "The message was not changed."
       },
@@ -246,30 +246,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Virus"
-        },
-        {
-          "key": "B",
-          "text": "Trojan horse"
-        },
-        {
-          "key": "C",
           "text": "Logic bomb"
         },
         {
+          "key": "B",
+          "text": "Network worm"
+        },
+        {
+          "key": "C",
+          "text": "Trojan horse"
+        },
+        {
           "key": "D",
-          "text": "Worm"
+          "text": "Computer virus"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
-        "A": "A virus infects other programs by modifying them.",
-        "C": "A logic bomb waits for a condition before it acts.",
-        "D": "A worm spreads by itself over a network."
+        "A": "A logic bomb waits for a condition before it acts.",
+        "B": "A worm spreads by itself over a network.",
+        "D": "A virus infects other programs by modifying them."
       },
       "explanationMarkdown": "A Trojan horse is a program that appears useful but contains hidden harmful code.",
       "trapTag": "trojan-horse",
@@ -300,30 +300,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Logic bomb"
+          "text": "Network worm"
         },
         {
           "key": "B",
-          "text": "Backdoor"
+          "text": "Bot program"
         },
         {
           "key": "C",
-          "text": "Worm"
+          "text": "Logic bomb"
         },
         {
           "key": "D",
-          "text": "Bot"
+          "text": "Backdoor"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
-        "B": "A backdoor gives secret access. It does not wait for a condition.",
-        "C": "The code does not copy itself to other computers.",
-        "D": "A bot takes over a computer in order to attack others."
+        "A": "The code does not copy itself to other computers.",
+        "B": "A bot takes over a computer in order to attack others.",
+        "D": "A backdoor gives secret access. It does not wait for a condition."
       },
       "explanationMarkdown": "A logic bomb stays dormant until a predefined condition is met and then carries out an unauthorised act.",
       "trapTag": "logic-bomb",
@@ -408,11 +408,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Integrity"
+          "text": "Authenticity"
         },
         {
           "key": "B",
-          "text": "Authenticity"
+          "text": "Availability"
         },
         {
           "key": "C",
@@ -420,18 +420,18 @@
         },
         {
           "key": "D",
-          "text": "Availability"
+          "text": "Integrity"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "distractorRationales": {
-        "A": "Nothing was altered or destroyed.",
-        "B": "No one used a false identity to reach information.",
-        "C": "Nothing was disclosed."
+        "A": "No one used a false identity to reach information.",
+        "C": "Nothing was disclosed.",
+        "D": "Nothing was altered or destroyed."
       },
       "explanationMarkdown": "Availability means timely and reliable access to information. This is a denial of service attack.",
       "trapTag": "availability-breach",
@@ -462,11 +462,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Interception"
+          "text": "Exposure"
         },
         {
           "key": "B",
-          "text": "Inference"
+          "text": "Interception"
         },
         {
           "key": "C",
@@ -474,18 +474,18 @@
         },
         {
           "key": "D",
-          "text": "Exposure"
+          "text": "Inference"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "The outsider did not read any data in transit.",
-        "C": "No security protection was bypassed.",
-        "D": "No sensitive data were released directly."
+        "A": "No sensitive data were released directly.",
+        "B": "The outsider did not read any data in transit.",
+        "C": "No security protection was bypassed."
       },
       "explanationMarkdown": "Inference obtains sensitive information indirectly, by reasoning from characteristics or by-products of communication.",
       "trapTag": "inference-attack",
@@ -516,30 +516,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Bot"
+          "text": "Masquerader"
         },
         {
           "key": "B",
-          "text": "Clandestine user"
-        },
-        {
-          "key": "C",
           "text": "Misfeasor"
         },
         {
+          "key": "C",
+          "text": "Bot"
+        },
+        {
           "key": "D",
-          "text": "Masquerader"
+          "text": "Clandestine user"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "A bot is a program, not a type of intruder.",
-        "B": "This type takes supervisory control to avoid auditing.",
-        "C": "A misfeasor is a legitimate user who goes beyond their rights."
+        "B": "A misfeasor is a legitimate user who goes beyond their rights.",
+        "C": "A bot is a program, not a type of intruder.",
+        "D": "This type takes supervisory control to avoid auditing."
       },
       "explanationMarkdown": "A masquerader is not authorised to use the computer and exploits a legitimate user's account.",
       "trapTag": "masquerader-definition",
@@ -623,11 +623,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Availability"
+          "text": "Accountability"
         },
         {
           "key": "B",
-          "text": "Authenticity"
+          "text": "Availability"
         },
         {
           "key": "C",
@@ -635,18 +635,18 @@
         },
         {
           "key": "D",
-          "text": "Accountability"
+          "text": "Authenticity"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "The mail server remained online and reachable.",
-        "C": "No secret data were disclosed to an unauthorized viewer.",
-        "D": "The primary failure is trusting an unverified sender identity, not missing post-hoc edit logs."
+        "A": "The primary failure is trusting an unverified sender identity, not missing post-hoc edit logs.",
+        "B": "The mail server remained online and reachable.",
+        "C": "No secret data were disclosed to an unauthorized viewer."
       },
       "explanationMarkdown": "Authenticity means verifying that an entity or message is genuine and trustworthy. Sending under a false identity directly breaches authenticity.",
       "trapTag": "authenticity-spoofed-sender",
@@ -676,30 +676,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Op 1 is fast in ACLs; Op 2 is fast in capability tickets"
-        },
-        {
-          "key": "B",
-          "text": "Op 1 is fast in tickets; Op 2 is fast in ACLs"
-        },
-        {
-          "key": "C",
           "text": "Both ops scan all 10,000 files in either design"
         },
         {
-          "key": "D",
+          "key": "B",
+          "text": "Op 1: ACLs; Op 2: capability tickets"
+        },
+        {
+          "key": "C",
           "text": "Both ops touch only one list in either design"
+        },
+        {
+          "key": "D",
+          "text": "Op 1 is fast in tickets; Op 2 is fast in ACLs"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "This reverses the two structures: ACLs are per-file and capability tickets are per-user.",
-        "C": "Op 2 avoids scanning all 10,000 files when rights live per user as capability tickets.",
-        "D": "ACLs require scanning all files for Op 2, and tickets require checking all users to audit one file."
+        "A": "Op 2 avoids scanning all 10,000 files when rights live per user as capability tickets.",
+        "C": "ACLs require scanning all files for Op 2, and tickets require checking all users to audit one file.",
+        "D": "This reverses the two structures: ACLs are per-file and capability tickets are per-user."
       },
       "explanationMarkdown": "ACLs index by object (1 file list to update in Op 1, 10,000 lists in Op 2). Capability tickets index by subject (1 user row to wipe in Op 2).",
       "trapTag": "acl-vs-ticket-revocation-cost",
@@ -837,30 +837,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Availability and non-repudiation"
-        },
-        {
-          "key": "B",
-          "text": "Least privilege and accountability"
-        },
-        {
-          "key": "C",
           "text": "Confidentiality and availability"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "Traffic analysis defense and integrity"
+        },
+        {
+          "key": "C",
+          "text": "Availability and non-repudiation"
+        },
+        {
+          "key": "D",
+          "text": "Least privilege and accountability"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "Availability is not broken here; the risks are excess rights and unattributable shared actions.",
-        "C": "Nothing indicates downtime or an actual secret disclosure yet.",
-        "D": "Traffic analysis concerns encrypted network metadata, not shared local admin tokens."
+        "A": "Nothing indicates downtime or an actual secret disclosure yet.",
+        "B": "Traffic analysis concerns encrypted network metadata, not shared local admin tokens.",
+        "C": "Availability is not broken here; the risks are excess rights and unattributable shared actions."
       },
       "explanationMarkdown": "Granting persistent `Own, R, W` on every config breaks **least privilege** / need-to-know. Sharing one token breaks **accountability**, because actions cannot be traced uniquely to the runner or entity that performed them.",
       "trapTag": "shared-admin-least-priv-accountability",

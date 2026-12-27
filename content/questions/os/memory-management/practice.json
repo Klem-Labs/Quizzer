@@ -25,11 +25,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Compaction"
+          "text": "Overlaying"
         },
         {
           "key": "B",
-          "text": "Internal fragmentation"
+          "text": "Compaction"
         },
         {
           "key": "C",
@@ -37,18 +37,18 @@
         },
         {
           "key": "D",
-          "text": "Overlaying"
+          "text": "Internal fragmentation"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "This is a technique for joining free memory.",
-        "C": "That is free memory outside partitions, split into pieces that are too small.",
-        "D": "This lets modules of a program share the same region of memory."
+        "A": "This lets modules of a program share the same region of memory.",
+        "B": "This is a technique for joining free memory.",
+        "C": "That is free memory outside partitions, split into pieces that are too small."
       },
       "explanationMarkdown": "Fixed partitioning suffers from internal fragmentation. Dynamic partitioning suffers from external fragmentation.",
       "trapTag": "internal-vs-external",
@@ -194,30 +194,30 @@
       "options": [
         {
           "key": "A",
-          "text": "(2, 999)"
-        },
-        {
-          "key": "B",
           "text": "(1, 299)"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "(0, 499)"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "(1, 300)"
+        },
+        {
+          "key": "D",
+          "text": "(2, 999)"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "C"
         ]
       },
       "distractorRationales": {
-        "A": "999 is less than 1000, so it maps to 1899.",
-        "B": "299 is less than 300, so it maps to 4599.",
-        "C": "499 is less than 500, so it maps to 2499."
+        "A": "299 is less than 300, so it maps to 4599.",
+        "B": "499 is less than 500, so it maps to 2499.",
+        "D": "999 is less than 1000, so it maps to 1899."
       },
       "explanationMarkdown": "Valid offsets run from 0 to length − 1. For segment 1 the last valid offset is 299.",
       "trapTag": "segment-limit-check",
@@ -277,7 +277,7 @@
       "options": [
         {
           "key": "A",
-          "text": "The one that starts at address 0"
+          "text": "Either neighbour"
         },
         {
           "key": "B",
@@ -289,18 +289,18 @@
         },
         {
           "key": "D",
-          "text": "Either neighbour"
+          "text": "The one that starts at address 0"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
+        "A": "Buddies must come from splitting the same larger block.",
         "B": "It is not adjacent. Its buddy is the block at 256K.",
-        "C": "It is adjacent, but its buddy is the block at 384K.",
-        "D": "Buddies must come from splitting the same larger block."
+        "C": "It is adjacent, but its buddy is the block at 384K."
       },
       "explanationMarkdown": "The blocks at 0 and 128K are the two halves of the 256 KB block that starts at 0. For a block of size $s$, the buddy of address $a$ is found by flipping the bit for $s$ in $a$.",
       "trapTag": "which-are-buddies",
@@ -331,11 +331,11 @@
       "options": [
         {
           "key": "A",
-          "text": "200 KB"
+          "text": "600 KB"
         },
         {
           "key": "B",
-          "text": "300 KB"
+          "text": "200 KB"
         },
         {
           "key": "C",
@@ -343,18 +343,18 @@
         },
         {
           "key": "D",
-          "text": "600 KB"
+          "text": "300 KB"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "It is too small for 212 KB.",
-        "C": "First fit takes this one, because it is the first that is large enough.",
-        "D": "Worst fit takes this one, because it is the largest."
+        "A": "Worst fit takes this one, because it is the largest.",
+        "B": "It is too small for 212 KB.",
+        "C": "First fit takes this one, because it is the first that is large enough."
       },
       "explanationMarkdown": "Best fit takes the smallest block that is large enough. 300 KB leaves 88 KB free.",
       "trapTag": "best-fit-choice",
@@ -385,30 +385,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Fixed partitions of equal size"
-        },
-        {
-          "key": "B",
           "text": "Relocation of programs while they are running"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "A page table for each process"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Absolute addresses bound at compile time"
+        },
+        {
+          "key": "D",
+          "text": "Fixed partitions of equal size"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "These have no external fragmentation to remove.",
-        "C": "Paging makes compaction unnecessary.",
-        "D": "Programs with fixed addresses cannot be moved."
+        "B": "Paging makes compaction unnecessary.",
+        "C": "Programs with fixed addresses cannot be moved.",
+        "D": "These have no external fragmentation to remove."
       },
       "explanationMarkdown": "Compaction moves resident programs together. Their addresses change, so binding must happen at execution time.",
       "trapTag": "compaction-requirement",
@@ -439,30 +439,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Linkage editor"
+          "text": "Memory management unit"
         },
         {
           "key": "B",
-          "text": "Disk controller"
-        },
-        {
-          "key": "C",
           "text": "Program counter"
         },
         {
+          "key": "C",
+          "text": "Linkage editor"
+        },
+        {
           "key": "D",
-          "text": "Memory management unit"
+          "text": "Disk controller"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "This is software that combines modules before the program runs.",
-        "B": "It manages transfers to and from the disk.",
-        "C": "It holds the address of the next instruction."
+        "B": "It holds the address of the next instruction.",
+        "C": "This is software that combines modules before the program runs.",
+        "D": "It manages transfers to and from the disk."
       },
       "explanationMarkdown": "The MMU performs the mapping for every memory reference, so the process can be placed anywhere in main memory.",
       "trapTag": "mmu-role",
@@ -630,30 +630,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Physical MAR addresses"
-        },
-        {
-          "key": "B",
           "text": "Relocatable addresses"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Segment base addresses"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Absolute hardware addresses"
+        },
+        {
+          "key": "D",
+          "text": "Physical MAR addresses"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "The MAR holds final physical addresses seen by the memory unit at run time.",
-        "C": "Segment bases are stored in the OS segment table, not emitted for every source variable.",
-        "D": "The linkage editor or loader normally binds relocatable addresses to absolute ones."
+        "B": "Segment bases are stored in the OS segment table, not emitted for every source variable.",
+        "C": "The linkage editor or loader normally binds relocatable addresses to absolute ones.",
+        "D": "The MAR holds final physical addresses seen by the memory unit at run time."
       },
       "explanationMarkdown": "Symbolic source addresses are usually translated by the compiler into relocatable addresses, and then the linkage editor or loader binds those into absolute addresses.",
       "trapTag": "compiler-relocatable-addresses",
@@ -742,11 +742,11 @@
         },
         {
           "key": "B",
-          "text": "Physical organization and overlaying"
+          "text": "Sharing and protection"
         },
         {
           "key": "C",
-          "text": "Sharing and protection"
+          "text": "Physical organization and overlaying"
         },
         {
           "key": "D",
@@ -755,12 +755,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "B"
         ]
       },
       "distractorRationales": {
         "A": "Relocation moves processes; it does not grant controlled joint access to one buffer.",
-        "B": "Overlaying manages fitting large modules into limited memory, not inter-process buffers.",
+        "C": "Overlaying manages fitting large modules into limited memory, not inter-process buffers.",
         "D": "Physical organization deals with main-to-secondary memory transfers, not access isolation."
       },
       "explanationMarkdown": "Memory management must provide protection against unwanted interference while keeping enough flexibility for controlled sharing between cooperating processes.",
@@ -846,30 +846,30 @@
       "options": [
         {
           "key": "A",
-          "text": "16 KB allocated; 4 KB wasted"
-        },
-        {
-          "key": "B",
           "text": "32 KB allocated; 20 KB wasted"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "12 KB allocated; 0 KB wasted"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "64 KB allocated; 52 KB wasted"
+        },
+        {
+          "key": "D",
+          "text": "16 KB allocated; 4 KB wasted"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "16 KB is below the system's minimum block size of 32 KB.",
-        "C": "Buddy allocators never allocate non-power-of-two exact sizes.",
-        "D": "32 KB already holds 12 KB, so doubling to 64 KB is unnecessary."
+        "B": "Buddy allocators never allocate non-power-of-two exact sizes.",
+        "C": "32 KB already holds 12 KB, so doubling to 64 KB is unnecessary.",
+        "D": "16 KB is below the system's minimum block size of 32 KB."
       },
       "explanationMarkdown": "Even though 12 KB rounds to 16 KB mathematically, the allocator enforces its minimum block size $2^L = 32$ KB, leaving `32 − 12 = 20 KB` of internal fragmentation.",
       "trapTag": "buddy-min-block-floor",
@@ -954,30 +954,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Frame number and offset"
+          "text": "Virtual page count and hash chain"
         },
         {
           "key": "B",
-          "text": "Page number and buddy size"
+          "text": "Frame number and offset"
         },
         {
           "key": "C",
-          "text": "Base physical address and limit"
+          "text": "Page number and buddy size"
         },
         {
           "key": "D",
-          "text": "Virtual page count and hash chain"
+          "text": "Base physical address and limit"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "A page table entry holds a frame number; offsets come from the logical address.",
-        "B": "Buddy sizes belong to the buddy allocator, not segment tables.",
-        "D": "Hash chaining is used in inverted page tables, not segment tables."
+        "A": "Hash chaining is used in inverted page tables, not segment tables.",
+        "B": "A page table entry holds a frame number; offsets come from the logical address.",
+        "C": "Buddy sizes belong to the buddy allocator, not segment tables."
       },
       "explanationMarkdown": "Each segment table entry stores the segment's starting physical address (base) and its length (limit) so hardware can validate `offset < length` and add `base + offset`.",
       "trapTag": "segment-table-entry-fields",
@@ -1008,30 +1008,30 @@
       "options": [
         {
           "key": "A",
-          "text": "`0xB2A3F`"
-        },
-        {
-          "key": "B",
           "text": "`0xBA3F`"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "`0x2A3F`"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "`0x8A3F`"
+        },
+        {
+          "key": "D",
+          "text": "`0xB2A3F`"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "This appends the entire logical address instead of masking to the lower 12 offset bits.",
-        "C": "This keeps page `2` instead of replacing it with frame `pt[2] = 0xB`.",
-        "D": "This mistakenly reads `pt[1] = 8` instead of `pt[2] = 0xB`."
+        "B": "This keeps page `2` instead of replacing it with frame `pt[2] = 0xB`.",
+        "C": "This mistakenly reads `pt[1] = 8` instead of `pt[2] = 0xB`.",
+        "D": "This appends the entire logical address instead of masking to the lower 12 offset bits."
       },
       "explanationMarkdown": "`0x2A3F >> 12` extracts page `2`. `0x2A3F & 0x0FFF` keeps the 12-bit offset `0xA3F`. Since `pt[2] = 0x0B`, shifting left 12 bits gives `0xB000`, and ORing with `0xA3F` yields `0xBA3F` (47,679 decimal).",
       "trapTag": "paging-bitmask-translation",
@@ -1062,30 +1062,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Execution-time binding using an MMU base register"
-        },
-        {
-          "key": "B",
           "text": "Load-time binding updated correctly during reload"
         },
         {
+          "key": "B",
+          "text": "Dynamic paging where offsets stay invariant across frames"
+        },
+        {
           "key": "C",
-          "text": "Static binding with raw addresses frozen before swap-out"
+          "text": "Execution-time binding using an MMU base register"
         },
         {
           "key": "D",
-          "text": "Dynamic paging where offsets stay invariant across frames"
+          "text": "Static binding with raw addresses frozen before swap-out"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "With execution-time binding, the MMU transparently remaps logical addresses after updating the base register.",
-        "B": "Proper load-time relocation adjusts embedded references when reloaded; the stem specifies they were not adjusted.",
-        "D": "Paging lets frames move freely without invalidating logical addresses inside the process."
+        "A": "Proper load-time relocation adjusts embedded references when reloaded; the stem specifies they were not adjusted.",
+        "B": "Paging lets frames move freely without invalidating logical addresses inside the process.",
+        "C": "With execution-time binding, the MMU transparently remaps logical addresses after updating the base register."
       },
       "explanationMarkdown": "If addresses were bound before execution (compile-time or un-relocated load-time), moving the running image to `0x40000` leaves old absolute references pointing into `0x10000`. Moving an active process safely requires execution-time binding via the MMU.",
       "trapTag": "frozen-pointer-relocation-crash",
@@ -1169,30 +1169,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It must scan from address 0 on every allocation, slowing lookups"
-        },
-        {
-          "key": "B",
           "text": "It tends to break up the large free block at the end of memory"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "It requires equal-size partitions configured at boot time"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "It creates internal fragmentation inside every allocated block"
+        },
+        {
+          "key": "D",
+          "text": "It must scan from address 0 on every allocation, slowing lookups"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Scanning from address 0 is first fit; next fit resumes from the previous allocation cursor.",
-        "C": "Next fit is a dynamic partitioning policy, not a fixed-partition scheme.",
-        "D": "Dynamic partitioning allocates exact requested sizes, avoiding internal fragmentation."
+        "B": "Next fit is a dynamic partitioning policy, not a fixed-partition scheme.",
+        "C": "Dynamic partitioning allocates exact requested sizes, avoiding internal fragmentation.",
+        "D": "Scanning from address 0 is first fit; next fit resumes from the previous allocation cursor."
       },
       "explanationMarkdown": "Because next fit continues from its last allocation pointer instead of restarting at the beginning, it frequently allocates from the tail of memory, tending to fragment the largest free region faster than first fit (which keeps smaller allocations clustered early, leaving the tail intact).",
       "trapTag": "next-fit-tail-fragmentation",
@@ -1308,11 +1308,11 @@
       "options": [
         {
           "key": "A",
-          "text": "About $n \\times P$, because every page stays half empty"
+          "text": "Zero, because paging eliminates all fragmentation"
         },
         {
           "key": "B",
-          "text": "About $n \\times (P / 2)$, from each process's last page"
+          "text": "About $n \\times P$, because every page stays half empty"
         },
         {
           "key": "C",
@@ -1320,18 +1320,18 @@
         },
         {
           "key": "D",
-          "text": "Zero, because paging eliminates all fragmentation"
+          "text": "About $n \\times (P / 2)$, from each process's last page"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "Only each process's final page can be partially filled; earlier pages are completely full.",
-        "C": "Each process has its own final page, so expected waste scales with $n$, not once for the system.",
-        "D": "Paging eliminates external fragmentation, not internal fragmentation."
+        "A": "Paging eliminates external fragmentation, not internal fragmentation.",
+        "B": "Only each process's final page can be partially filled; earlier pages are completely full.",
+        "C": "Each process has its own final page, so expected waste scales with $n$, not once for the system."
       },
       "explanationMarkdown": "Only the last page of each process can be partly empty, wasting on average $P / 2$ bytes per process, or roughly $n \\times P / 2$ across $n$ processes. Smaller pages lower internal waste but grow page tables.",
       "trapTag": "average-internal-frag-per-process",
@@ -1365,11 +1365,11 @@
         },
         {
           "key": "B",
-          "text": "Segment bases are arbitrary byte addresses, so translation requires addition"
+          "text": "Offsets must be checked against total RAM size before concatenating"
         },
         {
           "key": "C",
-          "text": "Offsets must be checked against total RAM size before concatenating"
+          "text": "Segment bases are arbitrary byte addresses, so translation requires addition"
         },
         {
           "key": "D",
@@ -1378,12 +1378,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "Variable-size segments are placed in dynamic partitions without fixed power-of-two alignment rules.",
-        "C": "Bounds checking compares the offset to the segment limit, not to total RAM size.",
+        "B": "Bounds checking compares the offset to the segment limit, not to total RAM size.",
         "D": "Pure segmentation uses variable-size segments directly without paging."
       },
       "explanationMarkdown": "Unlike paging (where frame bases sit on exact multiples of page size $2^n$), a segment base can be any physical byte address (like 8224). Thus `PA = base + offset = 8224 + 752 = 8976`, not bit concatenation.",

@@ -25,7 +25,7 @@
       "options": [
         {
           "key": "A",
-          "text": "By searching through the records one after another"
+          "text": "By hashing its key"
         },
         {
           "key": "B",
@@ -33,22 +33,22 @@
         },
         {
           "key": "C",
-          "text": "By binary search on the key"
+          "text": "Exhaustive sequential scan"
         },
         {
           "key": "D",
-          "text": "By hashing its key"
+          "text": "By binary search on the key"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
+        "A": "That is how a direct or hashed file works.",
         "B": "A pile has no index.",
-        "C": "The records are in arrival order, not key order.",
-        "D": "That is how a direct or hashed file works."
+        "D": "The records are in arrival order, not key order."
       },
       "explanationMarkdown": "A pile has no structure. Data are stored as they arrive, so finding a record needs an exhaustive search.",
       "trapTag": "pile-access",
@@ -222,11 +222,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Two users can give their files the same name"
+          "text": "A user can group files by project"
         },
         {
           "key": "B",
-          "text": "A user can group files by project"
+          "text": "Same filename used by two users"
         },
         {
           "key": "C",
@@ -239,11 +239,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "A user directory is still a simple list.",
+        "A": "A user directory is still a simple list.",
         "C": "Ownership is not a problem of the single-level directory.",
         "D": "This needs subdirectories, as in a tree-structured directory."
       },
@@ -330,30 +330,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Access to a single record"
+          "text": "Records kept in key order"
         },
         {
           "key": "B",
-          "text": "The index"
-        },
-        {
-          "key": "C",
           "text": "Search by more than one field"
         },
         {
+          "key": "C",
+          "text": "Access to a single record"
+        },
+        {
           "key": "D",
-          "text": "Keeping the records in key order"
+          "text": "The index"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "It is designed for fast access to single records.",
-        "B": "An indexed file relies entirely on indexes.",
-        "C": "It gains this, because it can have several indexes."
+        "B": "It gains this, because it can have several indexes.",
+        "C": "It is designed for fast access to single records.",
+        "D": "An indexed file relies entirely on indexes."
       },
       "explanationMarkdown": "Without the ordering, records can have variable length and be reached through indexes on many fields. Processing all records in order is no longer natural.",
       "trapTag": "indexed-vs-indexed-sequential",
@@ -504,7 +504,7 @@
         },
         {
           "key": "D",
-          "text": "Information about all files and folders on the volume"
+          "text": "Metadata for all files and folders"
         }
       ],
       "answer": {
@@ -545,30 +545,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Chained, because it avoids fragmentation"
-        },
-        {
-          "key": "B",
-          "text": "Indexed, because the size is unknown"
-        },
-        {
-          "key": "C",
           "text": "Contiguous"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "Chained"
+        },
+        {
+          "key": "C",
+          "text": "Chained, because it avoids fragmentation"
+        },
+        {
+          "key": "D",
+          "text": "Indexed, because the size is unknown"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Files are almost never deleted, so fragmentation is not a serious problem here.",
-        "B": "The size is known here, so an index is an unnecessary cost.",
-        "D": "Jumping to a point in the file would mean following the chain from the start."
+        "B": "Jumping to a point in the file would mean following the chain from the start.",
+        "C": "Files are almost never deleted, so fragmentation is not a serious problem here.",
+        "D": "The size is known here, so an index is an unnecessary cost."
       },
       "explanationMarkdown": "The usual problems of contiguous allocation are an unknown size and external fragmentation. Neither applies here, and it gives the fastest sequential and direct access.",
       "trapTag": "allocation-choice",
@@ -598,30 +598,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Inside the i-node header"
-        },
-        {
-          "key": "B",
           "text": "Inside the directory entry"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Inside the first data block"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Inside the triple indirect block"
+        },
+        {
+          "key": "D",
+          "text": "Inside the i-node header"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "The i-node stores attributes, permissions, size, and block pointers — not the file name.",
-        "C": "Data blocks contain file contents only, not naming metadata.",
-        "D": "Indirect blocks hold pointers to further index or data blocks."
+        "B": "Data blocks contain file contents only, not naming metadata.",
+        "C": "Indirect blocks hold pointers to further index or data blocks.",
+        "D": "The i-node stores attributes, permissions, size, and block pointers — not the file name."
       },
       "explanationMarkdown": "A UNIX i-node does not store the file name. The directory entry maps the human-readable file name to its i-node number.",
       "trapTag": "inode-no-filename",
@@ -656,7 +656,7 @@
         },
         {
           "key": "B",
-          "text": "A record is a logical program unit; a block is the disk transfer unit"
+          "text": "Record: logical unit; block: disk transfer unit"
         },
         {
           "key": "C",
@@ -710,11 +710,11 @@
         },
         {
           "key": "B",
-          "text": "It tracks which disk blocks are free for allocation"
+          "text": "It stores the backup copies of deleted directories"
         },
         {
           "key": "C",
-          "text": "It stores the backup copies of deleted directories"
+          "text": "Tracks free disk blocks for allocation"
         },
         {
           "key": "D",
@@ -723,12 +723,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "Name-to-file mapping belongs to directories, not the disk allocation table.",
-        "C": "Deleted directory recovery is unrelated to free-block tracking.",
+        "B": "Deleted directory recovery is unrelated to free-block tracking.",
         "D": "Access rights are managed by ACLs or protection metadata, not free-space tables."
       },
       "explanationMarkdown": "The file allocation table tracks which blocks belong to each file; the disk allocation table tracks which blocks on the disk remain free.",
@@ -760,30 +760,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It forces traversing block pointers sequentially from the start"
-        },
-        {
-          "key": "B",
-          "text": "It suffers heavy external fragmentation between adjacent files"
-        },
-        {
-          "key": "C",
           "text": "It requires knowing the maximum file size at creation time"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "It stores an entire index block for every single data block"
+        },
+        {
+          "key": "C",
+          "text": "It suffers heavy external fragmentation between adjacent files"
+        },
+        {
+          "key": "D",
+          "text": "Pointers must be walked sequentially from the start"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
-        "B": "Linked allocation eliminates external fragmentation by using individual free blocks.",
-        "C": "Linked allocation grows dynamically without needing upfront size declarations.",
-        "D": "Index blocks belong to indexed allocation, not linked allocation."
+        "A": "Linked allocation grows dynamically without needing upfront size declarations.",
+        "B": "Index blocks belong to indexed allocation, not linked allocation.",
+        "C": "Linked allocation eliminates external fragmentation by using individual free blocks."
       },
       "explanationMarkdown": "Because each block points only to the next block in the chain, reaching the $k$-th block requires following pointers sequentially across the disk, harming locality and direct access.",
       "trapTag": "linked-allocation-no-direct-access",
@@ -814,30 +814,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Single indirect; 2 disk accesses"
-        },
-        {
-          "key": "B",
-          "text": "Double indirect; 3 disk accesses"
-        },
-        {
-          "key": "C",
           "text": "Triple indirect; 4 disk accesses"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "Double indirect; 2 disk accesses"
+        },
+        {
+          "key": "C",
+          "text": "Single indirect; 2 disk accesses"
+        },
+        {
+          "key": "D",
+          "text": "Double indirect; 3 disk accesses"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "Single indirect covers blocks 12 to 523 (ending at byte 2,146,303), short of byte 3,000,000.",
-        "C": "Triple indirect starts only after `12 + 512 + 512² = 262,668` blocks (> 1 GB).",
-        "D": "With double indirection, reading data needs 3 disk accesses: double block, single block, then data block."
+        "A": "Triple indirect starts only after `12 + 512 + 512² = 262,668` blocks (> 1 GB).",
+        "B": "With double indirection, reading data needs 3 disk accesses: double block, single block, then data block.",
+        "C": "Single indirect covers blocks 12 to 523 (ending at byte 2,146,303), short of byte 3,000,000."
       },
       "explanationMarkdown": "Logical block = `⌊3,000,000 / 4096⌋ = 732`. Direct covers `0–11`; single indirect covers `12–523` (bytes up to `2,146,303`). Block `732` lands in the double indirect range, needing **3 disk accesses** (double indirect block → single indirect block → data block).",
       "trapTag": "inode-byte-offset-double-indirect",
@@ -952,30 +952,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Single-level directory collision; needs user subdirectories"
-        },
-        {
-          "key": "B",
           "text": "Simultaneous record locking; deadlock in concurrent updates"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Execution-right leakage; allows copying the shared binary"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Append-only violation; overwrites bytes inside record A"
+        },
+        {
+          "key": "D",
+          "text": "Single-level directory collision; needs user subdirectories"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Directory naming rules do not cause two processes holding record locks to wait forever.",
-        "C": "Access rights govern whether a user may read or execute a file, not lock ordering.",
-        "D": "The hang happens because of circular waiting on locks, not because of an append policy."
+        "B": "Access rights govern whether a user may read or execute a file, not lock ordering.",
+        "C": "The hang happens because of circular waiting on locks, not because of an append policy.",
+        "D": "Directory naming rules do not cause two processes holding record locks to wait forever."
       },
       "explanationMarkdown": "File sharing raises two issues: access rights and simultaneous access. Allowing fine-grained record locking avoids locking the whole file, but requires handling readers-writers coordination and deadlock.",
       "trapTag": "file-record-lock-deadlock",
@@ -1005,30 +1005,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Sequential files cannot store fixed-length records reliably"
-        },
-        {
-          "key": "B",
-          "text": "New records stage in a log file for batch merging, hurting interactive lookups"
-        },
-        {
-          "key": "C",
           "text": "Sequential files require hashing keys into an overflow table on collisions"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "Sequential files drop the key field and rely on exhaustive pile scans"
+        },
+        {
+          "key": "C",
+          "text": "Updates stage in a log file for batch merging"
+        },
+        {
+          "key": "D",
+          "text": "Sequential files cannot store fixed-length records reliably"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
-        "A": "Sequential files explicitly use fixed-format, fixed-length records.",
-        "C": "Hash tables with overflow tables belong to direct (hashed) files, not sequential files.",
-        "D": "Sequential files require a key field and maintain records in key order."
+        "A": "Hash tables with overflow tables belong to direct (hashed) files, not sequential files.",
+        "B": "Sequential files require a key field and maintain records in key order.",
+        "D": "Sequential files explicitly use fixed-format, fixed-length records."
       },
       "explanationMarkdown": "Sequential files suit batch workloads because updates queue in a transaction log file and merge later. Direct/hashed files compute a block address directly from the key (using an overflow table on collisions), delivering fast single-record interactive lookup.",
       "trapTag": "sequential-vs-hashed-oltp",
@@ -1062,7 +1062,7 @@
         },
         {
           "key": "B",
-          "text": "At blocking records into main memory buffers and onward to disk"
+          "text": "At record blocking into memory buffers and below"
         },
         {
           "key": "C",

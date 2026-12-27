@@ -25,31 +25,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Keep read and write rights on both files for the whole run"
-        },
-        {
-          "key": "B",
           "text": "Hold only the rights needed for each phase of the task"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Assign file ownership so it edits its own matrix row"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Place both files in one public read-all protection domain"
+        },
+        {
+          "key": "D",
+          "text": "Keep read and write rights on both files for the whole run"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "explanationMarkdown": "The need-to-know principle ensures a process holds only the resources currently required for its task, limiting blast radius if it crashes or is compromised.",
       "distractorRationales": {
-        "A": "Keeping write access after startup leaves unnecessary privilege if the process misbehaves.",
-        "C": "Granting ownership lets a faulty process escalate its own access rights.",
-        "D": "A public domain exposes both files to unrelated users instead of isolating them."
+        "B": "Granting ownership lets a faulty process escalate its own access rights.",
+        "C": "A public domain exposes both files to unrelated users instead of isolating them.",
+        "D": "Keeping write access after startup leaves unnecessary privilege if the process misbehaves."
       },
       "trapTag": "need-to-know-phased-rights",
       "tags": [
@@ -77,31 +77,31 @@
       "options": [
         {
           "key": "A",
-          "text": "To stop users forging or altering their access rights"
-        },
-        {
-          "key": "B",
           "text": "To assign default permissions to unlisted subjects"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "To delete objects automatically when a process exits"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "To share matrix columns safely without locking"
+        },
+        {
+          "key": "D",
+          "text": "To stop users altering their own rights"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "explanationMarkdown": "If user code could inspect and rewrite capability tickets directly, it could forge extra privileges to any protected object. The OS keeps tickets in protected kernel memory.",
       "distractorRationales": {
-        "B": "Default rights for unlisted users are a feature of ACLs, not ticket protection.",
-        "C": "Object lifetimes are separate from keeping capability tokens tamper-proof.",
-        "D": "Locking matrix columns is unrelated to storing user capability tickets safely."
+        "A": "Default rights for unlisted users are a feature of ACLs, not ticket protection.",
+        "B": "Object lifetimes are separate from keeping capability tokens tamper-proof.",
+        "C": "Locking matrix columns is unrelated to storing user capability tickets safely."
       },
       "trapTag": "capability-tamper-protection",
       "tags": [
@@ -130,31 +130,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Confidentiality"
+          "text": "Accountability"
         },
         {
           "key": "B",
-          "text": "Integrity"
-        },
-        {
-          "key": "C",
           "text": "Availability"
         },
         {
+          "key": "C",
+          "text": "Confidentiality"
+        },
+        {
           "key": "D",
-          "text": "Accountability"
+          "text": "Integrity"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "explanationMarkdown": "Accountability requires tracing every action uniquely to the entity responsible for it. Without audit attribution, authorized changes cannot be traced.",
       "distractorRationales": {
-        "A": "Confidentiality was preserved because the update never leaked to unauthorized viewers.",
-        "B": "Integrity was preserved because an authorized clerk made a correct update.",
-        "C": "Availability was unaffected because the payroll system remained reachable."
+        "B": "Availability was unaffected because the payroll system remained reachable.",
+        "C": "Confidentiality was preserved because the update never leaked to unauthorized viewers.",
+        "D": "Integrity was preserved because an authorized clerk made a correct update."
       },
       "trapTag": "accountability-audit-gap",
       "tags": [
@@ -234,30 +234,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Capability tickets, kept per user"
-        },
-        {
-          "key": "B",
           "text": "Access control lists, kept per object"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Encrypted audit logs, kept per action"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "Protection domain pairs in user RAM"
+        },
+        {
+          "key": "D",
+          "text": "Capability tickets, kept per user"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "With capability tickets, auditing one file requires scanning every user's ticket list.",
-        "C": "Audit logs trace past actions rather than storing current access-control defaults.",
-        "D": "Access-control state must stay OS-protected, never writable in user RAM."
+        "B": "Audit logs trace past actions rather than storing current access-control defaults.",
+        "C": "Access-control state must stay OS-protected, never writable in user RAM.",
+        "D": "With capability tickets, auditing one file requires scanning every user's ticket list."
       },
       "explanationMarkdown": "Decomposing the access matrix by columns gives one ACL per object, making per-file audits and default rights for unlisted users straightforward.",
       "trapTag": "acl-per-object-audit",
@@ -291,11 +291,11 @@
         },
         {
           "key": "B",
-          "text": "File 3 ACL lists Alice and Bob; Bob's tickets list File 3 as W"
+          "text": "File 3 ACL lists Bob only; Bob's tickets exclude File 2"
         },
         {
           "key": "C",
-          "text": "File 3 ACL lists Bob only; Bob's tickets exclude File 2"
+          "text": "File 3 ACL lists Alice and Bob; Bob's tickets list File 3 as W"
         },
         {
           "key": "D",
@@ -304,12 +304,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "Carol has no rights on File 3, and Bob has only R (not W) on File 1.",
-        "C": "Alice owns and reads File 3, and Bob owns File 2 so it belongs in Bob's tickets.",
+        "B": "Alice owns and reads File 3, and Bob owns File 2 so it belongs in Bob's tickets.",
         "D": "ACLs come from columns (per object) while capability tickets come from rows (per user)."
       },
       "explanationMarkdown": "Column `File 3` yields ACL `Alice: Own, R → Bob: W`. Row `Bob` yields capability tickets `File 1: R → File 2: Own, R, W → File 3: W`.",
@@ -341,30 +341,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Internal protection domains granted overly broad `<object, rights>` pairs"
+          "text": "A clandestine outsider disabled network firewall logging"
         },
         {
           "key": "B",
-          "text": "Passive network encryption failed to hide packet sizes on the wire"
+          "text": "Overly broad local `<object, rights>` protection domains"
         },
         {
           "key": "C",
-          "text": "Replay protection allowed old packets to open the file"
+          "text": "Passive network encryption failed to hide packet sizes on the wire"
         },
         {
           "key": "D",
-          "text": "A clandestine outsider disabled network firewall logging"
+          "text": "Replay protection allowed old packets to open the file"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "This is a local access-control bug, not network traffic analysis.",
-        "C": "No network message was captured or replayed between systems.",
-        "D": "No external intruder or suppressed audit collection occurred."
+        "A": "No external intruder or suppressed audit collection occurred.",
+        "C": "This is a local access-control bug, not network traffic analysis.",
+        "D": "No network message was captured or replayed between systems."
       },
       "explanationMarkdown": "Protection controls internal access of processes to system objects via domains (`<object-name, rights-set>`). Applying least privilege prevents a buggy process from modifying files it does not need.",
       "trapTag": "protection-vs-security-local-bug",
@@ -394,30 +394,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Direct interception modifying payloads in transit"
-        },
-        {
-          "key": "B",
-          "text": "Traffic analysis and inference, a passive attack"
-        },
-        {
-          "key": "C",
           "text": "Masquerade, forging the sender identity"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "Repudiation, denying a signed announcement"
+        },
+        {
+          "key": "C",
+          "text": "Direct interception modifying payloads in transit"
+        },
+        {
+          "key": "D",
+          "text": "Traffic analysis and inference, a passive attack"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "Encryption stopped payload reading, and no data were modified in transit.",
-        "C": "No fake identity was assumed by the observer.",
-        "D": "No party falsely denied sending a message."
+        "A": "No fake identity was assumed by the observer.",
+        "B": "No party falsely denied sending a message.",
+        "C": "Encryption stopped payload reading, and no data were modified in transit."
       },
       "explanationMarkdown": "Traffic analysis observes who talks to whom, how often, and message sizes even when encrypted. Inference draws conclusions indirectly from those patterns without reading payloads.",
       "trapTag": "encrypted-traffic-analysis-inference",
@@ -455,7 +455,7 @@
         },
         {
           "key": "C",
-          "text": "Clandestine user, who evades auditing via admin control"
+          "text": "Clandestine user evading audits via admin control"
         },
         {
           "key": "D",

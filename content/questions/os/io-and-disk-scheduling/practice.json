@@ -93,22 +93,22 @@
         },
         {
           "key": "C",
-          "text": "FCFS"
+          "text": "SSTF"
         },
         {
           "key": "D",
-          "text": "SSTF"
+          "text": "FCFS"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "The head sweeps across the whole disk and passes every request.",
         "B": "It also sweeps in both directions and reaches every request.",
-        "C": "Requests are served in order of arrival, so each one is reached."
+        "D": "Requests are served in order of arrival, so each one is reached."
       },
       "explanationMarkdown": "SSTF always chooses the nearest request. A distant one can be passed over again and again.",
       "trapTag": "sstf-starvation",
@@ -139,30 +139,30 @@
       "options": [
         {
           "key": "A",
-          "text": "10 ms faster"
+          "text": "Four times faster"
         },
         {
           "key": "B",
-          "text": "Eight times"
+          "text": "10 ms faster per block"
         },
         {
           "key": "C",
-          "text": "Not at all, because the device sets the pace"
+          "text": "Eight times faster"
         },
         {
           "key": "D",
-          "text": "Four times"
+          "text": "Not at all (device is the bottleneck)"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "The computation already overlaps with the transfer.",
-        "B": "Buffers do not make the device faster.",
-        "D": "The number of buffers does not multiply the transfer rate."
+        "A": "The number of buffers does not multiply the transfer rate.",
+        "B": "The computation already overlaps with the transfer.",
+        "C": "Buffers do not make the device faster."
       },
       "explanationMarkdown": "The time per block is $\\max(C, T) = 50$ ms. More buffers help with bursts, not with a device that is slower on average.",
       "trapTag": "double-buffer-limit",
@@ -193,7 +193,7 @@
       "options": [
         {
           "key": "A",
-          "text": "The data are read from the mirror"
+          "text": "Data are lost (no redundancy)"
         },
         {
           "key": "B",
@@ -205,18 +205,18 @@
         },
         {
           "key": "D",
-          "text": "Data are lost, because RAID 0 has no redundancy"
+          "text": "The data are read from the mirror"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Mirroring is RAID 1.",
         "B": "Data are striped over all disks, so almost every larger file loses parts.",
-        "C": "RAID 0 stores no parity."
+        "C": "RAID 0 stores no parity.",
+        "D": "Mirroring is RAID 1."
       },
       "explanationMarkdown": "RAID 0 is fast, but the array is less available than a single disk, because the failure of any disk destroys it.",
       "trapTag": "raid0-availability",
@@ -277,30 +277,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It survives the failure of two disks"
+          "text": "Exposes more usable disk capacity"
         },
         {
           "key": "B",
-          "text": "Parity is spread over all disks, so no single parity disk limits the writes"
+          "text": "Eliminates parity overhead entirely"
         },
         {
           "key": "C",
-          "text": "It gives more usable space"
+          "text": "Survives two simultaneous disk failures"
         },
         {
           "key": "D",
-          "text": "It needs no parity"
+          "text": "Spreads parity to avoid one bottleneck disk"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "That is RAID 6.",
-        "C": "Both use the space of one disk for parity.",
-        "D": "It has the same amount of parity as RAID 4."
+        "A": "Both use the space of one disk for parity.",
+        "B": "It has the same amount of parity as RAID 4.",
+        "C": "That is RAID 6."
       },
       "explanationMarkdown": "In RAID 4, every write must update the one parity disk. With distributed parity, writes to different strips can often go on at the same time.",
       "trapTag": "raid4-bottleneck",
@@ -360,30 +360,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Spooling"
+          "text": "Buffering"
         },
         {
           "key": "B",
-          "text": "Error handling"
+          "text": "Spooling"
         },
         {
           "key": "C",
-          "text": "Caching"
+          "text": "Error handling"
         },
         {
           "key": "D",
-          "text": "Buffering"
+          "text": "Caching"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "No error has occurred.",
-        "C": "A cache keeps a faster copy of data that is stored elsewhere.",
-        "D": "A buffer holds data in transit but does not separate whole jobs."
+        "A": "A buffer holds data in transit but does not separate whole jobs.",
+        "C": "No error has occurred.",
+        "D": "A cache keeps a faster copy of data that is stored elsewhere."
       },
       "explanationMarkdown": "The spool stores the output of each job in full. The printer then receives one job at a time.",
       "trapTag": "spooling-use",
@@ -418,11 +418,11 @@
         },
         {
           "key": "B",
-          "text": "LFU"
+          "text": "Random"
         },
         {
           "key": "C",
-          "text": "Random"
+          "text": "LFU"
         },
         {
           "key": "D",
@@ -431,12 +431,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "The block would leave when it became the oldest.",
-        "C": "It would be replaced sooner or later, whatever its count.",
+        "B": "It would be replaced sooner or later, whatever its count.",
         "D": "The block would soon be the least recently used and would be replaced."
       },
       "explanationMarkdown": "LFU keeps blocks with a high reference count. Frequency-based replacement avoids this by not counting repeated references in the new section.",
@@ -467,30 +467,30 @@
       "options": [
         {
           "key": "A",
-          "text": "A buffer may hold the only copy in transit; a cache duplicates stored data"
+          "text": "Both are identical terms for temporary device reservation"
         },
         {
           "key": "B",
-          "text": "A cache always resides on disk; a buffer resides inside the printer"
+          "text": "Buffer: data in transit; cache: copy of stored data"
         },
         {
           "key": "C",
-          "text": "A buffer serializes whole print jobs; a cache handles errors"
+          "text": "A cache always resides on disk; a buffer resides inside the printer"
         },
         {
           "key": "D",
-          "text": "Both are identical terms for temporary device reservation"
+          "text": "A buffer serializes whole print jobs; a cache handles errors"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "Both typically reside in main memory; neither is tied to a printer.",
-        "C": "Serializing whole jobs for a single-job device is spooling, not buffering.",
-        "D": "Buffering, caching, spooling, and reservation are distinct kernel I/O services."
+        "A": "Buffering, caching, spooling, and reservation are distinct kernel I/O services.",
+        "C": "Both typically reside in main memory; neither is tied to a printer.",
+        "D": "Serializing whole jobs for a single-job device is spooling, not buffering."
       },
       "explanationMarkdown": "A buffer manages data in transit and may hold the only copy, whereas a cache holds a faster copy of data whose primary copy lives elsewhere.",
       "trapTag": "buffer-vs-cache-vs-spool",
@@ -521,15 +521,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Seek moves the arm to the track; rotation waits for the sector"
-        },
-        {
-          "key": "B",
           "text": "Seek waits for the sector; rotation transfers the bytes"
         },
         {
-          "key": "C",
+          "key": "B",
           "text": "Seek measures transfer rate; rotation counts active cylinders"
+        },
+        {
+          "key": "C",
+          "text": "Seek moves arm to track; rotation awaits sector"
         },
         {
           "key": "D",
@@ -538,12 +538,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
-        "B": "That confuses seek time with rotational delay and rotational delay with transfer time.",
-        "C": "Seek time is a latency component in ms, not a bandwidth or cylinder count.",
+        "A": "That confuses seek time with rotational delay and rotational delay with transfer time.",
+        "B": "Seek time is a latency component in ms, not a bandwidth or cylinder count.",
         "D": "Byte transfer after alignment is transfer time, a separate term."
       },
       "explanationMarkdown": "Average disk access time sums three parts: seek time (moving the arm to the track), rotational delay (waiting for the sector to spin under the head), and transfer time (reading/writing bytes).",
@@ -575,30 +575,30 @@
       "options": [
         {
           "key": "A",
-          "text": "RAID 3"
+          "text": "RAID 6"
         },
         {
           "key": "B",
-          "text": "RAID 4"
+          "text": "RAID 3"
         },
         {
           "key": "C",
-          "text": "RAID 5"
+          "text": "RAID 4"
         },
         {
           "key": "D",
-          "text": "RAID 6"
+          "text": "RAID 5"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "RAID 3 stores single parity (`N + 1` disks) and survives only one disk failure.",
-        "B": "RAID 4 stores single dedicated parity and survives only one disk failure.",
-        "C": "RAID 5 stores single distributed parity and survives only one disk failure."
+        "B": "RAID 3 stores single parity (`N + 1` disks) and survives only one disk failure.",
+        "C": "RAID 4 stores single dedicated parity and survives only one disk failure.",
+        "D": "RAID 5 stores single distributed parity and survives only one disk failure."
       },
       "explanationMarkdown": "RAID 6 stores dual distributed redundancy (`N + 2` disks, check blocks P and Q), allowing recovery from any two simultaneous disk failures.",
       "trapTag": "raid6-two-disk-failure",
@@ -662,26 +662,26 @@
         },
         {
           "key": "B",
-          "text": "RAID 5 spreads parity so writes avoid one bottleneck disk"
-        },
-        {
-          "key": "C",
           "text": "RAID 5 exposes more usable capacity than RAID 4"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "RAID 5 tolerates two concurrent disk failures"
+        },
+        {
+          "key": "D",
+          "text": "Spreads parity, removing the single-disk bottleneck"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Small writes in RAID 5 still require the 2-read, 2-write parity update.",
-        "C": "Both RAID 4 and RAID 5 consume exactly one disk's worth of capacity for parity (`N + 1` disks).",
-        "D": "Dual disk failure tolerance requires RAID 6 (`N + 2` disks), not RAID 5."
+        "B": "Both RAID 4 and RAID 5 consume exactly one disk's worth of capacity for parity (`N + 1` disks).",
+        "C": "Dual disk failure tolerance requires RAID 6 (`N + 2` disks), not RAID 5."
       },
       "explanationMarkdown": "In RAID 4, every write must update the single dedicated parity disk, serializing concurrent small writes. RAID 5 distributes parity blocks across all disks so unrelated writes can run in parallel.",
       "trapTag": "raid5-vs-raid4-concurrent-writes",
@@ -766,30 +766,30 @@
       "options": [
         {
           "key": "A",
-          "text": "SSTF moves 64 cylinders; it equals the global minimum"
+          "text": "SSTF moves 92 cylinders; no order beats 92"
         },
         {
           "key": "B",
-          "text": "SSTF moves 92 cylinders; visiting 62 first takes 64"
+          "text": "SSTF moves 64 cylinders; it equals the global minimum"
         },
         {
           "key": "C",
-          "text": "SSTF moves 82 cylinders; visiting 10 first takes 64"
+          "text": "SSTF moves 92 cylinders; visiting 62 first takes 64"
         },
         {
           "key": "D",
-          "text": "SSTF moves 92 cylinders; no order beats 92"
+          "text": "SSTF moves 82 cylinders; visiting 10 first takes 64"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
-        "A": "From 50, SSTF picks 40 (distance 10) before 62 (distance 12), incurring extra backtracking.",
-        "C": "`50 → 40 → 10 → 62` sums to `10 + 30 + 52 = 92`, not 82.",
-        "D": "Going `50 → 62 → 40 → 10` totals `12 + 22 + 30 = 64`, beating SSTF by 28 cylinders."
+        "A": "Going `50 → 62 → 40 → 10` totals `12 + 22 + 30 = 64`, beating SSTF by 28 cylinders.",
+        "B": "From 50, SSTF picks 40 (distance 10) before 62 (distance 12), incurring extra backtracking.",
+        "D": "`50 → 40 → 10 → 62` sums to `10 + 30 + 52 = 92`, not 82."
       },
       "explanationMarkdown": "SSTF is greedy: `50 → 40` (10) `→ 10` (30) `→ 62` (52) = **92 cylinders**. Reversing to service the closer end first (`50 → 62 → 40 → 10`) takes `12 + 22 + 30 = 64` cylinders — proving SSTF does not always minimize total seek distance.",
       "trapTag": "sstf-not-globally-optimal",
@@ -872,11 +872,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Double buffering for bursts; automatic buffering for strict RAM"
+          "text": "Circular buffering for bursts; explicit buffering for strict RAM"
         },
         {
           "key": "B",
-          "text": "Circular buffering for bursts; explicit buffering for strict RAM"
+          "text": "Double buffering for bursts; automatic buffering for strict RAM"
         },
         {
           "key": "C",
@@ -889,11 +889,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Two buffers cannot absorb large rapid bursts, and automatic buffering wastes memory via large queues.",
+        "B": "Two buffers cannot absorb large rapid bursts, and automatic buffering wastes memory via large queues.",
         "C": "Unbuffered I/O stalls on every block; circular buffering is for device burst smoothing.",
         "D": "Single buffering adds copy time `M` and stalls during bursts; automatic buffering wastes memory."
       },

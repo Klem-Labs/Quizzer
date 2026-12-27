@@ -25,31 +25,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Logical I/O"
-        },
-        {
-          "key": "B",
           "text": "Directory management"
         },
         {
+          "key": "B",
+          "text": "Scheduling and control"
+        },
+        {
           "key": "C",
-          "text": "Device I/O"
+          "text": "Logical I/O"
         },
         {
           "key": "D",
-          "text": "Scheduling and control"
+          "text": "Device I/O"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "Device I/O sits between logical I/O and scheduling and control, converting high-level requests into sequences of I/O instructions, channel commands, and controller orders.",
       "distractorRationales": {
-        "A": "Logical I/O abstracts devices via simple commands like open, close, read, and write.",
-        "B": "Directory management belongs to the file system path, mapping symbolic file names to IDs.",
-        "D": "Scheduling and control queues operations, handles interrupts, and reports I/O status."
+        "A": "Directory management belongs to the file system path, mapping symbolic file names to IDs.",
+        "B": "Scheduling and control queues operations, handles interrupts, and reports I/O status.",
+        "C": "Logical I/O abstracts devices via simple commands like open, close, read, and write."
       },
       "trapTag": "device-io-layer-role",
       "tags": [
@@ -78,31 +78,31 @@
       "options": [
         {
           "key": "A",
-          "text": "130 µs and 120 µs"
-        },
-        {
-          "key": "B",
-          "text": "120 µs and 130 µs"
-        },
-        {
-          "key": "C",
           "text": "200 µs and 120 µs"
         },
         {
-          "key": "D",
+          "key": "B",
+          "text": "130 µs and 120 µs"
+        },
+        {
+          "key": "C",
           "text": "130 µs and 90 µs"
+        },
+        {
+          "key": "D",
+          "text": "120 µs and 130 µs"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "explanationMarkdown": "- Single buffering: `max[C, T] + M = max[80, 120] + 10 = 130 µs`\n- Double buffering: `max[C, T] = max[80, 120] = 120 µs`\n\nDouble buffering overlaps OS transfer into one buffer while the process consumes the other, hiding copy time `M`.",
       "distractorRationales": {
-        "B": "This swaps single buffering (130 µs) and double buffering (120 µs).",
-        "C": "200 µs is the unbuffered time (`T + C`), not single buffering (`max[C, T] + M`).",
-        "D": "90 µs mistakenly uses `min[C, T] + M` instead of `max[C, T]` for double buffering."
+        "A": "200 µs is the unbuffered time (`T + C`), not single buffering (`max[C, T] + M`).",
+        "C": "90 µs mistakenly uses `min[C, T] + M` instead of `max[C, T]` for double buffering.",
+        "D": "This swaps single buffering (130 µs) and double buffering (120 µs)."
       },
       "trapTag": "single-vs-double-buffer-time",
       "tags": [
@@ -130,31 +130,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Automatic uses two buffers; explicit uses more than two"
+          "text": "Automatic uses an indefinite queue so senders never block"
         },
         {
           "key": "B",
-          "text": "Automatic blocks on full queue; explicit never blocks"
+          "text": "Automatic uses two buffers; explicit uses more than two"
         },
         {
           "key": "C",
-          "text": "Explicit writes directly to user memory with zero copies"
+          "text": "Automatic blocks on full queue; explicit never blocks"
         },
         {
           "key": "D",
-          "text": "Automatic uses an indefinite queue so senders never block"
+          "text": "Explicit writes directly to user memory with zero copies"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "explanationMarkdown": "Automatic buffering provides an indefinite-length queue so senders never block, typically wasting reserved memory. Explicit buffering specifies a fixed queue size to limit waste, blocking the sender if space runs out.",
       "distractorRationales": {
-        "A": "That confuses these IPC terms with double buffering versus circular buffering.",
-        "B": "That reverses their blocking semantics: explicit buffering blocks when full.",
-        "C": "Explicit buffering still uses a bounded queue; it simply fixes the queue size."
+        "B": "That confuses these IPC terms with double buffering versus circular buffering.",
+        "C": "That reverses their blocking semantics: explicit buffering blocks when full.",
+        "D": "Explicit buffering still uses a bounded queue; it simply fixes the queue size."
       },
       "trapTag": "automatic-vs-explicit-buffering",
       "tags": [
@@ -186,27 +186,27 @@
         },
         {
           "key": "B",
-          "text": "8.58 ms"
-        },
-        {
-          "key": "C",
           "text": "8.52 ms"
         },
         {
-          "key": "D",
+          "key": "C",
           "text": "11.08 ms"
+        },
+        {
+          "key": "D",
+          "text": "8.58 ms"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "explanationMarkdown": "At `12,000 rpm = 200 rev/s`, one revolution takes `5 ms`, so average rotational delay is `2.5 ms`. Transfer time for 4 of 250 sectors = `(4/250) × 5 = 0.08 ms`. Total = `6 + 2.5 + 0.08 = 8.58 ms`.",
       "distractorRationales": {
         "A": "8.50 ms omits the 0.08 ms transfer time for the 4 sectors.",
-        "C": "8.52 ms uses the transfer time of 1 sector (0.02 ms) instead of 4 sectors.",
-        "D": "11.08 ms adds a full 5 ms revolution instead of the 2.5 ms average half-revolution."
+        "B": "8.52 ms uses the transfer time of 1 sector (0.02 ms) instead of 4 sectors.",
+        "C": "11.08 ms adds a full 5 ms revolution instead of the 2.5 ms average half-revolution."
       },
       "trapTag": "disk-total-access-time",
       "tags": [
@@ -236,7 +236,7 @@
       "options": [
         {
           "key": "A",
-          "text": "FCFS 642, SSTF 208"
+          "text": "FCFS 592, SSTF 208"
         },
         {
           "key": "B",
@@ -244,23 +244,23 @@
         },
         {
           "key": "C",
-          "text": "FCFS 642, SSTF 314"
+          "text": "FCFS 642, SSTF 208"
         },
         {
           "key": "D",
-          "text": "FCFS 592, SSTF 208"
+          "text": "FCFS 642, SSTF 314"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "- **FCFS:** `50 → 82 → 170 → 43 → 140 → 24 → 16 → 190` = `32 + 88 + 127 + 97 + 116 + 8 + 174 = 642` cylinders.\n- **SSTF:** `50 → 43 → 24 → 16 → 82 → 140 → 170 → 190` = `7 + 19 + 8 + 66 + 58 + 30 + 20 = 208` cylinders.",
       "distractorRationales": {
+        "A": "592 drops the initial 50-cylinder offset or miscomputes the first jump.",
         "B": "This swaps the FCFS (642) and SSTF (208) totals.",
-        "C": "314 is the LOOK total, whereas SSTF drops to 208 by servicing 43, 24, 16 first.",
-        "D": "592 drops the initial 50-cylinder offset or miscomputes the first jump."
+        "D": "314 is the LOOK total, whereas SSTF drops to 208 by servicing 43, 24, 16 first."
       },
       "trapTag": "fcfs-vs-sstf-head-movement",
       "tags": [
@@ -289,31 +289,31 @@
       "options": [
         {
           "key": "A",
-          "text": "SCAN 314, LOOK 332"
-        },
-        {
-          "key": "B",
-          "text": "SCAN 332, LOOK 341"
-        },
-        {
-          "key": "C",
           "text": "SCAN 391, LOOK 314"
         },
         {
-          "key": "D",
+          "key": "B",
           "text": "SCAN 332, LOOK 314"
+        },
+        {
+          "key": "C",
+          "text": "SCAN 314, LOOK 332"
+        },
+        {
+          "key": "D",
+          "text": "SCAN 332, LOOK 341"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "explanationMarkdown": "- **SCAN:** goes to disk edge `199` then reverses to `16`: `(199 − 50) + (199 − 16) = 149 + 183 = 332`.\n- **LOOK:** reverses at highest request `190` then goes to `16`: `(190 − 50) + (190 − 16) = 140 + 174 = 314`.",
       "distractorRationales": {
-        "A": "This swaps SCAN (332) and LOOK (314); SCAN travels extra distance to cylinder 199.",
-        "B": "341 is the C-LOOK total (which jumps back to 16 and serves 24, 43), not LOOK.",
-        "C": "391 is the C-SCAN total including the 199-cylinder return sweep, not SCAN."
+        "A": "391 is the C-SCAN total including the 199-cylinder return sweep, not SCAN.",
+        "C": "This swaps SCAN (332) and LOOK (314); SCAN travels extra distance to cylinder 199.",
+        "D": "341 is the C-LOOK total (which jumps back to 16 and serves 24, 43), not LOOK."
       },
       "trapTag": "scan-vs-look-edge-travel",
       "tags": [
@@ -342,7 +342,7 @@
       "options": [
         {
           "key": "A",
-          "text": "192 cylinders"
+          "text": "391 cylinders"
         },
         {
           "key": "B",
@@ -350,23 +350,23 @@
         },
         {
           "key": "C",
-          "text": "391 cylinders"
+          "text": "332 cylinders"
         },
         {
           "key": "D",
-          "text": "332 cylinders"
+          "text": "192 cylinders"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "explanationMarkdown": "Path: `50 → 82 → 140 → 170 → 190 → 199 → 0 → 16 → 24 → 43`. Total = `(199 − 50) + 199 + (43 − 0) = 149 + 199 + 43 = 391` cylinders.",
       "distractorRationales": {
-        "A": "192 omits the 199-cylinder return sweep from 199 back to 0.",
         "B": "341 is the C-LOOK total, jumping from 190 directly to 16 instead of 199 → 0.",
-        "D": "332 is the bidirectional SCAN total, which services requests on the return sweep."
+        "C": "332 is the bidirectional SCAN total, which services requests on the return sweep.",
+        "D": "192 omits the 199-cylinder return sweep from 199 back to 0."
       },
       "trapTag": "cscan-return-sweep",
       "tags": [
@@ -395,11 +395,11 @@
       "options": [
         {
           "key": "A",
-          "text": "SSTF guarantees minimum total head movement for any queue"
+          "text": "C-SCAN trades higher movement than SCAN for uniform waits"
         },
         {
           "key": "B",
-          "text": "C-SCAN trades higher movement than SCAN for uniform waits"
+          "text": "SSTF guarantees minimum total head movement for any queue"
         },
         {
           "key": "C",
@@ -412,12 +412,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "explanationMarkdown": "C-SCAN services requests in one direction only, cutting service-time variability compared with SCAN at the cost of greater average head movement on the return sweep.",
       "distractorRationales": {
-        "A": "SSTF is greedy; picking the nearest request at each step does not guarantee the global minimum.",
+        "B": "SSTF is greedy; picking the nearest request at each step does not guarantee the global minimum.",
         "C": "SCAN actually visits mid-range tracks more often than outer tracks.",
         "D": "FCFS avoids starvation yet yields poor throughput due to random back-and-forth seeks."
       },
@@ -449,31 +449,31 @@
       "options": [
         {
           "key": "A",
-          "text": "24 TB, 12 TB, 16 TB, 20 TB"
+          "text": "24 TB, 16 TB, 20 TB, 16 TB"
         },
         {
           "key": "B",
-          "text": "24 TB, 12 TB, 20 TB, 16 TB"
+          "text": "24 TB, 12 TB, 16 TB, 20 TB"
         },
         {
           "key": "C",
-          "text": "20 TB, 12 TB, 16 TB, 12 TB"
+          "text": "24 TB, 12 TB, 20 TB, 16 TB"
         },
         {
           "key": "D",
-          "text": "24 TB, 16 TB, 20 TB, 16 TB"
+          "text": "20 TB, 12 TB, 16 TB, 12 TB"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "explanationMarkdown": "- RAID 0 (`N`): `6 × 4 = 24 TB`\n- RAID 1 (`2N`): `3 × 4 = 12 TB`\n- RAID 5 (`N + 1`): `5 × 4 = 20 TB`\n- RAID 6 (`N + 2`): `4 × 4 = 16 TB`",
       "distractorRationales": {
-        "A": "This swaps RAID 5 (20 TB, 1 parity disk) and RAID 6 (16 TB, 2 parity disks).",
-        "C": "This subtracts one disk from RAID 0, 5, and 6 — RAID 0 uses all 6 disks with zero redundancy.",
-        "D": "RAID 1 mirrors every disk, leaving 3 data disks (12 TB), not 4 (16 TB)."
+        "A": "RAID 1 mirrors every disk, leaving 3 data disks (12 TB), not 4 (16 TB).",
+        "B": "This swaps RAID 5 (20 TB, 1 parity disk) and RAID 6 (16 TB, 2 parity disks).",
+        "D": "This subtracts one disk from RAID 0, 5, and 6 — RAID 0 uses all 6 disks with zero redundancy."
       },
       "trapTag": "raid-usable-capacity-table",
       "tags": [
@@ -502,11 +502,11 @@
       "options": [
         {
           "key": "A",
-          "text": "`X4' = X0 ⊕ X1' ⊕ X2 ⊕ X3`, requiring 1 read and 1 write"
+          "text": "`X4' = X4 ⊕ X1'`, requiring 1 read and 2 writes"
         },
         {
           "key": "B",
-          "text": "`X4' = X4 ⊕ X1'`, requiring 1 read and 2 writes"
+          "text": "`X4' = X4 ⊕ X1 ⊕ X1'`, requiring 2 reads and 2 writes"
         },
         {
           "key": "C",
@@ -514,19 +514,19 @@
         },
         {
           "key": "D",
-          "text": "`X4' = X4 ⊕ X1 ⊕ X1'`, requiring 2 reads and 2 writes"
+          "text": "`X4' = X0 ⊕ X1' ⊕ X2 ⊕ X3`, requiring 1 read and 1 write"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "explanationMarkdown": "Since `X1 ⊕ X1 = 0`, `X4' = X4 ⊕ X1 ⊕ X1'`. A small write reads old `X1` and old `X4` (**2 reads**), then writes new `X1'` and new `X4'` (**2 writes**).",
       "distractorRationales": {
-        "A": "Computing `X0 ⊕ X1' ⊕ X2 ⊕ X3` from scratch needs reading 3 untouched disks and writing 2 strips.",
-        "B": "Omitting old `X1` leaves the old data XORed into `X4'`, corrupting parity.",
-        "C": "The formula is right, but only old `X1` and old `X4` are read (2 reads) before writing `X1'` and `X4'` (2 writes)."
+        "A": "Omitting old `X1` leaves the old data XORed into `X4'`, corrupting parity.",
+        "C": "The formula is right, but only old `X1` and old `X4` are read (2 reads) before writing `X1'` and `X4'` (2 writes).",
+        "D": "Computing `X0 ⊕ X1' ⊕ X2 ⊕ X3` from scratch needs reading 3 untouched disks and writing 2 strips."
       },
       "trapTag": "raid4-small-write-penalty",
       "tags": [
@@ -554,7 +554,7 @@
       "options": [
         {
           "key": "A",
-          "text": "RAID 3 uses bit-interleaved parallel access; RAID 4 uses blocks"
+          "text": "RAID 3 uses mirroring; RAID 4 uses Hamming codes"
         },
         {
           "key": "B",
@@ -562,23 +562,23 @@
         },
         {
           "key": "C",
-          "text": "RAID 3 survives two disk failures; RAID 4 survives one"
+          "text": "RAID 3: bit-level parallel; RAID 4: block-level"
         },
         {
           "key": "D",
-          "text": "RAID 3 uses mirroring; RAID 4 uses Hamming codes"
+          "text": "RAID 3 survives two disk failures; RAID 4 survives one"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "Both RAID 3 and RAID 4 use `N + 1` disks with one parity disk, but RAID 3 interleaves bits across all disks (parallel access) while RAID 4 uses blocks for independent per-disk requests.",
       "distractorRationales": {
+        "A": "Mirroring is RAID 1, and Hamming codes are RAID 2.",
         "B": "Distributed parity versus a single parity disk distinguishes RAID 5 from RAID 4.",
-        "C": "Surviving two simultaneous disk failures describes RAID 6, not RAID 3.",
-        "D": "Mirroring is RAID 1, and Hamming codes are RAID 2."
+        "D": "Surviving two simultaneous disk failures describes RAID 6, not RAID 3."
       },
       "trapTag": "raid3-vs-raid4",
       "tags": [
@@ -606,31 +606,31 @@
       "options": [
         {
           "key": "A",
-          "text": "Hit: bump count in any section; miss: evict global LRU"
+          "text": "Hit: leave block in place; miss: evict min in new"
         },
         {
           "key": "B",
-          "text": "Hit: bump in new only; miss: insert with count 0"
+          "text": "Hit: bump count in any section; miss: evict global LRU"
         },
         {
           "key": "C",
-          "text": "Hit: bump only outside new; miss: add count 1, evict min in old"
+          "text": "Hit: bump in new only; miss: insert with count 0"
         },
         {
           "key": "D",
-          "text": "Hit: leave block in place; miss: evict min in new"
+          "text": "Hit: bump outside new; miss: count 1, drop old min"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "On a hit, move the block to the top and increment its count **only** if it was not already in the new section. On a miss, insert at the top with count 1 and replace the lowest-count block in the **old** section (tie-broken by LRU).",
       "distractorRationales": {
-        "A": "Bumping counts inside the new section would let short bursts inflate counts just like LFU.",
-        "B": "That flips the section rule and inserts missed blocks at count 0 instead of 1.",
-        "D": "Evicting from the new section discards the most recently referenced blocks."
+        "A": "Evicting from the new section discards the most recently referenced blocks.",
+        "B": "Bumping counts inside the new section would let short bursts inflate counts just like LFU.",
+        "C": "That flips the section rule and inserts missed blocks at count 0 instead of 1."
       },
       "trapTag": "fbr-two-section-rules",
       "tags": [
@@ -689,11 +689,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Drops by 25 µs to 85 µs"
+          "text": "Stays at 110 µs because compute is the bottleneck"
         },
         {
           "key": "B",
-          "text": "Stays at 110 µs because compute is the bottleneck"
+          "text": "Drops by 25 µs to 85 µs"
         },
         {
           "key": "C",
@@ -706,11 +706,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Only unbuffered time (`T + C`) would drop by 25 µs; double buffering hides `T` under `C`.",
+        "B": "Only unbuffered time (`T + C`) would drop by 25 µs; double buffering hides `T` under `C`.",
         "C": "The CPU still requires 110 µs per block regardless of how fast data arrives.",
         "D": "Double buffering overlaps I/O and CPU; it does not parallelize CPU computation across blocks."
       },
@@ -742,30 +742,30 @@
       "options": [
         {
           "key": "A",
-          "text": "To give moderately frequent blocks time to accumulate counts"
-        },
-        {
-          "key": "B",
-          "text": "To allow evicting newly fetched blocks before old blocks"
-        },
-        {
-          "key": "C",
           "text": "To move the disk cache from RAM onto physical disk platters"
         },
         {
-          "key": "D",
+          "key": "B",
+          "text": "To give moderately frequent blocks time to accumulate counts"
+        },
+        {
+          "key": "C",
           "text": "To reset every reference count to zero on each cache hit"
+        },
+        {
+          "key": "D",
+          "text": "To allow evicting newly fetched blocks before old blocks"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "Only blocks in the old section are eligible for replacement.",
-        "C": "A disk cache always resides in main memory, not on the disk.",
-        "D": "Counts increment on hits outside the new section; they are not wiped on hits."
+        "A": "A disk cache always resides in main memory, not on the disk.",
+        "C": "Counts increment on hits outside the new section; they are not wiped on hits.",
+        "D": "Only blocks in the old section are eligible for replacement."
       },
       "explanationMarkdown": "Only the old section is eligible for eviction. Adding a middle section shields fairly frequently used blocks from replacement long enough to build up their reference count.",
       "trapTag": "fbr-middle-section-purpose",
