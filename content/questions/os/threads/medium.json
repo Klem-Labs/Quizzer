@@ -192,7 +192,7 @@
         },
         {
           "key": "B",
-          "text": "Processes and threads share heaps, so risk is identical"
+          "text": "Faster IPC, yet weaker isolation across stacks"
         },
         {
           "key": "C",
@@ -200,19 +200,19 @@
         },
         {
           "key": "D",
-          "text": "Faster to communicate, but lower isolation across stacks"
+          "text": "Processes and threads share heaps, so risk is identical"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "explanationMarkdown": "Shared memory speeds up creation, switching, and communication, but reduces isolation: a buggy thread can overwrite another thread's stack.",
       "distractorRationales": {
         "A": "Threads are faster to create/switch and offer less isolation, not more.",
         "C": "Separate address spaces make IPC more expensive, not cheaper.",
-        "B": "Separate processes do not share a heap by default."
+        "D": "Separate processes do not share a heap by default."
       },
       "trapTag": "thread-sharing-isolation-tradeoff",
       "tags": [
@@ -296,7 +296,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Same-process KLT switches need a kernel mode switch"
+          "text": "Same-process switches need kernel mode"
         },
         {
           "key": "B",
@@ -412,7 +412,7 @@
         },
         {
           "key": "C",
-          "text": "Linux is M:1 threads-to-process, but 1:1 user-to-kernel"
+          "text": "M:1 threads-to-process; 1:1 user-to-kernel"
         },
         {
           "key": "D",
@@ -520,23 +520,23 @@
         },
         {
           "key": "C",
-          "text": "`exec()` spawns a brand-new process running the old binary"
+          "text": "Only caller needs copying; `exec()` wipes all"
         },
         {
           "key": "D",
-          "text": "Duplicating only the caller suffices since `exec()` wipes all"
+          "text": "`exec()` spawns a brand-new process running the old binary"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "C"
         ]
       },
       "explanationMarkdown": "Because `exec()` replaces the entire process including all threads, duplicating only the calling thread during `fork()` avoids wasted work.",
       "distractorRationales": {
         "A": "UNIX allows duplicating only the calling thread, which is cheaper before `exec()`.",
         "B": "`exec()` replaces the entire process address space and all its threads.",
-        "C": "`exec()` creates no process; it replaces the current process's program image."
+        "D": "`exec()` creates no process; it replaces the current process's program image."
       },
       "trapTag": "fork-then-exec-dup-one-thread",
       "tags": [
@@ -566,7 +566,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Deferred, because the thread checks and exits cleanly"
+          "text": "Asynchronous, because it protects shared consistency"
         },
         {
           "key": "B",
@@ -574,7 +574,7 @@
         },
         {
           "key": "C",
-          "text": "Asynchronous, because it protects shared consistency"
+          "text": "Deferred: checks flag and exits cleanly"
         },
         {
           "key": "D",
@@ -583,13 +583,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "explanationMarkdown": "Deferred cancellation lets the target thread periodically check a flag and finish or unwind updates cleanly before exiting.",
       "distractorRationales": {
         "B": "Stopping at a safe checkpoint describes deferred cancellation, not asynchronous.",
-        "C": "Immediate termination can leave shared data corrupted or locks held.",
+        "A": "Immediate termination can leave shared data corrupted or locks held.",
         "D": "Instant termination without notification is asynchronous cancellation."
       },
       "trapTag": "deferred-vs-async-cancellation-safety",

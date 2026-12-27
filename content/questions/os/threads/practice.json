@@ -456,7 +456,7 @@
         },
         {
           "key": "D",
-          "text": "They end, because the whole process image is replaced"
+          "text": "They end when the image is replaced"
         }
       ],
       "answer": {
@@ -605,11 +605,11 @@
       "options": [
         {
           "key": "A",
-          "text": "T1 and T2 share P's data section and open files"
+          "text": "T1 and T2 share a single execution stack"
         },
         {
           "key": "B",
-          "text": "T1 and T2 share a single execution stack"
+          "text": "T1 and T2 share P's data section and open files"
         },
         {
           "key": "C",
@@ -622,11 +622,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "Each thread has its own execution stack; stacks are not shared.",
+        "A": "Each thread has its own execution stack; stacks are not shared.",
         "C": "T1 and T2 live inside the same process, so no cross-process copy occurs.",
         "D": "Register sets are private to each thread and saved per thread."
       },
@@ -767,7 +767,7 @@
       "options": [
         {
           "key": "A",
-          "text": "1 (the same process runs the new program)"
+          "text": "0 (the old process exits without replacement)"
         },
         {
           "key": "B",
@@ -775,7 +775,7 @@
         },
         {
           "key": "C",
-          "text": "0 (the old process exits without replacement)"
+          "text": "1 (the same process runs the new program)"
         },
         {
           "key": "D",
@@ -784,12 +784,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "`fork()` creates a second process; `exec()` does not.",
-        "C": "`exec()` replaces the memory image with the new program rather than exiting.",
+        "A": "`exec()` replaces the memory image with the new program rather than exiting.",
         "D": "Parent-child spawning happens via `fork()`, not standalone `exec()`."
       },
       "explanationMarkdown": "`exec()` creates no new process; it replaces the calling process's memory image with the new program.",
@@ -818,7 +818,7 @@
       "includeInQuizScore": true,
       "estimatedSec": 120,
       "language": "c",
-      "stemMarkdown": "Assume every `fork()` succeeds. How many times is `hi` printed?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    if (fork() && fork()) {\n        fork();\n    }\n    printf(\"hi\\n\");\n    return 0;\n}\n```",
+      "stemMarkdown": "Trace this logical-AND `fork()` snippet. If every `fork()` succeeds, how many `hi` lines are printed?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    if (fork() && fork()) {\n        fork();\n    }\n    printf(\"hi\\n\");\n    return 0;\n}\n```",
       "options": [
         {
           "key": "A",
@@ -981,7 +981,7 @@
       "includeInQuizScore": true,
       "estimatedSec": 135,
       "language": "c",
-      "stemMarkdown": "Assume every `fork()` succeeds. How many times is `*` printed?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    if (fork() || fork()) {\n        fork();\n    }\n    printf(\"*\\n\");\n    return 0;\n}\n```",
+      "stemMarkdown": "Trace the short-circuiting logical-OR `fork()` program below. Assuming all `fork()` calls succeed, how many asterisk lines appear?\n\n```c\n#include <stdio.h>\n#include <unistd.h>\n\nint main(void) {\n    if (fork() || fork()) {\n        fork();\n    }\n    printf(\"*\\n\");\n    return 0;\n}\n```",
       "options": [
         {
           "key": "A",
@@ -1145,7 +1145,7 @@
       "options": [
         {
           "key": "A",
-          "text": "M:1 uses 1 core (all block); 1:1 and M:4 use 4 (others run)"
+          "text": "All three use 4 cores; only M:1 blocks all 100 threads"
         },
         {
           "key": "B",
@@ -1153,7 +1153,7 @@
         },
         {
           "key": "C",
-          "text": "All three use 4 cores; only M:1 blocks all 100 threads"
+          "text": "M:1 uses 1 core (all block); 1:1 and M:4 use 4 (others run)"
         },
         {
           "key": "D",
@@ -1162,12 +1162,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "The combined M:4 approach maps onto 4 kernel threads, so it uses all 4 cores.",
-        "C": "Pure M:1 exposes only 1 schedulable entity to the kernel, so it uses at most 1 core.",
+        "A": "Pure M:1 exposes only 1 schedulable entity to the kernel, so it uses at most 1 core.",
         "D": "This reverses blocking behavior between M:1 and kernel-backed models."
       },
       "explanationMarkdown": "Pure ULTs (M:1) run on at most 1 core and stall completely on a blocking syscall. Both 1:1 KLTs and combined M:4 keep other threads running and can saturate 4 cores.",

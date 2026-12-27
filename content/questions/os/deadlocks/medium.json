@@ -92,7 +92,7 @@
         },
         {
           "key": "D",
-          "text": "Circular wait implies hold and wait, not vice versa"
+          "text": "Circular wait implies hold and wait"
         }
       ],
       "answer": {
@@ -517,7 +517,7 @@
         },
         {
           "key": "B",
-          "text": "Abort P2 because deadlock already exists"
+          "text": "Deny; granting R2 forms a cycle"
         },
         {
           "key": "C",
@@ -525,19 +525,19 @@
         },
         {
           "key": "D",
-          "text": "Deny request; assigning R2 creates a cycle"
+          "text": "Abort P2 because deadlock already exists"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "explanationMarkdown": "If R2 is assigned to P2, the graph contains the edges P2 → R1 (wait), R1 → P1 (assigned), P1 → R2 (claim), and R2 → P2 (assigned)—a cycle. Under claim-edge avoidance, a request is granted only if it does not form a cycle, because a cycle indicates an unsafe state.\n\nA ignores future requests represented by claim edges. C and D describe recovery actions, which avoidance does not need because it refuses the unsafe allocation beforehand.",
       "distractorRationales": {
         "A": "Ignoring future claim edges allows an unsafe cycle to form.",
         "C": "Avoidance prevents unsafe allocations rather than pre-empting running holders.",
-        "B": "A claim edge means *possible* future request, not an existing deadlock."
+        "D": "A claim edge means *possible* future request, not an existing deadlock."
       },
       "trapTag": "claim-edge-cycle-denial",
       "tags": [
@@ -622,11 +622,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Detection checks `Q`; safety checks `Claim − Alloc`"
+          "text": "Detection handles 1 instance; safety handles many"
         },
         {
           "key": "B",
-          "text": "Detection handles 1 instance; safety handles many"
+          "text": "Detection uses `Q`; safety uses `Need`"
         },
         {
           "key": "C",
@@ -639,12 +639,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "explanationMarkdown": "Both algorithms maintain a work vector and repeatedly find a process whose vector is ≤ Work, then add that process's Allocation back to Work. The difference is what they compare against Work: detection checks actual **current requests** ($Q$), while the safety algorithm checks **maximum remaining needs** (Claim − Allocation).\n\nB is false because the wait-for graph is for single-instance resources, while the matrix algorithm handles multiple instances. C and D are both false: neither algorithm aborts processes during the check, and both add Allocation to Work when a process can finish.",
       "distractorRationales": {
-        "B": "The matrix detection algorithm handles multiple instances per resource.",
+        "A": "The matrix detection algorithm handles multiple instances per resource.",
         "C": "Neither algorithm aborts processes during the marking/safety scan.",
         "D": "Both algorithms add a finished process's Allocation back to `Work`."
       },

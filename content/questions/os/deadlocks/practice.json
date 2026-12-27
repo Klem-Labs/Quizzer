@@ -84,19 +84,19 @@
       "options": [
         {
           "key": "A",
-          "text": "A message sent between two processes"
+          "text": "A message sent between processes"
         },
         {
           "key": "B",
-          "text": "A file"
+          "text": "A shared file stored on disk"
         },
         {
           "key": "C",
-          "text": "A tape drive"
+          "text": "A tape drive assigned exclusively"
         },
         {
           "key": "D",
-          "text": "Main memory"
+          "text": "A block of system main memory"
         }
       ],
       "answer": {
@@ -138,19 +138,19 @@
       "options": [
         {
           "key": "A",
-          "text": "When every resource type has several instances"
+          "text": "When every resource type has multiple instances"
         },
         {
           "key": "B",
-          "text": "Never"
+          "text": "Never, because cycles only indicate delay"
         },
         {
           "key": "C",
-          "text": "Always"
+          "text": "Always, regardless of instance count"
         },
         {
           "key": "D",
-          "text": "When every resource type has exactly one instance"
+          "text": "When each resource has one instance"
         }
       ],
       "answer": {
@@ -631,11 +631,11 @@
       "options": [
         {
           "key": "A",
-          "text": "P2 requests R3; P1 currently holds an instance of R3"
+          "text": "P2 holds R3; P1 is requesting an instance of R3"
         },
         {
           "key": "B",
-          "text": "P2 holds R3; P1 is requesting an instance of R3"
+          "text": "P2 requests R3; P1 currently holds an instance of R3"
         },
         {
           "key": "C",
@@ -648,11 +648,11 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "This reverses request edges (`P → R`) and assignment edges (`R → P`).",
+        "A": "This reverses request edges (`P → R`) and assignment edges (`R → P`).",
         "C": "Outgoing edges from `R` mean ownership; incoming edges mean waiting.",
         "D": "A RAG depicts current state, not pre-emption recovery."
       },
@@ -850,7 +850,7 @@
         },
         {
           "key": "B",
-          "text": "A cycle in a collapsed graph no longer guarantees deadlock"
+          "text": "Cycles no longer guarantee deadlock"
         },
         {
           "key": "C",
@@ -1034,7 +1034,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Equal-priority peers can bounce resources back and forth; pre-empts too often"
+          "text": "Equal peers bounce locks; too many pre-empts"
         },
         {
           "key": "B",

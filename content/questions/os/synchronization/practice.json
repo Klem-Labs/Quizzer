@@ -312,22 +312,22 @@
         },
         {
           "key": "C",
-          "text": "Other CPUs keep running and enter the CS"
+          "text": "It deadlocks all processors immediately"
         },
         {
           "key": "D",
-          "text": "It deadlocks all processors immediately"
+          "text": "Other CPUs still enter the CS"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "B": "The mode has nothing to do with the problem.",
         "A": "They can, but only on the processor that runs the instruction.",
-        "D": "The problem is that nothing stops the others, not that they stop."
+        "C": "The problem is that nothing stops the others, not that they stop."
       },
       "explanationMarkdown": "Disabling interrupts only stops the current processor from switching to another process.",
       "trapTag": "interrupt-disable-smp",
@@ -1068,7 +1068,7 @@
         },
         {
           "key": "C",
-          "text": "Mutual exclusion and progress, not bounded waiting"
+          "text": "Mutex and progress; no bounded waiting"
         },
         {
           "key": "D",
@@ -1254,7 +1254,7 @@
         },
         {
           "key": "B",
-          "text": "It stays correct; swapping `semsignal` order cannot deadlock"
+          "text": "Safe; swapping signals never deadlocks"
         },
         {
           "key": "C",
@@ -1552,7 +1552,7 @@
     },
     {
       "id": "os-synchronization-prac-034",
-      "type": "SCENARIO_DEBUG",
+      "type": "CODE_OUTPUT",
       "difficulty": "HARD",
       "yieldTier": "P0",
       "interviewStyle": "SCENARIO_DEBUG",
@@ -1601,7 +1601,8 @@
       "tags": [
         "synchronization"
       ],
-      "status": "IN_REVIEW"
+      "status": "IN_REVIEW",
+      "language": "c"
     },
     {
       "id": "os-synchronization-prac-035",
@@ -1624,7 +1625,7 @@
       "options": [
         {
           "key": "A",
-          "text": "R2 reads `Num == 2`, skips `S`, and reads alongside a writer"
+          "text": "R2 skips `S` and reads alongside a writer"
         },
         {
           "key": "B",
@@ -1680,7 +1681,7 @@
         },
         {
           "key": "B",
-          "text": "R1 sees `Num == 1`, skips `semsignal(S)`: permanent deadlock"
+          "text": "R1 skips `semsignal(S)` → deadlock"
         },
         {
           "key": "C",
@@ -1840,7 +1841,7 @@
         },
         {
           "key": "B",
-          "text": "`cwait` frees `M`, but P still holds external lock `L`"
+          "text": "`cwait` frees `M`, still holding `L`"
         },
         {
           "key": "C",
@@ -1897,7 +1898,7 @@
         },
         {
           "key": "C",
-          "text": "(I) deadlocks; (II) allows two processes in CS together"
+          "text": "(I) deadlocks; (II) 2 enter CS at once"
         },
         {
           "key": "D",

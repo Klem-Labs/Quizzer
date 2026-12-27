@@ -34,23 +34,23 @@
         },
         {
           "key": "C",
-          "text": "Race via interleaving; `(5, 8)` or `(7, 5)` possible"
+          "text": "`(7, 5)` can occur only on a multiprocessor system"
         },
         {
           "key": "D",
-          "text": "`(7, 5)` can occur only on a multiprocessor system"
+          "text": "Interleaving race: `(5, 8)` or `(7, 5)`"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "Uniprocessor interleaving alone causes races: P1 then P2 gives `(5, 8)`; P2 then P1 gives `(7, 5)`.",
       "distractorRationales": {
         "A": "Context switches interleave statements on 1 CPU, producing timing-dependent results.",
         "B": "Shared memory variables alone suffer race conditions without synchronization.",
-        "D": "Running P2 before P1 on a single CPU already yields `(7, 5)`."
+        "C": "Running P2 before P1 on a single CPU already yields `(7, 5)`."
       },
       "trapTag": "uniprocessor-interleaving-race",
       "tags": [
@@ -192,7 +192,7 @@
         },
         {
           "key": "B",
-          "text": "Mutual exclusion breaks because `ki` stays `0` on retry"
+          "text": "Mutex breaks; `ki` stays `0` on retry"
         },
         {
           "key": "C",
@@ -412,23 +412,23 @@
         },
         {
           "key": "C",
-          "text": "`7`, keeping one slot empty to tell full from empty"
+          "text": "`6`, reserving one slot each for `in` and `out`"
         },
         {
           "key": "D",
-          "text": "`6`, reserving one slot each for `in` and `out`"
+          "text": "`7`, keeping one slot empty as sentinel"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "Without a separate item counter/semaphore, `in == out` means empty, so `(in + 1) % 8 == out` caps occupancy at `n - 1 = 7`.",
       "distractorRationales": {
         "A": "Filling all 8 slots yields `in == out`, indistinguishable from empty.",
         "B": "Separate pointer ownership does not resolve the `in == out` ambiguity.",
-        "D": "Only 1 slot is sacrificed, not 2."
+        "C": "Only 1 slot is sacrificed, not 2."
       },
       "trapTag": "circular-buffer-one-empty-slot",
       "tags": [
@@ -516,7 +516,7 @@
         },
         {
           "key": "B",
-          "text": "Breaks circular wait; strong semaphores stop starving"
+          "text": "Breaks cycle; strong locks stop starving"
         },
         {
           "key": "C",
