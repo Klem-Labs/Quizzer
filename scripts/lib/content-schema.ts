@@ -442,7 +442,9 @@ export const DsaFileSchema = z.object({
 
 export type DsaFile = z.infer<typeof DsaFileSchema>;
 
-export const DAILY_QUIZ_SIZE = 10;
+export const DAILY_CURRENT_COUNT = 9;
+export const DAILY_REVIEW_COUNT = 6;
+export const DAILY_QUIZ_SIZE = DAILY_CURRENT_COUNT + DAILY_REVIEW_COUNT;
 
 /** Every topic needs this many scorable questions. INTERVIEW_ORAL does not count. */
 export const MIN_QUESTIONS_PER_TOPIC = 25;
@@ -458,7 +460,8 @@ export const ScheduleFileSchema = z.object({
           z.strictObject({
             subject: KebabIdSchema,
             topics: z.array(KebabIdSchema).min(1),
-            questionIds: z.array(KebabIdSchema).length(DAILY_QUIZ_SIZE),
+            // Legacy scheduled days have 10 questions; new spiral days have 15 (or 9 on a subject's Day 1).
+            questionIds: z.array(KebabIdSchema).min(DAILY_CURRENT_COUNT).max(DAILY_QUIZ_SIZE),
           }),
         )
         .length(2),

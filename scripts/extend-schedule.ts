@@ -10,7 +10,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  DAILY_QUIZ_SIZE,
+  DAILY_CURRENT_COUNT,
+  DAILY_REVIEW_COUNT,
   DsaFileSchema,
   QuestionBankFileSchema,
   ScheduleFileSchema,
@@ -23,7 +24,8 @@ const ROOT = process.cwd();
 const SCHEDULE_FILE = path.join(ROOT, "content", "schedule", "daily.json");
 /** Rotation order. A subject joins once every topic has enough questions. */
 const SUBJECTS = ["os", "dbms", "cn", "oops"];
-const TOPICS_PER_QUIZ = 2;
+/** Recent window of prior topics that supply the first half of review questions. */
+const RECENT_TOPIC_WINDOW = 3;
 /** Types the quiz screen can show. */
 const QUIZ_TYPES = new Set(["MCQ_SINGLE", "MSQ_MULTI", "NUMERICAL", "CODE_OUTPUT"]);
 

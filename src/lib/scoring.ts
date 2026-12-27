@@ -1,9 +1,9 @@
 import { addDays } from "./day";
 
-/** Points for each correct answer in a ranked daily quiz (50 for a full score). */
+/** Points for each correct answer in a ranked daily quiz (75 for a full 15-question quiz). */
 export const POINTS_PER_CORRECT = 5;
 /** Points for each scheduled DSA problem verified on LeetCode. */
-export const POINTS_PER_DSA = 25;
+export const POINTS_PER_DSA = 40;
 
 /**
  * Streaks count consecutive days with a submitted quiz or a solved DSA problem.

@@ -49,7 +49,7 @@ const NOTES_ROOT = path.join(process.cwd(), "notes");
 const QUESTIONS_ROOT = path.join(process.cwd(), "content", "questions");
 
 /** Questions drawn from the bank for one topic quiz attempt. */
-export const TOPIC_QUIZ_SIZE = 10;
+export const TOPIC_QUIZ_SIZE = 15;
 
 const QUIZ_TYPES = new Set(["MCQ_SINGLE", "MSQ_MULTI", "NUMERICAL", "CODE_OUTPUT"]);
 
@@ -538,12 +538,14 @@ export function getDailyQuizzes(day: string): Quiz[] {
   const quizzes = (getScheduleDay(day)?.quizzes ?? []).map((entry) => {
     const questions = getQuestionsByIds(entry.questionIds);
     const topics = getTopicLinks(entry.subject, entry.topics);
+    const description =
+      topics.length > 2
+        ? `${questions.length} questions: ${topics[0].name} + ${topics.length - 1} review topic${topics.length - 1 === 1 ? "" : "s"}.`
+        : `${questions.length} questions on ${topics.map((t) => t.name).join(" and ")}.`;
     return {
       id: dailyQuizId(day, entry.subject),
       title: `${SUBJECT_META[entry.subject].short} Quiz, ${formatDay(day)}`,
-      description: `${questions.length} questions on ${topics
-        .map((t) => t.name)
-        .join(" and ")}.`,
+      description,
       kind: "daily" as const,
       day,
       subject: entry.subject,
