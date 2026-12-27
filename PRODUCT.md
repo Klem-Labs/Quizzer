@@ -31,7 +31,7 @@ Unlike generic prep sites with unverified question dumps or ad-hoc study groups,
 - **Source-of-truth constraint:** Git study notes and quiz definitions remain the canonical authoring source of truth; PostgreSQL mirrors published snapshots.
 - **Responsive requirement:** Studying notes and taking quizzes must work smoothly on phones, not just laptops.
 - **Existing app state:** The dashboard, schedule, notes, quizzes, revision, DSA, leaderboard and account pages work with real data. Audio mock interviews have screens but no backend.
-- **Decided:** Accounts are invite-only. A ranked quiz gives 5 points per correct answer and a DSA solve gives 25. Streaks count days with a submitted quiz or a DSA solve.
+- **Decided:** Accounts are invite-only. A ranked quiz gives 5 points per correct answer and a DSA solve gives 40. Streaks count days with a submitted quiz or a DSA solve.
 - **Undecided facts:** Whether the app will later open beyond a cohort, and how forgotten passwords are recovered.
 
 ## Brand Commitments
@@ -44,7 +44,7 @@ Unlike generic prep sites with unverified question dumps or ad-hoc study groups,
   - DBMS (`notes/dbms/`): 46 Markdown files across 12 topics with `_subject.json`.
   - Computer Networks (`notes/cn/`): 46 Markdown files across 10 topics with `_subject.json`.
   - OOPS and DSA notes do not exist yet.
-- **Questions and quizzes:** 825 scored and 33 oral questions under `content/questions/`, 131 DSA problems under `content/dsa/`, and a daily schedule under `content/schedule/`. Legacy OS Markdown quizzes remain under `quizzes/os/`.
+- **Questions and quizzes:** 1,210 scored and 33 oral questions under `content/questions/` (OS 420, DBMS 445, CN 345), 161 DSA problems under `content/dsa/`, and a daily schedule under `content/schedule/` (15-question spiral days: 9 current + 6 review for newly generated days; legacy 10-question days kept intact). Legacy OS Markdown quizzes remain under `quizzes/os/`.
 - **Docs:** `README.md`, `notes/README.md`, and `docs/architecture.md`.
 - **Absences not to fabricate:** No testimonials, user counts, placement outcomes or benchmarks exist.
 
