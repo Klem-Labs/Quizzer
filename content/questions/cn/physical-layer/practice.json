@@ -1229,22 +1229,22 @@
         },
         {
           "key": "C",
-          "text": "Synchronous time division mux"
+          "text": "Start/stop byte framing"
         },
         {
           "key": "D",
-          "text": "Start/stop byte framing"
+          "text": "Synchronous time-division multiplexing"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "FDM requires guard bands between neighboring frequency ranges.",
         "B": "Statistical TDM attaches a source address header to every slot.",
-        "D": "Start/stop framing adds 2+ overhead bits per byte and does not multiplex four sources."
+        "C": "Start/stop framing adds 2+ overhead bits per byte and does not multiplex four sources."
       },
       "explanationMarkdown": "When all sources transmit continuously, synchronous TDM leaves no empty slots and needs no per-slot addresses because slot position identifies the source.",
       "trapTag": "sync-tdm-best-fit",

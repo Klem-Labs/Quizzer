@@ -1213,7 +1213,7 @@
         },
         {
           "key": "B",
-          "text": "Reject the frame as corrupted for ARQ"
+          "text": "Forward it unchanged to the IP layer"
         },
         {
           "key": "C",
@@ -1221,18 +1221,18 @@
         },
         {
           "key": "D",
-          "text": "Forward it unchanged to the IP layer"
+          "text": "Reject the frame as corrupted for ARQ"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Interpreting the check value as a bit-position index is a Hamming-code property, not standard CRC recovery.",
-        "C": "A nonzero CRC remainder proves corruption regardless of any single parity bit.",
-        "D": "Delivering corrupted frames wastes upper-layer work and violates data-link error detection."
+        "B": "Delivering corrupted frames wastes upper-layer work and violates data-link error detection.",
+        "C": "A nonzero CRC remainder proves corruption regardless of any single parity bit."
       },
       "explanationMarkdown": "A valid CRC codeword divides evenly by the generator (remainder 0). A nonzero remainder indicates error detection; the link layer drops it and lets ARQ retransmit.",
       "trapTag": "crc-receiver-action",

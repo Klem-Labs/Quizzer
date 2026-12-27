@@ -1520,7 +1520,7 @@
       "options": [
         {
           "key": "A",
-          "text": "`203.0.113.64/28`"
+          "text": "`203.0.113.96/28`"
         },
         {
           "key": "B",
@@ -1528,7 +1528,7 @@
         },
         {
           "key": "C",
-          "text": "`203.0.113.96/28`"
+          "text": "`203.0.113.64/28`"
         },
         {
           "key": "D",
@@ -1537,12 +1537,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "`.64`–`.95` is already assigned to the 28-host team (`/27`).",
         "B": "`.96/27` covers 32 addresses (`.96`–`.127`), oversizing a 12-host need when `/28` fits 14 hosts.",
+        "C": "`.64`–`.95` is already assigned to the 28-host team (`/27`).",
         "D": "`.80` falls inside the 28-host team's `.64`–`.95` block."
       },
       "explanationMarkdown": "Largest-first VLSM: 50 hosts → `/26` (`.0`–`.63`, 62 usable); 28 hosts → `/27` (`.64`–`.95`, 30 usable); 12 hosts → `/28` (`.96`–`.111`, 14 usable). `.112/28` stays free.",
@@ -1636,22 +1636,22 @@
         },
         {
           "key": "C",
-          "text": "Use `/31` for the two router endpoints"
+          "text": "Use `/28` to reserve space for hubs"
         },
         {
           "key": "D",
-          "text": "Use `/28` to reserve space for hubs"
+          "text": "Use `/31` for the two router endpoints"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "`/29` contains 8 addresses, wasting 6 addresses instead of saving any.",
         "B": "`/32` provides only 1 address, which cannot uniquely label two distinct router interfaces.",
-        "D": "`/28` contains 16 addresses, hugely oversizing a 2-endpoint router link."
+        "C": "`/28` contains 16 addresses, hugely oversizing a 2-endpoint router link."
       },
       "explanationMarkdown": "Normally prefixes longer than `/30` leave fewer than 2 usable hosts. RFC 3021 makes an exception allowing a `/31` (2 addresses, no separate network/broadcast) on point-to-point router links.",
       "trapTag": "rfc-3021-slash-31",
@@ -2093,22 +2093,22 @@
         },
         {
           "key": "C",
-          "text": "Private ends at `172.31.255.255`; `.32` is public"
+          "text": "`172.32.1.5` is reserved for loopback tests"
         },
         {
           "key": "D",
-          "text": "`172.32.1.5` is reserved for loopback tests"
+          "text": "Private ends at `172.31.255.255`; `.32` is public"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "`172.16.0.0` through `172.31.255.255` (16 Class B blocks) are private.",
         "B": "`172.0`–`172.15` are public addresses; the private range begins at `172.16.0.0`.",
-        "D": "Loopback is the `127.0.0.0/8` range, not `172.32`."
+        "C": "Loopback is the `127.0.0.0/8` range, not `172.32`."
       },
       "explanationMarkdown": "`172.16.0.0/12` spans exactly 16 second-octet values: `172.16` through `172.31`. `172.32.1.5` lies outside it and is a public IP.",
       "trapTag": "rfc1918-172-boundary",
