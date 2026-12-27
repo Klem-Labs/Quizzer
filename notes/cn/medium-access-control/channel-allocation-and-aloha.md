@@ -42,6 +42,14 @@ Time is divided into slots, each long enough for one frame. A station may begin 
 > | Throughput | $S = Ge^{-2G}$ | $S = Ge^{-G}$ |
 > | Best load | $G = 0.5$ | $G = 1$ |
 > | Maximum throughput | $1/(2e) \approx 18.4\%$ | $1/e \approx 36.8\%$ |
+>
+> **Worked example (100 kbps channel, 1000-bit frames):** Maximum raw rate is $100000 / 1000 = 100$ frames/s.
+>
+> | Offered load $G$ | Pure ALOHA $S = Ge^{-2G}$ | Pure throughput | Slotted ALOHA $S = Ge^{-G}$ | Slotted throughput |
+> | --- | --- | --- | --- | --- |
+> | 0.5 | 18.39% (**peak**) | 18.39 kbps (18.39 frames/s) | 30.33% | 30.33 kbps (30.33 frames/s) |
+> | 1.0 | 13.53% | 13.53 kbps (13.53 frames/s) | 36.79% (**peak**) | 36.79 kbps (36.79 frames/s) |
+> | 2.0 | 3.66% | 3.66 kbps (3.66 frames/s) | 27.07% | 27.07 kbps (27.07 frames/s) |
 
 ## Key facts
 

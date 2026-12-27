@@ -35,6 +35,16 @@ All database operations within the same transaction must have the same timestamp
 
 **[Added] Thomas' write rule:** if TS(T) ≥ read_TS(X) but TS(T) < write_TS(X), the write is obsolete and is ignored instead of aborting T.
 
+**[Added] Trace:** Let `TS(T1) = 10`, `TS(T2) = 20`, initially `read_TS(X) = 0`, `write_TS(X) = 0`:
+
+| Step | Operation | `read_TS(X)` | `write_TS(X)` | Basic TO | Thomas' write rule |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `T1: R(X)` | 10 | 0 | Allowed | Allowed |
+| 2 | `T2: W(X)` | 10 | 20 | Allowed (`20 ≥ 10, 20 ≥ 0`) | Allowed |
+| 3 | `T1: W(X)` | 10 | 20 | **Abort `T1`** (`10 < 20`) | **Ignore `W1(X)`** (`10 ≥ 10` and `10 < 20`); `T1` continues |
+
+Ignoring `W1(X)` gives the same final state as the serial order `T1 → T2`, where `T2`'s write would have overwritten `T1`'s anyway.
+
 ## Optimistic methods
 
 Optimistic methods are based on the assumption that the majority of database operations do not conflict. A transaction is executed without restrictions until it is committed. Each transaction moves through two or three phases:

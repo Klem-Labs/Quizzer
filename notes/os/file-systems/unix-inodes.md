@@ -54,6 +54,18 @@ The total number of data blocks in a file depends on the capacity of the fixed-s
 >
 > $$\text{Maximum file size} = (d + k + k^2 + k^3) \times \text{block size}$$
 
+### Worked example: 4 KB block with 4-byte (32-bit) pointers
+
+> **[Added]** Placement OAs commonly use 32-bit (4-byte) block pointers with a 4 KB ($4096$-byte) block size and 12 direct pointers ($d = 12$). Here, pointers per block $k = 4096 / 4 = 1024 = 2^{10}$.
+
+| Level | Number of data blocks | Size | Exact bytes |
+| --- | --- | --- | --- |
+| Direct | $12$ | 48 KB | 49,152 |
+| Single indirect | $1024$ | 4 MB | 4,194,304 |
+| Double indirect | $1024^2 = 1{,}048{,}576$ | 4 GB | 4,294,967,296 |
+| Triple indirect | $1024^3 = 1{,}073{,}741{,}824$ | 4 TB | 4,398,046,511,104 |
+| **Total** | **$1{,}074{,}791{,}436$** | **≈ 4.00 TB** (4,100.004 GB) | **4,402,345,721,856** |
+
 ## Key facts
 
 - The i-node has 12 direct, 1 single indirect, 1 double indirect and 1 triple indirect address.

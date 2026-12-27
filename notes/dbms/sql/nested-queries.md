@@ -100,6 +100,36 @@ WHERE EXISTS (SELECT * FROM department d WHERE d.manager_no = e.eno);
 
 This returns the employees who manage a department.
 
+## NOT IN with NULL vs NOT EXISTS
+
+**[Added]** Given **emp** `{(1, 'Ana'), (2, 'Bala'), (3, 'Sudha')}` and **mgr** `{(1), (NULL)}`:
+
+```sql
+-- Returns 0 rows because of NULL in the subquery!
+SELECT eno, name
+FROM   emp
+WHERE  eno NOT IN (SELECT eno FROM mgr);
+```
+
+`2 NOT IN (1, NULL)` expands to `2 <> 1 AND 2 <> NULL`, which evaluates to `TRUE AND UNKNOWN = UNKNOWN`, so **no rows are returned**.
+
+| ENO | Name |
+| --- | --- |
+| *(0 rows)* | |
+
+Use **`NOT EXISTS`** (or add `WHERE eno IS NOT NULL` inside `NOT IN`):
+
+```sql
+SELECT e.eno, e.name
+FROM   emp e
+WHERE  NOT EXISTS (SELECT 1 FROM mgr m WHERE m.eno = e.eno);
+```
+
+| ENO | Name |
+| --- | --- |
+| 2 | Bala |
+| 3 | Sudha |
+
 ## Key facts
 
 - A non-correlated subquery runs once. A correlated subquery logically runs once per outer row.

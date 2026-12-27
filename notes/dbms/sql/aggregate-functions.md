@@ -66,6 +66,45 @@ GROUP BY branch_name
 HAVING AVG(balance) > 1200;
 ```
 
+**[Added] Worked example — `WHERE` vs `HAVING` order of evaluation:** Given **account**:
+
+| acc_no | branch_name | balance |
+| --- | --- | --- |
+| 1 | Downtown | 500 |
+| 2 | Downtown | 1500 |
+| 3 | Brighton | 1100 |
+| 4 | Brighton | 1300 |
+| 5 | Mianus | 800 |
+| 6 | Mianus | 1800 |
+
+```sql
+-- HAVING only: averages all rows per branch first
+SELECT branch_name, AVG(balance) AS avg_bal
+FROM   account
+GROUP BY branch_name
+HAVING AVG(balance) > 1200;
+```
+
+| branch_name | avg_bal |
+| --- | --- |
+| Mianus | 1300 |
+
+```sql
+-- WHERE + HAVING: drops rows < 1000 BEFORE grouping, changing the averages
+SELECT branch_name, AVG(balance) AS avg_bal
+FROM   account
+WHERE  balance >= 1000
+GROUP BY branch_name
+HAVING AVG(balance) > 1200;
+```
+
+| branch_name | avg_bal |
+| --- | --- |
+| Downtown | 1500 |
+| Mianus | 1800 |
+
+Downtown (`(500 + 1500) / 2 = 1000`) failed `HAVING` in the first query, but once `WHERE` removes `500`, its average becomes `1500` and it passes. Brighton stays excluded because `1200` is not strictly greater than `1200`.
+
 ## Key facts
 
 - All aggregates except `COUNT(*)` ignore NULLs.

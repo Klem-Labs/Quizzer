@@ -122,6 +122,19 @@ The free blocks, in order, are 8M, 12M, 22M, 18M, 8M (just after the last alloca
 
 > **[Added]** Worst fit would also choose the 36M block here. The figure's label "14 K" should read 14 M.
 
+**Multi-request comparison (First fit vs Best fit vs Worst fit):**
+
+> **[Added]** Given free partitions `[100, 500, 200, 300, 600]` KB and sequential process requests `212 KB, 417 KB, 112 KB, 426 KB`:
+
+| Request | First fit | Best fit | Worst fit |
+| --- | --- | --- | --- |
+| 212 KB | 500 KB (leaves 288 KB) | 300 KB (leaves 88 KB) | 600 KB (leaves 388 KB) |
+| 417 KB | 600 KB (leaves 183 KB) | 500 KB (leaves 83 KB) | 500 KB (leaves 83 KB) |
+| 112 KB | 288 KB (leaves 176 KB) | 200 KB (leaves 88 KB) | 388 KB (leaves 276 KB) |
+| 426 KB | **Must wait** (max hole 300 KB) | 600 KB (leaves 174 KB) | **Must wait** (max hole 300 KB) |
+
+Even though total remaining free memory before the 426 KB request is **959 KB** (100 + 500 + 200 + 300 + 600 − 212 − 417 − 112), both First fit and Worst fit fail due to **external fragmentation** — no single hole is large enough. Best fit succeeds here, though on other request sequences it can fragment memory into many unusable tiny holes.
+
 ### Advantages of dynamic partitioning
 
 1. Memory utilization is generally better, as partitions are created dynamically.

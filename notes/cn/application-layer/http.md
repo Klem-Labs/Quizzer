@@ -52,6 +52,34 @@ One TCP connection carries several requests and responses. This reduces congesti
 > - Persistent, without pipelining: $1 + 11 = 12$ RTTs
 > - Persistent, with pipelining: $1 + 1 + 1 = 3$ RTTs
 
+**[Added]** **Raw HTTP/1.1 request and response:**
+
+```http
+GET /index.html HTTP/1.1
+Host: example.com
+User-Agent: Mozilla/5.0
+Accept: text/html
+Connection: keep-alive
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Content-Length: 1256
+Connection: keep-alive
+
+<!doctype html><html>...</html>
+```
+
+**[Added]** **RTT comparison (1 HTML + 5 small images on the same server, ignoring transmission time):**
+
+| Mode | Formula ($N = 5$ images) | Total RTTs | Breakdown |
+| --- | --- | --- | --- |
+| Non-persistent (serial) | $2(1 + N)$ | **12 RTTs** | 2 RTTs per object (1 TCP + 1 req/res) |
+| Non-persistent (5 parallel connections) | $2 + 2$ | **4 RTTs** | 2 RTTs for HTML + 2 RTTs for all 5 images in parallel |
+| Persistent (no pipelining) | $1 + (1 + N)$ | **7 RTTs** | 1 TCP + 1 HTML + 5 sequential image RTTs |
+| Persistent (with pipelining) | $1 + 1 + 1$ | **3 RTTs** | 1 TCP + 1 HTML + 1 RTT for all 5 pipelined images |
+
 ## Proxy servers
 
 A **proxy server** keeps copies of recent responses. If it can answer a request from its copies, the original server is not contacted. This reduces the load on the server, the traffic and the delay.

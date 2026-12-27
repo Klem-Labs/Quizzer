@@ -17,6 +17,16 @@ A link often has far more capacity than one pair of nodes can use. **Multiplexin
 FDM is possible when the bandwidth of the medium is greater than the total bandwidth of the signals. Each source is given its own **frequency range**, and all of them transmit at the same time. Unused gaps, called **guard bands**, separate neighbouring ranges to prevent overlap. Cable TV is an example.
 
 > **[Added]** For $n$ channels, there are $n-1$ guard bands. Four 4 kHz channels with 1 kHz guard bands need $4 \times 4 + 3 \times 1 = 19$ kHz.
+>
+> **Worked FDM example:** Multiplex 5 voice channels of 4 kHz each with 1 kHz guard bands starting at 0 kHz. Total bandwidth is $5 \times 4 + (5 - 1) \times 1 = 24$ kHz:
+>
+> | Channel | Frequency band (kHz) | Guard band after (kHz) |
+> | --- | --- | --- |
+> | 1 | 0–4 | 4–5 |
+> | 2 | 5–9 | 9–10 |
+> | 3 | 10–14 | 14–15 |
+> | 4 | 15–19 | 19–20 |
+> | 5 | 20–24 | — |
 
 ## Time division multiplexing (TDM)
 
@@ -37,6 +47,16 @@ Slots are given out dynamically to the sources that have data, so none are waste
 | What is divided | Frequency | Time, in fixed slots | Time, on demand |
 | Idle source | Its band is unused | Its slot is sent empty | No slot is used |
 | Overhead | Guard bands | Synchronization | An address in each slot |
+
+> **[Added]** **Worked synchronous TDM example:** Four sources each generate 2 kbps, and the multiplexer interleaves **1 byte (8 bits)** per source per frame.
+>
+> | Quantity | Calculation | Value |
+> | --- | --- | --- |
+> | Data bits per frame | $4 \times 8$ | 32 bits (4 slots) |
+> | Frame rate | $2000 / 8$ | 250 frames/s |
+> | Frame duration | $1 / 250\text{ s}$ | 4 ms (1 ms per slot) |
+> | Output bitrate (no sync bit) | $32 \times 250$ | 8 kbps |
+> | Output bitrate (+1 sync bit/frame) | $(32 + 1) \times 250$ | 8.25 kbps |
 
 ## Key facts
 

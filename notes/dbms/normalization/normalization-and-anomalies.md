@@ -85,6 +85,36 @@ Suppose we want to change the course number of Sales from C9201 to C8686 in the 
 
 > **[Corrected]** The source names S43 as the tuple that is not updated. S43 takes Accounts. The other Sales student is S40.
 
+## Lossy vs lossless decomposition
+
+**[Added]** A decomposition of $R$ into $R_1$ and $R_2$ is **lossless** if $R_1 \bowtie R_2 = R$ with no extra (**spurious**) tuples. For binary decomposition, it is guaranteed lossless if and only if $(R_1 \cap R_2) \to R_1$ or $(R_1 \cap R_2) \to R_2$ holds (i.e. the common attributes form a super key of at least one table).
+
+**Lossy decomposition example:** Given $R(S, P, D)$ with no FD on $D$:
+
+| S | P | D |
+| --- | --- | --- |
+| S1 | P1 | D1 |
+| S1 | P2 | D2 |
+| S2 | P1 | D2 |
+
+Split into $R_1(S, D) = \{(S1, D1), (S1, D2), (S2, D2)\}$ and $R_2(D, P) = \{(D1, P1), (D2, P1), (D2, P2)\}$. Natural join $R_1 \bowtie R_2$ on `D` produces **5 rows**:
+
+| S | P | D | Status |
+| --- | --- | --- | --- |
+| S1 | P1 | D1 | Original |
+| S1 | P1 | D2 | **Spurious** |
+| S1 | P2 | D2 | Original |
+| S2 | P1 | D2 | Original |
+| S2 | P2 | D2 | **Spurious** |
+
+Because `D` is not a key in either $R_1$ or $R_2$, rows sharing `D2` cross-multiply and invent two false tuples.
+
+**Lossless decomposition example:** Given $ED(EId, EName, DId, DName)$ with $EId \to EName, DId$ and $DId \to DName$:
+
+- Split into $ED_1(EId, EName, DId)$ and $ED_2(DId, DName)$.
+- Common attribute `DId` is a key of $ED_2$ ($DId \to DName$).
+- For rows `{(1, Ana, 10, CS), (2, Bala, 10, CS), (3, Sudha, 20, EE)}`, joining $ED_1 \bowtie ED_2$ returns those exact **3 rows** and zero spurious tuples.
+
 ## Key facts
 
 - Redundancy causes insertion, deletion and updation anomalies.

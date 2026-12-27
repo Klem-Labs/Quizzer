@@ -136,6 +136,40 @@ SELECT * FROM class1 FULL OUTER JOIN info1 USING (sid);
 
 > **[Added]** MySQL has no FULL OUTER JOIN. It is written there as a UNION of a left and a right outer join.
 
+## Outer join filter trap: ON vs WHERE
+
+**[Added]** Using the `Class` and `Info` tables above, compare filtering `i.city = 'Delhi'` inside `WHERE` versus inside `ON`:
+
+**Trap — filter in `WHERE` (turns the LEFT JOIN into an INNER JOIN):**
+
+```sql
+SELECT c.sid, c.name, i.city
+FROM   class c LEFT JOIN info i
+ON     c.sid = i.sid
+WHERE  i.city = 'Delhi';
+```
+
+| SID | Name | City |
+| --- | --- | --- |
+| 12 | Bala | Delhi |
+
+`WHERE` runs after the join. Rows padded with `NULL` (like Adam) fail `NULL = 'Delhi'` and are dropped.
+
+**Fix — filter in `ON` (preserves all left rows):**
+
+```sql
+SELECT c.sid, c.name, i.city
+FROM   class c LEFT JOIN info i
+ON     c.sid = i.sid AND i.city = 'Delhi';
+```
+
+| SID | Name | City |
+| --- | --- | --- |
+| 11 | Ana | NULL |
+| 12 | Bala | Delhi |
+| 13 | Sudha | NULL |
+| 14 | Adam | NULL |
+
 ## Key facts
 
 - An inner join drops dangling tuples. Outer joins keep them and pad with NULL.

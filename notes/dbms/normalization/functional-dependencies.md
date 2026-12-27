@@ -74,6 +74,39 @@ An attribute that does not appear on the right-hand side of any FD must be part 
 
 > **[Corrected]** The source says that such an attribute appears in "any one" of the candidate keys. It is in all of them, since nothing else determines it.
 
+## Finding all candidate keys (L / M / R classification)
+
+**[Added]** Partition attributes into three groups based on where they appear in the FDs:
+
+- **L (left only):** must be in **every** candidate key (nothing determines them).
+- **R (right only):** never needed in a minimal candidate key (they do not help determine anything else).
+- **M (both sides):** add one or more to the L-core until the closure covers all attributes.
+
+**Example:** $R(A, B, C, D)$ with $F = \{AB \to C,\ C \to B,\ C \to D\}$.
+
+- **L** = $\{A\}$ (core), **M** = $\{B, C\}$, **R** = $\{D\}$.
+- Check core alone: $A^+ = \{A\}$ (not all attributes).
+- Add one attribute from M:
+  - $AB^+ = \{A, B, C, D\}$ → **candidate key** `AB`.
+  - $AC^+ = \{A, C, B, D\}$ → **candidate key** `AC`.
+- Both candidate keys are found; no superset of `AB` or `AC` needs checking.
+
+## Minimal (canonical) cover
+
+**[Added]** A **minimal cover** $F_c$ is an equivalent FD set with three steps:
+
+1. Split right-hand sides into single attributes.
+2. Remove extraneous attributes from left-hand sides.
+3. Remove redundant FDs (an FD $X \to Y$ is redundant if $Y \in X^+$ using the remaining FDs).
+
+**Example:** $F = \{A \to BC,\ B \to C,\ A \to B,\ AC \to D\}$.
+
+1. **Singleton RHS:** $\{A \to B,\ A \to C,\ B \to C,\ AC \to D\}$ (duplicate $A \to B$ merged).
+2. **Extraneous LHS:** In $AC \to D$, check $A^+$ under step 1: $A^+ = \{A, B, C, D\}$ already contains $D$ (since $A \to C$ holds), so $C$ is extraneous. Replace $AC \to D$ with $A \to D$: $\{A \to B,\ A \to C,\ B \to C,\ A \to D\}$.
+3. **Redundant FDs:** Dropping $A \to C$ still gives $A^+ = \{A, B, C, D\}$ via $A \to B$ and $B \to C$, so $A \to C$ is redundant. None of the other three is redundant.
+
+**Minimal cover:** $F_c = \{A \to B,\ B \to C,\ A \to D\}$.
+
 ## Key facts
 
 - A → B means that each value of A is associated with exactly one value of B.

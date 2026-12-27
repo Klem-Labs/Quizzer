@@ -88,6 +88,20 @@ A **foreign key** is a column or group of columns that provides connectivity bet
 
 For any value in a foreign key column, a corresponding value should exist in the linked table. An incorrect insertion or deletion destroys the relationship between the two tables. The formal rules are in [Integrity Constraints](./integrity-constraints.md#referential-integrity).
 
+## Counting super keys
+
+**[Added]** For a relation with $n$ attributes, a single candidate key $K$ of size $k$ generates $2^{n-k}$ super keys (every subset of the remaining $n - k$ attributes can be added to $K$). With multiple candidate keys, use **inclusion–exclusion** so super keys containing more than one candidate key are not counted twice.
+
+**Example:** On $R(A, B, C, D)$ ($n = 4$):
+
+| Candidate keys | Calculation | Super keys |
+| --- | --- | --- |
+| $\{A\}$ | $2^{4-1}$ | **8** |
+| $\{A\}, \{B\}$ (disjoint) | $2^{3} + 2^{3} - 2^{4-2} = 8 + 8 - 4$ | **12** |
+| $\{A, B\}, \{B, C\}$ (overlapping) | $2^{4-2} + 2^{4-2} - 2^{4-3} = 4 + 4 - 2$ | **6** |
+
+Notice that for $\{A, B\}$ and $\{B, C\}$, their union is $\{A, B, C\}$ (size 3, not 4), so the overlap term is $2^{4-3} = 2$: $\{A, B, C\}$ and $\{A, B, C, D\}$.
+
 ## Key facts
 
 - Primary key ⊆ candidate keys ⊆ super keys.

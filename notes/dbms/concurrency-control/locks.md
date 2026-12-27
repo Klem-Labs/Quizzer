@@ -65,6 +65,20 @@ A lock can have three states: unlocked, shared (READ) and exclusive (WRITE).
 1. The resulting transaction schedule may not be serializable. This is solved by [two-phase locking](./two-phase-locking.md).
 2. The schedule may create [deadlocks](./deadlocks.md). These are handled by detection and prevention techniques.
 
+### Lock-upgrade deadlock example
+
+**[Added]** Even two transactions accessing a single item `X` can deadlock (including under strict 2PL) when both acquire a shared lock and later try to upgrade to an exclusive lock:
+
+| Step | `T1` | `T2` | Lock state of `X` |
+| --- | --- | --- | --- |
+| 1 | `S(X)` — granted | | Shared: `{T1}` |
+| 2 | | `S(X)` — granted | Shared: `{T1, T2}` |
+| 3 | `R1(X)` | `R2(X)` | Shared: `{T1, T2}` |
+| 4 | `X(X)` (upgrade) — **waits** for `T2` | | Shared: `{T1, T2}`; `T1` waiting |
+| 5 | | `X(X)` (upgrade) — **waits** for `T1` | **Deadlock:** `T1 ↔ T2` |
+
+`T1` cannot upgrade while `T2` holds `S(X)`, and `T2` cannot upgrade while `T1` holds `S(X)`.
+
 ## Key facts
 
 - Only shared locks are compatible with each other.

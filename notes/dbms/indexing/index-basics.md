@@ -81,6 +81,21 @@ If the deleted record was the only one with its search key value, the index is u
 - **Dense index:** if the search key value does not appear in the index, it is inserted.
 - **Sparse index** with an entry for each block: no change is needed unless a new block is created. In that case, the first search key value appearing in the new block is inserted into the index.
 
+## Dense vs sparse: worked numerical
+
+**[Added]** Given an ordered file of $r = 30{,}000$ fixed-length records ($R = 100\text{ B}$), block size $B = 1{,}024\text{ B}$, search key $K = 9\text{ B}$, and block pointer $P = 6\text{ B}$:
+
+- Data file (unspanned): $bfr = \lfloor 1{,}024 / 100 \rfloor = 10$, so $b = \lceil 30{,}000 / 10 \rceil = 3{,}000$ blocks.
+- Index entry size: $E = 9 + 6 = 15\text{ B}$, so index blocking factor $bfr_i = \lfloor 1{,}024 / 15 \rfloor = 68$ entries/block.
+
+| Search method | Index entries | Index blocks ($b_i$) | Worst-case block accesses |
+| --- | --- | --- | --- |
+| Binary search on data file (no index) | — | — | $\lceil \log_2 3{,}000 \rceil = \mathbf{12}$ |
+| Dense index (1 entry per record) | $30{,}000$ | $\lceil 30{,}000 / 68 \rceil = 442$ | $\lceil \log_2 442 \rceil + 1 = 9 + 1 = \mathbf{10}$ |
+| Sparse index (1 entry per block) | $3{,}000$ | $\lceil 3{,}000 / 68 \rceil = 45$ | $\lceil \log_2 45 \rceil + 1 = 6 + 1 = \mathbf{7}$ |
+
+The `+ 1` is the final block access to fetch the actual data block pointed to by the matching index entry.
+
 ## Key facts
 
 - A sparse index needs a file ordered on the search key.

@@ -113,6 +113,43 @@ The buffer size is enforced using another counting semaphore, `e`, for the numbe
 
 > **[Corrected]** In the source, both processes wait on `e` and signal `e`, and `n` does not appear as a semaphore. That version never stops the consumer from reading an empty buffer. The producer must signal `n`, and the consumer must wait on `n`. The buffer size is written as `size` here because `n` is the semaphore.
 
+### C implementation and deadlock trap
+
+> **[Added]** Using the common textbook names `empty` (initialized to `BUFFER_SIZE`), `full` (initialized to `0`), and `mutex` (initialized to `1`):
+
+```c
+#include <semaphore.h>
+
+#define BUFFER_SIZE 8
+
+int buffer[BUFFER_SIZE];
+int in = 0, out = 0;
+sem_t empty;   /* initialized to BUFFER_SIZE */
+sem_t full;    /* initialized to 0 */
+sem_t mutex;   /* initialized to 1 */
+
+void produce(int item) {
+    sem_wait(&empty);          /* 1. wait for a free slot first */
+    sem_wait(&mutex);          /* 2. lock the buffer */
+    buffer[in] = item;
+    in = (in + 1) % BUFFER_SIZE;
+    sem_post(&mutex);
+    sem_post(&full);
+}
+
+int consume(void) {
+    sem_wait(&full);           /* 1. wait for an item first */
+    sem_wait(&mutex);          /* 2. lock the buffer */
+    int item = buffer[out];
+    out = (out + 1) % BUFFER_SIZE;
+    sem_post(&mutex);
+    sem_post(&empty);
+    return item;
+}
+```
+
+**Why reversing `wait(mutex)` and `wait(empty)` deadlocks:** Suppose the buffer is **full** (`empty = 0`). If the producer calls `sem_wait(&mutex)` **before** `sem_wait(&empty)`, it acquires `mutex` (`0`) and then blocks on `empty`. When the consumer runs to free a slot, it blocks on `sem_wait(&mutex)` — neither process can ever wake the other. The symmetric deadlock occurs if the consumer reverses `wait(full)` and `wait(mutex)` on an empty buffer.
+
 ## Key facts
 
 - The producer waits on `e` (empty slots) and signals `n` (items). The consumer does the reverse.

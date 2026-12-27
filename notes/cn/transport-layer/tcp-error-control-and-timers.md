@@ -53,6 +53,17 @@ A timer that is too short causes needless retransmissions. One that is too long 
 >
 > with $\alpha = 1/8$. **Karn's algorithm** ignores RTT samples from segments that were retransmitted, because it is unclear which copy was acknowledged.
 
+**[Added]** The variation estimate updates with $\beta = 1/4$ (using the previous `SRTT` before updating it, per RFC 6298):
+
+$$\text{RTTVAR} = (1-\beta)\,\text{RTTVAR} + \beta \cdot |\text{SRTT} - \text{RTT sample}|$$
+
+**Worked RTO example:** Start with $\text{SRTT} = 100$ ms and $\text{RTTVAR} = 20$ ms:
+
+| New sample | $|\text{SRTT} - \text{sample}|$ | Updated `RTTVAR` | Updated `SRTT` | New `RTO` (`SRTT + 4 × RTTVAR`) |
+| --- | --- | --- | --- | --- |
+| `140` ms | `40` ms | $0.75(20) + 0.25(40) = 25$ ms | $0.875(100) + 0.125(140) = 105$ ms | $105 + 4(25) = \mathbf{205}$ **ms** |
+| `110` ms | `5` ms | $0.75(25) + 0.25(5) = 20$ ms | $0.875(105) + 0.125(110) = 105.625$ ms | $105.625 + 4(20) = \mathbf{185.625}$ **ms** |
+
 ## Key facts
 
 - TCP uses the checksum, acknowledgements and timeouts for error control.

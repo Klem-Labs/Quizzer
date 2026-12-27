@@ -52,6 +52,8 @@ Variable-length records are used, but spanning is not employed. There is wasted 
 | Record size limited by block | **[Added]** Yes | No | Yes |
 
 > **[Added]** With fixed blocking, the number of records per block is $\lfloor B / R \rfloor$ and the waste per block is $B - \lfloor B / R \rfloor \times R$, where $B$ is the block size and $R$ is the record size.
+>
+> **Example:** For $B = 1024$ bytes and $R = 300$ bytes, each block holds $\lfloor 1024 / 300 \rfloor = 3$ records (900 bytes used), leaving $1024 - 900 = 124$ bytes wasted per block.
 
 ## Key facts
 

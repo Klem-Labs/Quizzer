@@ -30,6 +30,15 @@ Routers on the public Internet do not forward packets addressed to these ranges.
 >
 > Because it changes addresses, NAT breaks the rule that the source and destination addresses stay the same from end to end.
 
+**[Added]** **Worked NAT/PAT translation table:** Two private hosts use the same ephemeral source port (`50000`) to reach the same HTTPS server (`93.184.216.34:443`). The NAT router owns public IP `203.0.113.5` and assigns distinct external ports so replies can be demultiplexed back to the right host:
+
+| Direction | Private (inside) socket | Translated public (outside) socket | Remote server socket |
+| --- | --- | --- | --- |
+| Outbound (Host A) | `192.168.1.10:50000` | `203.0.113.5:40001` | `93.184.216.34:443` |
+| Outbound (Host B) | `192.168.1.11:50000` | `203.0.113.5:40002` | `93.184.216.34:443` |
+| Inbound reply → A | `192.168.1.10:50000` ← restored | `203.0.113.5:40001` ← matched | `93.184.216.34:443` |
+| Inbound reply → B | `192.168.1.11:50000` ← restored | `203.0.113.5:40002` ← matched | `93.184.216.34:443` |
+
 ## Key facts
 
 - The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.

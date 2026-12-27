@@ -73,6 +73,25 @@ Each router reduces the TTL by 1. If it reaches 0, the router discards the datag
 
 > **[Added]** The header is split into 16-bit words, which are added with one's complement arithmetic. The complement of the sum is the checksum. The receiver adds all the words, including the checksum, and a result of all 1s means no error was detected. The checksum must be **recomputed at every router**, because the TTL changes.
 
+**[Added]** **Worked hex IPv4 header decode:**
+
+```text
+45 00 00 3c   1c 46 40 00   40 06 26 e9   c0 a8 01 0a   5d b8 d8 22
+```
+
+| Bytes | Hex | Field | Decoded value |
+| --- | --- | --- | --- |
+| 0 | `45` | Version / HLEN | Version `4`, HLEN `5` → $5 \times 4 = 20$ bytes (no options) |
+| 1 | `00` | DSCP / ECN | `0` (default best-effort service) |
+| 2–3 | `00 3c` | Total length | `60` bytes → payload = $60 - 20 = 40$ bytes |
+| 4–5 | `1c 46` | Identification | `0x1c46` (`7238`) |
+| 6–7 | `40 00` | Flags / Fragment offset | `010` (`DF = 1`, `MF = 0`), offset = `0` |
+| 8 | `40` | TTL | `64` hops remaining |
+| 9 | `06` | Protocol | `6` (**TCP**) |
+| 10–11 | `26 e9` | Header checksum | `0x26e9` (one's complement sum of all 10 words = `0xffff`) |
+| 12–15 | `c0 a8 01 0a` | Source IP | `192.168.1.10` |
+| 16–19 | `5d b8 d8 22` | Destination IP | `93.184.216.34` |
+
 ## Key facts
 
 - The header is 20 to 60 bytes long, so options take at most 40 bytes.

@@ -47,6 +47,17 @@ The percentage of times a page number is found in the associative registers (TLB
 >
 > For example, with $h = 0.8$, $c = 20$ ns and $m = 100$ ns: EMAT = 0.8 × 120 + 0.2 × 220 = 140 ns.
 
+### Serial vs parallel TLB lookup
+
+> **[Added]** Exam questions use two common models. Let hit ratio $h = 0.90$, TLB lookup time $t = 10$ ns, and main memory access time $m = 100$ ns (single-level page table, no page faults):
+
+| Model | Formula | Calculation | EMAT |
+| --- | --- | --- | --- |
+| **Serial lookup** (check TLB first, then access RAM) | $h(t + m) + (1 - h)(t + 2m)$ | $0.90(10 + 100) + 0.10(10 + 200)$ | **120 ns** |
+| **Parallel lookup** (textbook model where $t$ overlaps memory access) | $h(m) + (1 - h)(2m)$ | $0.90(100) + 0.10(200)$ | **110 ns** |
+
+Without a TLB, every reference takes $2m = 200$ ns.
+
 ### EMAT with page faults
 
 $$\text{EMAT} = p \times s + (1 - p) \times m$$

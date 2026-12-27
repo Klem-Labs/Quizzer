@@ -96,6 +96,57 @@ Execution passes from one thread to another, either when the currently running t
 
 > **[Corrected]** The source says "If a process shares the memory, then the IPC is expensive". Communication between processes is expensive because they do **not** share memory by default.
 
+## Worked example: shared memory vs private stack (`pthreads`)
+
+> **[Added]** Threads inside one process share global and heap memory, but each thread gets its own call stack and local variables.
+
+```c
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int shared_global = 10;   /* shared by all threads */
+
+typedef struct {
+    int id;
+    int *heap_val;        /* points to shared heap memory */
+} thread_arg_t;
+
+void *worker(void *arg) {
+    thread_arg_t *t = (thread_arg_t *)arg;
+    int private_local = t->id * 100;   /* private on this thread's stack */
+
+    shared_global += 1;       /* race condition if unsynchronized! */
+    *(t->heap_val) += 10;
+
+    printf("T%d: &private_local=%p (val=%d), &shared_global=%p\n",
+           t->id, (void *)&private_local, private_local, (void *)&shared_global);
+    return NULL;
+}
+
+int main(void) {
+    int *shared_heap = malloc(sizeof(int));
+    if (!shared_heap) return 1;
+    *shared_heap = 0;
+
+    pthread_t th1, th2;
+    thread_arg_t a1 = {1, shared_heap};
+    thread_arg_t a2 = {2, shared_heap};
+
+    pthread_create(&th1, NULL, worker, &a1);
+    pthread_create(&th2, NULL, worker, &a2);
+    pthread_join(th1, NULL);
+    pthread_join(th2, NULL);
+
+    printf("after join: shared_global=%d, *shared_heap=%d\n",
+           shared_global, *shared_heap);
+    free(shared_heap);
+    return 0;
+}
+```
+
+Both threads print the **same** address for `shared_global` (and modify the same `*shared_heap`), while each prints a **different** stack address for `private_local`. Because `shared_global` and `*shared_heap` are updated without a mutex here, concurrent increments can lose updates (a race condition).
+
 ## Key facts
 
 - Each thread has its own thread ID, program counter, register set and stack.

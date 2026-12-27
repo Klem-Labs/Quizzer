@@ -54,6 +54,42 @@ The following are the reasons for process termination:
 13. **Parent termination.**
 14. **Parent request.**
 
+## Worked example: `fork()`, `wait()`, zombie and orphan
+
+> **[Added]** In UNIX, a parent calls `wait()` to collect its child's exit status and reap its PCB entry.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main(void) {
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        perror("fork failed");
+        return 1;
+    } else if (pid == 0) {
+        printf("child  (PID=%d, PPID=%d) running\n", getpid(), getppid());
+        exit(42);   /* becomes a zombie until parent calls wait() */
+    } else {
+        int status = 0;
+        pid_t reaped = wait(&status);   /* blocks until child exits */
+        if (WIFEXITED(status)) {
+            printf("parent reaped child PID=%d with exit code %d\n",
+                   reaped, WEXITSTATUS(status));
+        }
+    }
+    return 0;
+}
+```
+
+| State | How it happens | What remains / happens |
+| --- | --- | --- |
+| **Zombie** | Child exits before parent calls `wait()` | Child's memory is freed, but its PCB entry stays in the process table to hold the exit status until reaped |
+| **Orphan** | Parent exits while child is still running | Child is adopted by `init` / PID 1 (or a subreaper), which calls `wait()` when the child later exits |
+
 ## Key facts
 
 - Four events lead to process creation: new batch job, interactive logon, OS service and spawning.

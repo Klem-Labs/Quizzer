@@ -54,6 +54,19 @@ The DNS client on a host is called the **resolver**. It asks the **local DNS ser
 
 > **[Added]** The host's query is **recursive**: it wants the final answer. The local server's queries are **iterative**: each reply either answers or names the next server to ask. Servers **cache** answers, so most lookups skip several of these steps.
 
+**[Added]** **Concise resolution trace (`www.example.com`, cold cache):**
+
+```text
+Host  --(1) recursive: www.example.com?--------> Local DNS resolver
+      <-(8) 93.184.216.34 (cached for TTL)-----  |
+                                                 |--(2) iterative--> Root (.)
+                                                 |<-(3) ask .com TLD-|
+                                                 |--(4) iterative--> .com TLD server
+                                                 |<-(5) ask ns1.example.com
+                                                 |--(6) iterative--> Auth (ns1.example.com)
+                                                 |<-(7) A 93.184.216.34
+```
+
 ## Resource records
 
 Each domain has **resource records**. A record is a 5-tuple:
@@ -76,6 +89,17 @@ Each domain has **resource records**. A record is a 5-tuple:
 > | MX | The mail server of the domain |
 > | NS | An authoritative name server |
 > | PTR | The name for an address, used in reverse lookup |
+
+**[Added]** **Example DNS resource records:**
+
+```text
+example.com.                      3600  IN  NS     ns1.example.com.
+example.com.                      3600  IN  MX  10 mail.example.com.
+example.com.                      300   IN  A      93.184.216.34
+example.com.                      300   IN  AAAA   2606:2800:220:1:248:1893:25c8:1946
+www.example.com.                  300   IN  CNAME  example.com.
+34.216.184.93.in-addr.arpa.       3600  IN  PTR    example.com.
+```
 
 ## Key facts
 

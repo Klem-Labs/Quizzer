@@ -31,6 +31,95 @@ If a thread invokes the `exec()` system call, the program specified in the param
 
 > **[Added]** If `exec()` is called immediately after `fork()`, duplicating only the calling thread is enough, since the whole process is about to be replaced.
 
+### Worked C examples: `fork()` and `exec()`
+
+> **[Added]** `fork()` is **not** recursive. It duplicates the calling process's address space and returns **twice** — once in the parent (child's PID, `> 0`) and once in the child (`0`) — resuming at the **very next instruction** right after `fork()`, never restarting `main()` from the top.
+
+#### 1. Single `fork()` (returns twice, does not restart `main()`)
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+
+int main(void) {
+    printf("before fork (PID=%d)\n", getpid());
+
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        perror("fork failed");
+        return 1;
+    } else if (pid == 0) {
+        printf("after fork: child  (PID=%d, PPID=%d, pid=%d)\n",
+               getpid(), getppid(), pid);
+    } else {
+        printf("after fork: parent (PID=%d, child=%d)\n",
+               getpid(), pid);
+    }
+    return 0;
+}
+```
+
+Sample output (`before fork` prints **once**; `after fork` prints **twice**, order between parent and child is non-deterministic):
+
+```text
+before fork (PID=100)
+after fork: parent (PID=100, child=101)
+after fork: child  (PID=101, PPID=100, pid=0)
+```
+
+#### 2. Consecutive `fork()` calls (`2^n` total processes)
+
+Each unconditional `fork()` doubles the number of executing processes at that line, because both existing processes and newly cloned children continue to the next `fork()`.
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+
+int main(void) {
+    fork();   /* 2 processes exist after this line */
+    fork();   /* 4 processes exist after this line */
+    printf("hello (PID=%d)\n", getpid());
+    return 0;
+}
+```
+
+| Consecutive `fork()` calls ($n$) | Total processes ($2^n$) | New children created ($2^n - 1$) | Times `hello` prints |
+| --- | --- | --- | --- |
+| 1 | 2 | 1 | 2 |
+| 2 | 4 | 3 | 4 |
+| 3 | 8 | 7 | 8 |
+| $n$ | $2^n$ | $2^n - 1$ | $2^n$ |
+
+#### 3. `fork()` + `execvp()` (image replacement)
+
+`execvp()` replaces the **entire** calling process image (code, data, stack, heap) with the new program while keeping the same PID. Any code after `execvp()` runs **only if `execvp()` fails**.
+
+```c
+#include <stdio.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main(void) {
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        perror("fork failed");
+        return 1;
+    } else if (pid == 0) {
+        char *args[] = {"ls", "-l", NULL};
+        execvp("ls", args);
+        /* Reached only if execvp() fails */
+        perror("execvp failed");
+        return 1;
+    } else {
+        wait(NULL);   /* wait for child running ls to finish */
+        printf("parent: child finished\n");
+    }
+    return 0;
+}
+```
+
 ## Cancellation
 
 **Thread cancellation** is the task of terminating a thread before it has completed. A thread that is to be cancelled is often referred to as the **target thread**. Cancellation of a thread may occur in two different scenarios:

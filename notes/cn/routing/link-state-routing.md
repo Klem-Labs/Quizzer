@@ -65,6 +65,28 @@ With a full set of packets, a router knows the whole graph and runs **Dijkstra's
 > | D | 9 | A–B–C–D |
 > | F | 10 | A–B–F |
 
+**[Added]** **Step-by-step Dijkstra trace (4-node graph):** Find shortest paths from `A`:
+
+```text
+    2
+A ----- B
+ \     / \
+  5   1   4
+   \ /     \
+    C ----- D
+        2
+```
+
+| Step | Picked (settled) | Visited set | `dist[A]` | `dist[B]` | `dist[C]` | `dist[D]` | Key relaxation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Init | — | $\emptyset$ | 0 | $\infty$ | $\infty$ | $\infty$ | Start at `A` |
+| 1 | **A** (0) | {A} | 0 | 2 (via A) | 5 (via A) | $\infty$ | Discover `B`, `C` |
+| 2 | **B** (2) | {A, B} | 0 | 2 (via A) | **3 (via B)** | 6 (via B) | `C` improves `5 → 3` |
+| 3 | **C** (3) | {A, B, C} | 0 | 2 (via A) | 3 (via B) | **5 (via C)** | `D` improves `6 → 5` |
+| 4 | **D** (5) | {A, B, C, D} | 0 | 2 (via A) | 3 (via B) | 5 (via C) | All nodes settled |
+
+Final shortest path to `D`: `A → B → C → D` (cost **5**).
+
 ## Distance vector and link state compared
 
 | | Distance vector | Link state |

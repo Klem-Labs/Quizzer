@@ -67,6 +67,30 @@ $$R \bowtie_\theta S = \sigma_\theta(R \times S)$$
 
 Worked join results are in [SQL Joins](../sql/joins.md).
 
+**[Added] Worked join example:** Given **Emp** (3 rows) and **Dept** (2 rows):
+
+| EId | EName | DId |
+| --- | --- | --- |
+| 1 | Ana | 10 |
+| 2 | Bala | 20 |
+| 3 | Cara | 10 |
+
+| DId | DName | City |
+| --- | --- | --- |
+| 10 | CS | Pune |
+| 20 | EE | Delhi |
+
+- **Cartesian product** $Emp \times Dept$ has $3 \times 2 = 6$ rows (and 6 columns, with two `DId` columns after renaming).
+- **Natural join** $Emp \bowtie Dept$ matches on `DId` and keeps `DId` once (3 rows, 5 columns):
+
+| EId | EName | DId | DName | City |
+| --- | --- | --- | --- | --- |
+| 1 | Ana | 10 | CS | Pune |
+| 2 | Bala | 20 | EE | Delhi |
+| 3 | Cara | 10 | CS | Pune |
+
+An **equijoin** $Emp \bowtie_{Emp.DId = Dept.DId} Dept$ returns the same 3 rows but keeps both `Emp.DId` and `Dept.DId` (6 columns).
+
 ## Division (÷)
 
 **[Added]** Division answers queries with "for all". For $R(A, B)$ and $S(B)$, $R \div S$ returns every value of A that is paired in R with every value of B in S.
@@ -82,6 +106,16 @@ With Boats(Bid) = {101, 102}, Reserves ÷ Boats = {28}. Only sailor 28 has reser
 Division can be written with the fundamental operators:
 
 $$R \div S = \pi_A(R) - \pi_A((\pi_A(R) \times S) - R)$$
+
+**[Added] Step-by-step evaluation of `Reserves ÷ Boats`:**
+
+| Step | Expression | Result |
+| --- | --- | --- |
+| 1 | $\pi_{Sid}(Reserves)$ | `{(28), (35)}` |
+| 2 | $\pi_{Sid}(Reserves) \times Boats$ | `{(28, 101), (28, 102), (35, 101), (35, 102)}` |
+| 3 | $(\pi_{Sid}(Reserves) \times Boats) - Reserves$ | `{(35, 102)}` (missing pair) |
+| 4 | $\pi_{Sid}(\text{step 3})$ | `{(35)}` (disqualified sailors) |
+| 5 | $\pi_{Sid}(Reserves) - \pi_{Sid}(\text{step 3})$ | **`{(28)}`** |
 
 ## Key facts
 

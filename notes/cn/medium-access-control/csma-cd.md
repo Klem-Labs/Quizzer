@@ -39,6 +39,17 @@ $$\text{Transmission time} \ge 2T, \qquad L_{\min} = 2TB$$
 where $B$ is the bandwidth.
 
 > **[Added]** **Example:** For a 1 km cable at 1 Gbps with a signal speed of 200000 km/s, $T = 5\ \mu s$. The minimum frame is $2 \times 5\ \mu s \times 1\ \text{Gbps} = 10000$ bits.
+>
+> **Classic 10 Mbps Ethernet example:** With cable length $d = 2500$ m and signal speed $v = 2 \times 10^8$ m/s:
+>
+> - One-way propagation time: $T = d / v = 2500 / (2 \times 10^8) = 12.5\ \mu\text{s}$ (round trip $2T = 25\ \mu\text{s}$).
+> - Theoretical minimum frame: $L_{\min} = 2TB = 25\ \mu\text{s} \times 10\text{ Mbps} = 250$ bits (31.25 bytes).
+> - IEEE 802.3 fixes the minimum frame at **64 bytes (512 bits)**, giving a 51.2 µs slot time to leave margin for repeater delays and jam detection.
+>
+> | Bandwidth | Cable length $d$ | Required $L_{\min}$ (at $d = 2500$ m) | Max $d$ if keeping $L_{\min} = 512$ bits |
+> | --- | --- | --- | --- |
+> | 10 Mbps | 2500 m | 250 bits (standard: 512 bits) | 5120 m (standard limit: 2500 m) |
+> | 100 Mbps | 2500 m | 2500 bits (312.5 bytes) | 512 m (standard limit: ~200 m) |
 
 ### Binary exponential backoff
 

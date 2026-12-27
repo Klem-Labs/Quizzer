@@ -123,6 +123,18 @@ $$= X_4(i) \oplus X_1(i) \oplus X_1'(i)$$
 | 5 | Block-level distributed parity | $N + 1$ | Independent |
 | 6 | Dual distributed parity | $N + 2$ | Independent |
 
+### Worked example: 4 × 2 TB disks
+
+> **[Added]** Raw capacity across 4 disks of 2 TB each is **8 TB**.
+
+| Level | Layout | Usable capacity | Space efficiency | Disk failures tolerated |
+| --- | --- | --- | --- | --- |
+| **RAID 0** | 4 data | 8 TB | 100% | 0 |
+| **RAID 1** | 2 data + 2 mirror | 4 TB | 50% | 1 guaranteed (2 only if in different mirror pairs) |
+| **RAID 4** | 3 data + 1 dedicated parity | 6 TB | 75% | 1 |
+| **RAID 5** | 3 data + 1 distributed parity | 6 TB | 75% | 1 |
+| **RAID 6** | 2 data + 2 distributed parity | 4 TB | 50% | 2 |
+
 ## Key facts
 
 - RAID 0 gives performance but no protection.

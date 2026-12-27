@@ -58,6 +58,14 @@ For variable-length records with a spanned organization, each block may store a 
 
 For variable-length records, either organization can be used.
 
+**[Added] Worked numerical — unspanned vs spanned:** For $N = 30{,}000$ records, record size $R = 100\text{ B}$, block size $B = 1{,}024\text{ B}$:
+
+| Organization | Usable bytes/block | Blocking factor ($bfr$) | Blocks needed ($b$) |
+| --- | --- | --- | --- |
+| Unspanned | $1{,}024$ (24 B wasted/block) | $\lfloor 1{,}024 / 100 \rfloor = 10$ | $\lceil 30{,}000 / 10 \rceil = \mathbf{3{,}000}$ |
+| Spanned (no pointer overhead) | $1{,}024$ | $10.24$ (avg) | $\lceil (30{,}000 \times 100) / 1{,}024 \rceil = \mathbf{2{,}930}$ |
+| Spanned (with 6 B block pointer) | $1{,}024 - 6 = 1{,}018$ | $10.18$ (avg) | $\lceil (30{,}000 \times 100) / 1{,}018 \rceil = \mathbf{2{,}947}$ |
+
 ## Allocating file blocks on disk
 
 1. **Contiguous allocation:** the file blocks are allocated to consecutive disk blocks.

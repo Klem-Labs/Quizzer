@@ -62,6 +62,18 @@ A leaky bucket with a higher rate can be placed after a token bucket to limit th
 | Idle host | Saves nothing | Saves tokens |
 | When the bucket is full | Discards packets | Discards tokens |
 
+**[Added]** **Worked leaky bucket vs token bucket burst trace:** Both have steady rate `2` packets/s and capacity `4` (4 queued packets for leaky bucket; 4 saved tokens for token bucket). After an idle period, the token bucket starts full (`2` saved + `2` arriving at the start of $t = 1$ → `4` tokens). Arrivals enqueue up to capacity before draining `2` packets/s in the leaky bucket; in the token bucket, `+2` tokens arrive each second (capped at `4`) and any unsent packets wait in line:
+
+| Second $t$ | Arriving | Leaky bucket: accepted / dropped | Leaky: sent / end queue | Token bucket: start tokens | Token: sent / waiting / end tokens |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 5 | 4 / **1** | 2 / 2 | 4 | **4** / 1 / 0 |
+| 2 | 3 | 2 / **1** | 2 / 2 | 2 | 2 / 2 / 0 |
+| 3 | 0 | 0 / 0 | 2 / 0 | 2 | 2 / 0 / 0 |
+| 4 | 0 | 0 / 0 | 0 / 0 | 2 | 0 / 0 / 2 |
+| 5 | 1 | 1 / 0 | 1 / 0 | 4 | 1 / 0 / 3 |
+
+The leaky bucket caps output strictly at `2` packets/s and drops excess burst packets (`2` dropped). The token bucket absorbs the burst at `4` packets in $t = 1$ using saved tokens and drops **no** packets.
+
 ## Key facts
 
 - A leaky bucket gives a constant output rate.

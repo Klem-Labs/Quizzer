@@ -55,6 +55,20 @@ When a page fault occurs, page replacement will be done. **Page replacement** me
 
 > **[Corrected]** Replacement is needed only when no frame is free. If there is a free frame, the page is simply loaded into it.
 
+### Worked example: impact of page fault rate on EMAT
+
+> **[Added]** With page fault rate $p$, memory access time $m_a = 200$ ns, and page fault service time $s = 8\text{ ms} = 8{,}000{,}000$ ns:
+>
+> $$\text{EMAT} = (1 - p) \times m_a + p \times s$$
+
+| Page fault rate ($p$) | Calculation (ns) | EMAT | Slowdown vs no faults |
+| --- | --- | --- | --- |
+| $0$ | $1 \times 200 + 0$ | 200 ns (0.200 µs) | 1.00× |
+| $0.001$ (1 in 1,000) | $0.999 \times 200 + 0.001 \times 8{,}000{,}000$ | 8,199.8 ns (8.200 µs) | 41.00× |
+| $0.01$ (1 in 100) | $0.99 \times 200 + 0.01 \times 8{,}000{,}000$ | 80,198 ns (80.198 µs) | 400.99× |
+
+Even a **0.1%** page fault rate slows effective memory access by **41×**, because disk access is tens of thousands of times slower than RAM.
+
 ## OS software policies for virtual memory
 
 | Policy | Options |

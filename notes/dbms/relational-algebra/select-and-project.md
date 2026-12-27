@@ -74,7 +74,15 @@ $$\pi_{A_1, A_2, \ldots, A_k}(r)$$
 
 $A_1, \ldots, A_k$ is a list of desired attributes in the scheme of $r$.
 
-**Example 1:** $\pi_{Name}(Person)$ returns John, Mary, Brat. John appears once, because projection eliminates duplicates.
+**Example 1:** $\pi_{Name}(Person)$ returns John, Mary, Brat. John appears once, because projection eliminates duplicates (4 input rows become 3 output rows):
+
+| Name |
+| --- |
+| John |
+| Mary |
+| Brat |
+
+**[Added]** By contrast, SQL `SELECT Name FROM Person;` keeps both `John` rows (4 rows) unless `DISTINCT` is specified.
 
 **Example 2:** $\pi_{Name, Address}(Person)$
 
@@ -97,6 +105,33 @@ $$\pi_{Id, Name}(\sigma_{Hobby = \text{'Stamp collection'} \text{ OR } Hobby = \
 | 115 | Brat |
 
 > **[Corrected]** The source leaves out the row (113, John). It is not a duplicate of (112, John), because the Id differs.
+
+## Selection pushdown equivalence
+
+**[Added]** When a selection references only attributes of one input relation, pushing it below a join produces the exact same result while shrinking the intermediate join input:
+
+$$\sigma_{City = \text{'Pune'}}(Emp \bowtie Dept) \equiv Emp \bowtie \sigma_{City = \text{'Pune'}}(Dept)$$
+
+Given **Emp** (3 rows) and **Dept** (2 rows):
+
+| EId | EName | DId |
+| --- | --- | --- |
+| 1 | Ana | 10 |
+| 2 | Bala | 20 |
+| 3 | Cara | 10 |
+
+| DId | DName | City |
+| --- | --- | --- |
+| 10 | CS | Pune |
+| 20 | EE | Delhi |
+
+- **Naive plan** $\sigma_{City='Pune'}(Emp \bowtie Dept)$: joins 3 × 2 rows to produce 3 joined rows, then filters to 2 rows.
+- **Pushed-down plan** $Emp \bowtie \sigma_{City='Pune'}(Dept)$: filters `Dept` down to 1 row (`10, CS, Pune`) first, then joins 3 × 1 rows directly into the same 2 rows:
+
+| EId | EName | DId | DName | City |
+| --- | --- | --- | --- | --- |
+| 1 | Ana | 10 | CS | Pune |
+| 3 | Cara | 10 | CS | Pune |
 
 ## Key facts
 

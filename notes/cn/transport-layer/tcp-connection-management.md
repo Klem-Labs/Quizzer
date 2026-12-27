@@ -55,6 +55,20 @@ In a **half-close**, one side stops sending but can still receive.
 3. When it has finished, the server sends **FIN**.
 4. The client sends **ACK**.
 
+**[Added]** **Worked sequence/ACK trace (3-way handshake + 200-byte transfer + 4-way teardown):** Continuing the initial sequence numbers `1000` (client) and `2000` (server) from above:
+
+| Step | Direction | Flags | Seq | Ack | Payload (bytes) | Seq consumed | Next sender seq |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Client → Server | `SYN` | 1000 | — | 0 | 1 | 1001 |
+| 2 | Server → Client | `SYN, ACK` | 2000 | 1001 | 0 | 1 | 2001 |
+| 3 | Client → Server | `ACK` | 1001 | 2001 | 0 | 0 | 1001 |
+| 4 | Client → Server | `PSH, ACK` | 1001 | 2001 | 200 (`1001–1200`) | 200 | 1201 |
+| 5 | Server → Client | `ACK` | 2001 | 1201 | 0 | 0 | 2001 |
+| 6 | Client → Server | `FIN, ACK` | 1201 | 2001 | 0 | 1 | 1202 |
+| 7 | Server → Client | `ACK` | 2001 | 1202 | 0 | 0 | 2001 (half-close) |
+| 8 | Server → Client | `FIN, ACK` | 2001 | 1202 | 0 | 1 | 2002 |
+| 9 | Client → Server | `ACK` | 1202 | 2002 | 0 | 0 | 1202 (`TIME-WAIT`) |
+
 ## State transition diagram
 
 ![TCP states. Client side: closed, SYN-sent, established, FIN-wait-1, FIN-wait-2, time-wait, closed. Server side: closed, listen, SYN-received, established, close-wait, last-ACK, closed](./assets/tcp-states.svg)

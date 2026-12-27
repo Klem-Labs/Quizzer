@@ -45,6 +45,18 @@ $$\text{Utilization} = \frac{L}{L + BR} = \frac{1}{1 + 2a}$$
 To fill the link, the sender transmits several frames before it needs an ACK. The **window** is the range of sequence numbers it may have outstanding. With $m$ bits, sequence numbers run from 0 to $2^m - 1$ and then repeat.
 
 > **[Added]** Without errors, a window of $W$ frames gives a utilization of $\min\left(1, \dfrac{W}{1 + 2a}\right)$. A window of at least $1 + 2a$ frames keeps the link full.
+>
+> **Worked example (utilization and minimum window):** On the same 1 Mbps link with $\text{RTT} = 20$ ms and $L = 1000$-bit frames:
+>
+> - Transmission time: $T_t = L / B = 1000 / 10^6 = 1$ ms.
+> - One-way propagation time: $T_p = \text{RTT} / 2 = 10$ ms, so $a = T_p / T_t = 10$.
+> - Stop-and-wait utilization: $1 / (1 + 2a) = 1 / 21 \approx 4.76\%$.
+> - Minimum sender window for 100% utilization: $W_{\min} = 1 + 2a = 21$ frames.
+>
+> | Protocol | Window constraint | Inequality | Minimum sequence bits $m$ | Max window with $m$ bits |
+> | --- | --- | --- | --- | --- |
+> | Go-Back-N | $W_s \le 2^m - 1$ | $2^m - 1 \ge 21$ | **5** | 31 |
+> | Selective Repeat | $W_s \le 2^{m-1}$ | $2^{m-1} \ge 21$ | **6** | 32 |
 
 ## Go-Back-N ARQ
 

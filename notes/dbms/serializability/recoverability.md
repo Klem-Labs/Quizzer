@@ -84,6 +84,15 @@ In a **strict schedule**, transactions can neither read nor write an item X unti
 | Cascadeless | Not allowed | Allowed |
 | Strict | Not allowed | Not allowed |
 
+**[Added] Four concrete schedules on item `X`:**
+
+| Class | Schedule | Why |
+| --- | --- | --- |
+| Non-recoverable | `W1(X); R2(X); W2(X); C2; A1` | `T2` reads dirty `X` from `T1` and commits before `T1` aborts |
+| Recoverable (cascading) | `W1(X); R2(X); W2(X); C1; C2` | `T2` waits for `C1` before committing; if `T1` aborts, `T2` must also roll back |
+| Cascadeless (not strict) | `W1(X); W2(X); C1; C2` | No dirty read; however `W2(X)` overwrites uncommitted `W1(X)`, breaking simple undo |
+| Strict | `W1(X); C1; R2(X); W2(X); C2` | `T2` neither reads nor writes `X` until `T1` finishes |
+
 ## Key facts
 
 - Strict ⊂ cascadeless ⊂ recoverable.

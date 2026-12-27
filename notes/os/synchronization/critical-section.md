@@ -52,6 +52,34 @@ Any facility that provides mutual exclusion should meet the following requiremen
    - Monitors
    - Message passing
 
+## Worked example: Peterson's solution (2 processes)
+
+> **[Added]** Peterson's algorithm is the classic software-only solution for two processes ($i \in \{0, 1\}$, other process $j = 1 - i$). It satisfies mutual exclusion, progress, and bounded waiting under sequential consistency.
+
+```c
+#include <stdbool.h>
+
+volatile bool flag[2] = {false, false};  /* flag[i]: process i wants to enter */
+volatile int turn = 0;                   /* whose turn if both want to enter */
+
+void enter_cs(int i) {
+    int j = 1 - i;
+    flag[i] = true;                      /* announce intent */
+    turn = j;                            /* politely yield priority to j */
+    while (flag[j] && turn == j) {
+        /* busy wait */
+    }
+}
+
+void leave_cs(int i) {
+    flag[i] = false;
+}
+```
+
+- **Mutual exclusion:** If both set `flag[i] = true`, `turn` can hold only one value (`0` or `1`), so only one process exits the `while` loop.
+- **Progress & bounded waiting:** Once process `j` finishes, it sets `flag[j] = false`, unblocking `i`. Even if `j` immediately re-enters, it writes `turn = i`, letting `i` go next (at most one turn wait).
+- **Modern CPU caveat:** Modern compilers and processors reorder independent loads/stores (e.g., reading `flag[j]` before `flag[i] = true` becomes visible to another core). In real C code, `flag` and `turn` require memory barriers or C11 `_Atomic` operations with sequential consistency — plain `volatile` is **not** enough.
+
 ## Key facts
 
 - The three classic requirements are mutual exclusion, progress and bounded waiting.

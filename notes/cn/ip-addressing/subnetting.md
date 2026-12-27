@@ -53,6 +53,15 @@ A subnet normally has at most 30 network bits, because a longer prefix leaves fe
 > **[Added]** AND the address with the mask, or use the block size: subtract the interesting octet of the mask from 256.
 >
 > **Example:** For `198.250.144.23` with mask `255.255.255.240`, the block size is $256 - 240 = 16$. The multiples of 16 around 23 are 16 and 32. So the subnet is `198.250.144.16`, its broadcast address is `198.250.144.31`, and its hosts run from `.17` to `.30`.
+>
+> Binary ANDing check on the last octet:
+>
+> ```text
+>   Host octet  23 :  00010111
+>   Mask octet 240 :  11110000  (AND)
+>   --------------------------
+>   Subnet      16 :  00010000
+> ```
 
 ## Two and three levels of hierarchy
 
@@ -76,6 +85,17 @@ With subnetting there are three levels: network, subnet and host. The rest of th
 > | `19.18.50.48/28` | .48 to .63 |
 >
 > Using masks of different lengths within one network is called **variable length subnet masking (VLSM)**.
+>
+> **Worked VLSM example:** Carve `192.168.10.0/24` (256 addresses) for subnets needing **100, 50, 25, and 2 usable hosts**, assigning largest first so every block stays aligned to a multiple of its size:
+>
+> | Subnet | Hosts needed | Host bits $h$ | Block size $2^h$ | Allocated CIDR | Usable host range | Broadcast | Unused usable |
+> | --- | --- | --- | --- | --- | --- | --- | --- |
+> | A | 100 | 7 ($2^7-2=126$) | 128 | `192.168.10.0/25` | `.1`–`.126` | `.127` | 26 |
+> | B | 50 | 6 ($2^6-2=62$) | 64 | `192.168.10.128/26` | `.129`–`.190` | `.191` | 12 |
+> | C | 25 | 5 ($2^5-2=30$) | 32 | `192.168.10.192/27` | `.193`–`.222` | `.223` | 5 |
+> | D (link) | 2 | 2 ($2^2-2=2$) | 4 | `192.168.10.224/30` | `.225`–`.226` | `.227` | 0 |
+>
+> This uses $128 + 64 + 32 + 4 = 228$ addresses, leaving 28 addresses (`192.168.10.228`–`.255`) free for growth.
 
 ## Key facts
 
