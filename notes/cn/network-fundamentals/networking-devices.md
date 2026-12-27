@@ -62,22 +62,22 @@ A point that acts as the entrance to another network. In an enterprise, the gate
 > | Hub or repeater | No | No |
 > | Bridge or switch | Yes, one per port | No |
 > | Router | Yes | Yes |
->
-> **Worked topology example:** A router (`R1`) connects a switch (`S1`) on `eth0` and a hub (`H1`) on `eth1`:
->
-> ```text
->   PC1   PC2   PC3                PC4   PC5   PC6
->    |     |     |                  |     |     |
->   [ Switch  S1 ]                  [   Hub  H1  ]
->         | eth0                          | eth1
->         +----------[ Router R1 ]--------+
-> ```
->
-> | Segment | Device boundary | Collision domains | Broadcast domains |
-> | --- | --- | --- | --- |
-> | `eth0` side | `S1` creates one collision domain per port (`R1–S1`, `S1–PC1`, `S1–PC2`, `S1–PC3`) | 4 | 1 |
-> | `eth1` side | `H1` shares a single collision domain across `R1`, `PC4`, `PC5`, and `PC6` | 1 | 1 |
-> | **Total** | `R1` splits both collision and broadcast domains across `eth0` and `eth1` | **5** | **2** |
+
+**[Added]** **Worked topology example:** A router (`R1`) connects a switch (`S1`) on `eth0` and a hub (`H1`) on `eth1`:
+
+```text
+  PC1   PC2   PC3                PC4   PC5   PC6
+   |     |     |                  |     |     |
+  [ Switch  S1 ]                  [   Hub  H1  ]
+        | eth0                          | eth1
+        +----------[ Router R1 ]--------+
+```
+
+| Segment | Device boundary | Collision domains | Broadcast domains |
+| --- | --- | --- | --- |
+| `eth0` side | `S1` creates one collision domain per port (`R1–S1`, `S1–PC1`, `S1–PC2`, `S1–PC3`) | 4 | 1 |
+| `eth1` side | `H1` shares a single collision domain across `R1`, `PC4`, `PC5`, and `PC6` | 1 | 1 |
+| **Total** | `R1` splits both collision and broadcast domains across `eth0` and `eth1` | **5** | **2** |
 
 ## Key facts
 

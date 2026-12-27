@@ -64,17 +64,19 @@ The packet goes to University 2.
 > **[Corrected]** The source says that the packet does not match University 2 and is sent to University 3. Its own working gives 184.26.16.0, which is University 2's network address.
 
 > **[Added]** CIDR also allows **route aggregation** (supernetting). The four networks `192.168.0.0/24` to `192.168.3.0/24` can be advertised as the single route `192.168.0.0/22`. This keeps routing tables small.
->
-> ```text
-> 192.168.0.0/24  ->  192.168.000000|00.00000000
-> 192.168.1.0/24  ->  192.168.000000|01.00000000
-> 192.168.2.0/24  ->  192.168.000000|10.00000000
-> 192.168.3.0/24  ->  192.168.000000|11.00000000
->                     |<-- 22 bits ->|
-> Aggregate:          192.168.0.0/22  (4 x 256 = 1024 addresses)
-> ```
->
-> The starting address must be divisible by the combined block size: `192.168.1.0/24` to `192.168.4.0/24` cannot collapse into one `/22` because `192.168.4.0` starts with `00000100`, breaking the 22-bit prefix.
+
+**[Added]** Binary-prefix breakdown for that supernet:
+
+```text
+192.168.0.0/24  ->  192.168.000000|00.00000000
+192.168.1.0/24  ->  192.168.000000|01.00000000
+192.168.2.0/24  ->  192.168.000000|10.00000000
+192.168.3.0/24  ->  192.168.000000|11.00000000
+                    |<-- 22 bits ->|
+Aggregate:          192.168.0.0/22  (4 x 256 = 1024 addresses)
+```
+
+The starting address must be divisible by the combined block size: `192.168.1.0/24` to `192.168.4.0/24` cannot collapse into one `/22` because `192.168.4.0` starts with `00000100`, breaking the 22-bit prefix.
 
 ## Key facts
 

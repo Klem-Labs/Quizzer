@@ -53,15 +53,15 @@ A subnet normally has at most 30 network bits, because a longer prefix leaves fe
 > **[Added]** AND the address with the mask, or use the block size: subtract the interesting octet of the mask from 256.
 >
 > **Example:** For `198.250.144.23` with mask `255.255.255.240`, the block size is $256 - 240 = 16$. The multiples of 16 around 23 are 16 and 32. So the subnet is `198.250.144.16`, its broadcast address is `198.250.144.31`, and its hosts run from `.17` to `.30`.
->
-> Binary ANDing check on the last octet:
->
-> ```text
->   Host octet  23 :  00010111
->   Mask octet 240 :  11110000  (AND)
->   --------------------------
->   Subnet      16 :  00010000
-> ```
+
+**[Added]** Binary ANDing check on the last octet:
+
+```text
+  Host octet  23 :  00010111
+  Mask octet 240 :  11110000  (AND)
+  --------------------------
+  Subnet      16 :  00010000
+```
 
 ## Two and three levels of hierarchy
 
