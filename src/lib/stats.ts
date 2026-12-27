@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { addDays, dayToDate, formatDay, startOfMonth, startOfWeek, utcDay } from "./day";
 import { prisma } from "./db";
 import { POINTS_PER_CORRECT, POINTS_PER_DSA, activityLevel, computeStreaks } from "./scoring";
@@ -92,68 +93,78 @@ export function toInitials(name: string): string {
   return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2)).toUpperCase();
 }
 
-/** Every member, ordered by points this month. */
-export async function getCohort(currentUserId: string): Promise<CohortMember[]> {
-  const today = utcDay();
-  const week = startOfWeek(today);
-  const month = startOfMonth(today);
-  const users = await prisma.user.findMany({
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      leetcodeUsername: true,
-      quizAttempts: {
-        where: { submittedAt: { not: null } },
-        select: { subjectSlug: true, score: true, total: true, isRanked: true, day: true },
+const getCachedCohort = unstable_cache(
+  async (today: string): Promise<CohortMember[]> => {
+    const week = startOfWeek(today);
+    const month = startOfMonth(today);
+    const users = await prisma.user.findMany({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        leetcodeUsername: true,
+        quizAttempts: {
+          where: { submittedAt: { not: null } },
+          select: { subjectSlug: true, score: true, total: true, isRanked: true, day: true },
+        },
+        activities: {
+          where: { kind: "DSA_SOLVED" },
+          select: { kind: true, refId: true, day: true },
+        },
       },
-      activities: {
-        where: { kind: "DSA_SOLVED" },
-        select: { kind: true, refId: true, day: true },
-      },
-    },
-  });
+    });
 
-  return users
-    .map((u) => {
-      const name = u.name ?? u.email.split("@")[0];
-      const points = { weekly: 0, monthly: 0, allTime: 0 };
-      const award = (day: string, amount: number) => {
-        points.allTime += amount;
-        if (day >= month) points.monthly += amount;
-        if (day >= week) points.weekly += amount;
-      };
-      const tally = new Map<string, { score: number; total: number }>();
-      for (const a of u.quizAttempts) {
-        if (a.isRanked && a.day) award(utcDay(a.day), (a.score ?? 0) * POINTS_PER_CORRECT);
-        for (const key of [a.subjectSlug, "all"]) {
-          const t = tally.get(key) ?? { score: 0, total: 0 };
-          tally.set(key, { score: t.score + (a.score ?? 0), total: t.total + a.total });
+    return users
+      .map((u) => {
+        const name = u.name ?? u.email.split("@")[0];
+        const points = { weekly: 0, monthly: 0, allTime: 0 };
+        const award = (day: string, amount: number) => {
+          points.allTime += amount;
+          if (day >= month) points.monthly += amount;
+          if (day >= week) points.weekly += amount;
+        };
+        const tally = new Map<string, { score: number; total: number }>();
+        for (const a of u.quizAttempts) {
+          if (a.isRanked && a.day) award(utcDay(a.day), (a.score ?? 0) * POINTS_PER_CORRECT);
+          for (const key of [a.subjectSlug, "all"]) {
+            const t = tally.get(key) ?? { score: 0, total: 0 };
+            tally.set(key, { score: t.score + (a.score ?? 0), total: t.total + a.total });
+          }
         }
-      }
-      for (const a of u.activities) award(utcDay(a.day), POINTS_PER_DSA);
-      const percent = (key: string) => {
-        const t = tally.get(key);
-        return t ? Math.round((t.score / t.total) * 100) : null;
-      };
-      const streaks = computeStreaks(activeDays(u.quizAttempts, u.activities), today);
+        for (const a of u.activities) award(utcDay(a.day), POINTS_PER_DSA);
+        const percent = (key: string) => {
+          const t = tally.get(key);
+          return t ? Math.round((t.score / t.total) * 100) : null;
+        };
+        const streaks = computeStreaks(activeDays(u.quizAttempts, u.activities), today);
 
-      return {
-        id: u.id,
-        name,
-        initials: toInitials(name),
-        leetcodeUsername: u.leetcodeUsername,
-        isCurrentUser: u.id === currentUserId,
-        streak: streaks.current,
-        longestStreak: streaks.longest,
-        quizzesCompleted: u.quizAttempts.length,
-        dsaSolved: u.activities.length,
-        accuracy: Object.fromEntries(
-          SUBJECT_SLUGS.map((s) => [s, percent(s)]),
-        ) as Record<SubjectSlug, number | null>,
-        overallAccuracy: percent("all"),
-        points,
-      };
-    })
-    .sort((a, b) => b.points.monthly - a.points.monthly || a.name.localeCompare(b.name));
+        return {
+          id: u.id,
+          name,
+          initials: toInitials(name),
+          leetcodeUsername: u.leetcodeUsername,
+          isCurrentUser: false,
+          streak: streaks.current,
+          longestStreak: streaks.longest,
+          quizzesCompleted: u.quizAttempts.length,
+          dsaSolved: u.activities.length,
+          accuracy: Object.fromEntries(
+            SUBJECT_SLUGS.map((s) => [s, percent(s)]),
+          ) as Record<SubjectSlug, number | null>,
+          overallAccuracy: percent("all"),
+          points,
+        };
+      })
+      .sort((a, b) => b.points.monthly - a.points.monthly || a.name.localeCompare(b.name));
+  },
+  ["cohort-standings-v1"],
+  { tags: ["cohort"], revalidate: 60 },
+);
+
+/** Every member, ordered by points this month. Shared cache across all cohort members. */
+export async function getCohort(currentUserId: string): Promise<CohortMember[]> {
+  const rows = await getCachedCohort(utcDay());
+  return rows.map((m) =>
+    m.id === currentUserId ? { ...m, isCurrentUser: true } : m,
+  );
 }

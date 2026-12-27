@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { createContext, useContext, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   CheckCircle2,
   ChevronRight,
@@ -14,16 +15,33 @@ import {
 import type { SubjectInfo, TocHeading } from "@/lib/types";
 import { useProgress } from "@/lib/progress";
 
-interface NoteReaderSidebarProps {
+const NoteSubjectContext = createContext<SubjectInfo | null>(null);
+
+export function NoteSubjectProvider({
+  subject,
+  children,
+}: {
   subject: SubjectInfo;
-  activeHref: string;
+  children: React.ReactNode;
+}) {
+  return <NoteSubjectContext value={subject}>{children}</NoteSubjectContext>;
+}
+
+interface NoteReaderSidebarProps {
+  subject?: SubjectInfo;
+  activeHref?: string;
 }
 
 export function NoteReaderSidebar({
-  subject,
-  activeHref,
-}: NoteReaderSidebarProps) {
+  subject: subjectProp,
+  activeHref: activeHrefProp,
+}: NoteReaderSidebarProps = {}) {
+  const ctxSubject = useContext(NoteSubjectContext);
+  const pathname = usePathname();
   const { progress } = useProgress();
+  const subject = subjectProp ?? ctxSubject;
+  const activeHref = activeHrefProp ?? pathname;
+  if (!subject) return null;
 
   return (
     <nav aria-label={`${subject.name} topics`}>
@@ -100,17 +118,16 @@ export function NoteReaderSidebar({
 }
 
 interface NoteReaderMobileTopicsProps {
-  subject: SubjectInfo;
-  activeHref: string;
   currentTopicName: string;
 }
 
 export function NoteReaderMobileTopics({
-  subject,
-  activeHref,
   currentTopicName,
 }: NoteReaderMobileTopicsProps) {
+  const subject = useContext(NoteSubjectContext);
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  if (!subject) return null;
 
   return (
     <>
@@ -147,7 +164,7 @@ export function NoteReaderMobileTopics({
               </button>
             </div>
             <div className="drawer-body" onClick={() => setOpen(false)}>
-              <NoteReaderSidebar subject={subject} activeHref={activeHref} />
+              <NoteReaderSidebar subject={subject} activeHref={pathname} />
             </div>
           </div>
         </div>

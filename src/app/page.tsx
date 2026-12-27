@@ -22,7 +22,7 @@ export default async function HomePage() {
       dailyQuizzes={quizzes.map(toQuizSummary)}
       dsaProblems={getProblemsBySlug(getScheduleDay(today)?.dsa ?? [])}
       heatmapDays={heatmapDays}
-      cohort={cohort}
+      cohort={cohort.slice(0, 5)}
       totalNotes={getSubjects().reduce((sum, s) => sum + s.totalNotes, 0)}
       nextNotes={quizzes
         .flatMap((q) => q.pairedNotes)

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -26,10 +26,50 @@ interface AppShellProps {
   children: React.ReactNode;
   user: { name: string; initials: string };
   progress: MemberProgress;
-  searchItems: SearchItem[];
   subjects: { slug: SubjectSlug; noteCount: number }[];
   /** LeetCode slugs scheduled for today. */
   todaysDsa: string[];
+}
+
+let cachedSearchIndex: { day: string; items: SearchItem[] } | null = null;
+let inFlightSearchIndex: Promise<SearchItem[]> | null = null;
+
+function readSessionSearchIndex(day: string): SearchItem[] | null {
+  if (cachedSearchIndex?.day === day) return cachedSearchIndex.items;
+  try {
+    const raw = window.sessionStorage.getItem(`quizzer-search-${day}`);
+    if (!raw) return null;
+    const items = JSON.parse(raw) as SearchItem[];
+    cachedSearchIndex = { day, items };
+    return items;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchSearchIndex(day: string): Promise<SearchItem[]> {
+  const cached = readSessionSearchIndex(day);
+  if (cached) return cached;
+  if (!inFlightSearchIndex) {
+    inFlightSearchIndex = fetch("/api/search-index")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load search index");
+        return res.json() as Promise<{ day: string; items: SearchItem[] }>;
+      })
+      .then((data) => {
+        cachedSearchIndex = { day: data.day, items: data.items };
+        try {
+          window.sessionStorage.setItem(`quizzer-search-${data.day}`, JSON.stringify(data.items));
+        } catch {
+          // Storage is optional; in-memory and HTTP caches still apply.
+        }
+        return data.items;
+      })
+      .finally(() => {
+        inFlightSearchIndex = null;
+      });
+  }
+  return inFlightSearchIndex;
 }
 
 const NAV_ITEMS = [
@@ -115,7 +155,6 @@ export function AppShell({ progress, ...props }: AppShellProps) {
 function Shell({
   children,
   user,
-  searchItems,
   subjects,
   todaysDsa,
 }: Omit<AppShellProps, "progress">) {
@@ -126,7 +165,57 @@ function Shell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [searchItems, setSearchItems] = useState<SearchItem[]>([]);
+  const [searchStatus, setSearchStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const ensureSearchIndex = useCallback(() => {
+    const cached = readSessionSearchIndex(progress.today);
+    if (cached) {
+      setSearchItems(cached);
+      setSearchStatus("ready");
+      return;
+    }
+    setSearchStatus("loading");
+    fetchSearchIndex(progress.today)
+      .then((items) => {
+        setSearchItems(items);
+        setSearchStatus("ready");
+      })
+      .catch(() => {
+        setSearchStatus("error");
+      });
+  }, [progress.today]);
+
+  // Warm the browser/session search cache once the initial page is idle.
+  useEffect(() => {
+    if (cachedSearchIndex?.day === progress.today) return;
+    let cancelled = false;
+    const warm = () => {
+      if (cancelled) return;
+      fetchSearchIndex(progress.today)
+        .then((items) => {
+          if (cancelled) return;
+          setSearchItems(items);
+          setSearchStatus("ready");
+        })
+        .catch(() => {
+          // Will retry on next palette open.
+        });
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(warm, { timeout: 2500 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const timer = window.setTimeout(warm, 1200);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [progress.today]);
 
   const totalNoteCount = subjects.reduce((sum, s) => sum + s.noteCount, 0);
   const solvedToday = todaysDsa.filter((slug) => progress.solvedDsa.includes(slug)).length;
@@ -135,6 +224,7 @@ function Shell({
     setQuery("");
     setSelectedIdx(0);
     setCmdOpen(true);
+    ensureSearchIndex();
     setTimeout(() => inputRef.current?.focus(), 10);
   };
 
@@ -147,6 +237,7 @@ function Shell({
           if (next) {
             setQuery("");
             setSelectedIdx(0);
+            ensureSearchIndex();
             setTimeout(() => inputRef.current?.focus(), 10);
           }
           return next;
@@ -158,7 +249,7 @@ function Shell({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [ensureSearchIndex]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -441,7 +532,36 @@ function Shell({
             </div>
 
             <div className="cmd-list" role="listbox">
-              {filtered.length === 0 ? (
+              {searchStatus === "loading" && searchItems.length === 0 ? (
+                <div
+                  style={{
+                    padding: "28px 16px",
+                    textAlign: "center",
+                    fontSize: 13.5,
+                    color: "var(--text-subtle)",
+                  }}
+                >
+                  Loading notes and quizzes…
+                </div>
+              ) : searchStatus === "error" && searchItems.length === 0 ? (
+                <div
+                  style={{
+                    padding: "24px 16px",
+                    textAlign: "center",
+                    fontSize: 13.5,
+                    color: "var(--text-subtle)",
+                  }}
+                >
+                  <p style={{ margin: "0 0 10px" }}>Could not load quick jump results.</p>
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={ensureSearchIndex}
+                  >
+                    Try again
+                  </button>
+                </div>
+              ) : filtered.length === 0 ? (
                 <div
                   style={{
                     padding: "28px 16px",

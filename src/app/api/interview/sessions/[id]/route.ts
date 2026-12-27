@@ -1,4 +1,4 @@
-import { getCurrentUser } from "@/lib/auth";
+import { getVerifiedUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getUserInterview } from "@/lib/interview/store";
 
@@ -8,7 +8,7 @@ export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) {
     return Response.json({ error: "Please sign in first." }, { status: 401 });
   }
@@ -24,7 +24,7 @@ export async function PATCH(
   request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) {
     return Response.json({ error: "Please sign in first." }, { status: 401 });
   }
@@ -58,7 +58,7 @@ export async function DELETE(
   _request: Request,
   context: { params: Promise<{ id: string }> },
 ) {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) {
     return Response.json({ error: "Please sign in first." }, { status: 401 });
   }

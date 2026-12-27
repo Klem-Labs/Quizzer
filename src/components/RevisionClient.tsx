@@ -10,15 +10,43 @@ import {
   CheckCircle2,
   RotateCw,
 } from "lucide-react";
-import { SUBJECT_META, SUBJECT_SLUGS, isSubjectSlug } from "@/lib/subjects";
+import { SUBJECT_META, isSubjectSlug } from "@/lib/subjects";
 import type { RevisionCard, SubjectSlug } from "@/lib/types";
 import { useProgress } from "@/lib/progress";
 
 interface RevisionClientProps {
-  cards: RevisionCard[];
+  initialCards: RevisionCard[];
+  totalMatchingCount: number;
+  availableSubjects: SubjectSlug[];
 }
 
-export function RevisionClient({ cards }: RevisionClientProps) {
+let cachedAllCards: RevisionCard[] | null = null;
+let inFlightCards: Promise<RevisionCard[]> | null = null;
+
+async function fetchAllRevisionCards(): Promise<RevisionCard[]> {
+  if (cachedAllCards) return cachedAllCards;
+  if (!inFlightCards) {
+    inFlightCards = fetch("/api/revision-cards")
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to load revision cards");
+        return res.json() as Promise<{ cards: RevisionCard[] }>;
+      })
+      .then((data) => {
+        cachedAllCards = data.cards;
+        return data.cards;
+      })
+      .finally(() => {
+        inFlightCards = null;
+      });
+  }
+  return inFlightCards;
+}
+
+export function RevisionClient({
+  initialCards,
+  totalMatchingCount,
+  availableSubjects,
+}: RevisionClientProps) {
   const searchParams = useSearchParams();
   const initialSubject = searchParams.get("subject");
   const initialTopic = searchParams.get("topic");
@@ -27,12 +55,54 @@ export function RevisionClient({ cards }: RevisionClientProps) {
     isSubjectSlug(initialSubject) ? initialSubject : "all",
   );
   const [kindFilter, setKindFilter] = useState<"all" | RevisionCard["kind"]>("all");
+  const [allCards, setAllCards] = useState<RevisionCard[] | null>(cachedAllCards);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const { progress, markCardReviewed } = useProgress();
 
+  const ensureFullDeck = useCallback(() => {
+    if (allCards) return;
+    fetchAllRevisionCards()
+      .then((cards) => setAllCards(cards))
+      .catch(() => {
+        // Keep displaying the initial server batch if background load fails.
+      });
+  }, [allCards]);
+
+  // Fetch the remaining deck after mount using the browser's HTTP cache.
+  useEffect(() => {
+    if (cachedAllCards) return;
+    if (initialCards.length >= totalMatchingCount && subjectFilter === "all" && kindFilter === "all") {
+      return;
+    }
+    let cancelled = false;
+    const warm = () => {
+      if (cancelled) return;
+      fetchAllRevisionCards()
+        .then((cards) => {
+          if (!cancelled) setAllCards(cards);
+        })
+        .catch(() => {
+          // Will retry on filter change.
+        });
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(warm, { timeout: 2000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback(id);
+      };
+    }
+    const timer = window.setTimeout(warm, 600);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [initialCards.length, totalMatchingCount, subjectFilter, kindFilter]);
+
   const deck = useMemo(() => {
-    return cards.filter((c) => {
+    const source = allCards ?? initialCards;
+    return source.filter((c) => {
       if (subjectFilter !== "all" && c.subject !== subjectFilter) return false;
       if (kindFilter !== "all" && c.kind !== kindFilter) return false;
       if (
@@ -45,15 +115,17 @@ export function RevisionClient({ cards }: RevisionClientProps) {
       if (initialTopic && subjectFilter === initialSubject) return false;
       return true;
     });
-  }, [cards, subjectFilter, kindFilter, initialTopic, initialSubject]);
+  }, [allCards, initialCards, subjectFilter, kindFilter, initialTopic, initialSubject]);
 
   const safeIndex = deck.length > 0 ? index % deck.length : 0;
   const active = deck[safeIndex];
+  const displayDeckTotal = allCards ? deck.length : Math.max(deck.length, totalMatchingCount);
 
   const handleNext = useCallback(() => {
     setFlipped(false);
+    if (!allCards && index + 5 >= deck.length) ensureFullDeck();
     setIndex((i) => (deck.length > 0 ? (i + 1) % deck.length : 0));
-  }, [deck.length]);
+  }, [deck.length, allCards, index, ensureFullDeck]);
 
   const handlePrev = useCallback(() => {
     setFlipped(false);
@@ -107,7 +179,7 @@ export function RevisionClient({ cards }: RevisionClientProps) {
         </div>
         <span className="badge badge-green tabular">
           <CheckCircle2 size={12} />
-          {reviewedCount}/{deck.length} reviewed
+          {reviewedCount}/{displayDeckTotal} reviewed
         </span>
       </div>
 
@@ -125,10 +197,7 @@ export function RevisionClient({ cards }: RevisionClientProps) {
           {(
             [
               ["all", "All subjects"],
-              ...SUBJECT_SLUGS.filter((s) => cards.some((c) => c.subject === s)).map((s) => [
-                s,
-                SUBJECT_META[s].short,
-              ]),
+              ...availableSubjects.map((s) => [s, SUBJECT_META[s].short]),
             ] as ["all" | SubjectSlug, string][]
           ).map(([val, label]) => (
             <button
@@ -140,6 +209,7 @@ export function RevisionClient({ cards }: RevisionClientProps) {
                   : "btn btn-secondary btn-sm"
               }
               onClick={() => {
+                ensureFullDeck();
                 setSubjectFilter(val);
                 setIndex(0);
                 setFlipped(false);
@@ -155,6 +225,7 @@ export function RevisionClient({ cards }: RevisionClientProps) {
           className="revision-filter-select"
           value={kindFilter}
           onChange={(e) => {
+            ensureFullDeck();
             setKindFilter(e.target.value as "all" | RevisionCard["kind"]);
             setIndex(0);
             setFlipped(false);
@@ -170,7 +241,9 @@ export function RevisionClient({ cards }: RevisionClientProps) {
       {!active ? (
         <div className="card card-pad" style={{ textAlign: "center", padding: 36 }}>
           <p style={{ margin: 0, color: "var(--text-muted)" }}>
-            No flashcards match the current filter.
+            {allCards
+              ? "No flashcards match the current filter."
+              : "Loading matching flashcards…"}
           </p>
         </div>
       ) : (
@@ -199,15 +272,13 @@ export function RevisionClient({ cards }: RevisionClientProps) {
               }}
             >
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                <span
-                  className={SUBJECT_META[active.subject].badgeClass}
-                >
+                <span className={SUBJECT_META[active.subject].badgeClass}>
                   {SUBJECT_META[active.subject].short} · {active.topicName}
                 </span>
                 <span className="badge">{kindLabel(active.kind)}</span>
               </div>
               <span className="mono" style={{ fontSize: 12, color: "var(--text-subtle)" }}>
-                {safeIndex + 1} / {deck.length}
+                {safeIndex + 1} / {displayDeckTotal}
               </span>
             </div>
 

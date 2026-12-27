@@ -1,4 +1,4 @@
-import { getCurrentUser } from "@/lib/auth";
+import { getVerifiedUser } from "@/lib/auth";
 import { transcribeAudio } from "@/lib/interview/engine";
 import { getAvailableProviders, ProviderError } from "@/lib/interview/providers";
 
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const MAX_AUDIO_BYTES = 4 * 1024 * 1024; // 4 MB clip limit
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) {
     return Response.json({ error: "Please sign in first." }, { status: 401 });
   }

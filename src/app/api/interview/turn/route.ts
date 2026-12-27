@@ -1,5 +1,5 @@
 import { Prisma } from "@/generated/prisma/client";
-import { getCurrentUser } from "@/lib/auth";
+import { getVerifiedUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { runTurn } from "@/lib/interview/engine";
 import { TurnRequestSchema } from "@/lib/interview/schemas";
@@ -9,7 +9,7 @@ import { computeDeliveryMetrics } from "@/lib/interview/telemetry";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) {
     return Response.json({ error: "Please sign in first." }, { status: 401 });
   }

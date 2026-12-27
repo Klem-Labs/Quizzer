@@ -1,10 +1,10 @@
 "use server";
 
 import type { ReactNode } from "react";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { InlineMarkdown, MarkdownRenderer } from "@/components/MarkdownRenderer";
 import type { QuizAttempt } from "@/generated/prisma/client";
-import { requireUser } from "@/lib/auth";
+import { requireUser, requireVerifiedUser } from "@/lib/auth";
 import { TOPIC_QUIZ_SIZE, getDailyQuizzes, getNoteDocument, getQuestionsByIds, getQuizById } from "@/lib/content";
 import { dayToDate, utcDay } from "@/lib/day";
 import { prisma } from "@/lib/db";
@@ -151,7 +151,7 @@ export async function startAttempt(
   quizId: string,
   mode: "practice" | "timed",
 ): Promise<ActionResult<StartedAttempt>> {
-  const user = await requireUser();
+  const user = await requireVerifiedUser();
   const quiz = getQuizById(String(quizId));
   if (!quiz) return { ok: false, error: "This quiz does not exist." };
   const isTimed = mode === "timed";
@@ -208,7 +208,7 @@ export async function checkAnswer(
   questionId: string,
   input: AnswerInput,
 ): Promise<ActionResult<{ result: QuestionResult }>> {
-  const user = await requireUser();
+  const user = await requireVerifiedUser();
   if (!isUuid(attemptId)) return NOT_FOUND;
   const attempt = await prisma.quizAttempt.findFirst({
     where: { id: attemptId, userId: user.id, mode: "PRACTICE", submittedAt: null },
@@ -237,7 +237,7 @@ export async function submitAttempt(
 ): Promise<
   ActionResult<{ score: number; total: number; isRanked: boolean; results: Record<string, QuestionResult> }>
 > {
-  const user = await requireUser();
+  const user = await requireVerifiedUser();
   if (!isUuid(attemptId)) return NOT_FOUND;
   const attempt = await prisma.quizAttempt.findFirst({
     where: { id: attemptId, userId: user.id, submittedAt: null },
@@ -271,6 +271,7 @@ export async function submitAttempt(
     },
   });
   if (count === 0) return NOT_FOUND;
+  revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
   return { ok: true, score, total: attempt.total, isRanked, results };
 }

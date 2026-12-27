@@ -1,11 +1,11 @@
-import { getCurrentUser } from "@/lib/auth";
+import { getVerifiedUser } from "@/lib/auth";
 import { ShareCreateSchema } from "@/lib/interview/schemas";
 import { createOrUpdateShare } from "@/lib/interview/store";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
+  const user = await getVerifiedUser();
   if (!user) {
     return Response.json({ error: "Please sign in first." }, { status: 401 });
   }

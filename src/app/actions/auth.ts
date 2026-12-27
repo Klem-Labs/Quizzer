@@ -1,8 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { createSession, destroySession, requireUser } from "@/lib/auth";
+import { createSession, destroySession, refreshUserCookie, requireVerifiedUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
@@ -87,6 +87,7 @@ export async function join(_: FormState, form: FormData): Promise<FormState> {
   const user = await prisma.user.create({
     data: { name, email, leetcodeUsername, passwordHash: await hashPassword(password) },
   });
+  revalidateTag("cohort", { expire: 0 });
   await createSession(user.id);
   redirect("/");
 }
@@ -113,7 +114,7 @@ export async function signOut(): Promise<void> {
 }
 
 export async function updateProfile(_: FormState, form: FormData): Promise<FormState> {
-  const user = await requireUser();
+  const user = await requireVerifiedUser();
   const name = field(form, "name");
   const leetcode = field(form, "leetcode");
   const values = { name, leetcode };
@@ -125,12 +126,14 @@ export async function updateProfile(_: FormState, form: FormData): Promise<FormS
     return { error: "Enter your LeetCode username, as shown in your profile link.", values };
   }
   await prisma.user.update({ where: { id: user.id }, data: { name, leetcodeUsername } });
+  await refreshUserCookie({ ...user, name, leetcodeUsername });
+  revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
   return { success: "Profile saved.", values: { name, leetcode: leetcodeUsername } };
 }
 
 export async function changePassword(_: FormState, form: FormData): Promise<FormState> {
-  const user = await requireUser();
+  const user = await requireVerifiedUser();
   const key = `password:${user.id}`;
   if (isLockedOut(key)) return { error: "Too many attempts. Try again in 15 minutes." };
   const record = await prisma.user.findUniqueOrThrow({

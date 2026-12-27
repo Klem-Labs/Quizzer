@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { requireUser } from "@/lib/auth";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { requireVerifiedUser } from "@/lib/auth";
 import { getAllNoteSummaries, getRevisionCards } from "@/lib/content";
 import { dayToDate, utcDay } from "@/lib/day";
 import { prisma } from "@/lib/db";
@@ -9,7 +9,7 @@ import { getProblemsBySlug } from "@/lib/dsa";
 import { getScheduleDays } from "@/lib/schedule";
 
 async function record(kind: "NOTE_READ" | "CARD_REVIEWED", refId: string) {
-  const user = await requireUser();
+  const user = await requireVerifiedUser();
   const day = dayToDate(utcDay());
   await prisma.studyActivity.upsert({
     where: { userId_kind_refId_day: { userId: user.id, kind, refId, day } },
@@ -33,7 +33,7 @@ export async function markCardReviewed(cardId: string): Promise<void> {
 
 /** Only problems whose scheduled day has come can be marked as solved. */
 export async function setDsaSolved(slug: string, solved: boolean): Promise<void> {
-  const user = await requireUser();
+  const user = await requireVerifiedUser();
   const today = utcDay();
   const isOpen = getScheduleDays().some(
     (d) => d.date <= today && d.dsa.includes(slug),
@@ -49,5 +49,6 @@ export async function setDsaSolved(slug: string, solved: boolean): Promise<void>
       skipDuplicates: true,
     });
   }
+  revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
 }

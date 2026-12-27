@@ -9,7 +9,6 @@ import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import {
   NoteMarkReadButton,
   NoteReaderMobileTopics,
-  NoteReaderSidebar,
   NoteRightRail,
 } from "@/components/NoteReaderChrome";
 
@@ -38,15 +37,9 @@ export default async function NoteDetailPage({ params }: NotePageProps) {
   const revisionHref = `/revision?subject=${subject}&topic=${topic}`;
 
   return (
-    <div className="page-container page-container-wide">
-      <div className="reader-layout">
-        {/* Left topic tree (desktop) */}
-        <aside className="reader-sidebar">
-          <NoteReaderSidebar subject={subjectInfo} activeHref={note.href} />
-        </aside>
-
-        {/* Center reading column */}
-        <div style={{ minWidth: 0 }}>
+    <>
+      {/* Center reading column */}
+      <div style={{ minWidth: 0 }}>
           {/* Clean minimal header row with status indicator */}
           <div
             style={{
@@ -68,11 +61,7 @@ export default async function NoteDetailPage({ params }: NotePageProps) {
                 flexWrap: "wrap",
               }}
             >
-              <NoteReaderMobileTopics
-                subject={subjectInfo}
-                activeHref={note.href}
-                currentTopicName={note.topicName}
-              />
+              <NoteReaderMobileTopics currentTopicName={note.topicName} />
               <Link
                 href={`/notes?subject=${note.subject}`}
                 style={{ color: "var(--text-muted)" }}
@@ -232,14 +221,13 @@ export default async function NoteDetailPage({ params }: NotePageProps) {
           </div>
         </div>
 
-        {/* Right outline + practice rail */}
-        <NoteRightRail
-          headings={note.headings}
-          quizHref={quizHref}
-          revisionHref={revisionHref}
-          topicName={note.topicName}
-        />
-      </div>
-    </div>
+      {/* Right outline + practice rail */}
+      <NoteRightRail
+        headings={note.headings}
+        quizHref={quizHref}
+        revisionHref={revisionHref}
+        topicName={note.topicName}
+      />
+    </>
   );
 }

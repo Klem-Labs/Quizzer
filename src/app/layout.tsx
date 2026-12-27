@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import "katex/dist/katex.min.css";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { THEME_INIT_SCRIPT, ThemeProvider } from "@/components/ThemeProvider";
 import { getCurrentUser } from "@/lib/auth";
-import { getSearchIndex, getSubjects } from "@/lib/content";
+import { getSubjects } from "@/lib/content";
 import { utcDay } from "@/lib/day";
 import { getScheduleDay } from "@/lib/schedule";
 import { getMemberProgress, toInitials } from "@/lib/stats";
@@ -59,7 +58,6 @@ export default async function RootLayout({
             <AppShell
               user={{ name: user.name, initials: toInitials(user.name) }}
               progress={await getMemberProgress(user.id)}
-              searchItems={getSearchIndex()}
               subjects={getSubjects().map((s) => ({ slug: s.slug, noteCount: s.totalNotes }))}
               todaysDsa={getScheduleDay(utcDay())?.dsa ?? []}
             >
