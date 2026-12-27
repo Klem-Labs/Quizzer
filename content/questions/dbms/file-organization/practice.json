@@ -959,7 +959,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Track spans all platters; cylinder is one circle on one"
+          "text": "Track spans platters; cylinder is one circle"
         },
         {
           "key": "B",
@@ -967,11 +967,11 @@
         },
         {
           "key": "C",
-          "text": "Track is set by the OS; cylinder is a single byte sector"
+          "text": "Track is OS-formatted; cylinder is one sector"
         },
         {
           "key": "D",
-          "text": "Track holds only indexes; cylinder holds only data rows"
+          "text": "Track stores indexes; cylinder stores data rows"
         }
       ],
       "answer": {
@@ -1063,19 +1063,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It loses all stored data whenever power is removed"
+          "text": "Loses all data when power is removed"
         },
         {
           "key": "B",
-          "text": "It moves a mechanical read/write head across platters"
+          "text": "Moves a mechanical head across platters"
         },
         {
           "key": "C",
-          "text": "It rotates slower than magnetic disks for random reads"
+          "text": "Spins slower than magnetic disks"
         },
         {
           "key": "D",
-          "text": "Updates must erase and rewrite a whole block"
+          "text": "Updates erase and rewrite a whole block"
         }
       ],
       "answer": {
@@ -1115,7 +1115,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Sequential reads skip transferring bytes across the bus"
+          "text": "Sequential reads skip bus transfers"
         },
         {
           "key": "B",
@@ -1123,11 +1123,11 @@
         },
         {
           "key": "C",
-          "text": "Sequential blocks hold twice as many records per sector"
+          "text": "Sequential blocks pack twice as many rows"
         },
         {
           "key": "D",
-          "text": "Random reads must copy data through backup tape first"
+          "text": "Random reads pass through backup tape"
         }
       ],
       "answer": {
@@ -1221,19 +1221,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Slows down; jumping to `mid` needs traversal"
+          "text": "Slows down; reaching `mid` needs traversal"
         },
         {
           "key": "B",
-          "text": "Speeds up because linked blocks skip inter-block gaps"
+          "text": "Speeds up by skipping inter-block gaps"
         },
         {
           "key": "C",
-          "text": "Stays `log2 b` accesses with zero extra seek overhead"
+          "text": "Stays `log2 b` accesses with no overhead"
         },
         {
           "key": "D",
-          "text": "Automatically converts the file into a static hash table"
+          "text": "Converts the file into a static hash table"
         }
       ],
       "answer": {
@@ -1325,11 +1325,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Hash value and table load factor ratio"
+          "text": "Hash value and load factor"
         },
         {
           "key": "B",
-          "text": "Cylinder count and platter RPM rating"
+          "text": "Cylinder count and disk RPM"
         },
         {
           "key": "C",
@@ -1337,7 +1337,7 @@
         },
         {
           "key": "D",
-          "text": "Global depth and bucket local depth"
+          "text": "Global depth and local depth"
         }
       ],
       "answer": {
@@ -1381,15 +1381,15 @@
         },
         {
           "key": "B",
-          "text": "Guaranteeing O(1) range queries alongside equality lookups"
+          "text": "Guaranteeing O(1) range queries too"
         },
         {
           "key": "C",
-          "text": "Making `M` a power of 2 without changing total memory usage"
+          "text": "Making `M` a power of 2 cleanly"
         },
         {
           "key": "D",
-          "text": "Eliminating overflow chains even if `r` later triples again"
+          "text": "Preventing overflows if `r` triples"
         }
       ],
       "answer": {

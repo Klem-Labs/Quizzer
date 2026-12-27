@@ -1555,19 +1555,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Repeating groups inside the `OrderID` column values"
+          "text": "Repeating groups inside `OrderID`"
         },
         {
           "key": "B",
-          "text": "Partial dependency on part of a composite primary key"
+          "text": "Partial dependency on composite key"
         },
         {
           "key": "C",
-          "text": "Transitive FD causing duplicate city/state updates"
+          "text": "Transitive FD causing duplicate city updates"
         },
         {
           "key": "D",
-          "text": "Independent multivalued facts creating row explosion"
+          "text": "Multivalued facts causing row explosion"
         }
       ],
       "answer": {
@@ -1659,19 +1659,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, because `Student` alone is not a superkey"
+          "text": "Yes, `Student` is not a superkey"
         },
         {
           "key": "B",
-          "text": "No, `Student ∪ Course` covers every attribute"
+          "text": "No, `Student ∪ Course` covers all attributes"
         },
         {
           "key": "C",
-          "text": "Yes, because a student may take several courses"
+          "text": "Yes, a student takes many courses"
         },
         {
           "key": "D",
-          "text": "No, because 4NF applies only to numeric columns"
+          "text": "No, 4NF applies to numeric keys only"
         }
       ],
       "answer": {
@@ -1712,11 +1712,11 @@
       "options": [
         {
           "key": "A",
-          "text": "BCNF and dependency-preserving, yet a lossy join"
+          "text": "BCNF and dependency-preserving, yet lossy"
         },
         {
           "key": "B",
-          "text": "Lossless and dependency-preserving, yet only 3NF"
+          "text": "Lossless and dependency-preserving, only 3NF"
         },
         {
           "key": "C",
@@ -1724,7 +1724,7 @@
         },
         {
           "key": "D",
-          "text": "Lossy join and fails to reach BCNF on `R1` table"
+          "text": "Lossy join and fails BCNF on `R1`"
         }
       ],
       "answer": {
@@ -2195,7 +2195,7 @@
       "options": [
         {
           "key": "A",
-          "text": "BCNF inspects only single-column keys, not 3-column keys"
+          "text": "BCNF checks single-column keys only"
         },
         {
           "key": "B",
@@ -2203,11 +2203,11 @@
         },
         {
           "key": "C",
-          "text": "BCNF allows partial FDs whenever columns are all prime"
+          "text": "BCNF allows partial FDs on prime columns"
         },
         {
           "key": "D",
-          "text": "BCNF enforces only 1NF atomicity on text-typed columns"
+          "text": "BCNF checks only 1NF on text columns"
         }
       ],
       "answer": {

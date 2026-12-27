@@ -1091,11 +1091,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Field-level locking mode"
+          "text": "Field-level locking"
         },
         {
           "key": "B",
-          "text": "Row-level locking mode"
+          "text": "Row-level locking"
         },
         {
           "key": "C",
@@ -1103,7 +1103,7 @@
         },
         {
           "key": "D",
-          "text": "Page-level locking mode"
+          "text": "Page-level locking"
         }
       ],
       "answer": {
@@ -1195,19 +1195,19 @@
       "options": [
         {
           "key": "A",
-          "text": "2PL prevents deadlocks; 2PC manages buffer-pool eviction"
+          "text": "2PL prevents deadlocks; 2PC evicts buffers"
         },
         {
           "key": "B",
-          "text": "2PL runs only across clusters; 2PC runs on a single disk"
+          "text": "2PL runs on clusters; 2PC runs on one disk"
         },
         {
           "key": "C",
-          "text": "2PL manages row locking; 2PC tunes secondary index scans"
+          "text": "2PL locks rows; 2PC tunes secondary indexes"
         },
         {
           "key": "D",
-          "text": "2PL handles concurrency; 2PC handles atomic commit"
+          "text": "2PL controls concurrency; 2PC coordinates commit"
         }
       ],
       "answer": {
@@ -1353,19 +1353,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Yes, locks alone always prevent non-serializable schedules"
+          "text": "Yes, locks always ensure serializability"
         },
         {
           "key": "B",
-          "text": "No, early unlock still permits cyclic interleaving"
+          "text": "No, early unlock permits cyclic interleaving"
         },
         {
           "key": "C",
-          "text": "Yes, provided transactions update distinct table rows only"
+          "text": "Yes, if transactions touch distinct rows"
         },
         {
           "key": "D",
-          "text": "No, only because binary locks were skipped for reads here"
+          "text": "No, only because binary locks weren't used"
         }
       ],
       "answer": {
@@ -1464,15 +1464,15 @@
         },
         {
           "key": "B",
-          "text": "Strict eliminates deadlocks; rigorous still allows deadlocks"
+          "text": "Strict prevents deadlocks; rigorous allows them"
         },
         {
           "key": "C",
-          "text": "Rigorous releases shared locks early; strict holds all locks"
+          "text": "Rigorous drops shared locks early; strict keeps all"
         },
         {
           "key": "D",
-          "text": "Strict grabs all locks upfront; rigorous grabs locks lazily"
+          "text": "Strict acquires all upfront; rigorous grabs lazily"
         }
       ],
       "answer": {
@@ -1513,19 +1513,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It aborts transactions whenever two reads overlap on X"
+          "text": "It aborts whenever two reads overlap"
         },
         {
           "key": "B",
-          "text": "Exclusive locks may still unlock before commit"
+          "text": "Exclusive locks may unlock before commit"
         },
         {
           "key": "C",
-          "text": "It skips acquiring exclusive locks on write operations"
+          "text": "It skips exclusive locks on writes"
         },
         {
           "key": "D",
-          "text": "It assigns every restarted transaction a newer timestamp"
+          "text": "Restarts receive newer timestamps"
         }
       ],
       "answer": {
@@ -2092,7 +2092,7 @@
       "options": [
         {
           "key": "A",
-          "text": "`T2` waits safely behind `T1` until `T1` commits"
+          "text": "`T2` waits behind `T1` until `T1` commits"
         },
         {
           "key": "B",
@@ -2100,11 +2100,11 @@
         },
         {
           "key": "C",
-          "text": "`T1` aborts because `T2` arrived with a conflict"
+          "text": "`T1` aborts when `T2` hits the conflict"
         },
         {
           "key": "D",
-          "text": "`T3` is aborted to free memory for `T2`'s retry"
+          "text": "`T3` aborts to free memory for `T2`"
         }
       ],
       "answer": {
@@ -2176,15 +2176,15 @@
         },
         {
           "key": "B",
-          "text": "Transactions can wait in cycles on shared locks"
+          "text": "Transactions form cycles on shared locks"
         },
         {
           "key": "C",
-          "text": "`read_TS(X)` drops whenever a read aborts early"
+          "text": "`read_TS(X)` drops after an aborted read"
         },
         {
           "key": "D",
-          "text": "Thomas' write rule forces readers to overwrite X"
+          "text": "Thomas' rule forces readers to overwrite X"
         }
       ],
       "answer": {
