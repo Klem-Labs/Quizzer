@@ -1,6 +1,6 @@
 # Quizzer
 
-A shared study workspace for a cohort preparing for placements and GATE. Members read verified notes, take two daily quizzes, solve two daily DSA problems and compare progress. It is built with **Next.js 16**, **React 19**, **TypeScript** and **Prisma 7** on **Neon PostgreSQL**.
+A shared study workspace for a cohort preparing for placements, OAs, and technical interviews. Members read verified notes, take two daily quizzes, solve two daily DSA problems and compare progress. It is built with **Next.js 16**, **React 19**, **TypeScript** and **Prisma 7** on **Neon PostgreSQL**.
 
 This repository is also the source of truth for the content: notes, questions, DSA problems and the daily schedule.
 
@@ -18,17 +18,18 @@ This repository is also the source of truth for the content: notes, questions, D
 | `/interview` | Audio-only AI mock interviews with setup, live Web Speech/Whisper room, rubric reports, and sanitized share links |
 | `/join`, `/login`, `/profile` | Accounts, LeetCode username and password change |
 
-A day ends at **00:00 GMT (5:30 AM IST)** everywhere in the app.
+A day ends at **00:00 GMT (5:30 AM IST)** everywhere in the app. Ranked daily quizzes award **5 points** per correct answer (75 for a full 15-question quiz) and verified DSA solves award **40 points**. On mobile, the bottom bar keeps **Today**, **Notes**, **Quizzes**, **Interview**, and **Leaderboard** one tap away (with **DSA Problems** and **Revision Cards** in the menu drawer).
 
 ## Content
 
-| Subject | Notes | Scored questions |
-| --- | --- | --- |
-| Operating Systems | 73 files, 11 topics | 275 |
-| Database Management Systems | 46 files, 12 topics | 300 |
-| Computer Networks | 46 files, 10 topics | 250 |
+| Subject | Notes | Scored questions | Oral prompts |
+| --- | --- | ---: | ---: |
+| Operating Systems | 73 files, 11 topics | 420 | 33 |
+| Database Management Systems | 46 files, 12 topics | 445 | 0 |
+| Computer Networks | 46 files, 10 topics | 345 | 0 |
+| **Total** | **165 files, 33 topics** | **1,210** | **33** |
 
-There are 131 DSA problems in `content/dsa/problems.json`. OOPS notes will be added when a source is available.
+Questions are calibrated for OAs and placement interviews (approx. **20% Easy / 60% Medium / 20% Hard**), with balanced A/B/C/D answer keys, balanced option lengths, and rationales for every wrong option. There are **161** DSA problems in `content/dsa/problems.json`. OOPS notes will be added when a source is available.
 
 ## Getting started
 
@@ -83,7 +84,7 @@ npm run schedule:extend -- --days 30
 npm run content:validate
 ```
 
-The script only adds days after the last one. It rotates through every subject that has at least 25 scored questions in each topic, and it uses the least-used topics, questions and problems first. Do not edit past days, because members' results refer to them.
+The script only adds days after the last one. It rotates through every subject that has at least 25 scored questions in each topic, picking the least-used topics, questions and problems first. Each new daily quiz has **15 questions** in a **60/40 spiral**: **9** from the current topic plus **6** balanced review questions (**3** from the last 3 covered topics and **3** from older least-used topics; a subject's very first day caps at 9). The current schedule covers `2026-12-26` through `2027-02-23` (all days from `2026-12-27` onward use 15 questions; `2026-12-26` stays at 10). Topic quizzes also draw 15 questions per attempt. Do not edit past days, because members' results refer to them.
 
 ## Scripts
 
@@ -116,7 +117,7 @@ src/lib/                          grading, scoring, sessions, content and schedu
 ## Contributing content
 
 - Notes: follow [`notes/README.md`](notes/README.md).
-- Questions: ground every question in a note, and keep at least 25 scored questions in each topic. `npm run content:validate` checks this.
+- Questions: ground every question in a note, write complete `distractorRationales` for every wrong option, keep at least **25** scored questions per topic (tiered placement-ROI targets: **25** light/low-ROI, **35** standard, **45–50** high-ROI), and avoid GATE-only trivia. `npm run content:validate` checks schema, grounding, duplicates and the topic floor.
 - DSA: run `npm run dsa:verify` after adding a problem. It must be free on LeetCode.
 
 See [`docs/architecture.md`](docs/architecture.md) for how scoring, attempts and answer security work.
