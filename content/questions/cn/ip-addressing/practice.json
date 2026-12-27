@@ -21,7 +21,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "Which class does the address `172.20.5.9` belong to?",
+      "stemMarkdown": "Which classful IPv4 range contains the address `172.20.5.9`?",
       "options": [
         {
           "key": "A",
@@ -46,23 +46,24 @@
         ]
       },
       "distractorRationales": {
-        "B": "Class D runs from 224 to 239.",
-        "C": "Class A runs from 1 to 126.",
-        "D": "Class C runs from 192 to 223."
+        "B": "Class D covers first octets 224 to 239 (multicast).",
+        "C": "Class A covers usable first octets 1 to 126.",
+        "D": "Class C covers first octets 192 to 223."
       },
-      "explanationMarkdown": "The first octet, 172, lies between 128 and 191.",
+      "explanationMarkdown": "First octet 172 lies in 128–191 (leading bits `10`), which is Class B.",
       "trapTag": "class-of-address",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "classful"
       ],
       "status": "IN_REVIEW"
     },
     {
-      "id": "cn-ip-addressing-prac-002",
-      "type": "MCQ_SINGLE",
+      "id": "cn-ip-addressing-prac-003",
+      "type": "NUMERICAL",
       "difficulty": "EASY",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -75,68 +76,16 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "What are class D addresses used for?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Multicasting"
-        },
-        {
-          "key": "B",
-          "text": "Loopback testing"
-        },
-        {
-          "key": "C",
-          "text": "Very large networks"
-        },
-        {
-          "key": "D",
-          "text": "Experiments"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "The network 127 is used for this.",
-        "C": "These use class A.",
-        "D": "Class E is reserved for this."
-      },
-      "explanationMarkdown": "Class D has no net ID or host ID. The first four bits are 1110.",
-      "trapTag": "class-d-use",
-      "tags": [
-        "ip-addressing"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-ip-addressing-prac-003",
-      "type": "NUMERICAL",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/ip-addressing/classful-addressing.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "How many usable host addresses does a class C network have?",
+      "stemMarkdown": "How many usable host addresses does an unsubnetted Class C network provide?",
       "answer": {
         "numericValue": 254,
         "tolerance": 0
       },
-      "explanationMarkdown": "It has 8 host bits, so $2^8 - 2 = 254$.",
+      "explanationMarkdown": "Class C leaves 8 host bits. Excluding all-0s (network) and all-1s (broadcast) leaves $2^8 - 2 = 254$ usable hosts.",
       "trapTag": "class-c-hosts",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "classful"
       ],
       "status": "IN_REVIEW"
     },
@@ -149,8 +98,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -158,23 +106,23 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "What happens to a packet sent to `127.0.0.1`?",
+      "stemMarkdown": "What happens to a packet addressed to `127.0.0.1`?",
       "options": [
         {
           "key": "A",
-          "text": "It is broadcast on the local network"
+          "text": "It broadcasts across the local LAN"
         },
         {
           "key": "B",
-          "text": "It stays within the same host"
+          "text": "It loops back inside the same host"
         },
         {
           "key": "C",
-          "text": "It is sent to the DNS server"
+          "text": "It routes to the primary DNS server"
         },
         {
           "key": "D",
-          "text": "It goes to the default router"
+          "text": "It exits via the default gateway"
         }
       ],
       "answer": {
@@ -183,14 +131,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "The broadcast address is `255.255.255.255`.",
-        "C": "This address is not a server on the network.",
-        "D": "Loopback traffic does not leave the host."
+        "A": "Local limited broadcast uses `255.255.255.255`.",
+        "C": "`127.0.0.1` refers to the local host itself, not a separate DNS server.",
+        "D": "Loopback packets never leave the host interface."
       },
-      "explanationMarkdown": "It is the loopback address, used for testing.",
+      "explanationMarkdown": "`127.0.0.1` is the loopback address, used for local testing without sending traffic onto the physical network.",
       "trapTag": "loopback",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "special-addresses"
       ],
       "status": "IN_REVIEW"
     },
@@ -199,7 +148,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -211,8 +160,8 @@
         "notes/cn/ip-addressing/classful-addressing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What is the directed broadcast address of the class B network that contains `150.10.20.30`, without subnetting?",
+      "estimatedSec": 75,
+      "stemMarkdown": "What is the **directed broadcast** address of the unsubnetted Class B network containing `150.10.20.30`?",
       "options": [
         {
           "key": "A",
@@ -237,14 +186,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "This would be right for a /24 network.",
-        "B": "This is the limited broadcast address.",
-        "C": "This would be right for a /8 network."
+        "A": "That corresponds to a `/24` Class C-sized mask, not Class B (`/16`).",
+        "B": "That is the limited broadcast address for the local link only.",
+        "C": "That corresponds to a `/8` Class A mask, not Class B."
       },
-      "explanationMarkdown": "In class B, the last two octets are the host part. Setting them to all 1s gives the broadcast address.",
+      "explanationMarkdown": "Without subnetting, Class B uses a `/16` mask, so the last two octets are host bits. Setting them all to `1` yields `150.10.255.255`.",
       "trapTag": "directed-broadcast",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "classful"
       ],
       "status": "IN_REVIEW"
     },
@@ -265,8 +215,8 @@
         "notes/cn/ip-addressing/classful-addressing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "The first octet of an address is `11001010` in binary. Which class is it?",
+      "estimatedSec": 75,
+      "stemMarkdown": "An IPv4 address starts with the binary first octet `11001010`. Which class is it?",
       "options": [
         {
           "key": "A",
@@ -291,44 +241,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "Its first four bits are 1110.",
-        "B": "Its first two bits are 10.",
-        "C": "Its first bit is 0."
+        "A": "Class D begins with `1110`.",
+        "B": "Class B begins with `10`.",
+        "C": "Class A begins with `0`."
       },
-      "explanationMarkdown": "The leading bits are 110. The octet is 202, which lies between 192 and 223.",
+      "explanationMarkdown": "Leading bits `110` indicate Class C (decimal 202, within 192–223).",
       "trapTag": "class-bits",
       "tags": [
-        "ip-addressing"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-ip-addressing-prac-007",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P2",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/ip-addressing/classful-addressing.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "What percentage of all IPv4 addresses belongs to class B?",
-      "answer": {
-        "numericValue": 25,
-        "tolerance": 0,
-        "unit": "%"
-      },
-      "explanationMarkdown": "Two leading bits are fixed as 10, so class B takes $1/2^2 = 25\\%$ of the addresses.",
-      "trapTag": "class-share",
-      "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "classful"
       ],
       "status": "IN_REVIEW"
     },
@@ -339,6 +260,7 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -348,16 +270,17 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "How many usable hosts does a /27 subnet have?",
+      "estimatedSec": 60,
+      "stemMarkdown": "How many usable host addresses are available in a `/27` subnet?",
       "answer": {
         "numericValue": 30,
         "tolerance": 0
       },
-      "explanationMarkdown": "5 host bits remain, so $2^5 - 2 = 30$.",
+      "explanationMarkdown": "A `/27` leaves $32 - 27 = 5$ host bits, giving $2^5 - 2 = 30$ usable hosts.",
       "trapTag": "hosts-per-subnet",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -368,6 +291,7 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -377,16 +301,17 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "A class C network uses the mask `255.255.255.224`. How many subnets does it have, counting all of them?",
+      "estimatedSec": 75,
+      "stemMarkdown": "A Class C network is subnetted with mask `255.255.255.224`. Under modern rules, how many equal subnets does this produce?",
       "answer": {
         "numericValue": 8,
         "tolerance": 0
       },
-      "explanationMarkdown": "224 is `11100000`, so 3 bits are borrowed: $2^3 = 8$.",
+      "explanationMarkdown": "Mask octet `224` is `11100000` in binary, borrowing $s = 3$ bits from the Class C host octet: $2^3 = 8$ subnets.",
       "trapTag": "subnet-count",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -407,8 +332,8 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A host has the address `192.168.1.100` and the mask `255.255.255.192`. What is its subnet address?",
+      "estimatedSec": 75,
+      "stemMarkdown": "A host has IP `192.168.1.100` with subnet mask `255.255.255.192`. What is its subnet (network) address?",
       "options": [
         {
           "key": "A",
@@ -433,14 +358,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "96 would be right for a block size of 32.",
-        "B": "This is the next subnet.",
-        "C": "This subnet covers .0 to .63."
+        "A": "96 would be the subnet boundary for a `/27` (block size 32), not `/26`.",
+        "B": "`.128` begins the next `/26` block (`.128`–`.191`).",
+        "C": "`.0` covers `.0` through `.63`, below `.100`."
       },
-      "explanationMarkdown": "The block size is $256 - 192 = 64$. The largest multiple of 64 up to 100 is 64.",
+      "explanationMarkdown": "Block size = $256 - 192 = 64$. The largest multiple of 64 at or below 100 is 64, so the subnet is `192.168.1.64` (`.64`–`.127`).",
       "trapTag": "find-subnet",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -461,8 +387,8 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What is the broadcast address of the subnet that contains `10.1.1.77/28`?",
+      "estimatedSec": 75,
+      "stemMarkdown": "What is the broadcast address of the subnet containing `10.1.1.77/28`?",
       "options": [
         {
           "key": "A",
@@ -487,14 +413,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "This would be right for a /27.",
-        "B": "This would be right for a /24.",
-        "C": "This is the next subnet's address."
+        "A": "`.95` would be the broadcast address for a `/27` (`.64`–`.95`).",
+        "B": "`.255` would be correct for a `/24`, not `/28`.",
+        "C": "`.80` is the network ID of the next `/28` block."
       },
-      "explanationMarkdown": "The block size is 16. The subnet runs from .64 to .79.",
+      "explanationMarkdown": "A `/28` has block size $2^4 = 16$. Multiples of 16 bracket 77 between 64 and 80, so the subnet spans `.64`–`.79` and broadcasts on `10.1.1.79`.",
       "trapTag": "find-broadcast",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -515,8 +442,8 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A department needs 50 host addresses. What is the longest prefix that is enough?",
+      "estimatedSec": 75,
+      "stemMarkdown": "A department needs **50 usable host addresses** in one subnet. What is the longest prefix length that fits?",
       "options": [
         {
           "key": "A",
@@ -541,14 +468,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "It has only 30 usable hosts.",
-        "C": "It works, but it is larger than needed.",
-        "D": "It has only 14 usable hosts."
+        "B": "A `/27` provides only 30 usable hosts, which is too small.",
+        "C": "A `/25` fits 126 hosts, wasting addresses compared with `/26`.",
+        "D": "A `/28` provides only 14 usable hosts."
       },
-      "explanationMarkdown": "A /26 has $2^6 - 2 = 62$ usable hosts.",
+      "explanationMarkdown": "`/26` leaves 6 host bits, yielding $2^6 - 2 = 62$ usable hosts—the smallest standard subnet fitting 50 hosts.",
       "trapTag": "smallest-subnet",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -556,7 +484,7 @@
       "id": "cn-ip-addressing-prac-013",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
-      "yieldTier": "P1",
+      "yieldTier": "P0",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "SERVICE_OA",
@@ -569,24 +497,24 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Hosts `172.16.5.30` and `172.16.5.35` use the mask `255.255.255.224`. Can they communicate without a router?",
+      "estimatedSec": 75,
+      "stemMarkdown": "Hosts `172.16.5.30` and `172.16.5.35` both use mask `255.255.255.224`. Can they exchange IP packets directly without a router?",
       "options": [
         {
           "key": "A",
-          "text": "Yes, because their first three octets match"
+          "text": "Yes; their first three octets match"
         },
         {
           "key": "B",
-          "text": "Yes, because both addresses are private"
+          "text": "Yes; both belong to private space"
         },
         {
           "key": "C",
-          "text": "No, because they are in different subnets"
+          "text": "No; they sit in separate subnets"
         },
         {
           "key": "D",
-          "text": "No, because private addresses cannot communicate"
+          "text": "No; private IPs cannot talk directly"
         }
       ],
       "answer": {
@@ -595,14 +523,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "With a /27, the last octet also has subnet bits.",
-        "B": "Being private does not put them in one subnet.",
-        "D": "They can within the organization."
+        "A": "With mask `/27` (`224`), the top 3 bits of the last octet also define the subnet.",
+        "B": "Sharing a private range does not place two hosts on the same Layer-2/Layer-3 subnet.",
+        "D": "Private hosts on the same subnet communicate directly without issue."
       },
-      "explanationMarkdown": "The block size is 32. The first host is in .0 to .31 and the second in .32 to .63.",
+      "explanationMarkdown": "Block size is $256 - 224 = 32$. `172.16.5.30` belongs to `.0`–`.31`, while `172.16.5.35` belongs to `.32`–`.63`, so a router is required.",
       "trapTag": "same-subnet",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -622,16 +551,17 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "A class B network is divided into 128 subnets of equal size. How many usable hosts does each subnet have?",
+      "estimatedSec": 120,
+      "stemMarkdown": "A Class B network (`/16`) is split into 128 equal-sized subnets. How many usable hosts does each subnet hold?",
       "answer": {
         "numericValue": 510,
         "tolerance": 0
       },
-      "explanationMarkdown": "128 subnets need 7 borrowed bits. $16 - 7 = 9$ host bits remain, so $2^9 - 2 = 510$.",
+      "explanationMarkdown": "128 subnets require $s = 7$ borrowed bits ($2^7 = 128$). Remaining host bits = $16 - 7 = 9$, giving $2^9 - 2 = 510$ usable hosts.",
       "trapTag": "class-b-subnet-bits",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -639,9 +569,10 @@
       "id": "cn-ip-addressing-prac-015",
       "type": "MSQ_MULTI",
       "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -651,8 +582,8 @@
         "notes/cn/ip-addressing/subnetting.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Which of these can be given to a host in a network that uses /28 subnets?",
+      "estimatedSec": 105,
+      "stemMarkdown": "Which addresses can be legitimately assigned to a **host** interface inside a network using `/28` subnets?",
       "options": [
         {
           "key": "A",
@@ -678,13 +609,14 @@
         ]
       },
       "distractorRationales": {
-        "B": "This is a broadcast address.",
-        "C": "This is a subnet address."
+        "B": "`192.0.2.47` is the broadcast address of the `.32`–`.47` subnet.",
+        "C": "`192.0.2.32` is the network ID of the `.32`–`.47` subnet."
       },
-      "explanationMarkdown": "Subnets start at multiples of 16. The hosts of the subnet .16 run from .17 to .30.",
+      "explanationMarkdown": "Subnets of size 16 start at `.0, .16, .32, ...`. For `.16`, usable hosts span `.17` through `.30`.",
       "trapTag": "usable-host-addresses",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -697,8 +629,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -706,23 +637,23 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "A company divides its network into subnets. What do routers elsewhere on the Internet see?",
+      "stemMarkdown": "When an organization subnets its public address block internally, what do external Internet routers see?",
       "options": [
         {
           "key": "A",
-          "text": "Every subnet separately"
+          "text": "Every internal subnet listed"
         },
         {
           "key": "B",
-          "text": "One network, as before"
+          "text": "One combined network block"
         },
         {
           "key": "C",
-          "text": "Nothing, because subnets are private"
+          "text": "Nothing; subnets are hidden"
         },
         {
           "key": "D",
-          "text": "Only the largest subnet"
+          "text": "Only the largest sub-block"
         }
       ],
       "answer": {
@@ -731,14 +662,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "Subnetting is internal to the organization.",
-        "C": "The network can still be reached.",
-        "D": "The whole block is advertised."
+        "A": "Subnetting keeps internal hierarchy hidden to limit global routing table growth.",
+        "C": "External routers still advertise and reach the organization's parent block.",
+        "D": "Traffic for all internal subnets enters through the single parent prefix."
       },
-      "explanationMarkdown": "The company's router receives all its traffic and passes it to the right subnet.",
+      "explanationMarkdown": "Subnetting is invisible outside the organization: the Internet routes packets to the edge router, which dispatches them to the internal subnet.",
       "trapTag": "outside-view",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "subnetting"
       ],
       "status": "IN_REVIEW"
     },
@@ -749,6 +681,7 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -758,16 +691,17 @@
         "notes/cn/ip-addressing/cidr.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "How many addresses are in a /20 block?",
+      "estimatedSec": 60,
+      "stemMarkdown": "How many **total** IPv4 addresses are in a `/20` CIDR block?",
       "answer": {
         "numericValue": 4096,
         "tolerance": 0
       },
-      "explanationMarkdown": "$2^{32-20} = 2^{12} = 4096$.",
+      "explanationMarkdown": "Total addresses = $2^{32 - 20} = 2^{12} = 4096$.",
       "trapTag": "block-size",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "cidr"
       ],
       "status": "IN_REVIEW"
     },
@@ -788,8 +722,8 @@
         "notes/cn/ip-addressing/cidr.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What is the last address of the block that contains `200.10.5.70/27`?",
+      "estimatedSec": 75,
+      "stemMarkdown": "What is the **last** address in the CIDR block containing `200.10.5.70/27`?",
       "options": [
         {
           "key": "A",
@@ -814,14 +748,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "This would be right for a /28.",
-        "C": "This would be right for a /26.",
-        "D": "This is the first address of the next block."
+        "A": "`.79` assumes a `/28` block of size 16 instead of `/27` (32).",
+        "C": "`.127` assumes a `/26` block of size 64.",
+        "D": "`.96` is the first address of the next `/27` block."
       },
-      "explanationMarkdown": "The block size is 32. The block runs from .64 to .95.",
+      "explanationMarkdown": "A `/27` block holds $2^5 = 32$ addresses. `70` lies inside `64`–`95`, so the last address is `200.10.5.95`.",
       "trapTag": "last-address",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "cidr"
       ],
       "status": "IN_REVIEW"
     },
@@ -842,8 +777,8 @@
         "notes/cn/ip-addressing/cidr.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A routing table has entries for `10.0.0.0/8`, `10.1.0.0/16` and `10.1.2.0/24`. Which entry is used for a packet to `10.1.2.7`?",
+      "estimatedSec": 75,
+      "stemMarkdown": "A routing table lists `10.0.0.0/8`, `10.1.0.0/16`, and `10.1.2.0/24`. Which entry forwards a packet destined for `10.1.2.7`?",
       "options": [
         {
           "key": "A",
@@ -851,7 +786,7 @@
         },
         {
           "key": "B",
-          "text": "All three, with a copy sent to each"
+          "text": "All three routes in parallel"
         },
         {
           "key": "C",
@@ -868,14 +803,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "A router chooses one entry.",
-        "C": "It matches but is less specific than the /24.",
-        "D": "It matches but is the least specific."
+        "B": "A router picks a single best matching entry per packet.",
+        "C": "`/16` matches, but `/24` is strictly more specific.",
+        "D": "`/8` matches, but it is the least specific of the three."
       },
-      "explanationMarkdown": "When several entries match, the longest prefix wins.",
+      "explanationMarkdown": "Routers apply **longest prefix match**: when multiple entries match, the largest prefix length (`/24`) wins.",
       "trapTag": "longest-prefix-match",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "cidr"
       ],
       "status": "IN_REVIEW"
     },
@@ -883,8 +819,8 @@
       "id": "cn-ip-addressing-prac-020",
       "type": "MSQ_MULTI",
       "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
@@ -895,8 +831,8 @@
         "notes/cn/ip-addressing/cidr.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Which of these are valid CIDR blocks written with their **first** address?",
+      "estimatedSec": 105,
+      "stemMarkdown": "Which CIDR blocks are validly written using their **first (network)** address?",
       "options": [
         {
           "key": "A",
@@ -922,13 +858,14 @@
         ]
       },
       "distractorRationales": {
-        "B": "The third octet must be a multiple of 4.",
-        "C": "The last octet must be a multiple of 32."
+        "B": "A `/22` spans 4 third-octet values, so the third octet must be divisible by 4 (not 2).",
+        "C": "A `/27` holds 32 addresses, so the fourth octet must be divisible by 32 (not 16)."
       },
-      "explanationMarkdown": "The first address must be divisible by the number of addresses in the block.",
+      "explanationMarkdown": "A CIDR block's starting address must be divisible by its size: `128` is divisible by `128` (`/25`), and `4` is divisible by `4` (`/22`).",
       "trapTag": "valid-blocks",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "cidr"
       ],
       "status": "IN_REVIEW"
     },
@@ -936,9 +873,10 @@
       "id": "cn-ip-addressing-prac-021",
       "type": "MCQ_SINGLE",
       "difficulty": "HARD",
-      "yieldTier": "P1",
+      "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -948,8 +886,8 @@
         "notes/cn/ip-addressing/cidr.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 120,
-      "stemMarkdown": "Which single route covers exactly the networks `172.16.8.0/24`, `172.16.9.0/24`, `172.16.10.0/24` and `172.16.11.0/24`?",
+      "estimatedSec": 105,
+      "stemMarkdown": "Which single supernet aggregates **exactly** `172.16.8.0/24` through `172.16.11.0/24`?",
       "options": [
         {
           "key": "A",
@@ -974,14 +912,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "This also covers .12 to .15.",
-        "B": "This covers only .8 and .9.",
-        "C": "This covers 256 networks."
+        "A": "`/21` covers 8 networks (`.8`–`.15`), pulling in extra routes.",
+        "B": "`/23` covers only 2 networks (`.8` and `.9`).",
+        "C": "`/16` covers all 256 networks from `.0` to `.255`."
       },
-      "explanationMarkdown": "Four /24 networks need 2 fewer prefix bits, and 8 is a multiple of 4.",
+      "explanationMarkdown": "Four contiguous `/24` blocks starting at a multiple of 4 (`8`) shorten the prefix by 2 bits: `172.16.8.0/22`.",
       "trapTag": "route-aggregation",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "cidr"
       ],
       "status": "IN_REVIEW"
     },
@@ -994,8 +933,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1003,23 +941,23 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "Why was CIDR introduced?",
+      "stemMarkdown": "What core problem motivated replacing classful addressing with **CIDR**?",
       "options": [
         {
           "key": "A",
-          "text": "Classes wasted addresses because their sizes did not fit most organizations"
+          "text": "Fixed classes wasted huge blocks"
         },
         {
           "key": "B",
-          "text": "Routers could not store class A networks"
+          "text": "Routers refused Class A prefixes"
         },
         {
           "key": "C",
-          "text": "Class D had too many hosts"
+          "text": "Class D wasted unicast addresses"
         },
         {
           "key": "D",
-          "text": "IPv4 addresses were too short to write down"
+          "text": "Dotted decimal notation overflowed"
         }
       ],
       "answer": {
@@ -1028,14 +966,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "This was not the reason.",
-        "C": "Class D is used for multicasting.",
-        "D": "The notation was not the problem."
+        "B": "Routers handled Class A prefixes without issue; inefficiency was the problem.",
+        "C": "Class D is reserved for multicast, not general unicast host wastage.",
+        "D": "CIDR keeps the exact same 32-bit dotted-decimal IPv4 address format."
       },
-      "explanationMarkdown": "With CIDR, an organization that needs 2000 addresses can be given a block of 2048.",
+      "explanationMarkdown": "Class A was far too huge, Class C often too small, and most Class B blocks went largely unused. CIDR allocates power-of-two blocks sized to actual demand.",
       "trapTag": "reason-for-cidr",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "cidr"
       ],
       "status": "IN_REVIEW"
     },
@@ -1044,20 +983,19 @@
       "type": "MSQ_MULTI",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/ip-addressing/private-addresses-and-nat.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "Which addresses are **private**?",
+      "estimatedSec": 75,
+      "stemMarkdown": "Which IPv4 addresses belong to **private** RFC 1918 ranges?",
       "options": [
         {
           "key": "A",
@@ -1084,12 +1022,13 @@
         ]
       },
       "distractorRationales": {
-        "B": "The private range ends at 172.31.255.255."
+        "B": "The `172.16.0.0/12` private block stops at `172.31.255.255`; `172.32.0.1` is public."
       },
-      "explanationMarkdown": "The private blocks are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.",
+      "explanationMarkdown": "The three private ranges are `10.0.0.0/8`, `172.16.0.0/12` (`172.16`–`172.31`), and `192.168.0.0/16`.",
       "trapTag": "private-addresses",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "nat"
       ],
       "status": "IN_REVIEW"
     },
@@ -1102,32 +1041,31 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/ip-addressing/private-addresses-and-nat.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What is the main benefit of NAT?",
+      "estimatedSec": 60,
+      "stemMarkdown": "What primary problem does **NAT** solve for organizations using private IPv4 addressing?",
       "options": [
         {
           "key": "A",
-          "text": "Many private hosts can share a few public addresses"
+          "text": "Shares few public IPs across hosts"
         },
         {
           "key": "B",
-          "text": "It encrypts traffic to the Internet"
+          "text": "Encrypts outbound payloads cleanly"
         },
         {
           "key": "C",
-          "text": "It speeds up routing between ISPs"
+          "text": "Speeds up backbone ISP forwarding"
         },
         {
           "key": "D",
-          "text": "It turns names into addresses"
+          "text": "Resolves domain names into IPv4s"
         }
       ],
       "answer": {
@@ -1136,14 +1074,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "NAT does not encrypt.",
-        "C": "It adds work at the edge router.",
-        "D": "DNS does this."
+        "B": "NAT translates addresses/ports and provides zero encryption.",
+        "C": "Rewriting headers and maintaining state adds overhead rather than speeding up ISPs.",
+        "D": "Name-to-IP resolution is the job of DNS."
       },
-      "explanationMarkdown": "NAT helps to save public IPv4 addresses.",
+      "explanationMarkdown": "NAT lets many private internal hosts reach the public Internet through one or a small pool of public IPv4 addresses.",
       "trapTag": "nat-purpose",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "nat"
       ],
       "status": "IN_REVIEW"
     },
@@ -1151,36 +1090,36 @@
       "id": "cn-ip-addressing-prac-025",
       "type": "MCQ_SINGLE",
       "difficulty": "HARD",
-      "yieldTier": "P1",
+      "yieldTier": "P0",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/ip-addressing/private-addresses-and-nat.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 120,
-      "stemMarkdown": "Two computers behind one public address open the same website at the same time. How does the NAT router know which computer each reply belongs to?",
+      "estimatedSec": 90,
+      "stemMarkdown": "Two laptops behind a single public IPv4 address open the same website simultaneously. How does the NAT router route each reply to the right laptop?",
       "options": [
         {
           "key": "A",
-          "text": "It gives each connection a different public port and looks it up"
+          "text": "Maps unique public ports in a table"
         },
         {
           "key": "B",
-          "text": "It sends each reply to both computers"
+          "text": "Broadcasts replies to both laptops"
         },
         {
           "key": "C",
-          "text": "It asks the website for the private address"
+          "text": "Reads the private IP in HTTP cookies"
         },
         {
           "key": "D",
-          "text": "It reads the user's name in the reply"
+          "text": "Asks the website who sent the query"
         }
       ],
       "answer": {
@@ -1189,14 +1128,1101 @@
         ]
       },
       "distractorRationales": {
-        "B": "Only the right computer receives it.",
-        "C": "The website does not know it.",
-        "D": "NAT works with addresses and ports."
+        "B": "Replies go strictly to the matching internal host, not broadcast to everyone.",
+        "C": "NAT works at IP/transport headers and does not rely on HTTP cookies.",
+        "D": "The remote website never sees internal private addresses behind NAT."
       },
-      "explanationMarkdown": "This is port address translation (PAT). The router's table maps each public port to a private address and port.",
+      "explanationMarkdown": "Port Address Translation (PAT) assigns each outbound connection a distinct public source port and stores the mapping so returning replies rewrite back to the right private IP and port.",
       "trapTag": "pat-ports",
       "tags": [
-        "ip-addressing"
+        "ip-addressing",
+        "nat"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/classful-addressing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "With leading bit `0`, Class A theoretically spans first octets 0–127. Why does Class A actually list **126** usable networks (`1`–`126`)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0 is multicast; 127 is experimental"
+        },
+        {
+          "key": "B",
+          "text": "0 is broadcast; 127 is public DNS"
+        },
+        {
+          "key": "C",
+          "text": "0 is default net; 127 is loopback"
+        },
+        {
+          "key": "D",
+          "text": "0 and 127 are private RFC blocks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Multicast is Class D (224–239) and experimental is Class E (240–255).",
+        "B": "Limited broadcast is `255.255.255.255`, and 127 is never used for public DNS.",
+        "D": "The Class A private block is `10.0.0.0/8`, not 0 or 127."
+      },
+      "explanationMarkdown": "First octet `0` is reserved for the default network / \"this host\" (`0.0.0.0`), and `127` is reserved for loopback testing (`127.0.0.1`), leaving $2^7 - 2 = 126$ networks.",
+      "trapTag": "reserved-0-and-127",
+      "tags": [
+        "ip-addressing",
+        "classful"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/classful-addressing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "How does **limited broadcast** (`255.255.255.255`) differ from **directed broadcast** (such as `10.255.255.255`)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Limited targets one remote subnet only"
+        },
+        {
+          "key": "B",
+          "text": "Directed reaches only the local host"
+        },
+        {
+          "key": "C",
+          "text": "Limited stays on-LAN; directed names net"
+        },
+        {
+          "key": "D",
+          "text": "Both always cross every Internet router"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Targeting a specific network's hosts describes directed broadcast, not limited.",
+        "B": "Traffic that never leaves the host uses loopback (`127.0.0.1`).",
+        "D": "`255.255.255.255` never leaves the local network."
+      },
+      "explanationMarkdown": "`255.255.255.255` hits every host strictly on the local link, whereas a directed broadcast carries a specific network prefix with all host bits set to `1`.",
+      "trapTag": "limited-vs-directed-bcast",
+      "tags": [
+        "ip-addressing",
+        "special-addresses"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/classful-addressing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In IPv4 special addressing, what does `0.0.0.0` represent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The multicast group for all LAN routers"
+        },
+        {
+          "key": "B",
+          "text": "Default network, or this host pre-config"
+        },
+        {
+          "key": "C",
+          "text": "The loopback test interface on a machine"
+        },
+        {
+          "key": "D",
+          "text": "The local limited broadcast address value"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Multicast uses Class D (`224`–`239`), not `0.0.0.0`.",
+        "C": "Loopback testing uses `127.0.0.1`.",
+        "D": "Local limited broadcast uses `255.255.255.255`."
+      },
+      "explanationMarkdown": "`0.0.0.0` designates the default network (such as a catch-all route) and also \"this host\" before an interface obtains its IP address.",
+      "trapTag": "zero-address-meaning",
+      "tags": [
+        "ip-addressing",
+        "special-addresses"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-029",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "How many **usable** host addresses are inside the subnet `172.24.0.0/21`?",
+      "answer": {
+        "numericValue": 2046,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "A `/21` leaves $32 - 21 = 11$ host bits: $2^{11} = 2048$ total addresses minus the network and broadcast addresses gives $2046$ usable hosts.",
+      "trapTag": "slash-21-usable-hosts",
+      "tags": [
+        "ip-addressing",
+        "subnetting"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "What are the **first** and **last usable** host addresses in the subnet containing `198.51.100.89/27`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`.64` to `.95`"
+        },
+        {
+          "key": "B",
+          "text": "`.65` to `.95`"
+        },
+        {
+          "key": "C",
+          "text": "`.65` to `.94`"
+        },
+        {
+          "key": "D",
+          "text": "`.64` to `.94`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`.64` is the subnet ID and `.95` is the broadcast address; neither is assignable to a host.",
+        "B": "`.95` is the broadcast address and cannot be assigned to a host.",
+        "D": "`.64` is the subnet address and cannot be assigned to a host."
+      },
+      "explanationMarkdown": "A `/27` has block size 32. `89` falls in `.64`–`.95` (subnet `.64`, broadcast `.95`), leaving usable hosts `.65` through `.94`.",
+      "trapTag": "usable-range-slash-27",
+      "tags": [
+        "ip-addressing",
+        "subnetting"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two backend servers are configured with `10.10.16.200/22` and `10.10.19.5/22`. Are they on the same subnet, and what is its range?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No; `10.10.16.0/24` vs `10.10.19.0/24`"
+        },
+        {
+          "key": "B",
+          "text": "Yes; `10.10.16.0` to `10.10.19.255`"
+        },
+        {
+          "key": "C",
+          "text": "Yes; `10.10.16.0` to `10.10.23.255`"
+        },
+        {
+          "key": "D",
+          "text": "No; third octets must always match"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The mask is `/22`, not `/24`, so the third octet is not fully fixed by the network ID.",
+        "C": "`10.10.16.0` to `10.10.23.255` spans 8 `/24`s, which is a `/21`, not `/22`.",
+        "D": "Third octets only need to match when the prefix is `/24` or longer."
+      },
+      "explanationMarkdown": "A `/22` (`255.255.252.0`) has third-octet block size $256 - 252 = 4$. Both `.16.200` and `.19.5` fall inside `10.10.16.0`–`10.10.19.255`.",
+      "trapTag": "cross-octet-same-subnet",
+      "tags": [
+        "ip-addressing",
+        "subnetting"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A host has IP `192.168.47.12` and mask `255.255.240.0` (`/20`). What are its **network** and **broadcast** addresses?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`192.168.47.0` and `192.168.47.255`"
+        },
+        {
+          "key": "B",
+          "text": "`192.168.32.0` and `192.168.63.255`"
+        },
+        {
+          "key": "C",
+          "text": "`192.168.32.0` and `192.168.47.255`"
+        },
+        {
+          "key": "D",
+          "text": "`192.168.40.0` and `192.168.47.255`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "That treats the host as `/24` rather than `/20`.",
+        "B": "`.32.0`–`.63.255` spans 32 third-octet values (`/19`), twice as big as `/20`.",
+        "D": "Mask `240` gives block size 16, not 8; 40 is not a multiple of 16."
+      },
+      "explanationMarkdown": "Interesting octet is the 3rd: block size $256 - 240 = 16$. Multiples of 16 bracket `47` between `32` and `48`, yielding `192.168.32.0` to `192.168.47.255`.",
+      "trapTag": "third-octet-mask-240",
+      "tags": [
+        "ip-addressing",
+        "subnetting"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "An office owns `203.0.113.0/25` (128 addresses) and allocates **VLSM** subnets largest-first for teams needing **50**, **28**, and **12** usable hosts. Which block goes to the 12-host team?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`203.0.113.64/28`"
+        },
+        {
+          "key": "B",
+          "text": "`203.0.113.96/27`"
+        },
+        {
+          "key": "C",
+          "text": "`203.0.113.96/28`"
+        },
+        {
+          "key": "D",
+          "text": "`203.0.113.80/28`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`.64`–`.95` is already assigned to the 28-host team (`/27`).",
+        "B": "`.96/27` covers 32 addresses (`.96`–`.127`), oversizing a 12-host need when `/28` fits 14 hosts.",
+        "D": "`.80` falls inside the 28-host team's `.64`–`.95` block."
+      },
+      "explanationMarkdown": "Largest-first VLSM: 50 hosts → `/26` (`.0`–`.63`, 62 usable); 28 hosts → `/27` (`.64`–`.95`, 30 usable); 12 hosts → `/28` (`.96`–`.111`, 14 usable). `.112/28` stays free.",
+      "trapTag": "vlsm-largest-first",
+      "tags": [
+        "ip-addressing",
+        "vlsm"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md",
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A team already assigned `192.0.2.0/27` (`.0`–`.31`) and now tries to carve `192.0.2.32/26` (64 addresses) right after it. Why does that fail, and what fixes it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "32 is too small; pick `192.0.2.48/26`"
+        },
+        {
+          "key": "B",
+          "text": "32 isn't ÷64; start at `192.0.2.64/26`"
+        },
+        {
+          "key": "C",
+          "text": "VLSM forbids mixing `/27` with `/26`"
+        },
+        {
+          "key": "D",
+          "text": "64 exceeds a Class C subnet's limit"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`48` is not divisible by `64` either, so `.48/26` is also misaligned.",
+        "C": "VLSM explicitly exists to mix different prefix lengths inside one parent block.",
+        "D": "A Class C `/24` holds 256 addresses, easily accommodating a 64-address `/26`."
+      },
+      "explanationMarkdown": "Every CIDR block's starting address must be divisible by its size. Since `32` is not divisible by `64`, the `/26` must start at `192.0.2.64/26` (leaving `.32`–`.63` unused unless assigned to a smaller block).",
+      "trapTag": "vlsm-misalignment",
+      "tags": [
+        "ip-addressing",
+        "vlsm"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "A point-to-point link connects **two routers** directly. Standard subnetting uses `/30` (2 usable hosts, 2 wasted). Which exception under **RFC 3021** avoids wasting those 2 addresses?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use `/29` and drop broadcast frames"
+        },
+        {
+          "key": "B",
+          "text": "Use `/32` with the same IP on both ends"
+        },
+        {
+          "key": "C",
+          "text": "Use `/31` for the two router endpoints"
+        },
+        {
+          "key": "D",
+          "text": "Use `/28` to reserve space for hubs"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`/29` contains 8 addresses, wasting 6 addresses instead of saving any.",
+        "B": "`/32` provides only 1 address, which cannot uniquely label two distinct router interfaces.",
+        "D": "`/28` contains 16 addresses, hugely oversizing a 2-endpoint router link."
+      },
+      "explanationMarkdown": "Normally prefixes longer than `/30` leave fewer than 2 usable hosts. RFC 3021 makes an exception allowing a `/31` (2 addresses, no separate network/broadcast) on point-to-point router links.",
+      "trapTag": "rfc-3021-slash-31",
+      "tags": [
+        "ip-addressing",
+        "subnetting"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-036",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A Class B network is subnetted to `/20` under the **legacy** rule that excludes both the all-0s and all-1s subnets ($2^s - 2$). How many usable subnets are created?",
+      "answer": {
+        "numericValue": 14,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "From `/16` to `/20`, $s = 4$ bits are borrowed. Under the legacy rule excluding the first and last subnets, $2^4 - 2 = 14$ subnets remain (modern rules allow all 16).",
+      "trapTag": "legacy-subnet-count",
+      "tags": [
+        "ip-addressing",
+        "subnetting"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-037",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/classful-addressing.md",
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which dotted-decimal values are **valid** IPv4 subnet masks (contiguous `1`s followed by contiguous `0`s)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`255.255.224.0`"
+        },
+        {
+          "key": "B",
+          "text": "`255.255.192.128`"
+        },
+        {
+          "key": "C",
+          "text": "`255.255.255.252`"
+        },
+        {
+          "key": "D",
+          "text": "`255.255.245.0`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "`192` (`11000000`) stops before the byte ends, then `128` (`10000000`) restarts `1`s—non-contiguous.",
+        "D": "`245` is `11110101`, which mixes `0`s and `1`s inside the third octet."
+      },
+      "explanationMarkdown": "A valid IPv4 mask must be contiguous leading `1`s then trailing `0`s. `224` = `11100000` (`/19`) and `252` = `11111100` (`/30`) are valid.",
+      "trapTag": "valid-subnet-mask",
+      "tags": [
+        "ip-addressing",
+        "subnetting"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A router holds these forwarding entries:\n- `184.26.0.0/20` → Port 1\n- `184.26.8.0/22` → Port 2\n- `184.26.10.0/24` → Port 3\n- `0.0.0.0/0` → Port 4\n\nWhere is a packet destined for `184.26.10.145` forwarded?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Port 1 (`184.26.0.0/20`)"
+        },
+        {
+          "key": "B",
+          "text": "Port 2 (`184.26.8.0/22`)"
+        },
+        {
+          "key": "C",
+          "text": "Port 3 (`184.26.10.0/24`)"
+        },
+        {
+          "key": "D",
+          "text": "Port 4 (`0.0.0.0/0`)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`/20` matches (`.0`–`.15`), but `/22` and `/24` are longer, more specific prefixes.",
+        "B": "`/22` matches (`.8`–`.11`), yet `/24` is still more specific.",
+        "D": "The default route `/0` is only used when no more specific entry matches."
+      },
+      "explanationMarkdown": "All four entries match `184.26.10.145`. Longest prefix match selects `184.26.10.0/24` (Port 3) because `/24` has the longest mask.",
+      "trapTag": "lpm-with-default-route",
+      "tags": [
+        "ip-addressing",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A forwarding table contains:\n- `198.18.0.0/21` → Net A\n- `198.18.8.0/22` → Net B\n- `198.18.16.0/20` → Net C\n\nWhere does a packet to `198.18.17.4` go?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Net A (`/21`)"
+        },
+        {
+          "key": "B",
+          "text": "Net B (`/22`)"
+        },
+        {
+          "key": "C",
+          "text": "Net C (`/20`)"
+        },
+        {
+          "key": "D",
+          "text": "Dropped (no match)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`198.18.17.4 & /21` = `198.18.16.0`, which does not match `198.18.0.0` (`.0`–`.7`).",
+        "B": "Don't pick `/22` blindly—`198.18.17.4 & /22` = `198.18.16.0`, not `198.18.8.0` (`.8`–`.11`).",
+        "D": "It matches Net C (`198.18.16.0`–`198.18.31.255`), so it is not dropped."
+      },
+      "explanationMarkdown": "ANDing `198.18.17.4` with each mask gives `198.18.16.0` in all three cases. Only Net C lists `198.18.16.0/20` (`.16`–`.31`). Always verify match before comparing prefix length!",
+      "trapTag": "lpm-non-match-trap",
+      "tags": [
+        "ip-addressing",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-040",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Eight contiguous `/24` networks from `192.168.16.0/24` through `192.168.23.0/24` are aggregated into one exact CIDR supernet `192.168.16.0/n`. What is $n$?",
+      "answer": {
+        "numericValue": 21,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Combining $8 = 2^3$ contiguous `/24` blocks removes 3 prefix bits: $24 - 3 = 21$. Since `16` is divisible by `8`, `192.168.16.0/21` is exact.",
+      "trapTag": "supernet-prefix-len",
+      "tags": [
+        "ip-addressing",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-041",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Can the four routes `192.168.1.0/24`, `192.168.2.0/24`, `192.168.3.0/24`, and `192.168.4.0/24` be aggregated **exactly** into `192.168.1.0/22`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes; any four `/24`s form a valid `/22`"
+        },
+        {
+          "key": "B",
+          "text": "No; `1` isn't ÷4, crossing `/22` bounds"
+        },
+        {
+          "key": "C",
+          "text": "Yes; `192.168.1.0/22` stops at `.4.255`"
+        },
+        {
+          "key": "D",
+          "text": "No; private blocks forbid supernetting"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The count must be a power of 2 AND start on a multiple of the block size.",
+        "C": "`192.168.1.0/22` masks down to `192.168.0.0/22` (covering `.0`–`.3`, missing `.4`).",
+        "D": "Private CIDR ranges support aggregation normally (e.g., `192.168.0.0/22`)."
+      },
+      "explanationMarkdown": "A `/22` must start on a third-octet multiple of 4 (`0, 4, 8, ...`). Because `.1`–`.4` straddles the boundary between `0..3` and `4..7`, no exact `/22` exists.",
+      "trapTag": "supernet-alignment-trap",
+      "tags": [
+        "ip-addressing",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-042",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Which CIDR notations correctly specify the **first (network)** address of their block?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`192.168.16.0/21`"
+        },
+        {
+          "key": "B",
+          "text": "`172.16.6.0/22`"
+        },
+        {
+          "key": "C",
+          "text": "`203.0.113.96/27`"
+        },
+        {
+          "key": "D",
+          "text": "`10.0.0.20/29`"
+        },
+        {
+          "key": "E",
+          "text": "`198.51.100.192/26`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "E"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A `/22` requires the 3rd octet to be divisible by 4; `6` is not.",
+        "D": "A `/29` holds 8 addresses; `20` is not divisible by 8."
+      },
+      "explanationMarkdown": "Check divisibility by block size: `16 % 8 == 0` (`/21`), `96 % 32 == 0` (`/27`), and `192 % 64 == 0` (`/26`).",
+      "trapTag": "cidr-boundary-check",
+      "tags": [
+        "ip-addressing",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-043",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "An ISP divides a `203.0.113.0/22` block equally into `/25` customer subnets. How many `/25` customer blocks can it create?",
+      "answer": {
+        "numericValue": 8,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Lengthening the prefix from `/22` to `/25` adds 3 subnet bits: $2^{25 - 22} = 2^3 = 8$ customer blocks (128 addresses each, totaling 1024).",
+      "trapTag": "cidr-split-count",
+      "tags": [
+        "ip-addressing",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-044",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/cidr.md",
+        "notes/cn/ip-addressing/subnetting.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A cloud VPC needs at least **1000 usable IPv4 hosts** in one contiguous CIDR block. How many **total** IPv4 addresses are in the smallest block that fits?",
+      "answer": {
+        "numericValue": 1024,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "`/23` gives $512 - 2 = 510$ usable hosts (too small). `/22` gives $2^{10} = 1024$ total addresses ($1022$ usable hosts), which is the smallest block fitting 1000 hosts.",
+      "trapTag": "smallest-cidr-total-vs-usable",
+      "tags": [
+        "ip-addressing",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-045",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/private-addresses-and-nat.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "A firewall rule trusts `172.16.0.0/12`, and an engineer assumes `172.32.1.5` is private—yet external traffic originates from it. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ISPs treat all `172.x` addresses as public"
+        },
+        {
+          "key": "B",
+          "text": "The block starts at `172.0.0.0` instead"
+        },
+        {
+          "key": "C",
+          "text": "Private ends at `172.31.255.255`; `.32` is public"
+        },
+        {
+          "key": "D",
+          "text": "`172.32.1.5` is reserved for loopback tests"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`172.16.0.0` through `172.31.255.255` (16 Class B blocks) are private.",
+        "B": "`172.0`–`172.15` are public addresses; the private range begins at `172.16.0.0`.",
+        "D": "Loopback is the `127.0.0.0/8` range, not `172.32`."
+      },
+      "explanationMarkdown": "`172.16.0.0/12` spans exactly 16 second-octet values: `172.16` through `172.31`. `172.32.1.5` lies outside it and is a public IP.",
+      "trapTag": "rfc1918-172-boundary",
+      "tags": [
+        "ip-addressing",
+        "nat"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-046",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/private-addresses-and-nat.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "Two separate companies both assign `10.1.0.5` internally. An engineer at Company A pings `10.1.0.5` expecting to reach Company B's server over the public Internet. Why does it never arrive?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ICMP ping blocks all Class A subnets"
+        },
+        {
+          "key": "B",
+          "text": "Public routers do not route private IPs"
+        },
+        {
+          "key": "C",
+          "text": "Private IPs stay trapped inside the NIC"
+        },
+        {
+          "key": "D",
+          "text": "DNS strips private prefixes from queries"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "ICMP works normally on any reachable IPv4 address including private LANs.",
+        "C": "Private addresses reach other hosts inside the same organization; loopback (`127.0.0.1`) stays inside the host.",
+        "D": "Raw IP pings do not depend on DNS prefix stripping."
+      },
+      "explanationMarkdown": "Private addresses (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) are reused independently inside organizations and are not forwarded by public Internet routers.",
+      "trapTag": "private-ip-non-routable",
+      "tags": [
+        "ip-addressing",
+        "nat"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-ip-addressing-prac-047",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/ip-addressing/private-addresses-and-nat.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which statements accurately describe **NAT / PAT** operation at an edge router?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Replaces private source IP on outbound packets"
+        },
+        {
+          "key": "B",
+          "text": "Translates port numbers to multiplex one public IP"
+        },
+        {
+          "key": "C",
+          "text": "Preserves end-to-end source and destination IPs unchanged"
+        },
+        {
+          "key": "D",
+          "text": "Restores the private destination IP on matching replies"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Because NAT rewrites header addresses, it explicitly breaks end-to-end address preservation."
+      },
+      "explanationMarkdown": "NAT swaps private source IPs on egress, records the mapping, optionally translates ports (PAT) so many hosts share one public IP, and restores the private destination IP on return packets.",
+      "trapTag": "nat-pat-properties",
+      "tags": [
+        "ip-addressing",
+        "nat"
       ],
       "status": "IN_REVIEW"
     }

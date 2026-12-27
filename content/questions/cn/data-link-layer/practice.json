@@ -21,7 +21,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "With the flag `01111110`, when does the sender insert a 0 into the data?",
+      "stemMarkdown": "In bit-oriented framing with the flag `01111110`, when does the sender stuff a `0` bit into the payload?",
       "options": [
         {
           "key": "A",
@@ -29,11 +29,11 @@
         },
         {
           "key": "B",
-          "text": "Only when a full flag appears in the data"
+          "text": "Only after a full flag appears"
         },
         {
           "key": "C",
-          "text": "After every eight bits"
+          "text": "After every eight payload bits"
         },
         {
           "key": "D",
@@ -46,14 +46,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "The 0 is added after five 1s, whatever comes next.",
-        "C": "The rule depends on the 1s, not on the length.",
-        "D": "Six 1s would already look like a flag."
+        "B": "The sender stuffs a `0` unconditionally after five 1s regardless of the next bit.",
+        "C": "Bit stuffing depends on runs of 1s, not fixed byte boundaries.",
+        "D": "Waiting for six 1s would let the flag sequence itself pass unmodified."
       },
-      "explanationMarkdown": "The data can then never contain six 1s in a row.",
+      "explanationMarkdown": "Inserting `0` after every five consecutive `1`s guarantees the payload can never contain six consecutive `1`s and mimic the flag.",
       "trapTag": "bit-stuffing-rule",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "framing"
       ],
       "status": "IN_REVIEW"
     },
@@ -62,7 +63,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -74,8 +75,8 @@
         "notes/cn/data-link-layer/framing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A sender uses the flag `01111110` and bit stuffing. What does it transmit between the flags for this data?\n```text\n0111110\n```",
+      "estimatedSec": 75,
+      "stemMarkdown": "A sender uses flag `01111110` with bit stuffing. What bit string is transmitted between the flags for this payload?\n```text\n0111110\n```",
       "options": [
         {
           "key": "A",
@@ -100,14 +101,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "Nothing is inserted before the 1s.",
-        "B": "The stuffed 0 goes directly after the fifth 1.",
-        "C": "A 0 must be inserted after the five 1s, although a 0 already follows."
+        "A": "Nothing is inserted before the run of 1s.",
+        "B": "The stuffed bit is always `0` placed immediately after the fifth `1`.",
+        "C": "A `0` must be stuffed even when the original next bit is already `0`."
       },
-      "explanationMarkdown": "The rule does not look at the next bit. The data becomes `011111` + `0` + `0`.",
+      "explanationMarkdown": "Bit stuffing ignores what follows the fifth `1` so the receiver can reverse it deterministically: `011111` + stuffed `0` + original `0` = `01111100`.",
       "trapTag": "bit-stuffing-output",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "framing"
       ],
       "status": "IN_REVIEW"
     },
@@ -116,7 +118,7 @@
       "type": "NUMERICAL",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
@@ -127,16 +129,17 @@
         "notes/cn/data-link-layer/framing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Data of `111111111111` (twelve 1s) is sent with bit stuffing for the flag `01111110`. How many 0s are inserted?",
+      "estimatedSec": 90,
+      "stemMarkdown": "A payload of `111111111111` (twelve consecutive 1s) is sent with bit stuffing for the flag `01111110`. How many `0` bits are stuffed?",
       "answer": {
         "numericValue": 2,
         "tolerance": 0
       },
-      "explanationMarkdown": "A 0 is inserted after the fifth and the tenth 1. The last two 1s need none.",
+      "explanationMarkdown": "A `0` is inserted after the 5th `1` and again after the 10th `1`. The remaining two `1`s do not reach five, so 2 zeros are stuffed (`11111011111011`).",
       "trapTag": "stuffed-bit-count",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "framing"
       ],
       "status": "IN_REVIEW"
     },
@@ -145,7 +148,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -157,8 +160,8 @@
         "notes/cn/data-link-layer/framing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A receiver gets these bits between two flags `01111110`. What data does it recover after removing the stuffed bits?\n```text\n0111110110\n```",
+      "estimatedSec": 75,
+      "stemMarkdown": "A receiver sees these bits between two `01111110` flags. After removing stuffed bits, what payload is recovered?\n```text\n0111110110\n```",
       "options": [
         {
           "key": "A",
@@ -183,14 +186,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "Only one bit is deleted, so 9 bits remain.",
-        "B": "The 0 after five 1s must be deleted.",
-        "D": "The deleted bit is the one directly after the fifth 1."
+        "A": "Only the single stuffed `0` is removed, leaving 9 bits rather than 8.",
+        "B": "The `0` directly following five consecutive `1`s must be deleted.",
+        "D": "The removed bit is the `0` right after the fifth `1`, not a later `1`."
       },
-      "explanationMarkdown": "The bits are `011111`, then the stuffed 0, then `110`. Removing the 0 leaves `011111110`.",
+      "explanationMarkdown": "Splitting into `011111` + stuffed `0` + `110` and deleting the stuffed `0` restores `011111110`.",
       "trapTag": "destuffing-output",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "framing"
       ],
       "status": "IN_REVIEW"
     },
@@ -203,32 +207,31 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/data-link-layer/framing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A protocol puts the number of characters at the start of each frame. One count is damaged in transit. What happens?",
+      "estimatedSec": 75,
+      "stemMarkdown": "A protocol puts the character count at the start of every frame. One count field is corrupted in transit. What fails?",
       "options": [
         {
           "key": "A",
-          "text": "The receiver corrects the count from the data"
+          "text": "The receiver rebuilds the count from text"
         },
         {
           "key": "B",
-          "text": "The sender detects it immediately"
+          "text": "The sender instantly halts transmission"
         },
         {
           "key": "C",
-          "text": "Only the damaged frame is affected"
+          "text": "Only the single damaged frame is dropped"
         },
         {
           "key": "D",
-          "text": "The receiver loses the boundaries of this frame and later ones"
+          "text": "Frame sync breaks for all later frames"
         }
       ],
       "answer": {
@@ -237,14 +240,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "Nothing in the data gives the count.",
-        "B": "The sender does not see the damaged frame.",
-        "C": "The receiver does not know where the next frame starts."
+        "A": "Payload data contains no clue to recover the true count value.",
+        "B": "The sender has no knowledge that a single field flipped in transit.",
+        "C": "A wrong count points to the wrong offset for the next frame header."
       },
-      "explanationMarkdown": "This weakness is why the character count method is rarely used alone.",
+      "explanationMarkdown": "Once a character count is garbled, the receiver reads the wrong number of characters and loses track of where subsequent frames begin.",
       "trapTag": "character-count-weakness",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "framing"
       ],
       "status": "IN_REVIEW"
     },
@@ -255,34 +259,32 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/data-link-layer/framing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Why can Manchester encoding mark frame boundaries with **coding violations**?",
+      "estimatedSec": 75,
+      "stemMarkdown": "Why can Manchester-encoded links mark frame boundaries using **physical-layer coding violations**?",
       "options": [
         {
           "key": "A",
-          "text": "It uses the pattern `01111110` as a level"
+          "text": "Pattern `01111110` is reserved by voltage rules"
         },
         {
           "key": "B",
-          "text": "It sends every frame twice"
+          "text": "Every frame header is repeated twice in order"
         },
         {
           "key": "C",
-          "text": "The pairs high-high and low-low never represent data"
+          "text": "High-high and low-low never occur in data"
         },
         {
           "key": "D",
-          "text": "It never changes level within a bit"
+          "text": "Voltages stay flat across every normal bit"
         }
       ],
       "answer": {
@@ -291,14 +293,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "This is the flag used in bit stuffing.",
-        "B": "Frames are not repeated.",
-        "D": "It always changes in the middle of a data bit."
+        "A": "`01111110` is the bit-stuffing flag pattern, not a Manchester signal violation.",
+        "B": "Frames are not duplicated for boundary marking.",
+        "D": "Valid Manchester bits always transition in the middle of the interval."
       },
-      "explanationMarkdown": "A signal pattern that data can never produce is safe to use as a marker.",
+      "explanationMarkdown": "Because valid Manchester data always transitions mid-bit, flat high-high or low-low intervals cannot appear in payload data and safely delimit frames.",
       "trapTag": "coding-violation",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "framing"
       ],
       "status": "IN_REVIEW"
     },
@@ -311,16 +314,15 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/data-link-layer/framing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 75,
-      "stemMarkdown": "Which are functions of the data link layer?",
+      "estimatedSec": 60,
+      "stemMarkdown": "Which responsibilities belong to the **data link** layer?",
       "options": [
         {
           "key": "A",
@@ -336,7 +338,7 @@
         },
         {
           "key": "D",
-          "text": "Choosing routes between networks"
+          "text": "Inter-network routing"
         }
       ],
       "answer": {
@@ -347,66 +349,13 @@
         ]
       },
       "distractorRationales": {
-        "D": "The network layer does this."
+        "D": "Choosing routes across multiple networks is a network-layer (Layer 3) job."
       },
-      "explanationMarkdown": "It also handles physical addressing and access to a shared medium.",
+      "explanationMarkdown": "The data link layer covers framing, physical addressing, flow control, error control, and shared-medium access control.",
       "trapTag": "data-link-functions",
       "tags": [
-        "data-link-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-data-link-layer-prac-008",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/data-link-layer/error-detection-and-correction.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is the **even** parity bit for the data `1011010`?",
-      "options": [
-        {
-          "key": "A",
-          "text": "It cannot be decided"
-        },
-        {
-          "key": "B",
-          "text": "4"
-        },
-        {
-          "key": "C",
-          "text": "0"
-        },
-        {
-          "key": "D",
-          "text": "1"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "It depends only on the number of 1s.",
-        "B": "A parity bit is a single bit.",
-        "D": "The data already has four 1s, an even number."
-      },
-      "explanationMarkdown": "With parity bit 0, the total number of 1s remains 4.",
-      "trapTag": "parity-value",
-      "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "framing"
       ],
       "status": "IN_REVIEW"
     },
@@ -415,7 +364,7 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "OA_TRICK",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
@@ -427,24 +376,24 @@
         "notes/cn/data-link-layer/error-detection-and-correction.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Which errors does a single parity bit always detect?",
+      "estimatedSec": 75,
+      "stemMarkdown": "Which bit-error patterns does a **single parity bit** always detect?",
       "options": [
         {
           "key": "A",
-          "text": "Only a wrong parity bit"
+          "text": "Only errors in the parity bit itself"
         },
         {
           "key": "B",
-          "text": "Any even number of wrong bits"
+          "text": "Any even count of flipped bits"
         },
         {
           "key": "C",
-          "text": "Any number of wrong bits"
+          "text": "Any count of flipped bits at all"
         },
         {
           "key": "D",
-          "text": "Any odd number of wrong bits"
+          "text": "Any odd count of flipped bits"
         }
       ],
       "answer": {
@@ -453,179 +402,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "An error in the data bits also changes the parity.",
-        "B": "These are the errors it misses.",
-        "C": "An even number of errors leaves the parity correct."
+        "A": "Errors in data bits also flip the computed parity.",
+        "B": "Pairs of flips cancel each other out, so even counts always slip past parity.",
+        "C": "An even number of errors leaves the overall parity unchanged."
       },
-      "explanationMarkdown": "Each wrong bit flips the parity, so two wrong bits cancel out.",
+      "explanationMarkdown": "Each flipped bit toggles parity, so an odd number of flips always triggers a mismatch while an even number cancels out silently.",
       "trapTag": "parity-limit",
       "tags": [
-        "data-link-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-data-link-layer-prac-010",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/data-link-layer/error-detection-and-correction.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "How many parity bits does a Hamming code need to correct single-bit errors in 16 data bits?",
-      "answer": {
-        "numericValue": 5,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "$2^k \\ge n + k + 1$. For $k = 4$: $16 < 21$. For $k = 5$: $32 \\ge 22$. So 5 are needed.",
-      "trapTag": "hamming-bits",
-      "tags": [
-        "data-link-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-data-link-layer-prac-011",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/data-link-layer/error-detection-and-correction.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Where are the parity bits placed in a Hamming code word?",
-      "options": [
-        {
-          "key": "A",
-          "text": "At the end of the word"
-        },
-        {
-          "key": "B",
-          "text": "At positions that are prime"
-        },
-        {
-          "key": "C",
-          "text": "At positions that are powers of 2"
-        },
-        {
-          "key": "D",
-          "text": "At odd positions"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "They are spread through the word.",
-        "B": "Position 4 holds a parity bit, but 4 is not prime.",
-        "D": "Only position 1 is both odd and a power of 2."
-      },
-      "explanationMarkdown": "Positions 1, 2, 4, 8 and so on hold parity bits. The others hold data.",
-      "trapTag": "hamming-positions",
-      "tags": [
-        "data-link-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-data-link-layer-prac-012",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/data-link-layer/error-detection-and-correction.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "A receiver checks a Hamming code word and finds $C_8 = 0$, $C_4 = 1$, $C_2 = 1$, $C_1 = 0$. Which bit position is wrong?",
-      "answer": {
-        "numericValue": 6,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "The checks read $0110_2 = 6$. Position 6 is covered by P2 and P4, which are the checks that failed.",
-      "trapTag": "hamming-error-position",
-      "tags": [
-        "data-link-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-data-link-layer-prac-013",
-      "type": "MSQ_MULTI",
-      "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/data-link-layer/error-detection-and-correction.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "In a Hamming code, which parity bits cover position 11?",
-      "options": [
-        {
-          "key": "A",
-          "text": "P1"
-        },
-        {
-          "key": "B",
-          "text": "P8"
-        },
-        {
-          "key": "C",
-          "text": "P4"
-        },
-        {
-          "key": "D",
-          "text": "P2"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A",
-          "B",
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "C": "$11 = 1011_2$ has a 0 in the place for 4."
-      },
-      "explanationMarkdown": "$11 = 8 + 2 + 1$, so P8, P2 and P1 cover it.",
-      "trapTag": "hamming-coverage",
-      "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "error-control"
       ],
       "status": "IN_REVIEW"
     },
@@ -634,36 +419,35 @@
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
+      "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/data-link-layer/error-detection-and-correction.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "How does forward error correction differ from ARQ?",
+      "estimatedSec": 75,
+      "stemMarkdown": "How does **forward error correction (FEC)** differ from **ARQ**?",
       "options": [
         {
           "key": "A",
-          "text": "It works only on wired links"
+          "text": "It operates exclusively over fibre links"
         },
         {
           "key": "B",
-          "text": "It detects errors but cannot correct them"
+          "text": "It flags errors without fixing any bits"
         },
         {
           "key": "C",
-          "text": "The sender always transmits twice"
+          "text": "It sends every full frame twice always"
         },
         {
           "key": "D",
-          "text": "The receiver repairs the data without asking for it again"
+          "text": "It rebuilds bad bits without re-sending"
         }
       ],
       "answer": {
@@ -672,14 +456,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "It can be used on any link.",
-        "B": "FEC corrects errors.",
-        "C": "FEC adds redundancy, not necessarily a full copy."
+        "A": "FEC is applicable to both wired and wireless channels.",
+        "B": "Detection-only behavior describes ARQ, not FEC.",
+        "C": "FEC adds structured redundancy rather than necessarily duplicating whole frames."
       },
-      "explanationMarkdown": "FEC sends enough redundant data to rebuild the original. ARQ relies on retransmission.",
+      "explanationMarkdown": "FEC adds enough redundant bits for the receiver to repair corrupted data locally; ARQ detects errors and requests retransmission.",
       "trapTag": "fec-versus-arq",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "error-control"
       ],
       "status": "IN_REVIEW"
     },
@@ -700,7 +485,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 120,
-      "stemMarkdown": "Data `1101` is protected with the CRC generator `1011`. Which frame is transmitted?",
+      "stemMarkdown": "Data `1101` is protected using CRC generator `1011` ($x^3 + x + 1$). Which codeword frame is transmitted?",
       "options": [
         {
           "key": "A",
@@ -725,43 +510,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "The remainder of `1101000` divided by `1011` is `001`.",
-        "C": "These are the data and three zeros before the division.",
-        "D": "The remainder of `1101000` divided by `1011` is `001`."
+        "B": "Modulo-2 division of `1101000` by `1011` yields remainder `001`, not `100`.",
+        "C": "This keeps the three appended zeros instead of replacing them with the CRC remainder.",
+        "D": "Modulo-2 division of `1101000` by `1011` yields remainder `001`, not `010`."
       },
-      "explanationMarkdown": "Divide `1101000` by `1011` with XOR. The remainder `001` replaces the three zeros.",
+      "explanationMarkdown": "Append $r = 3$ zeros to form `1101000`, divide by `1011` with XOR, and replace the trailing zeros with remainder `001` to get `1101001`.",
       "trapTag": "crc-remainder",
       "tags": [
-        "data-link-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-data-link-layer-prac-016",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/data-link-layer/error-detection-and-correction.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "What minimum Hamming distance does a code need to correct up to 2 errors?",
-      "answer": {
-        "numericValue": 5,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "Correcting $t$ errors needs a distance of $2t + 1 = 5$.",
-      "trapTag": "hamming-distance",
-      "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "crc"
       ],
       "status": "IN_REVIEW"
     },
@@ -781,47 +538,18 @@
         "notes/cn/data-link-layer/flow-control-and-arq.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "A stop-and-wait link has a transmission time of 1 ms and a one-way propagation time of 2 ms. Ignoring the ACK's transmission time, what is the utilization in per cent?",
+      "estimatedSec": 105,
+      "stemMarkdown": "A Stop-and-Wait link has frame transmission time 1 ms and one-way propagation delay 2 ms. Ignoring ACK transmission time, what is link utilization in percent?",
       "answer": {
         "numericValue": 20,
         "tolerance": 0,
         "unit": "%"
       },
-      "explanationMarkdown": "$a = 2$, so the utilization is $1/(1 + 2a) = 1/5 = 20\\%$.",
+      "explanationMarkdown": "Here $a = T_p / T_t = 2 / 1 = 2$, so utilization is $1/(1 + 2a) = 1/5 = 20\\%$.",
       "trapTag": "stop-wait-utilization",
       "tags": [
-        "data-link-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-data-link-layer-prac-018",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/data-link-layer/flow-control-and-arq.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "A stop-and-wait link has a bandwidth of 20 kbps and a one-way propagation delay of 100 ms. What frame size in bits gives an efficiency of exactly 50%?",
-      "answer": {
-        "numericValue": 4000,
-        "tolerance": 0,
-        "unit": "bits"
-      },
-      "explanationMarkdown": "Efficiency is 50% when $L = BR$. The round trip is 200 ms, so $L = 20000 \\times 0.2 = 4000$ bits.",
-      "trapTag": "half-efficiency-frame",
-      "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     },
@@ -843,7 +571,7 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "What is the receiver's window size in Go-Back-N?",
+      "stemMarkdown": "What is the receiver's window size in Go-Back-N ARQ?",
       "options": [
         {
           "key": "A",
@@ -859,7 +587,7 @@
         },
         {
           "key": "D",
-          "text": "Equal to the sender's window"
+          "text": "$2^m$"
         }
       ],
       "answer": {
@@ -868,14 +596,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "This is the largest sender window.",
-        "C": "This is the window size in Selective Repeat.",
-        "D": "This is true of Selective Repeat."
+        "B": "That is the maximum sender window in Go-Back-N.",
+        "C": "That is the maximum window size for both sides in Selective Repeat.",
+        "D": "A window equal to all sequence numbers causes wrap-around ambiguity."
       },
-      "explanationMarkdown": "The Go-Back-N receiver accepts only the next frame in order.",
+      "explanationMarkdown": "A Go-Back-N receiver accepts only the next expected frame in order and discards out-of-order arrivals, so its window is 1.",
       "trapTag": "gbn-receiver-window",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     },
@@ -886,6 +615,7 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -895,16 +625,17 @@
         "notes/cn/data-link-layer/flow-control-and-arq.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Go-Back-N uses 4-bit sequence numbers. What is the largest sender window?",
+      "estimatedSec": 90,
+      "stemMarkdown": "Go-Back-N ARQ uses 4-bit sequence numbers. What is the maximum allowed sender window size?",
       "answer": {
         "numericValue": 15,
         "tolerance": 0
       },
-      "explanationMarkdown": "$2^4 - 1 = 15$.",
+      "explanationMarkdown": "With $m = 4$ bits there are $2^4 = 16$ sequence numbers, so Go-Back-N allows a sender window up to $2^4 - 1 = 15$.",
       "trapTag": "gbn-max-window",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     },
@@ -915,6 +646,7 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
+        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -924,16 +656,17 @@
         "notes/cn/data-link-layer/flow-control-and-arq.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "Selective Repeat uses 5-bit sequence numbers. What is the largest sender window?",
+      "estimatedSec": 90,
+      "stemMarkdown": "Selective Repeat ARQ uses 5-bit sequence numbers. What is the maximum allowed sender window size?",
       "answer": {
         "numericValue": 16,
         "tolerance": 0
       },
-      "explanationMarkdown": "$2^{5-1} = 16$, half of the 32 sequence numbers.",
+      "explanationMarkdown": "Selective Repeat caps both sender and receiver windows at half the sequence space: $2^{5-1} = 16$.",
       "trapTag": "sr-max-window",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     },
@@ -954,24 +687,24 @@
         "notes/cn/data-link-layer/flow-control-and-arq.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A Go-Back-N sender has transmitted frames 0 to 6. Frame 3 is lost and the others arrive. Which frames does the sender transmit again?",
+      "estimatedSec": 75,
+      "stemMarkdown": "A Go-Back-N sender transmits frames 0 through 6. Frame 3 is lost while 4, 5, and 6 arrive intact. Which frames must be resent?",
       "options": [
         {
           "key": "A",
-          "text": "3, 4, 5 and 6"
+          "text": "3, 4, 5, and 6"
         },
         {
           "key": "B",
-          "text": "0 to 6"
+          "text": "Frames 0 to 6"
         },
         {
           "key": "C",
-          "text": "Only 3"
+          "text": "Frame 3 alone"
         },
         {
           "key": "D",
-          "text": "4, 5 and 6"
+          "text": "Frames 4 to 6"
         }
       ],
       "answer": {
@@ -980,14 +713,15 @@
         ]
       },
       "distractorRationales": {
-        "B": "Frames 0 to 2 were received and acknowledged.",
-        "C": "Selective Repeat would do this.",
-        "D": "Frame 3 itself must also be sent again."
+        "B": "Frames 0, 1, and 2 arrived in order and do not need retransmission.",
+        "C": "Resending only the missing frame describes Selective Repeat, not Go-Back-N.",
+        "D": "Frame 3 itself was lost and must be retransmitted along with subsequent frames."
       },
-      "explanationMarkdown": "The receiver discards frames 4 to 6 because they arrive out of order.",
+      "explanationMarkdown": "Because the Go-Back-N receiver window is 1, it discards frames 4, 5, and 6 when frame 3 is missing, forcing the sender to retransmit 3, 4, 5, and 6.",
       "trapTag": "gbn-retransmission",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     },
@@ -1007,16 +741,17 @@
         "notes/cn/data-link-layer/flow-control-and-arq.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "A link has a transmission time of 1 ms per frame and a one-way propagation time of 4 ms. What is the smallest window, in frames, that keeps the link full when there are no errors?",
+      "estimatedSec": 120,
+      "stemMarkdown": "On an error-free link, each frame takes 1 ms to transmit and one-way propagation delay is 4 ms. What is the smallest sender window (in frames) that achieves 100% link utilization?",
       "answer": {
         "numericValue": 9,
         "tolerance": 0
       },
-      "explanationMarkdown": "The window must be at least $1 + 2a = 1 + 2 \\times 4 = 9$ frames.",
+      "explanationMarkdown": "Utilization is $\\min(1, W/(1 + 2a))$. With $a = 4$, $W \\ge 1 + 2(4) = 9$ frames keeps the pipe completely full.",
       "trapTag": "sliding-window-fill",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     },
@@ -1029,32 +764,31 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
         "notes/cn/data-link-layer/flow-control-and-arq.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "In stop-and-wait ARQ, an ACK is lost and the sender transmits the same frame again. How does the receiver know that it is a duplicate?",
+      "estimatedSec": 75,
+      "stemMarkdown": "In Stop-and-Wait ARQ, an ACK drops and the sender times out and resends the same frame. How does the receiver detect that it is a duplicate?",
       "options": [
         {
           "key": "A",
-          "text": "It arrives sooner than a new frame would"
+          "text": "Its arrival delay is shorter than expected"
         },
         {
           "key": "B",
-          "text": "Its checksum is wrong"
+          "text": "Its error-checking checksum fails cleanly"
         },
         {
           "key": "C",
-          "text": "The sender marks it with a NAK"
+          "text": "The sender attaches a NAK flag inside it"
         },
         {
           "key": "D",
-          "text": "Its sequence number is the same as that of the last frame accepted"
+          "text": "Its sequence bit repeats the last accepted"
         }
       ],
       "answer": {
@@ -1063,14 +797,15 @@
         ]
       },
       "distractorRationales": {
-        "A": "Timing does not identify a frame.",
-        "B": "The duplicate is undamaged.",
-        "C": "A NAK is sent by the receiver."
+        "A": "Network delay varies and cannot reliably distinguish duplicates from new frames.",
+        "B": "A retransmitted copy is normally intact and passes its checksum.",
+        "C": "NAKs are sent by receivers to signal damaged frames, never by senders to mark retries."
       },
-      "explanationMarkdown": "Sequence numbers 0 and 1 are enough, because only one frame is outstanding at a time.",
+      "explanationMarkdown": "Stop-and-Wait alternates sequence numbers 0 and 1. If the arriving frame carries the same number as the last accepted frame, the receiver discards it and re-ACKs.",
       "trapTag": "stop-wait-sequence",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     },
@@ -1083,8 +818,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1092,23 +826,23 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 60,
-      "stemMarkdown": "What is **piggybacking**?",
+      "stemMarkdown": "What is **piggybacking** in bidirectional data link communication?",
       "options": [
         {
           "key": "A",
-          "text": "Carrying an acknowledgement inside a data frame going the other way"
+          "text": "Embedding an ACK in a reverse data frame"
         },
         {
           "key": "B",
-          "text": "Sending two data frames together"
+          "text": "Packing two outbound frames into one slot"
         },
         {
           "key": "C",
-          "text": "Adding zeros to fill a short frame"
+          "text": "Padding short payloads to minimum length"
         },
         {
           "key": "D",
-          "text": "Resending all frames after an error"
+          "text": "Resending unacked frames after a timeout"
         }
       ],
       "answer": {
@@ -1117,14 +851,666 @@
         ]
       },
       "distractorRationales": {
-        "B": "This is not what the term means.",
-        "C": "This is padding.",
-        "D": "This is Go-Back-N behaviour."
+        "B": "Batching two data frames together is aggregation, not piggybacking.",
+        "C": "Appending filler bytes to reach minimum frame length is padding.",
+        "D": "Retransmitting unacknowledged frames is Go-Back-N timeout recovery."
       },
-      "explanationMarkdown": "It saves separate ACK frames when data flows in both directions.",
+      "explanationMarkdown": "Piggybacking attaches an outgoing acknowledgement onto a data frame traveling in the opposite direction, avoiding separate ACK-only frames.",
       "trapTag": "piggybacking",
       "tags": [
-        "data-link-layer"
+        "data-link-layer",
+        "arq"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/framing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "A byte-oriented protocol frames payloads with `DLE STX` and `DLE ETX`. How does the sender transmit the payload bytes `A  DLE  ETX  B` safely?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`A  DLE  ETX  DLE  B`"
+        },
+        {
+          "key": "B",
+          "text": "`A  DLE  DLE  ETX  B`"
+        },
+        {
+          "key": "C",
+          "text": "`A  ETX  DLE  ETX  B`"
+        },
+        {
+          "key": "D",
+          "text": "`A  DLE  ETX  ETX  B`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The original `DLE ETX` remains unescaped and would prematurely terminate the frame.",
+        "C": "Inserting `ETX` instead of doubling `DLE` corrupts the data stream.",
+        "D": "Doubling `ETX` leaves the preceding `DLE ETX` control pair intact."
+      },
+      "explanationMarkdown": "Character stuffing inserts a second `DLE` before every `DLE` occurring inside the payload so the receiver never mistakes data bytes for `DLE ETX`.",
+      "trapTag": "character-stuffing-escape",
+      "tags": [
+        "data-link-layer",
+        "framing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/framing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Using flag `01111110`, a receiver scans past five consecutive `1`s and inspects the next two bits. It sees `10` immediately following those five `1`s. What did it receive?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A stuffed `0` that should be deleted"
+        },
+        {
+          "key": "B",
+          "text": "A frame delimiter flag (`01111110`)"
+        },
+        {
+          "key": "C",
+          "text": "Normal payload bits with no stuffing"
+        },
+        {
+          "key": "D",
+          "text": "An unrecoverable parity-bit failure"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A stuffed `0` sits immediately after the fifth `1`, not after a sixth `1`.",
+        "C": "Six consecutive `1`s are forbidden inside valid stuffed payload data.",
+        "D": "Bit stuffing handles frame delimiting, not parity checking."
+      },
+      "explanationMarkdown": "After five consecutive `1`s, if the next bit is `0` the receiver deletes it (unstuffing). If the next two bits are `10`, the sequence forms `...1111110`—the end-of-frame flag.",
+      "trapTag": "destuffing-flag-detection",
+      "tags": [
+        "data-link-layer",
+        "framing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/framing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does **bit stuffing** differ in purpose from frame **padding**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stuffing fixes errors; padding hides flags"
+        },
+        {
+          "key": "B",
+          "text": "Stuffing hides flags; padding meets min size"
+        },
+        {
+          "key": "C",
+          "text": "Stuffing aligns bytes; padding drops noise"
+        },
+        {
+          "key": "D",
+          "text": "Stuffing sends ACKs; padding splits frames"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This reverses padding and stuffing, and neither performs error correction.",
+        "C": "Neither removes noise; stuffing prevents accidental delimiter matches.",
+        "D": "ACKs belong to ARQ, and padding enlarges short frames rather than splitting them."
+      },
+      "explanationMarkdown": "Stuffing inserts bits to prevent payload data from mimicking a delimiter flag. Padding adds filler to bring a short frame up to its minimum required length.",
+      "trapTag": "stuffing-vs-padding",
+      "tags": [
+        "data-link-layer",
+        "framing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/error-detection-and-correction.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A sender transmits `10010110`, and the receiver gets `10111010`. What is the **burst error length**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 bits"
+        },
+        {
+          "key": "B",
+          "text": "3 bits"
+        },
+        {
+          "key": "C",
+          "text": "4 bits"
+        },
+        {
+          "key": "D",
+          "text": "8 bits"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Only bits 1–2 match before the first damaged bit at position 3.",
+        "B": "Three individual bits flipped (positions 3, 5, 6), but burst length spans first to last corrupted bit.",
+        "D": "8 is the full frame width, not the span between the first and last error."
+      },
+      "explanationMarkdown": "Bit positions 3, 5, and 6 differ (counting from 1). Burst length counts from the first damaged bit (3) to the last (6), including undamaged bit 4: $6 - 3 + 1 = 4$.",
+      "trapTag": "burst-error-length",
+      "tags": [
+        "data-link-layer",
+        "error-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/error-detection-and-correction.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "A CRC uses a generator of degree $r$ whose constant term is `1`. Why do real LANs prefer it over a single parity bit for noisy wires?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It repairs any single flipped bit locally"
+        },
+        {
+          "key": "B",
+          "text": "It catches every burst up to length r bits"
+        },
+        {
+          "key": "C",
+          "text": "It cuts frame headers down to zero bits"
+        },
+        {
+          "key": "D",
+          "text": "It catches errors of any length with certainty"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "CRC only detects errors; it does not locate or flip corrupted bits back.",
+        "C": "CRC appends an $r$-bit remainder trailer to the frame, adding slight overhead.",
+        "D": "Longer bursts exceeding $r$ bits can occasionally divide evenly and escape detection."
+      },
+      "explanationMarkdown": "Single parity misses every even number of flips (including 2-bit bursts). An $r$-bit CRC with constant term `1` catches every burst error of length up to $r$.",
+      "trapTag": "crc-burst-guarantee",
+      "tags": [
+        "data-link-layer",
+        "crc"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/error-detection-and-correction.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Data `10110` is encoded using CRC generator `1001`. What is the transmitted frame?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`10110001`"
+        },
+        {
+          "key": "B",
+          "text": "`10110010`"
+        },
+        {
+          "key": "C",
+          "text": "`10110100`"
+        },
+        {
+          "key": "D",
+          "text": "`10110111`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Modulo-2 division of `10110000` by `1001` leaves remainder `100`, not `001`.",
+        "B": "Modulo-2 division of `10110000` by `1001` leaves remainder `100`, not `010`.",
+        "D": "Appending `111` makes the frame fail division by `1001` even without noise."
+      },
+      "explanationMarkdown": "Append three zeros (`10110000`) and XOR-divide by `1001`: `1011^1001=0010`, bring down `0`→`1000^1001=0001`, bring down `00`→`0100`. Remainder `100` gives `10110100`.",
+      "trapTag": "crc-encode-check",
+      "tags": [
+        "data-link-layer",
+        "crc"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/error-detection-and-correction.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "A receiver divides an arriving CRC-protected frame by the shared generator polynomial and gets a **nonzero** remainder. What should it do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flip the bit index matching the remainder"
+        },
+        {
+          "key": "B",
+          "text": "Reject the frame as corrupted for ARQ"
+        },
+        {
+          "key": "C",
+          "text": "Accept the payload if parity matches"
+        },
+        {
+          "key": "D",
+          "text": "Forward it unchanged to the IP layer"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Interpreting the check value as a bit-position index is a Hamming-code property, not standard CRC recovery.",
+        "C": "A nonzero CRC remainder proves corruption regardless of any single parity bit.",
+        "D": "Delivering corrupted frames wastes upper-layer work and violates data-link error detection."
+      },
+      "explanationMarkdown": "A valid CRC codeword divides evenly by the generator (remainder 0). A nonzero remainder indicates error detection; the link layer drops it and lets ARQ retransmit.",
+      "trapTag": "crc-receiver-action",
+      "tags": [
+        "data-link-layer",
+        "crc"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/flow-control-and-arq.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "In Go-Back-N, frames 0, 1, and 2 all arrive safely. ACK 1 is lost, yet cumulative ACK 2 arrives **before** the sender's timer expires. What does the sender do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Resends frames 1 and 2 immediately"
+        },
+        {
+          "key": "B",
+          "text": "Treats 0–2 as confirmed; moves on"
+        },
+        {
+          "key": "C",
+          "text": "Halts and waits for a NAK from frame 1"
+        },
+        {
+          "key": "D",
+          "text": "Switches automatically to Stop-and-Wait"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Cumulative ACKs make the lost ACK 1 harmless once ACK 2 arrives in time.",
+        "C": "No frame was damaged, so the receiver never emits a NAK for frame 1.",
+        "D": "Go-Back-N does not downgrade its protocol mode when an ACK drops."
+      },
+      "explanationMarkdown": "Go-Back-N ACKs are cumulative: receiving ACK 2 before timeout confirms frames 0, 1, and 2 together, so the sender slides its window forward without going back.",
+      "trapTag": "gbn-cumulative-ack",
+      "tags": [
+        "data-link-layer",
+        "arq"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/flow-control-and-arq.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "With $m = 2$ (sequence numbers 0–3), a buggy Go-Back-N sender uses window size **4** instead of 3. All 4 frames arrive, then all 4 ACKs are lost. What goes wrong on timeout?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Receiver drops resent frame 0 permanently"
+        },
+        {
+          "key": "B",
+          "text": "Sender skips retransmitting frames 1 to 3"
+        },
+        {
+          "key": "C",
+          "text": "Receiver accepts old frame 0 as a new one"
+        },
+        {
+          "key": "D",
+          "text": "Sequence numbers refuse to wrap past 3"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The receiver already expects sequence number `0` next, so it accepts instead of dropping.",
+        "B": "Upon timeout, Go-Back-N still restarts from frame 0 onward.",
+        "D": "Sequence numbers wrap modulo $2^m = 4$ automatically; that wrap-around creates the bug."
+      },
+      "explanationMarkdown": "After receiving 0, 1, 2, 3, the receiver wraps around and waits for a new frame 0. If all ACKs vanish, the sender resends the old frame 0, which the receiver silently mistakes for fresh data.",
+      "trapTag": "gbn-wraparound-bug",
+      "tags": [
+        "data-link-layer",
+        "arq"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/flow-control-and-arq.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "Why does **Selective Repeat** cap both windows at $2^{m-1}$ instead of Go-Back-N's $2^m - 1$?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Because Selective Repeat omits all ACKs"
+        },
+        {
+          "key": "B",
+          "text": "So old retries cannot overlap new slots"
+        },
+        {
+          "key": "C",
+          "text": "To keep the receiver window size at 1"
+        },
+        {
+          "key": "D",
+          "text": "To double physical wire baud capacity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Selective Repeat sends individual ACKs and NAKs to track each buffered frame.",
+        "C": "A receiver window of 1 is Go-Back-N; Selective Repeat buffers multiple out-of-order frames.",
+        "D": "Window limits address protocol ambiguity, not physical signalling rate."
+      },
+      "explanationMarkdown": "With $m = 2$ and window 3, after receiving 0, 1, 2 the receiver slides to `{3, 0, 1}`. If ACKs drop, resent frame 0 overlaps the new window and looks like new data. Capping at $2^{m-1}$ keeps old and new windows disjoint.",
+      "trapTag": "sr-window-limit-reason",
+      "tags": [
+        "data-link-layer",
+        "arq"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/flow-control-and-arq.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A high-latency link ($L \\ll BR$) also drops frames frequently. Which ARQ scheme gives the best throughput, and at what cost?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Stop-and-Wait; wastes least memory"
+        },
+        {
+          "key": "B",
+          "text": "Go-Back-N; avoids dropping good frames"
+        },
+        {
+          "key": "C",
+          "text": "Selective Repeat; complex rx buffer"
+        },
+        {
+          "key": "D",
+          "text": "Stop-and-Wait; sends frames in parallel"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "With $L \\ll BR$, Stop-and-Wait utilization falls well below 50%, wasting most of the link.",
+        "B": "Go-Back-N discards good out-of-order frames and resends entire windows under loss.",
+        "D": "Stop-and-Wait sends only 1 frame at a time and never pipelines frames."
+      },
+      "explanationMarkdown": "High latency kills Stop-and-Wait, and frequent loss makes Go-Back-N's $(1-p)/(1-p+pw)$ drop sharply when $w$ is large. Selective Repeat resends only lost frames at the cost of receiver buffering.",
+      "trapTag": "arq-noisy-high-bdp",
+      "tags": [
+        "data-link-layer",
+        "arq"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-data-link-layer-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/data-link-layer/flow-control-and-arq.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "A Selective Repeat sender (window size 5) sends frames 0–4. Frame 2 is corrupted while 0, 1, 3, and 4 arrive cleanly. How do sender and receiver recover?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Drops 3 and 4; resends frames 2, 3, and 4"
+        },
+        {
+          "key": "B",
+          "text": "Buffers 3 and 4; resends only frame 2"
+        },
+        {
+          "key": "C",
+          "text": "Delivers 3 and 4 early; skips frame 2"
+        },
+        {
+          "key": "D",
+          "text": "Buffers 3 and 4; resends all frames 0–4"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Discarding 3 and 4 and resending 2–4 describes Go-Back-N, not Selective Repeat.",
+        "C": "The receiver holds out-of-order frames until 2 arrives to keep upper-layer delivery in order.",
+        "D": "Frames 0 and 1 were already received properly and never need retransmission."
+      },
+      "explanationMarkdown": "In Selective Repeat, the receiver buffers intact frames 3 and 4 and requests only damaged frame 2 (e.g., via NAK 2). Once 2 arrives, 2, 3, and 4 are passed up together.",
+      "trapTag": "sr-recovery-trace",
+      "tags": [
+        "data-link-layer",
+        "arq"
       ],
       "status": "IN_REVIEW"
     }
