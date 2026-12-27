@@ -102,11 +102,49 @@ function main() {
 
   const used = new Usage();
   const conceptOf = new Map(problems.map((p) => [p.slug, p.concept]));
+  const topicOfQuestion = new Map<string, string>();
+  const topicIndex = new Map<string, number>();
+  for (const [subject, topics] of subjects) {
+    topics.forEach((t, idx) => {
+      topicIndex.set(`${subject}/${t.slug}`, idx);
+      for (const id of t.questionIds) topicOfQuestion.set(id, `${subject}/${t.slug}`);
+    });
+  }
+
+  const seenTopics = new Map<string, Set<string>>();
+  const recentOrder = new Map<string, string[]>();
+  const touchTopic = (subject: string, slug: string) => {
+    let seen = seenTopics.get(subject);
+    if (!seen) {
+      seen = new Set();
+      seenTopics.set(subject, seen);
+    }
+    seen.add(slug);
+    let order = recentOrder.get(subject);
+    if (!order) {
+      order = [];
+      recentOrder.set(subject, order);
+    }
+    const existing = order.indexOf(slug);
+    if (existing !== -1) order.splice(existing, 1);
+    order.push(slug);
+  };
+
   const recordDay = (day: ScheduleFile["days"][number]) => {
     for (const quiz of day.quizzes) {
       used.add(quiz.subject);
-      quiz.topics.forEach((t) => used.add(`${quiz.subject}/${t}`));
-      quiz.questionIds.forEach((id) => used.add(id));
+      if (quiz.topics.length > 0) {
+        used.add(`current:${quiz.subject}/${quiz.topics[0]}`);
+      }
+      quiz.topics.forEach((t) => {
+        used.add(`${quiz.subject}/${t}`);
+        touchTopic(quiz.subject, t);
+      });
+      quiz.questionIds.forEach((id) => {
+        used.add(id);
+        const tk = topicOfQuestion.get(id);
+        if (tk) used.add(`draw:${tk}`);
+      });
     }
     for (const slug of day.dsa) {
       used.add(slug);
@@ -114,6 +152,41 @@ function main() {
     }
   };
   schedule.days.forEach(recordDay);
+
+  const pickReviewQuestions = (
+    subject: string,
+    pool: Topic[],
+    quota: number,
+    alreadyPicked: Set<string>,
+    pickedPerTopic: Map<string, number>,
+    shuffleKey: (id: string) => string,
+  ): { questionIds: string[]; topics: string[] } => {
+    const questionIds: string[] = [];
+    const usedTopicSet = new Set<string>();
+    for (let i = 0; i < quota && pool.length > 0; i++) {
+      const candidates = pool
+        .map((t) => {
+          const available = t.questionIds.filter((id) => !alreadyPicked.has(id));
+          return { topic: t, available };
+        })
+        .filter((c) => c.available.length > 0);
+      if (candidates.length === 0) break;
+      const rankedTopics = sortBy(
+        candidates,
+        (c) => (pickedPerTopic.get(c.topic.slug) ?? 0) >= 2 ? 1 : 0,
+        (c) => used.get(`draw:${subject}/${c.topic.slug}`) + (pickedPerTopic.get(c.topic.slug) ?? 0),
+        (c) => topicIndex.get(`${subject}/${c.topic.slug}`) ?? 0,
+        (c) => shuffleKey(c.topic.slug),
+      );
+      const chosen = rankedTopics[0];
+      const nextId = sortBy(chosen.available, (id) => used.get(id), shuffleKey)[0];
+      alreadyPicked.add(nextId);
+      pickedPerTopic.set(chosen.topic.slug, (pickedPerTopic.get(chosen.topic.slug) ?? 0) + 1);
+      questionIds.push(nextId);
+      usedTopicSet.add(chosen.topic.slug);
+    }
+    return { questionIds, topics: [...usedTopicSet] };
+  };
 
   const today = new Date().toISOString().slice(0, 10);
   const lastDay = schedule.days.at(-1);
@@ -126,11 +199,68 @@ function main() {
     const quizzes = sortBy([...subjects.keys()], (s) => used.get(s), (s) => SUBJECTS.indexOf(s))
       .slice(0, 2)
       .map((subject) => {
-        const topics = sortBy(subjects.get(subject)!, (t) => used.get(`${subject}/${t.slug}`)).slice(0, TOPICS_PER_QUIZ);
-        const questionIds = topics.flatMap((t) =>
-          sortBy(t.questionIds, (id) => used.get(id), shuffleKey).slice(0, DAILY_QUIZ_SIZE / TOPICS_PER_QUIZ),
+        const subjectTopics = subjects.get(subject)!;
+        const currentTopic = sortBy(
+          subjectTopics,
+          (t) => used.get(`current:${subject}/${t.slug}`),
+          (t) => used.get(`draw:${subject}/${t.slug}`),
+          (t) => topicIndex.get(`${subject}/${t.slug}`) ?? 0,
+        )[0];
+
+        const currentQuestionIds = sortBy(
+          currentTopic.questionIds,
+          (id) => used.get(id),
+          shuffleKey,
+        ).slice(0, DAILY_CURRENT_COUNT);
+        const alreadyPicked = new Set(currentQuestionIds);
+        const pickedPerTopic = new Map<string, number>();
+
+        const covered = seenTopics.get(subject) ?? new Set<string>();
+        const prevTopics = subjectTopics.filter(
+          (t) => covered.has(t.slug) && t.slug !== currentTopic.slug,
         );
-        return { subject, topics: topics.map((t) => t.slug), questionIds };
+
+        // Day 1 of a subject has no prior topics to review: cap to current quota so Topic 1 is not over-drained.
+        if (prevTopics.length === 0) {
+          return { subject, topics: [currentTopic.slug], questionIds: currentQuestionIds };
+        }
+
+        const prevBySlug = new Map(prevTopics.map((t) => [t.slug, t]));
+        const orderedPrev = (recentOrder.get(subject) ?? [])
+          .filter((slug) => prevBySlug.has(slug))
+          .reverse();
+        const recentSlugs = new Set(orderedPrev.slice(0, RECENT_TOPIC_WINDOW));
+        const recentPool = prevTopics.filter((t) => recentSlugs.has(t.slug));
+        const olderPool = prevTopics.filter((t) => !recentSlugs.has(t.slug));
+
+        const recentTarget =
+          olderPool.length > 0
+            ? Math.min(Math.floor(DAILY_REVIEW_COUNT / 2), recentPool.length > 0 ? DAILY_REVIEW_COUNT : 0)
+            : DAILY_REVIEW_COUNT;
+        const recentPick = pickReviewQuestions(
+          subject,
+          recentPool,
+          recentTarget,
+          alreadyPicked,
+          pickedPerTopic,
+          shuffleKey,
+        );
+        const olderTarget = DAILY_REVIEW_COUNT - recentPick.questionIds.length;
+        const olderPick = pickReviewQuestions(
+          subject,
+          olderPool.length > 0 ? olderPool : recentPool,
+          olderTarget,
+          alreadyPicked,
+          pickedPerTopic,
+          shuffleKey,
+        );
+
+        const reviewTopics = [...new Set([...recentPick.topics, ...olderPick.topics])];
+        return {
+          subject,
+          topics: [currentTopic.slug, ...reviewTopics],
+          questionIds: [...currentQuestionIds, ...recentPick.questionIds, ...olderPick.questionIds],
+        };
       });
 
     // Pure DSA rotation: prefer unused problems, then rarer concepts (do not bias toward OS/CN/DBMS notes).
