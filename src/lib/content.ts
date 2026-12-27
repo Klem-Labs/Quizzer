@@ -202,6 +202,10 @@ let _cachedNotesMap: Map<string, NoteSummary> | null = null;
 let _cachedBank: Map<string, QuizQuestion[]> | null = null;
 let _cachedQuestionsById: Map<string, QuizQuestion> | null = null;
 let _cachedCards: RevisionCard[] | null = null;
+let _cachedNoteDocs: Map<string, NoteDocument> | null = null;
+let _cachedTopicQuizzes: Quiz[] | null = null;
+let _cachedDailyQuizzes: { day: string; quizzes: Quiz[] } | null = null;
+let _cachedSearchIndex: { day: string; items: SearchItem[] } | null = null;
 
 /** Auto-graded questions by "subject/topic". */
 function getQuestionBank(): Map<string, QuizQuestion[]> {
@@ -355,6 +359,11 @@ export function getNoteDocument(
   if (!isSubjectSlug(subject)) return null;
   const safeTopic = path.basename(topic);
   const safeSlug = path.basename(slug);
+  const cacheKey = `${subject}/${safeTopic}/${safeSlug}`;
+  _cachedNoteDocs ??= new Map();
+  const cached = _cachedNoteDocs.get(cacheKey);
+  if (cached) return cached;
+
   const filePath = path.join(NOTES_ROOT, subject, safeTopic, `${safeSlug}.md`);
   if (!fs.existsSync(filePath)) return null;
 
@@ -388,7 +397,7 @@ export function getNoteDocument(
     if (href) prerequisiteLinks.push({ label: match[1].trim(), href });
   }
 
-  return {
+  const doc: NoteDocument = {
     ...summary,
     markdown: body.trim(),
     headings,
@@ -412,6 +421,29 @@ export function getNoteDocument(
           }
         : null,
   };
+  _cachedNoteDocs.set(cacheKey, doc);
+  return doc;
+}
+
+export function getPairedNoteSummaries(
+  repoPaths: string[],
+): { repoPath: string; title: string; topicName: string; href: string; readingMinutes: number }[] {
+  const notes = getNotesByRepoPathMap();
+  const unique = Array.from(new Set(repoPaths));
+  return unique.flatMap((rp) => {
+    const n = notes.get(rp);
+    return n
+      ? [
+          {
+            repoPath: n.repoPath,
+            title: n.title,
+            topicName: n.topicName,
+            href: n.href,
+            readingMinutes: n.readingMinutes,
+          },
+        ]
+      : [];
+  });
 }
 
 export function resolveNotesForDrawer(
@@ -498,8 +530,12 @@ export function dailyQuizId(day: string, subject: SubjectSlug): string {
 
 /** A day's quizzes, or none if the day is in the future or not scheduled. */
 export function getDailyQuizzes(day: string): Quiz[] {
-  if (day > utcDay()) return [];
-  return (getScheduleDay(day)?.quizzes ?? []).map((entry) => {
+  const today = utcDay();
+  if (day > today) return [];
+  if (day === today && _cachedDailyQuizzes?.day === today) {
+    return _cachedDailyQuizzes.quizzes;
+  }
+  const quizzes = (getScheduleDay(day)?.quizzes ?? []).map((entry) => {
     const questions = getQuestionsByIds(entry.questionIds);
     const topics = getTopicLinks(entry.subject, entry.topics);
     return {
@@ -519,6 +555,10 @@ export function getDailyQuizzes(day: string): Quiz[] {
       pairedNotes: collectPairedNotes(questions),
     };
   });
+  if (day === today) {
+    _cachedDailyQuizzes = { day: today, quizzes };
+  }
+  return quizzes;
 }
 
 function buildTopicQuiz(topic: TopicInfo): Quiz | null {
@@ -544,9 +584,11 @@ function buildTopicQuiz(topic: TopicInfo): Quiz | null {
 }
 
 function getTopicQuizzes(): Quiz[] {
-  return getSubjects()
+  if (_cachedTopicQuizzes) return _cachedTopicQuizzes;
+  _cachedTopicQuizzes = getSubjects()
     .flatMap((s) => s.topics)
     .flatMap((t) => buildTopicQuiz(t) ?? []);
+  return _cachedTopicQuizzes;
 }
 
 /** Drops the questions, so the result can be passed to client components. */
@@ -666,6 +708,8 @@ export function getRevisionCards(): RevisionCard[] {
 }
 
 export function getSearchIndex(): SearchItem[] {
+  const today = utcDay();
+  if (_cachedSearchIndex?.day === today) return _cachedSearchIndex.items;
   const pages: [string, string, string][] = [
     ["/", "Today", "Daily quizzes, DSA problems and streak"],
     ["/schedule", "Schedule", "Past and upcoming quizzes and DSA problems"],
@@ -677,11 +721,10 @@ export function getSearchIndex(): SearchItem[] {
     ["/leaderboard", "Leaderboard", "Weekly, monthly and all-time standings"],
     ["/profile", "Profile", "Name, LeetCode username and password"],
   ];
-  const today = utcDay();
   const quizzes = [...getDailyQuizzes(today), ...getTopicQuizzes()];
   const todaysProblems = new Set(getScheduleDay(today)?.dsa ?? []);
 
-  return [
+  const items: SearchItem[] = [
     ...pages.map(([href, title, subtitle]) => ({
       id: `page-${href}`,
       kind: "page" as const,
@@ -717,4 +760,6 @@ export function getSearchIndex(): SearchItem[] {
       badge: `${SUBJECT_META[n.subject].short} note`,
     })),
   ];
+  _cachedSearchIndex = { day: today, items };
+  return items;
 }

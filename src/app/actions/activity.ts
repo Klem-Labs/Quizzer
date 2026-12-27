@@ -16,7 +16,9 @@ async function record(kind: "NOTE_READ" | "CARD_REVIEWED", refId: string) {
     create: { userId: user.id, kind, refId, day },
     update: {},
   });
-  revalidatePath("/", "layout");
+  // Intentionally skip revalidatePath("/", "layout") here: ProgressProvider
+  // updates client state immediately, avoiding full-cache invalidations on
+  // high-frequency note reads and flashcard reviews.
 }
 
 export async function markNoteRead(repoPath: string): Promise<void> {

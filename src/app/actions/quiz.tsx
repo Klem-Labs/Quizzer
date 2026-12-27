@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { InlineMarkdown, MarkdownRenderer } from "@/components/MarkdownRenderer";
 import type { QuizAttempt } from "@/generated/prisma/client";
 import { requireUser } from "@/lib/auth";
-import { TOPIC_QUIZ_SIZE, getDailyQuizzes, getQuestionsByIds, getQuizById } from "@/lib/content";
+import { TOPIC_QUIZ_SIZE, getDailyQuizzes, getNoteDocument, getQuestionsByIds, getQuizById } from "@/lib/content";
 import { dayToDate, utcDay } from "@/lib/day";
 import { prisma } from "@/lib/db";
 import { isAnswerCorrect, type AnswerInput } from "@/lib/grading";
@@ -273,4 +273,28 @@ export async function submitAttempt(
   if (count === 0) return NOT_FOUND;
   revalidatePath("/", "layout");
   return { ok: true, score, total: attempt.total, isRanked, results };
+}
+
+/** Loads a single paired topic note on demand when the quiz Notes drawer is opened. */
+export async function loadDrawerNote(
+  repoPath: string,
+): Promise<ActionResult<{ contentNode: ReactNode }>> {
+  await requireUser();
+  const match =
+    typeof repoPath === "string"
+      ? repoPath.match(/^notes\/([^/]+)\/([^/]+)\/([^/]+)\.md$/)
+      : null;
+  if (!match) return { ok: false, error: "This note could not be found." };
+  const doc = getNoteDocument(match[1], match[2], match[3]);
+  if (!doc) return { ok: false, error: "This note could not be found." };
+  return {
+    ok: true,
+    contentNode: (
+      <MarkdownRenderer
+        markdown={doc.markdown}
+        subject={doc.subject}
+        topic={doc.topic}
+      />
+    ),
+  };
 }

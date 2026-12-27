@@ -12,6 +12,7 @@ interface RawProblem extends Omit<DsaProblem, "url" | "note"> {
 const PROBLEMS_PATH = path.join(process.cwd(), "content", "dsa", "problems.json");
 
 let _cached: DsaProblem[] | null = null;
+let _cachedBySlug: Map<string, DsaProblem> | null = null;
 
 export function getDsaProblems(): DsaProblem[] {
   if (_cached) return _cached;
@@ -34,10 +35,13 @@ export function getDsaProblems(): DsaProblem[] {
         : null,
     };
   });
+  _cachedBySlug = new Map(_cached.map((p) => [p.slug, p]));
   return _cached;
 }
 
 export function getProblemsBySlug(slugs: string[]): DsaProblem[] {
-  const bySlug = new Map(getDsaProblems().map((p) => [p.slug, p]));
+  if (!_cachedBySlug) getDsaProblems();
+  const bySlug = _cachedBySlug;
+  if (!bySlug) return [];
   return slugs.flatMap((slug) => bySlug.get(slug) ?? []);
 }

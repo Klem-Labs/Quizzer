@@ -25,13 +25,13 @@ import { useProgress } from "@/lib/progress";
 import { POINTS_PER_CORRECT } from "@/lib/scoring";
 import { SUBJECT_META } from "@/lib/subjects";
 import type { QuizSummary } from "@/lib/types";
-import { NotesDrawer, type PreparedDrawerNote } from "./NotesDrawer";
+import { NotesDrawer, type DrawerNoteSummary } from "./NotesDrawer";
 
 type Mode = "practice" | "timed";
 
 interface QuizRunnerProps {
   quiz: QuizSummary;
-  drawerNotes: PreparedDrawerNote[];
+  drawerNotes: DrawerNoteSummary[];
 }
 
 const CONNECTION_ERROR = "Could not reach the server. Check your connection and try again.";

@@ -17,6 +17,7 @@ export default async function SchedulePage() {
   const days = getScheduleDays();
   const today = utcDay();
   const hasToday = days.some((d) => d.date === today);
+  const solvedSet = new Set(progress.solvedDsa);
 
   return (
     <div className="page-container">
@@ -41,7 +42,13 @@ export default async function SchedulePage() {
       ) : (
         <div className="card" style={{ overflow: "hidden" }}>
           {days.map((day) => (
-            <DayRow key={day.date} day={day} today={today} progress={progress} />
+            <DayRow
+              key={day.date}
+              day={day}
+              today={today}
+              progress={progress}
+              solvedSet={solvedSet}
+            />
           ))}
         </div>
       )}
@@ -53,10 +60,12 @@ function DayRow({
   day,
   today,
   progress,
+  solvedSet,
 }: {
   day: ScheduleDay;
   today: string;
   progress: MemberProgress;
+  solvedSet: Set<string>;
 }) {
   const isToday = day.date === today;
   const isOpen = day.date <= today;
@@ -135,7 +144,7 @@ function DayRow({
               </a>
               <Status
                 isPast={day.date < today}
-                done={progress.solvedDsa.includes(p.slug) ? "Solved" : null}
+                done={solvedSet.has(p.slug) ? "Solved" : null}
               />
             </div>
             <div style={{ marginTop: 4, fontSize: 13, color: "var(--text-muted)" }}>
