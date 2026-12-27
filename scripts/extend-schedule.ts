@@ -131,12 +131,10 @@ function main() {
         return { subject, topics: topics.map((t) => t.slug), questionIds };
       });
 
-    // Prefer unused problems, then ones whose note matches today's topics, then rarer concepts.
-    const todaysTopics = quizzes.flatMap((q) => q.topics.map((t) => `notes/${q.subject}/${t}/`));
+    // Pure DSA rotation: prefer unused problems, then rarer concepts (do not bias toward OS/CN/DBMS notes).
     const ranked = sortBy(
       problems.filter((p) => !previousConcepts.has(p.concept)),
       (p) => used.get(p.slug),
-      (p) => (todaysTopics.some((t) => p.note?.startsWith(t)) ? 0 : 1),
       (p) => used.get(`concept:${p.concept}`),
       (p) => shuffleKey(p.slug),
     );

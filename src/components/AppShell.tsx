@@ -270,7 +270,12 @@ function Shell({
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">{renderSidebarContent()}</aside>
+      <aside className="sidebar">
+        {renderSidebarContent()}
+        <div style={{ marginTop: 10 }}>
+          <ThemeSegmentedControl compact />
+        </div>
+      </aside>
 
       <div className="app-main">
         <header className="topbar">
@@ -322,7 +327,7 @@ function Shell({
               <span className="kbd-chip topbar-search-kbd">Ctrl K</span>
             </button>
 
-            <ThemeToggle />
+            <ThemeToggle showLabel />
 
             <Link href="/profile" className="avatar-chip" aria-label="Your profile">
               <span className="avatar-circle">{user.initials}</span>

@@ -104,7 +104,13 @@ export function useTheme(): ThemeContextValue {
   return ctx;
 }
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({
+  className = "",
+  showLabel = false,
+}: {
+  className?: string;
+  showLabel?: boolean;
+}) {
   const { resolved, toggle } = useTheme();
   const mounted = useSyncExternalStore(
     () => () => undefined,
@@ -113,16 +119,18 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   );
   const isDark = mounted && resolved === "dark";
   const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+  const shortLabel = isDark ? "Light" : "Dark";
 
   return (
     <button
       type="button"
-      className={`icon-btn ${className}`.trim()}
+      className={`${showLabel ? "theme-toggle-btn" : "icon-btn"} ${className}`.trim()}
       onClick={toggle}
       aria-label={label}
       title={label}
     >
-      {isDark ? <Sun size={17} strokeWidth={1.9} /> : <Moon size={17} strokeWidth={1.9} />}
+      {isDark ? <Sun size={16} strokeWidth={1.9} /> : <Moon size={16} strokeWidth={1.9} />}
+      {showLabel ? <span className="theme-toggle-label">{shortLabel}</span> : null}
     </button>
   );
 }

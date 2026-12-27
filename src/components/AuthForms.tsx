@@ -9,7 +9,7 @@ import { ThemeToggle } from "./ThemeProvider";
 function AuthCard({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
   return (
     <main className="auth-page">
-      <ThemeToggle className="auth-theme-toggle" />
+      <ThemeToggle className="auth-theme-toggle" showLabel />
       <div className="auth-card">
         <div className="sidebar-brand" style={{ padding: "0 0 18px" }}>
           <span className="brand-mark" aria-hidden="true">

@@ -91,8 +91,8 @@
     }
    ],
    "dsa": [
-    "critical-connections-in-a-network",
-    "maximum-number-of-events-that-can-be-attended"
+    "contiguous-array",
+    "boats-to-save-people"
    ]
   },
   {
@@ -138,8 +138,8 @@
     }
    ],
    "dsa": [
-    "russian-doll-envelopes",
-    "boats-to-save-people"
+    "continuous-subarray-sum",
+    "get-equal-substrings-within-budget"
    ]
   },
   {
@@ -185,8 +185,8 @@
     }
    ],
    "dsa": [
-    "course-schedule-iv",
-    "find-eventual-safe-states"
+    "subarray-sums-divisible-by-k",
+    "number-of-subsequences-that-satisfy-the-given-sum-condition"
    ]
   },
   {
@@ -232,8 +232,8 @@
     }
    ],
    "dsa": [
-    "restore-ip-addresses",
-    "bitwise-and-of-numbers-range"
+    "count-number-of-nice-subarrays",
+    "number-of-subarrays-with-bounded-maximum"
    ]
   },
   {
@@ -279,8 +279,8 @@
     }
    ],
    "dsa": [
-    "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
-    "delete-nodes-and-return-forest"
+    "minimum-operations-to-reduce-x-to-zero",
+    "capacity-to-ship-packages-within-d-days"
    ]
   },
   {
@@ -326,8 +326,8 @@
     }
    ],
    "dsa": [
-    "snapshot-array",
-    "brick-wall"
+    "longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit",
+    "magnetic-force-between-two-balls"
    ]
   },
   {
@@ -373,8 +373,8 @@
     }
    ],
    "dsa": [
-    "longest-word-in-dictionary",
-    "count-square-submatrices-with-all-ones"
+    "minimum-number-of-days-to-make-m-bouquets",
+    "subarrays-with-k-different-integers"
    ]
   },
   {
@@ -420,8 +420,8 @@
     }
    ],
    "dsa": [
-    "number-of-operations-to-make-network-connected",
-    "insert-delete-getrandom-o1-duplicates-allowed"
+    "sum-of-subarray-minimums",
+    "car-fleet"
    ]
   },
   {
@@ -467,8 +467,8 @@
     }
    ],
    "dsa": [
-    "subarray-sums-divisible-by-k",
-    "minimum-operations-to-reduce-x-to-zero"
+    "online-stock-span",
+    "maximum-twin-sum-of-a-linked-list"
    ]
   },
   {
@@ -514,8 +514,8 @@
     }
    ],
    "dsa": [
-    "single-threaded-cpu",
-    "maximum-running-time-of-n-computers"
+    "remove-zero-sum-consecutive-nodes-from-linked-list",
+    "maximal-rectangle"
    ]
   },
   {
@@ -561,8 +561,8 @@
     }
    ],
    "dsa": [
-    "diagonal-traverse-ii",
-    "strange-printer"
+    "132-pattern",
+    "reverse-nodes-in-even-length-groups"
    ]
   },
   {
@@ -608,8 +608,8 @@
     }
    ],
    "dsa": [
-    "split-linked-list-in-parts",
-    "car-fleet"
+    "video-stitching",
+    "copy-list-with-random-pointer"
    ]
   },
   {
@@ -655,8 +655,8 @@
     }
    ],
    "dsa": [
-    "step-by-step-directions-from-a-binary-tree-node-to-another",
-    "number-of-ways-to-arrive-at-destination"
+    "furthest-building-you-can-reach",
+    "non-overlapping-intervals"
    ]
   },
   {
@@ -702,8 +702,8 @@
     }
    ],
    "dsa": [
-    "find-the-safest-path-in-a-grid",
-    "sum-of-subarray-minimums"
+    "split-array-into-consecutive-subsequences",
+    "smallest-range-covering-elements-from-k-lists"
    ]
   },
   {
@@ -749,8 +749,8 @@
     }
    ],
    "dsa": [
-    "time-based-key-value-store",
-    "single-number-iii"
+    "longest-univalue-path",
+    "palindrome-partitioning"
    ]
   },
   {
@@ -796,8 +796,8 @@
     }
    ],
    "dsa": [
-    "minimum-falling-path-sum-ii",
-    "minimum-number-of-swaps-to-make-the-string-balanced"
+    "distribute-coins-in-binary-tree",
+    "matchsticks-to-square"
    ]
   },
   {
@@ -843,8 +843,8 @@
     }
    ],
    "dsa": [
-    "maximum-sum-bst-in-binary-tree",
-    "132-pattern"
+    "all-nodes-distance-k-in-binary-tree",
+    "validate-binary-tree-nodes"
    ]
   },
   {
@@ -890,8 +890,8 @@
     }
    ],
    "dsa": [
-    "reorganize-string",
-    "maximum-profit-in-job-scheduling"
+    "shortest-bridge",
+    "binary-tree-cameras"
    ]
   },
   {
@@ -937,8 +937,8 @@
     }
    ],
    "dsa": [
-    "minimum-cost-to-merge-stones",
-    "get-equal-substrings-within-budget"
+    "find-eventual-safe-states",
+    "pacific-atlantic-water-flow"
    ]
   },
   {
@@ -984,8 +984,8 @@
     }
    ],
    "dsa": [
-    "reachable-nodes-in-subdivided-graph",
-    "interval-list-intersections"
+    "accounts-merge",
+    "parallel-courses-iii"
    ]
   },
   {
@@ -1031,8 +1031,8 @@
     }
    ],
    "dsa": [
-    "matchsticks-to-square",
-    "map-sum-pairs"
+    "satisfiability-of-equality-equations",
+    "shortest-path-in-a-grid-with-obstacles-elimination"
    ]
   },
   {
@@ -1078,8 +1078,8 @@
     }
    ],
    "dsa": [
-    "split-array-into-consecutive-subsequences",
-    "number-of-submatrices-that-sum-to-target"
+    "number-of-ways-to-arrive-at-destination",
+    "maximum-xor-of-two-numbers-in-an-array"
    ]
   },
   {
@@ -1125,8 +1125,8 @@
     }
    ],
    "dsa": [
-    "magnetic-force-between-two-balls",
-    "loud-and-rich"
+    "cheapest-flights-within-k-stops",
+    "single-number-iii"
    ]
   },
   {
@@ -1172,7 +1172,7 @@
     }
    ],
    "dsa": [
-    "where-will-the-ball-fall",
+    "find-the-longest-substring-containing-vowels-in-even-counts",
     "swim-in-rising-water"
    ]
   },
@@ -1219,8 +1219,8 @@
     }
    ],
    "dsa": [
-    "splitting-a-string-into-descending-consecutive-values",
-    "score-after-flipping-matrix"
+    "delete-and-earn",
+    "path-with-minimum-effort"
    ]
   },
   {
@@ -1266,8 +1266,8 @@
     }
    ],
    "dsa": [
-    "all-oone-data-structure",
-    "find-duplicate-subtrees"
+    "partition-equal-subset-sum",
+    "ipo"
    ]
   },
   {
@@ -1313,8 +1313,8 @@
     }
    ],
    "dsa": [
-    "process-tasks-using-servers",
-    "replace-words"
+    "number-of-longest-increasing-subsequence",
+    "maximum-profit-in-job-scheduling"
    ]
   },
   {
@@ -1360,8 +1360,8 @@
     }
    ],
    "dsa": [
-    "number-of-subarrays-with-bounded-maximum",
-    "regions-cut-by-slashes"
+    "count-square-submatrices-with-all-ones",
+    "strange-printer"
    ]
   },
   {
@@ -1407,8 +1407,8 @@
     }
    ],
    "dsa": [
-    "maximum-twin-sum-of-a-linked-list",
-    "validate-binary-tree-nodes"
+    "minimum-score-triangulation-of-polygon",
+    "time-based-key-value-store"
    ]
   },
   {
@@ -1454,8 +1454,8 @@
     }
    ],
    "dsa": [
-    "frequency-of-the-most-frequent-element",
-    "maximum-product-of-word-lengths"
+    "evaluate-division",
+    "shortest-common-supersequence"
    ]
   },
   {
@@ -1501,8 +1501,8 @@
     }
    ],
    "dsa": [
-    "minimized-maximum-of-products-distributed-to-any-store",
-    "parallel-courses-iii"
+    "maximum-frequency-stack",
+    "search-suggestions-system"
    ]
   },
   {
@@ -1548,8 +1548,8 @@
     }
    ],
    "dsa": [
-    "out-of-boundary-paths",
-    "path-with-minimum-effort"
+    "maximum-number-of-events-that-can-be-attended-ii",
+    "my-calendar-i"
    ]
   },
   {
@@ -1596,7 +1596,7 @@
    ],
    "dsa": [
     "minimum-cost-to-cut-a-stick",
-    "remove-covered-intervals"
+    "find-the-safest-path-in-a-grid"
    ]
   },
   {
@@ -1642,8 +1642,8 @@
     }
    ],
    "dsa": [
-    "maximum-number-of-events-that-can-be-attended-ii",
-    "minimum-cost-tree-from-leaf-values"
+    "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+    "maximum-length-of-a-concatenated-string-with-unique-characters"
    ]
   },
   {
@@ -1689,8 +1689,8 @@
     }
    ],
    "dsa": [
-    "continuous-subarray-sum",
-    "distribute-coins-in-binary-tree"
+    "word-search-ii",
+    "task-scheduler"
    ]
   },
   {
@@ -1736,8 +1736,8 @@
     }
    ],
    "dsa": [
-    "delete-and-earn",
-    "furthest-building-you-can-reach"
+    "largest-color-value-in-a-directed-graph",
+    "single-number-ii"
    ]
   },
   {
@@ -1783,8 +1783,8 @@
     }
    ],
    "dsa": [
-    "sort-items-by-groups-respecting-dependencies",
-    "next-greater-node-in-linked-list"
+    "find-the-longest-valid-obstacle-course-at-each-position",
+    "minimized-maximum-of-products-distributed-to-any-store"
    ]
   },
   {
@@ -1830,8 +1830,8 @@
     }
    ],
    "dsa": [
-    "minimum-number-of-days-to-make-m-bouquets",
-    "bag-of-tokens"
+    "number-of-submatrices-that-sum-to-target",
+    "find-k-pairs-with-smallest-sums"
    ]
   },
   {
@@ -1877,8 +1877,8 @@
     }
    ],
    "dsa": [
-    "find-the-longest-substring-containing-vowels-in-even-counts",
-    "design-underground-system"
+    "candy",
+    "loud-and-rich"
    ]
   },
   {
@@ -1924,8 +1924,8 @@
     }
    ],
    "dsa": [
-    "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
-    "partition-to-k-equal-sum-subsets"
+    "minimum-cost-to-merge-stones",
+    "beautiful-arrangement"
    ]
   },
   {
@@ -1971,8 +1971,8 @@
     }
    ],
    "dsa": [
-    "smallest-string-with-swaps",
-    "prefix-and-suffix-search"
+    "all-oone-data-structure",
+    "path-with-maximum-probability"
    ]
   },
   {
@@ -2018,8 +2018,8 @@
     }
    ],
    "dsa": [
-    "minimum-number-of-vertices-to-reach-all-nodes",
-    "maximal-rectangle"
+    "russian-doll-envelopes",
+    "minimum-number-of-vertices-to-reach-all-nodes"
    ]
   },
   {
@@ -2065,8 +2065,8 @@
     }
    ],
    "dsa": [
-    "number-of-subsequences-that-satisfy-the-given-sum-condition",
-    "palindrome-partitioning-ii"
+    "vertical-order-traversal-of-a-binary-tree",
+    "binary-subarrays-with-sum"
    ]
   },
   {
@@ -2112,8 +2112,8 @@
     }
    ],
    "dsa": [
-    "length-of-longest-fibonacci-subsequence",
-    "longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit"
+    "palindrome-partitioning-ii",
+    "reorganize-string"
    ]
   },
   {
@@ -2159,8 +2159,8 @@
     }
    ],
    "dsa": [
-    "find-the-longest-valid-obstacle-course-at-each-position",
-    "number-of-longest-increasing-subsequence"
+    "lfu-cache",
+    "maximum-width-ramp"
    ]
   },
   {
@@ -2206,8 +2206,8 @@
     }
    ],
    "dsa": [
-    "subarrays-with-k-different-integers",
-    "satisfiability-of-equality-equations"
+    "remove-max-number-of-edges-to-keep-graph-fully-traversable",
+    "step-by-step-directions-from-a-binary-tree-node-to-another"
    ]
   },
   {
@@ -2253,8 +2253,8 @@
     }
    ],
    "dsa": [
-    "as-far-from-land-as-possible",
-    "total-hamming-distance"
+    "car-fleet-ii",
+    "reorder-list"
    ]
   },
   {
@@ -2300,8 +2300,8 @@
     }
    ],
    "dsa": [
-    "number-of-boomerangs",
-    "maximum-xor-of-two-numbers-in-an-array"
+    "longest-increasing-path-in-a-matrix",
+    "the-number-of-the-smallest-unoccupied-chair"
    ]
   },
   {
@@ -2347,8 +2347,8 @@
     }
    ],
    "dsa": [
-    "queue-reconstruction-by-height",
-    "maximum-width-ramp"
+    "count-subarrays-with-fixed-bounds",
+    "redundant-connection"
    ]
   },
   {
@@ -2394,8 +2394,8 @@
     }
    ],
    "dsa": [
-    "unique-paths-iii",
-    "capacity-to-ship-packages-within-d-days"
+    "split-array-largest-sum",
+    "01-matrix"
    ]
   },
   {
@@ -2441,8 +2441,8 @@
     }
    ],
    "dsa": [
-    "design-browser-history",
-    "binary-tree-cameras"
+    "burst-balloons",
+    "remove-k-digits"
    ]
   },
   {
@@ -2488,8 +2488,8 @@
     }
    ],
    "dsa": [
-    "construct-target-array-with-multiple-sums",
-    "remove-zero-sum-consecutive-nodes-from-linked-list"
+    "cherry-pickup-ii",
+    "maximum-width-of-binary-tree"
    ]
   },
   {
@@ -2535,8 +2535,8 @@
     }
    ],
    "dsa": [
-    "largest-color-value-in-a-directed-graph",
-    "minimum-score-triangulation-of-polygon"
+    "kth-smallest-number-in-multiplication-table",
+    "minimum-cost-tree-from-leaf-values"
    ]
   },
   {
@@ -2582,8 +2582,8 @@
     }
    ],
    "dsa": [
-    "shortest-bridge",
-    "stone-game-iii"
+    "reverse-nodes-in-k-group",
+    "open-the-lock"
    ]
   },
   {
@@ -2629,8 +2629,8 @@
     }
    ],
    "dsa": [
-    "letter-tile-possibilities",
-    "minimum-number-of-taps-to-open-to-water-a-garden"
+    "meeting-rooms-iii",
+    "maximum-points-you-can-obtain-from-cards"
    ]
   },
   {
@@ -2676,8 +2676,8 @@
     }
    ],
    "dsa": [
-    "palindrome-pairs",
-    "longest-univalue-path"
+    "checking-existence-of-edge-length-limited-paths",
+    "sum-of-subarray-ranges"
    ]
   },
   {
@@ -2723,8 +2723,8 @@
     }
    ],
    "dsa": [
-    "meeting-rooms-iii",
-    "minimum-flips-to-make-a-or-b-equal-to-c"
+    "distinct-subsequences",
+    "is-graph-bipartite"
    ]
   },
   {
@@ -2770,8 +2770,8 @@
     }
    ],
    "dsa": [
-    "maximum-frequency-stack",
-    "sum-of-subarray-ranges"
+    "maximum-sum-bst-in-binary-tree",
+    "frequency-of-the-most-frequent-element"
    ]
   },
   {
@@ -2817,8 +2817,8 @@
     }
    ],
    "dsa": [
-    "similar-string-groups",
-    "reverse-nodes-in-even-length-groups"
+    "shortest-path-visiting-all-nodes",
+    "target-sum"
    ]
   }
  ]
