@@ -100,8 +100,8 @@ export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
 
       {/* Active problem */}
       <div
-        className="card"
-        style={{ padding: "26px 28px", display: "flex", flexDirection: "column", gap: 22 }}
+        className="card detail-card"
+        style={{ display: "flex", flexDirection: "column", gap: 22 }}
       >
         <div>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
@@ -154,7 +154,7 @@ export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
             }}
           >
             <h3 className="section-title" style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <Lightbulb size={16} color="#D97706" />
+              <Lightbulb size={16} color="var(--warning)" />
               Hints ({hintCount}/{active.hints.length})
             </h3>
             {hintCount < active.hints.length ? (
@@ -197,7 +197,7 @@ export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <BookOpen size={17} color="#2563EB" />
+              <BookOpen size={17} color="var(--accent)" />
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 600 }}>
                   Related note: {active.note.title}

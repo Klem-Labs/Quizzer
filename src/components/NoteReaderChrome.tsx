@@ -84,7 +84,7 @@ export function NoteReaderSidebar({
                     {read ? (
                       <CheckCircle2
                         size={12}
-                        color="#059669"
+                        color="var(--success)"
                         style={{ flexShrink: 0 }}
                       />
                     ) : null}

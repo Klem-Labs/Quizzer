@@ -155,14 +155,7 @@ export default async function NoteDetailPage({ params }: NotePageProps) {
           </article>
 
           {/* Previous / Next note */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-              gap: 12,
-              marginTop: 16,
-            }}
-          >
+          <div className="reader-prev-next">
             {note.prevNote ? (
               <Link
                 href={note.prevNote.href}

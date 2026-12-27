@@ -152,19 +152,12 @@ export function RevisionClient({ cards }: RevisionClientProps) {
 
         <select
           aria-label="Filter card type"
+          className="revision-filter-select"
           value={kindFilter}
           onChange={(e) => {
             setKindFilter(e.target.value as "all" | RevisionCard["kind"]);
             setIndex(0);
             setFlipped(false);
-          }}
-          style={{
-            height: 32,
-            borderRadius: 7,
-            border: "1px solid var(--border-strong)",
-            background: "var(--bg-surface)",
-            padding: "0 10px",
-            fontSize: 13,
           }}
         >
           <option value="all">All card types</option>
@@ -186,21 +179,14 @@ export function RevisionClient({ cards }: RevisionClientProps) {
             role="button"
             tabIndex={0}
             aria-label={flipped ? "Show front of card" : "Reveal answer"}
-            className="card"
+            className="card revision-card"
             onClick={() => setFlipped((f) => !f)}
             onKeyDown={(e) => {
               if (e.key === "Enter") setFlipped((f) => !f);
             }}
             style={{
-              minHeight: 300,
-              padding: "28px 32px",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              cursor: "pointer",
               borderColor: flipped ? "var(--accent-border)" : "var(--border)",
               background: flipped ? "var(--bg-accent-soft)" : "var(--bg-surface)",
-              transition: "background-color 160ms ease, border-color 160ms ease",
             }}
           >
             <div
@@ -290,7 +276,7 @@ export function RevisionClient({ cards }: RevisionClientProps) {
             </button>
 
             {flipped ? (
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <div className="revision-rating-row">
                 {(
                   [
                     ["1", "Again"],

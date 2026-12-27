@@ -90,7 +90,7 @@ function QuizStart({
       <Link href="/quizzes" className="btn btn-ghost btn-sm" style={{ marginBottom: 14 }}>
         <ArrowLeft size={14} /> Quizzes
       </Link>
-      <div className="card" style={{ padding: "26px 28px" }}>
+      <div className="card quiz-card">
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 10 }}>
           <span className={SUBJECT_META[quiz.subject].badgeClass}>
             {SUBJECT_META[quiz.subject].name}
@@ -493,20 +493,14 @@ function QuizSession({
               key={q.id}
               type="button"
               onClick={() => setCurrentIdx(idx)}
-              className="mono"
+              className="mono quiz-nav-btn"
               aria-current={isCur ? "step" : undefined}
               aria-label={`Question ${idx + 1}${qRev ? (qOk ? ", correct" : ", incorrect") : isAns ? ", answered" : ""}${isFlag ? ", flagged" : ""}`}
               style={{
-                position: "relative",
-                width: 36,
-                height: 34,
-                borderRadius: 7,
                 border: `${isCur ? 2 : 1}px solid ${border}`,
                 background: bg,
                 color,
-                fontSize: 12.5,
                 fontWeight: isCur ? 700 : 500,
-                cursor: "pointer",
               }}
             >
               {idx + 1}
@@ -568,7 +562,7 @@ function QuizSession({
       ) : null}
 
       {/* Main Question Card */}
-      <div className="card" style={{ padding: "26px 28px" }}>
+      <div className="card quiz-card">
         <div
           style={{
             display: "flex",
@@ -632,20 +626,13 @@ function QuizSession({
               id="num-input"
               type="text"
               inputMode="decimal"
+              className="form-input"
               disabled={isRevealed || submitted}
               autoComplete="off"
               value={currentAnswer?.value ?? ""}
               onChange={(e) => setAnswer(current.id, { value: e.target.value })}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && hasAnswer(currentAnswer)) handleCheck();
-              }}
-              style={{
-                width: "100%",
-                height: 42,
-                padding: "0 12px",
-                borderRadius: "var(--radius-md)",
-                border: "1px solid var(--border-strong)",
-                fontSize: 15,
               }}
             />
             {currentResult ? (
@@ -680,10 +667,10 @@ function QuizSession({
                   <span className="quiz-option-key">{opt.key}</span>
                   <span style={{ flex: 1 }}>{opt.node}</span>
                   {isRevealed && isCorrectOpt ? (
-                    <CheckCircle2 size={18} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <CheckCircle2 size={18} color="var(--success)" style={{ flexShrink: 0, marginTop: 2 }} />
                   ) : null}
                   {isRevealed && selected && !isCorrectOpt ? (
-                    <XCircle size={18} color="#DC2626" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <XCircle size={18} color="var(--danger)" style={{ flexShrink: 0, marginTop: 2 }} />
                   ) : null}
                 </button>
               );
@@ -828,17 +815,8 @@ function QuizSession({
         ) : null}
       </div>
 
-      {/* Subtle keyboard legend */}
-      <div
-        style={{
-          marginTop: 14,
-          display: "flex",
-          gap: 14,
-          flexWrap: "wrap",
-          fontSize: 12,
-          color: "var(--text-subtle)",
-        }}
-      >
+      {/* Subtle keyboard legend (hidden on touch/small screens) */}
+      <div className="quiz-shortcuts">
         <span>
           <span className="kbd-chip">1-4</span> / <span className="kbd-chip">A-D</span>{" "}
           Choose option

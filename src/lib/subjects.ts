@@ -8,19 +8,19 @@ export const SUBJECT_META: Record<
   os: {
     name: "Operating Systems",
     short: "OS",
-    color: "#2563EB",
+    color: "var(--accent)",
     badgeClass: "badge badge-blue",
   },
   dbms: {
     name: "Database Management Systems",
     short: "DBMS",
-    color: "#059669",
+    color: "var(--success)",
     badgeClass: "badge badge-green",
   },
   cn: {
     name: "Computer Networks",
     short: "CN",
-    color: "#0E7490",
+    color: "var(--teal-text)",
     badgeClass: "badge badge-teal",
   },
 };

@@ -122,13 +122,7 @@ export function QuizzesIndexClient({
           </div>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
-            gap: 14,
-          }}
-        >
+        <div className="quiz-topic-grid">
           {visibleTopicQuizzes.map((quiz) => {
             const attempt = progress.quizzes[quiz.id];
             return (

@@ -273,7 +273,7 @@ export function InterviewReportView({
               <span className="iv-score-num">{report.overallScore.toFixed(1)}</span>
               <span className="iv-score-denom">/ 10</span>
             </div>
-            <div style={{ flex: 1, minWidth: 200 }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
               <span className={badgeClassForReadiness(report.hireReadiness)}>
                 {report.hireReadiness}
               </span>
@@ -478,7 +478,7 @@ export function InterviewReportView({
           <div>
             {report.studyPlan.map((step, i) => (
               <div key={i} className="iv-study-row">
-                <div style={{ flex: 1, minWidth: 220 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                     <span
                       className={

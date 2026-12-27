@@ -20,6 +20,7 @@ import {
 import { ProgressProvider, useProgress } from "@/lib/progress";
 import { SUBJECT_META, isSubjectSlug } from "@/lib/subjects";
 import type { MemberProgress, SearchItem, SubjectSlug } from "@/lib/types";
+import { ThemeSegmentedControl, ThemeToggle } from "./ThemeProvider";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -253,7 +254,7 @@ function Shell({
 
       <div className="sidebar-footer">
         <div className="sidebar-streak-row tabular">
-          <Flame size={17} color="#D97706" strokeWidth={2.2} />
+          <Flame size={17} color="var(--warning)" strokeWidth={2.2} />
           <span>{progress.streak} day streak</span>
         </div>
         <div className="sidebar-streak-sub">
@@ -321,6 +322,8 @@ function Shell({
               <span className="kbd-chip topbar-search-kbd">Ctrl K</span>
             </button>
 
+            <ThemeToggle />
+
             <Link href="/profile" className="avatar-chip" aria-label="Your profile">
               <span className="avatar-circle">{user.initials}</span>
               <span className="avatar-name">{user.name.split(" ")[0]}</span>
@@ -379,6 +382,22 @@ function Shell({
               </button>
             </div>
             {renderSidebarContent(() => setMobileMenuOpen(false))}
+            <div className="mobile-drawer-meta">
+              <ThemeSegmentedControl compact />
+              <Link
+                href="/profile"
+                className="mobile-drawer-profile"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <span className="avatar-circle">{user.initials}</span>
+                  <span>{user.name}</span>
+                </span>
+                <span style={{ fontSize: 12, color: "var(--text-subtle)", fontWeight: 500 }}>
+                  Profile
+                </span>
+              </Link>
+            </div>
           </div>
         </div>
       ) : null}
@@ -393,7 +412,7 @@ function Shell({
         >
           <div className="cmd-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="cmd-input-row">
-              <Search size={17} color="#64748B" />
+              <Search size={17} color="var(--text-subtle)" />
               <input
                 ref={inputRef}
                 type="text"

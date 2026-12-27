@@ -290,10 +290,11 @@ export function InterviewSetup() {
         <div className="iv-form-grid">
           <div className="form-field">
             <label htmlFor="iv-voice">Interviewer voice</label>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <select
                 id="iv-voice"
                 className="form-input"
+                style={{ flex: "1 1 180px", minWidth: 0 }}
                 value={voiceURI}
                 onChange={(e) => setVoiceURI(e.target.value)}
               >

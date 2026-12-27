@@ -296,7 +296,7 @@ export function DashboardClient({
                             gap: 3,
                           }}
                         >
-                          <Flame size={12} color="#D97706" />
+                          <Flame size={12} color="var(--warning)" />
                           {m.streak}d
                         </span>
                       </td>

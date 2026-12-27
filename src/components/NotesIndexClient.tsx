@@ -61,34 +61,16 @@ export function NotesIndexClient({ subjects }: NotesIndexClientProps) {
           </p>
         </div>
 
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              height: 36,
-              padding: "0 12px",
-              borderRadius: "var(--radius-md)",
-              border: "1px solid var(--border-strong)",
-              background: "var(--bg-surface)",
-            }}
-          >
-            <Search size={15} color="#64748B" />
-            <input
-              type="search"
-              placeholder="Filter topics or notes…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              style={{
-                border: "none",
-                outline: "none",
-                background: "transparent",
-                fontSize: 13.5,
-                width: 190,
-              }}
-            />
-          </div>
+        <div className="notes-search-wrap">
+          <Search size={15} color="var(--text-subtle)" style={{ flexShrink: 0 }} />
+          <input
+            type="search"
+            placeholder="Filter topics or notes…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="notes-search-input"
+            style={{ flex: 1 }}
+          />
         </div>
       </div>
 
@@ -242,13 +224,13 @@ export function NotesIndexClient({ subjects }: NotesIndexClientProps) {
                                 {isRead ? (
                                   <CheckCircle2
                                     size={14}
-                                    color="#059669"
+                                    color="var(--success)"
                                     style={{ flexShrink: 0 }}
                                   />
                                 ) : (
                                   <BookOpen
                                     size={14}
-                                    color="#64748B"
+                                    color="var(--text-subtle)"
                                     style={{ flexShrink: 0 }}
                                   />
                                 )}

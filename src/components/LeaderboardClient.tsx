@@ -39,13 +39,7 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
         <div
           role="tablist"
           aria-label="Leaderboard timeframe"
-          style={{
-            display: "inline-flex",
-            padding: 3,
-            borderRadius: "var(--radius-md)",
-            background: "var(--bg-subtle)",
-            border: "1px solid var(--border)",
-          }}
+          className="leaderboard-tabs"
         >
           {(
             [
@@ -138,7 +132,7 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                         gap: 4,
                       }}
                     >
-                      <Flame size={13} color="#D97706" />
+                      <Flame size={13} color="var(--warning)" />
                       {m.streak}d
                     </span>
                   </td>
@@ -206,7 +200,7 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                         style={{
                           width: `${m.accuracy[key] ?? 0}%`,
                           height: "100%",
-                          background: m.isCurrentUser ? SUBJECT_META[key].color : "#94A3B8",
+                          background: m.isCurrentUser ? SUBJECT_META[key].color : "var(--chart-muted-bar)",
                           borderRadius: 999,
                         }}
                       />

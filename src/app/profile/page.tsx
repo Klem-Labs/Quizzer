@@ -1,6 +1,7 @@
 import React from "react";
 import { signOut } from "@/app/actions/auth";
 import { PasswordForm, ProfileForm } from "@/components/ProfileForms";
+import { ThemeSegmentedControl } from "@/components/ThemeProvider";
 import { requireUser } from "@/lib/auth";
 
 export default async function ProfilePage() {
@@ -34,6 +35,21 @@ export default async function ProfilePage() {
         <ProfileForm name={user.name} leetcode={user.leetcodeUsername ?? ""} />
         <PasswordForm />
       </div>
+
+      <section className="dashboard-section">
+        <div className="card card-pad form-stack">
+          <div>
+            <h2 className="section-title">Appearance</h2>
+            <p className="form-hint" style={{ margin: "4px 0 0" }}>
+              Choose how Quizzer looks on this device. Study diagrams stay on a crisp light plate
+              in dark mode for readability.
+            </p>
+          </div>
+          <div style={{ maxWidth: 360 }}>
+            <ThemeSegmentedControl />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
