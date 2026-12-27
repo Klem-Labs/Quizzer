@@ -25,30 +25,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Routers exchange tables every 30 seconds"
+          "text": "Routes are precomputed before startup"
         },
         {
           "key": "B",
-          "text": "Routes are worked out in advance and loaded into the routers"
+          "text": "Routers share tables every 30 seconds"
         },
         {
           "key": "C",
-          "text": "Every packet takes a random route"
+          "text": "Packets pick random outgoing links"
         },
         {
           "key": "D",
-          "text": "Routes change with the current traffic"
+          "text": "Routes adapt to live congestion levels"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "This is RIP, which is adaptive.",
         "C": "Static routes are fixed.",
-        "D": "This is adaptive routing."
+        "D": "This is adaptive routing.",
+        "B": "This is RIP, which is adaptive."
       },
       "explanationMarkdown": "Static routing does not use measurements of the traffic or topology.",
       "trapTag": "static-routing",
@@ -66,7 +66,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -79,30 +78,30 @@
       "options": [
         {
           "key": "A",
-          "text": "On every line except the one it arrived on"
+          "text": "Only the destination gateway link"
         },
         {
           "key": "B",
-          "text": "Only to the destination's router"
+          "text": "Every link except the incoming one"
         },
         {
           "key": "C",
-          "text": "On the line with the lowest cost"
+          "text": "Only the lowest-cost outgoing link"
         },
         {
           "key": "D",
-          "text": "On every line, including the one it arrived on"
+          "text": "Every link including the incoming one"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "Flooding does not know where that is.",
         "C": "This is shortest path routing.",
-        "D": "Sending it back is pointless."
+        "D": "Sending it back is pointless.",
+        "A": "Flooding does not know where that is."
       },
       "explanationMarkdown": "A hop counter or a record of packets already seen stops the copies from multiplying without limit.",
       "trapTag": "flooding-rule",
@@ -118,7 +117,6 @@
       "yieldTier": "P1",
       "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -133,30 +131,30 @@
       "options": [
         {
           "key": "A",
-          "text": "One copy always arrives by the shortest path"
+          "text": "It builds the smallest route tables"
         },
         {
           "key": "B",
-          "text": "It uses the least bandwidth of all methods"
+          "text": "It consumes minimal link bandwidth"
         },
         {
           "key": "C",
-          "text": "It needs the largest routing tables"
+          "text": "One copy follows the shortest path"
         },
         {
           "key": "D",
-          "text": "It delivers packets in order"
+          "text": "It preserves strict packet ordering"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "It uses a great deal.",
-        "C": "It needs none, and large tables would not be an advantage.",
-        "D": "It does not guarantee order."
+        "D": "It does not guarantee order.",
+        "A": "It needs none, and large tables would not be an advantage."
       },
       "explanationMarkdown": "It tries every path at once, which also makes it robust.",
       "trapTag": "flooding-advantage",
@@ -217,30 +215,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Its whole table, to every router"
+          "text": "Its full table, flooded to all routers"
         },
         {
           "key": "B",
-          "text": "The costs of its own links, to every router"
+          "text": "Its local link costs, to all routers"
         },
         {
           "key": "C",
-          "text": "Its whole table, to its neighbours"
+          "text": "Only link failures, to a controller"
         },
         {
           "key": "D",
-          "text": "Only changes in topology, to a central server"
+          "text": "Its full table, to direct neighbours"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Only neighbours receive it.",
         "B": "This is link state routing.",
-        "D": "There is no central server."
+        "C": "There is no central server."
       },
       "explanationMarkdown": "Each router combines its neighbours' tables with the cost of reaching them.",
       "trapTag": "dv-exchange",
@@ -279,67 +277,12 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "cn-routing-prac-007",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/routing/distance-vector-routing.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "Router J reaches A, H and K at costs 8, 12 and 6. Their distances to D are 40, 8 and 24. Through which neighbour does J send packets for D?",
-      "options": [
-        {
-          "key": "A",
-          "text": "K"
-        },
-        {
-          "key": "B",
-          "text": "Any of them, because D is reachable through all three"
-        },
-        {
-          "key": "C",
-          "text": "H"
-        },
-        {
-          "key": "D",
-          "text": "A"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The total is 30, although K is the nearest neighbour.",
-        "B": "J chooses the least total.",
-        "D": "The total is 48."
-      },
-      "explanationMarkdown": "The total through H is $12 + 8 = 20$, the least of the three.",
-      "trapTag": "dv-next-hop",
-      "tags": [
-        "routing"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "cn-routing-prac-008",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -354,30 +297,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Dijkstra's algorithm never finishes"
+          "text": "Neighbours inflate costs off stale routes"
         },
         {
           "key": "B",
-          "text": "After a failure, routers keep raising a distance step by step based on each other's old routes"
+          "text": "Dijkstra fails to halt on positive weights"
         },
         {
           "key": "C",
-          "text": "The hop count field overflows in long networks"
+          "text": "Hop counters wrap around on large graphs"
         },
         {
           "key": "D",
-          "text": "Routers count every packet they forward"
+          "text": "Routers track packet counts instead of cost"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Distance vector routing does not use it.",
         "C": "The problem is not a field size.",
-        "D": "They do not count packets for routing."
+        "D": "They do not count packets for routing.",
+        "B": "Distance vector routing does not use it."
       },
       "explanationMarkdown": "Good news spreads quickly in distance vector routing, but bad news spreads slowly.",
       "trapTag": "count-to-infinity-cause",
@@ -393,7 +336,6 @@
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -408,19 +350,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Accepting updates from other areas"
+          "text": "Importing summaries from external areas"
         },
         {
           "key": "B",
-          "text": "Advertising a route back to the neighbour from which it learned it"
+          "text": "Advertising a route back to its source"
         },
         {
           "key": "C",
-          "text": "Sending packets over more than 15 hops"
+          "text": "Forwarding packets past 15 router hops"
         },
         {
           "key": "D",
-          "text": "Using more than one neighbour"
+          "text": "Maintaining links to multiple neighbours"
         }
       ],
       "answer": {
@@ -447,7 +389,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -516,15 +457,15 @@
       "options": [
         {
           "key": "A",
-          "text": "Dijkstra's shortest path algorithm"
+          "text": "Bellman-Ford relaxation"
         },
         {
           "key": "B",
-          "text": "Leaky bucket"
+          "text": "Leaky bucket scheduling"
         },
         {
           "key": "C",
-          "text": "Bellman-Ford"
+          "text": "Dijkstra's shortest path"
         },
         {
           "key": "D",
@@ -533,13 +474,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "This shapes traffic.",
-        "C": "Distance vector routing is based on this.",
-        "D": "Ethernet uses this after collisions."
+        "D": "Ethernet uses this after collisions.",
+        "A": "Distance vector routing is based on this."
       },
       "explanationMarkdown": "Each router computes the shortest paths to all destinations by itself.",
       "trapTag": "ls-algorithm",
@@ -551,12 +492,10 @@
     {
       "id": "cn-routing-prac-012",
       "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
+      "difficulty": "MEDIUM",
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -565,68 +504,38 @@
         "notes/cn/routing/link-state-routing.md"
       ],
       "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "What is a HELLO packet used for in link state routing?",
+      "estimatedSec": 85,
+      "stemMarkdown": "During startup, a link state router sends `HELLO` packets on each line before measuring link costs. What is their specific job?",
       "options": [
         {
           "key": "A",
-          "text": "Confirming that a file has arrived"
+          "text": "Verify end-to-end delivery of LSP floods"
         },
         {
           "key": "B",
-          "text": "Distributing the topology"
+          "text": "Broadcast the full topology to all areas"
         },
         {
           "key": "C",
-          "text": "Discovering neighbours"
+          "text": "Measure one-way propagation latency"
         },
         {
           "key": "D",
-          "text": "Measuring the delay to a neighbour"
+          "text": "Discover adjacent neighbours and IDs"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
-        "A": "This is not a routing task.",
-        "B": "Link state packets do this.",
-        "D": "ECHO packets do this."
+        "A": "HELLO packets operate only between directly connected neighbours.",
+        "B": "Link state packets distributed via flooding carry topology data.",
+        "C": "ECHO packets measure round-trip time to estimate delay."
       },
       "explanationMarkdown": "The neighbour replies with its name, which must be unique.",
       "trapTag": "hello-packet",
-      "tags": [
-        "routing"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-routing-prac-013",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/routing/link-state-routing.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "A router sends an ECHO packet and gets the reply after 12 ms. What delay does it estimate for the line, in milliseconds?",
-      "answer": {
-        "numericValue": 6,
-        "tolerance": 0,
-        "unit": "ms"
-      },
-      "explanationMarkdown": "The round trip covers the line twice, so the estimate is $12 / 2 = 6$ ms.",
-      "trapTag": "echo-delay",
       "tags": [
         "routing"
       ],
@@ -639,8 +548,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -654,62 +561,33 @@
       "options": [
         {
           "key": "A",
-          "text": "So that the shortest path can be computed"
+          "text": "So stale data expires if sequences break"
         },
         {
           "key": "B",
-          "text": "So that routers can measure delay"
+          "text": "So neighbours can estimate line delay"
         },
         {
           "key": "C",
-          "text": "So that neighbours can be discovered"
+          "text": "So booting routers learn neighbour IDs"
         },
         {
           "key": "D",
-          "text": "So that old information disappears even if a sequence number is wrong"
+          "text": "So Dijkstra can rank tie-breaking paths"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Costs are used for this.",
         "B": "ECHO packets do this.",
-        "C": "HELLO packets do this."
+        "C": "HELLO packets do this.",
+        "D": "Costs are used for this."
       },
       "explanationMarkdown": "A router that crashes may restart from sequence number 0. Its new packets would be rejected until the old information ages out.",
       "trapTag": "sequence-and-age",
-      "tags": [
-        "routing"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-routing-prac-015",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/routing/link-state-routing.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "A network has links AB = 4, AE = 5, BC = 2, CD = 3, CE = 1, BF = 6, DF = 7 and EF = 8. What is the cost of the shortest path from A to D?",
-      "answer": {
-        "numericValue": 9,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "A–B–C–D costs $4 + 2 + 3 = 9$. A–E–C–D also costs $5 + 1 + 3 = 9$.",
-      "trapTag": "dijkstra-cost",
       "tags": [
         "routing"
       ],
@@ -722,7 +600,6 @@
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -778,7 +655,6 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -791,11 +667,11 @@
       "options": [
         {
           "key": "A",
-          "text": "Hop count"
+          "text": "Bandwidth"
         },
         {
           "key": "B",
-          "text": "Bandwidth"
+          "text": "Hop count"
         },
         {
           "key": "C",
@@ -808,45 +684,16 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "OSPF costs are often based on this.",
         "C": "RIP does not measure delay.",
-        "D": "RIP does not use it."
+        "D": "RIP does not use it.",
+        "A": "OSPF costs are often based on this."
       },
       "explanationMarkdown": "RIP may therefore prefer a slow path with fewer hops.",
       "trapTag": "rip-metric",
-      "tags": [
-        "routing"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-routing-prac-018",
-      "type": "NUMERICAL",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/routing/hierarchical-routing-rip-ospf.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "Which hop count means \"unreachable\" in RIP?",
-      "answer": {
-        "numericValue": 16,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "The longest usable route has 15 hops, so 16 stands for infinity.",
-      "trapTag": "rip-infinity",
       "tags": [
         "routing"
       ],
@@ -859,10 +706,8 @@
       "yieldTier": "P0",
       "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -874,30 +719,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It counts hops more accurately"
+          "text": "OSPF counts router hops twice as fast"
         },
         {
           "key": "B",
-          "text": "It has no hop limit and chooses paths by cost"
+          "text": "OSPF requires zero topology state memory"
         },
         {
           "key": "C",
-          "text": "It is simpler to configure"
+          "text": "OSPF uses cost with no 15-hop ceiling"
         },
         {
           "key": "D",
-          "text": "It sends its whole table every 30 seconds"
+          "text": "OSPF sends its table every 30 seconds"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "OSPF does not use hop count.",
-        "C": "RIP is simpler.",
-        "D": "This is what RIP does."
+        "D": "This is what RIP does.",
+        "B": "RIP is simpler."
       },
       "explanationMarkdown": "RIP cannot use routes longer than 15 hops.",
       "trapTag": "rip-ospf-comparison",
@@ -914,9 +759,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -928,11 +771,11 @@
       "options": [
         {
           "key": "A",
-          "text": "The area with the most routers"
+          "text": "The largest area by router count"
         },
         {
           "key": "B",
-          "text": "Area 0"
+          "text": "The border area facing BGP"
         },
         {
           "key": "C",
@@ -940,18 +783,18 @@
         },
         {
           "key": "D",
-          "text": "The area nearest the Internet"
+          "text": "Area 0"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "Size does not decide it.",
         "C": "The backbone has the number 0.",
-        "D": "Position does not decide it."
+        "B": "Position does not decide it."
       },
       "explanationMarkdown": "If there is more than one area, the others connect to the backbone.",
       "trapTag": "ospf-backbone",
@@ -967,8 +810,6 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -1015,35 +856,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "cn-routing-prac-022",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/routing/hierarchical-routing-rip-ospf.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "A network of 400 routers is divided into 16 regions of 25 routers. A router keeps one entry for each router in its own region, itself included, and one for each other region. How many entries does it keep?",
-      "answer": {
-        "numericValue": 40,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "$25 + (16 - 1) = 40$ entries.",
-      "trapTag": "hierarchical-table-size",
-      "tags": [
-        "routing"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "cn-routing-prac-023",
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
@@ -1052,8 +864,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1065,30 +876,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Bursts as large as the bucket"
+          "text": "Bursts up to the full bucket size"
         },
         {
           "key": "B",
-          "text": "A rate that rises during congestion"
+          "text": "A smooth constant output rate"
         },
         {
           "key": "C",
-          "text": "A constant rate, however bursty the input is"
+          "text": "Speeds that scale with congestion"
         },
         {
           "key": "D",
-          "text": "The same pattern as the input"
+          "text": "Exact copies of the input bursts"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "B"
         ]
       },
       "distractorRationales": {
         "A": "A token bucket allows these.",
-        "B": "The rate is fixed.",
-        "D": "Smoothing the input is its purpose."
+        "D": "Smoothing the input is its purpose.",
+        "C": "The rate is fixed."
       },
       "explanationMarkdown": "If the bucket is full, new packets are discarded.",
       "trapTag": "leaky-bucket-output",
@@ -1105,8 +916,7 @@
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1134,10 +944,8 @@
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1149,19 +957,125 @@
       "options": [
         {
           "key": "A",
-          "text": "The leaky bucket discards packets, and the token bucket discards tokens"
+          "text": "Both algorithms discard excess tokens"
         },
         {
           "key": "B",
-          "text": "The leaky bucket discards tokens, and the token bucket discards packets"
+          "text": "Leaky drops tokens; token drops packets"
         },
         {
           "key": "C",
-          "text": "Both discard tokens"
+          "text": "Leaky drops packets; token drops tokens"
         },
         {
           "key": "D",
-          "text": "Both discard packets"
+          "text": "Both algorithms discard excess packets"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This is reversed.",
+        "D": "The token bucket holds tokens, not packets.",
+        "A": "The leaky bucket has no tokens."
+      },
+      "explanationMarkdown": "In a token bucket, a packet without a token waits.",
+      "trapTag": "full-bucket",
+      "tags": [
+        "routing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/routing-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "How do **routing** and **forwarding** differ inside a network router?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Routing moves frames; forwarding sets IP TTL"
+        },
+        {
+          "key": "B",
+          "text": "Both happen only when a static route fails"
+        },
+        {
+          "key": "C",
+          "text": "Forwarding builds the table; routing reads it"
+        },
+        {
+          "key": "D",
+          "text": "Routing builds the table; forwarding uses it"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Switching handles frames; forwarding moves packets using the routing table.",
+        "C": "Those two responsibilities are reversed.",
+        "B": "Forwarding runs for every packet, even with static routes."
+      },
+      "explanationMarkdown": "Routing is the algorithm that populates the routing table; forwarding is the per-packet lookup that chooses the outgoing interface.",
+      "trapTag": "routing-vs-forwarding",
+      "tags": [
+        "routing",
+        "forwarding"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/routing-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "An engineer enables simple flooding across a mesh network containing cycles, without adding a hop counter or seen-packet cache. What happens as soon as one packet enters?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Duplicates multiply endlessly and flood links"
+        },
+        {
+          "key": "B",
+          "text": "Link state timers convert it to Dijkstra"
+        },
+        {
+          "key": "C",
+          "text": "Routers silently drop it after one loop"
+        },
+        {
+          "key": "D",
+          "text": "Only border routers receive extra copies"
         }
       ],
       "answer": {
@@ -1170,14 +1084,714 @@
         ]
       },
       "distractorRationales": {
-        "B": "This is reversed.",
-        "C": "The leaky bucket has no tokens.",
-        "D": "The token bucket holds tokens, not packets."
+        "B": "Flooding is a stateless forwarding rule that does not run Dijkstra.",
+        "D": "Every router around a cycle keeps re-emitting duplicates.",
+        "C": "Without a hop limit or history table, routers cannot tell a looping packet from a new one."
       },
-      "explanationMarkdown": "In a token bucket, a packet without a token waits.",
-      "trapTag": "full-bucket",
+      "explanationMarkdown": "Flooding sends every incoming packet out on all other lines. In a cyclic graph, duplicates circulate forever unless bounded by a hop counter or duplicate suppression.",
+      "trapTag": "unbounded-flooding-storm",
       "tags": [
-        "routing"
+        "routing",
+        "flooding"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/routing-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "A store-and-forward network sends a large message across multiple hops. What is the main tradeoff of splitting that message into much smaller packets?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Zero header overhead, but higher queueing time"
+        },
+        {
+          "key": "B",
+          "text": "Lower hop delay, but more header overhead"
+        },
+        {
+          "key": "C",
+          "text": "No buffer needed, but routes become static"
+        },
+        {
+          "key": "D",
+          "text": "Guaranteed order, but fewer parallel links"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Smaller packets increase total header bytes, not eliminate them.",
+        "C": "Store-and-forward nodes still buffer each packet independently of static routing.",
+        "D": "Splitting packets does not guarantee ordering or reduce parallelism."
+      },
+      "explanationMarkdown": "Smaller packets pipeline across hops sooner (reducing per-node delay), yet each packet carries its own header, increasing total overhead.",
+      "trapTag": "packet-size-tradeoff",
+      "tags": [
+        "routing",
+        "store-and-forward"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/distance-vector-routing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "Routers `A—B—C` sit in a line with link cost 1 each, running basic distance vector without split horizon. When link `A—B` fails, `B` hears `C` still advertising distance `2` to `A`. What happens next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "C floods the failure to every router using LSPs"
+        },
+        {
+          "key": "B",
+          "text": "B flags A as unreachable immediately in 1 round"
+        },
+        {
+          "key": "C",
+          "text": "B records 3, then C updates to 4, looping upward"
+        },
+        {
+          "key": "D",
+          "text": "B keeps 2 because C holds a shorter valid path"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "B trusts C's stale vector without knowing C's route actually went through B.",
+        "D": "B must add its link cost to C (1) onto C's advertised cost (2), giving 3.",
+        "A": "Distance vector does not flood link state packets."
+      },
+      "explanationMarkdown": "Because distance vector hides the full path, `B` adopts `1 + 2 = 3` via `C`. `C` then hears `3` from `B` and updates to `4`, counting up toward infinity.",
+      "trapTag": "dv-line-failure-trace",
+      "tags": [
+        "routing",
+        "distance-vector",
+        "count-to-infinity"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/distance-vector-routing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "An engineer enables both split horizon and poison reverse in a distance vector network to eliminate routing loops. Which statement accurately describes their difference and limit?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Both eliminate all loops of any graph size"
+        },
+        {
+          "key": "B",
+          "text": "Poison reverse stops loops across 3+ routers"
+        },
+        {
+          "key": "C",
+          "text": "Split horizon sends infinity; poison reverse omits"
+        },
+        {
+          "key": "D",
+          "text": "Split horizon omits; poison reverse sends infinity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Loops involving three or more routers can still form.",
+        "C": "Those two behaviors are swapped.",
+        "B": "Neither split horizon nor poison reverse prevents every 3-router loop."
+      },
+      "explanationMarkdown": "Split horizon hides a route from the neighbour it came from; poison reverse advertises it back as infinite cost. Both stop 2-router loops, not every loop of 3+ routers.",
+      "trapTag": "split-horizon-vs-poison-reverse",
+      "tags": [
+        "routing",
+        "distance-vector",
+        "loops"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/distance-vector-routing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "After a distance vector router hears a route is down, it starts a **hold-down timer**. Why does it temporarily ignore updates about that route?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To let stale rumours die out before accepting"
+        },
+        {
+          "key": "B",
+          "text": "To wait for TCP handshakes to re-establish"
+        },
+        {
+          "key": "C",
+          "text": "To let link state ages count down to zero"
+        },
+        {
+          "key": "D",
+          "text": "To force packets to take the flooded backup"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Sequence numbers and age timers belong to link state packets.",
+        "D": "Hold-down timers suppress stale route updates, not trigger packet flooding.",
+        "B": "Distance vector updates do not wait on TCP session re-openings."
+      },
+      "explanationMarkdown": "A hold-down timer prevents a router from immediately accepting outdated route advertisements circulating from neighbours after a failure, at the cost of slower reconvergence.",
+      "trapTag": "hold-down-timer",
+      "tags": [
+        "routing",
+        "distance-vector"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/link-state-routing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "A link state router previously sent packet sequence `42`, then crashes, reboots, and restarts sending fresh link state packets starting from sequence `0`. Why do peers initially ignore them, and what eventually fixes it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Peers merge seq 0 and seq 42 via Bellman-Ford"
+        },
+        {
+          "key": "B",
+          "text": "Peers reject seq 0 as old until age reaches 0"
+        },
+        {
+          "key": "C",
+          "text": "RIP timers overwrite sequence 42 after 30 s"
+        },
+        {
+          "key": "D",
+          "text": "ECHO packets automatically reset sequence 42"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "RIP is a distance vector protocol with no link state sequence numbers.",
+        "D": "ECHO packets only measure delay; they do not clear stale LSPs.",
+        "A": "Link state routers discard lower sequence numbers instead of merging with Bellman-Ford."
+      },
+      "explanationMarkdown": "Because `0 < 42`, peers treat the rebooted router's packets as duplicates/older floods. Once the cached `42` packet's `age` counts down to 0, it is discarded and new packets are accepted.",
+      "trapTag": "lsp-reboot-age-recovery",
+      "tags": [
+        "routing",
+        "link-state",
+        "debugging"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/link-state-routing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "An operations team sets link-state costs to live measured queue load between two parallel links `X` and `Y`. Soon traffic oscillates wildly back and forth between `X` and `Y`. Why does this happen, and what avoids it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sequence numbers wrap; double the hold-down"
+        },
+        {
+          "key": "B",
+          "text": "HELLO packets collide; switch to RIP hop counts"
+        },
+        {
+          "key": "C",
+          "text": "Lower cost draws all traffic; split shares instead"
+        },
+        {
+          "key": "D",
+          "text": "Age hits zero early; disable flooding completely"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "B": "HELLO collisions do not drive load-based oscillation, and RIP ignores load.",
+        "D": "Disabling flooding stops routers from learning link state updates.",
+        "A": "Sequence wrap is unrelated to load feedback loops."
+      },
+      "explanationMarkdown": "When all routers rush onto the lightly loaded link, it becomes congested while the other drains—causing periodic swings. Splitting load in fixed shares across equal paths avoids oscillation.",
+      "trapTag": "load-metric-oscillation",
+      "tags": [
+        "routing",
+        "link-state",
+        "multipath"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/hierarchical-routing-rip-ospf.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 80,
+      "stemMarkdown": "A company adopts variable-length CIDR subnets across its internal LAN. Why must it move off **RIP version 1**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RIPv1 runs on TCP and cannot cross Ethernet"
+        },
+        {
+          "key": "B",
+          "text": "RIPv1 rejects routes shorter than 15 hops"
+        },
+        {
+          "key": "C",
+          "text": "RIPv1 uses Dijkstra and lacks hop limits"
+        },
+        {
+          "key": "D",
+          "text": "RIPv1 is classful and omits subnet masks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "RIP runs over UDP port 520, not TCP.",
+        "C": "RIP is distance vector (Bellman-Ford), not Dijkstra.",
+        "B": "15 hops is RIP's maximum usable length, not its minimum."
+      },
+      "explanationMarkdown": "RIPv1 is classful and does not advertise subnet masks, breaking CIDR/VLSM routing. RIPv2 carries subnet masks and supports CIDR.",
+      "trapTag": "ripv1-vs-ripv2",
+      "tags": [
+        "routing",
+        "rip",
+        "cidr"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/hierarchical-routing-rip-ospf.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "In a RIP network, a neighbour silently loses power while its last advertised route still sits in a peer's table. How frequently do routers expect updates, and when does the route finally time out?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Updates every 30 s; timeout after 180 s"
+        },
+        {
+          "key": "B",
+          "text": "Updates every 180 s; timeout after 30 s"
+        },
+        {
+          "key": "C",
+          "text": "Updates every 15 s; timeout after 60 s"
+        },
+        {
+          "key": "D",
+          "text": "Updates every 5 s; timeout after 30 s"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The update and timeout intervals are reversed.",
+        "D": "RIP uses much slower 30-second periodic broadcasts.",
+        "C": "15 is RIP's max usable hop count, not its update interval."
+      },
+      "explanationMarkdown": "RIP broadcasts updates every 30 seconds and invalidates a route if no update arrives for 180 seconds (6 missed intervals).",
+      "trapTag": "rip-timers",
+      "tags": [
+        "routing",
+        "rip",
+        "timers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/hierarchical-routing-rip-ospf.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "Twenty OSPF routers share one Ethernet segment. Why do they elect a **Designated Router (DR)** and **Backup DR (BDR)** on that segment?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To enforce a 15-hop maximum across Ethernet"
+        },
+        {
+          "key": "B",
+          "text": "To centralize LSA exchange and handle failover"
+        },
+        {
+          "key": "C",
+          "text": "To replace IP forwarding with layer 2 switching"
+        },
+        {
+          "key": "D",
+          "text": "To connect the segment to an external BGP AS"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "OSPF has no 15-hop limit; that belongs to RIP.",
+        "C": "All routers still perform layer 3 packet forwarding.",
+        "D": "Connecting to external autonomous systems is the ASBR's role."
+      },
+      "explanationMarkdown": "Electing a DR on a shared LAN stops every router from exchanging LSAs directly with every other router; if the DR fails, the BDR takes over immediately.",
+      "trapTag": "ospf-dr-bdr",
+      "tags": [
+        "routing",
+        "ospf"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-037",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/hierarchical-routing-rip-ospf.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "Which statements correctly distinguish interior and exterior routing protocols and how they are carried?",
+      "options": [
+        {
+          "key": "A",
+          "text": "OSPF runs directly over IP (protocol 89)"
+        },
+        {
+          "key": "B",
+          "text": "RIP runs inside an AS over UDP port 520"
+        },
+        {
+          "key": "C",
+          "text": "BGP routes between separate autonomous systems"
+        },
+        {
+          "key": "D",
+          "text": "OSPF requires UDP port 520 just like RIP"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "D": "OSPF bypasses UDP/TCP and sits directly inside IP packets (protocol 89)."
+      },
+      "explanationMarkdown": "RIP (UDP 520) and OSPF (IP protocol 89) are interior gateway protocols operating inside one autonomous system, while BGP exchanges routes between autonomous systems.",
+      "trapTag": "igp-egp-encapsulation",
+      "tags": [
+        "routing",
+        "ospf",
+        "rip",
+        "bgp"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/congestion-control-and-traffic-shaping.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 75,
+      "stemMarkdown": "A high-speed server streams data to a fast laptop, yet packets still drop heavily at a shared core router along the path. Which mechanism directly addresses this issue?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flow control, protecting the laptop buffer"
+        },
+        {
+          "key": "B",
+          "text": "ARP caching, lowering Ethernet lookups"
+        },
+        {
+          "key": "C",
+          "text": "Congestion control, protecting shared queues"
+        },
+        {
+          "key": "D",
+          "text": "DNS caching, reducing initial lookup RTT"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Flow control protects a slow receiver, not overloaded intermediate routers.",
+        "B": "ARP maps IP to MAC on a single LAN and does not handle router queues.",
+        "D": "DNS lookups happen before streaming starts and cannot relieve core drops."
+      },
+      "explanationMarkdown": "Flow control protects one receiver from being overwhelmed; congestion control protects the whole network when intermediate router queues overflow.",
+      "trapTag": "flow-vs-congestion-control",
+      "tags": [
+        "routing",
+        "congestion-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/congestion-control-and-traffic-shaping.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "A byte-count leaky bucket refills its counter to `1024` bytes each clock tick. Four queued packets wait in FIFO order: `200`, `400`, `450`, and `100` bytes. Which packets leave on the first tick, and what happens to the remaining `424`-byte allowance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "200, 400, 100 leave; 324 carries over"
+        },
+        {
+          "key": "B",
+          "text": "200 and 400 leave; 424 saves for bursts"
+        },
+        {
+          "key": "C",
+          "text": "200, 400, 450 leave; 26 is owed next tick"
+        },
+        {
+          "key": "D",
+          "text": "200 and 400 leave; 424 is lost next tick"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The bucket stops at the 450-byte head packet instead of skipping ahead to 100.",
+        "C": "The 450-byte packet exceeds the remaining 424 bytes, so it waits.",
+        "B": "Unused bytes do not accumulate across ticks in a leaky bucket."
+      },
+      "explanationMarkdown": "First tick transmits `200` and `400` (`600` total, `424` left). Because `450 > 424`, sending stops immediately—even though `100` would fit—and unused bytes are discarded before the next tick.",
+      "trapTag": "leaky-bucket-variable-hol",
+      "tags": [
+        "routing",
+        "traffic-shaping",
+        "leaky-bucket"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-routing-prac-040",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/routing/congestion-control-and-traffic-shaping.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "A network shaper places a **token bucket** ahead of a **leaky bucket** running at a rate higher than the token refill rate. Why combine both instead of using a token bucket alone?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To permit bursts while capping peak output rate"
+        },
+        {
+          "key": "B",
+          "text": "To drop tokens faster when the link sits idle"
+        },
+        {
+          "key": "C",
+          "text": "To make idle hosts discard queued packets early"
+        },
+        {
+          "key": "D",
+          "text": "To remove any delay when no tokens are ready"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Idle hosts save tokens in the token bucket; they do not drop idle packets.",
+        "D": "Packets without tokens still wait; the downstream bucket adds rate smoothing.",
+        "B": "Adding a leaky bucket shapes outgoing packet bursts, not token arrivals."
+      },
+      "explanationMarkdown": "A token bucket alone lets an idle host burst at full line speed. Following it with a faster leaky bucket still allows bursts above the average rate while smoothing out extreme peak spikes.",
+      "trapTag": "token-then-leaky-cascade",
+      "tags": [
+        "routing",
+        "traffic-shaping",
+        "rate-limiting"
       ],
       "status": "IN_REVIEW"
     }

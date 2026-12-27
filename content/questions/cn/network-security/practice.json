@@ -12,8 +12,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -65,9 +64,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -79,30 +76,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It spreads by itself and needs no host program"
+          "text": "Executes only when a hidden date arrives"
         },
         {
           "key": "B",
-          "text": "It is triggered only on a set date"
+          "text": "Spreads standalone without a host program"
         },
         {
           "key": "C",
-          "text": "It needs a host program to run"
+          "text": "Needs a host binary to copy and execute"
         },
         {
           "key": "D",
-          "text": "It never harms a system"
+          "text": "Consumes memory without causing damage"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "This describes a kind of logic bomb.",
         "C": "This describes a virus.",
-        "D": "Worms can do serious harm."
+        "D": "Worms can do serious harm.",
+        "A": "This describes a kind of logic bomb."
       },
       "explanationMarkdown": "A virus attaches itself to a program and spreads when that program runs.",
       "trapTag": "virus-worm",
@@ -120,8 +117,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -133,30 +129,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Changing a message on its way"
+          "text": "Modifying fields inside a packet"
         },
         {
           "key": "B",
-          "text": "Pretending to be another user"
+          "text": "Impersonating a valid server IP"
         },
         {
           "key": "C",
-          "text": "Flooding a server with requests"
+          "text": "Sniffing packets without edits"
         },
         {
           "key": "D",
-          "text": "Recording packets on a network"
+          "text": "Flooding a host with junk traffic"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "This is an active attack.",
         "B": "This is masquerade, an active attack.",
-        "C": "This is denial of service, an active attack."
+        "D": "This is denial of service, an active attack."
       },
       "explanationMarkdown": "Passive attacks only watch, so they are very hard to detect. Encryption prevents them from being useful.",
       "trapTag": "passive-attack",
@@ -174,8 +170,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -191,7 +186,7 @@
         },
         {
           "key": "B",
-          "text": "Availability"
+          "text": "Non-repudiation"
         },
         {
           "key": "C",
@@ -199,18 +194,18 @@
         },
         {
           "key": "D",
-          "text": "Non-repudiation"
+          "text": "Availability"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "The attack does not try to alter data.",
         "C": "The attack does not try to read data.",
-        "D": "The attack does not concern proof of actions."
+        "B": "The attack does not concern proof of actions."
       },
       "explanationMarkdown": "Its aim is to make a system unavailable to its legitimate users.",
       "trapTag": "dos-goal",
@@ -227,9 +222,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "PRODUCT_SDE"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -241,30 +234,30 @@
       "options": [
         {
           "key": "A",
-          "text": "The possibility of a power cut"
+          "text": "An unpatched OS packet bug"
         },
         {
           "key": "B",
-          "text": "A list of authorized users"
+          "text": "An access-control allow list"
         },
         {
           "key": "C",
-          "text": "A flaw in an operating system that accepts oversized packets"
+          "text": "A natural power outage risk"
         },
         {
           "key": "D",
-          "text": "Sending oversized packets to crash a server"
+          "text": "Sending malformed crash frames"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "This is a threat.",
         "B": "This is part of access control.",
-        "D": "This is an attack."
+        "D": "This is an attack.",
+        "C": "This is a threat."
       },
       "explanationMarkdown": "A vulnerability is a weakness. An attack is a technique that exploits it.",
       "trapTag": "threat-vulnerability-attack",
@@ -295,63 +288,33 @@
       "options": [
         {
           "key": "A",
-          "text": "The encryption key is published"
+          "text": "Encryption key is openly shared"
         },
         {
           "key": "B",
-          "text": "No key is needed"
+          "text": "Same key encrypts and decrypts"
         },
         {
           "key": "C",
-          "text": "It is much slower than RSA"
+          "text": "Runs far slower than RSA math"
         },
         {
           "key": "D",
-          "text": "The same key encrypts and decrypts"
+          "text": "No secret key is needed at all"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "distractorRationales": {
         "A": "This is true of public key encryption.",
-        "B": "Every cipher here uses a key.",
-        "C": "It is much faster."
+        "C": "It is much faster.",
+        "D": "Every cipher here uses a key."
       },
       "explanationMarkdown": "Its main difficulty is sharing the key safely.",
       "trapTag": "symmetric-definition",
-      "tags": [
-        "network-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-network-security-prac-007",
-      "type": "NUMERICAL",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/network-security/cryptography-basics.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "What is the effective key length of DES, in bits?",
-      "answer": {
-        "numericValue": 56,
-        "tolerance": 0,
-        "unit": "bits"
-      },
-      "explanationMarkdown": "The key has 64 bits, but 8 of them are parity bits.",
-      "trapTag": "des-key",
       "tags": [
         "network-security"
       ],
@@ -416,22 +379,22 @@
         },
         {
           "key": "C",
-          "text": "Bilal's private key"
+          "text": "Bilal's public key"
         },
         {
           "key": "D",
-          "text": "Bilal's public key"
+          "text": "Bilal's private key"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "Anyone with Asha's public key could read it.",
         "B": "Only Asha could read it.",
-        "C": "Asha does not have it."
+        "D": "Asha does not have it."
       },
       "explanationMarkdown": "Only Bilal's private key can decrypt the message.",
       "trapTag": "confidentiality-key",
@@ -447,10 +410,8 @@
       "yieldTier": "P1",
       "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -462,19 +423,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Public key encryption gives no confidentiality"
+          "text": "Asymmetric ciphers cannot hide data"
         },
         {
           "key": "B",
-          "text": "Public keys can be used only once"
+          "text": "Public keys expire after one packet"
         },
         {
           "key": "C",
-          "text": "Symmetric encryption cannot protect data"
+          "text": "Symmetric ciphers fail on bulk bytes"
         },
         {
           "key": "D",
-          "text": "Public key algorithms are too slow for large amounts of data"
+          "text": "Asymmetric math is slow on bulk data"
         }
       ],
       "answer": {
@@ -502,8 +463,7 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -515,87 +475,33 @@
       "options": [
         {
           "key": "A",
-          "text": "Blocks of ciphertext are sent in random order"
+          "text": "Equal plain blocks yield varied cipher"
         },
         {
           "key": "B",
-          "text": "The message needs no key"
+          "text": "Encryption works without needing any key"
         },
         {
           "key": "C",
-          "text": "Equal plaintext blocks give different ciphertext blocks"
+          "text": "Ciphertext blocks travel in random order"
         },
         {
           "key": "D",
-          "text": "Each block can use a shorter key"
+          "text": "Later blocks switch to shorter keys"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "The order stays the same.",
         "B": "A key is still needed.",
-        "D": "The key does not change."
+        "D": "The key does not change.",
+        "C": "The order stays the same."
       },
       "explanationMarkdown": "Each plaintext block is XORed with the previous ciphertext block before it is encrypted.",
       "trapTag": "cbc-purpose",
-      "tags": [
-        "network-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-network-security-prac-012",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/network-security/traditional-ciphers.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "What does the word `code` become under a Caesar cipher with a shift of 3?",
-      "options": [
-        {
-          "key": "A",
-          "text": "`DPEF`"
-        },
-        {
-          "key": "B",
-          "text": "`FRGH`"
-        },
-        {
-          "key": "C",
-          "text": "`ZLAB`"
-        },
-        {
-          "key": "D",
-          "text": "`EDOC`"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This is a shift of 1.",
-        "C": "This is a shift of 3 in the other direction.",
-        "D": "This reverses the word, which is a transposition."
-      },
-      "explanationMarkdown": "c → F, o → R, d → G and e → H.",
-      "trapTag": "caesar-shift",
       "tags": [
         "network-security"
       ],
@@ -609,8 +515,6 @@
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
         "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -623,19 +527,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It replaces each letter with one of several others"
+          "text": "Maps one letter to varied substitutes"
         },
         {
           "key": "B",
-          "text": "It changes the order of the letters"
+          "text": "Reorders the characters in place"
         },
         {
           "key": "C",
-          "text": "It removes the vowels"
+          "text": "Drops repeated vowels from plaintext"
         },
         {
           "key": "D",
-          "text": "It replaces each letter with another"
+          "text": "Replaces each character with another"
         }
       ],
       "answer": {
@@ -662,9 +566,7 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
         "GATE"
       ],
       "groundedIn": "REPO_NOTES",
@@ -677,173 +579,33 @@
       "options": [
         {
           "key": "A",
-          "text": "$26!$ is small enough to try every key"
+          "text": "26! keys can be brute-forced quickly"
         },
         {
           "key": "B",
-          "text": "The ciphertext contains the key"
+          "text": "Ciphertext embeds the mapping header"
         },
         {
           "key": "C",
-          "text": "The key is always a shift of 3"
+          "text": "Letter frequencies stay unchanged"
         },
         {
           "key": "D",
-          "text": "The frequencies of the letters survive in the ciphertext"
+          "text": "Keys always collapse to shift three"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "It is far too large.",
         "B": "It does not.",
-        "C": "This is only the Caesar cipher."
+        "D": "This is only the Caesar cipher."
       },
       "explanationMarkdown": "An attacker matches common ciphertext letters with E, T, A and O.",
       "trapTag": "frequency-analysis",
-      "tags": [
-        "network-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-network-security-prac-015",
-      "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/network-security/traditional-ciphers.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 120,
-      "stemMarkdown": "The plaintext `attackatdawn` is written in rows under the key `CAB` and read out in the alphabetical order of the key's letters. What is the ciphertext?",
-      "options": [
-        {
-          "key": "A",
-          "text": "`nwadtakcatta`"
-        },
-        {
-          "key": "B",
-          "text": "`tkdntctwaaaa`"
-        },
-        {
-          "key": "C",
-          "text": "`aaaatctwtkdn`"
-        },
-        {
-          "key": "D",
-          "text": "`tctwtkdnaaaa`"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "This only reverses the text.",
-        "B": "Column A must be read before column B.",
-        "C": "This reads the columns from left to right."
-      },
-      "explanationMarkdown": "The rows are `att`, `ack`, `atd` and `awn`. The columns are C = `aaaa`, A = `tctw` and B = `tkdn`. Read A, then B, then C.",
-      "trapTag": "columnar-transposition",
-      "tags": [
-        "network-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-network-security-prac-016",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/network-security/public-key-algorithms.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "RSA uses $p = 5$ and $q = 11$. What is $\\phi$?",
-      "answer": {
-        "numericValue": 40,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "$\\phi = (p-1)(q-1) = 4 \\times 10 = 40$.",
-      "trapTag": "rsa-phi",
-      "tags": [
-        "network-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-network-security-prac-017",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/network-security/public-key-algorithms.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "RSA uses $p = 5$, $q = 11$ and $e = 3$. What is the smallest positive $d$?",
-      "answer": {
-        "numericValue": 27,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "$\\phi = 40$. $3d \\equiv 1 \\pmod{40}$ gives $3 \\times 27 = 81 = 2 \\times 40 + 1$, so $d = 27$.",
-      "trapTag": "rsa-private-key",
-      "tags": [
-        "network-security"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-network-security-prac-018",
-      "type": "NUMERICAL",
-      "difficulty": "HARD",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/network-security/public-key-algorithms.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 165,
-      "stemMarkdown": "Diffie–Hellman uses $n = 11$ and $g = 2$. Ana's secret is 3 and Brat's secret is 4. What key do they share?",
-      "answer": {
-        "numericValue": 4,
-        "tolerance": 0
-      },
-      "explanationMarkdown": "$g^{xy} \\bmod n = 2^{12} \\bmod 11 = 4096 \\bmod 11 = 4$.",
-      "trapTag": "diffie-hellman-key",
       "tags": [
         "network-security"
       ],
@@ -871,30 +633,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Factoring the product of two large primes"
+          "text": "Finding shortest paths in graphs"
         },
         {
           "key": "B",
-          "text": "Computing discrete logarithms"
+          "text": "Computing discrete log mod prime"
         },
         {
           "key": "C",
-          "text": "Sorting very large lists"
+          "text": "Sorting billions of integers fast"
         },
         {
           "key": "D",
-          "text": "Finding the shortest path in a graph"
+          "text": "Factoring a product of two primes"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "D"
         ]
       },
       "distractorRationales": {
         "B": "Diffie–Hellman relies on this.",
         "C": "This is easy to compute.",
-        "D": "This is easy to compute."
+        "A": "This is easy to compute."
       },
       "explanationMarkdown": "Anyone who could factor $n$ could compute $\\phi$ and then the private key.",
       "trapTag": "rsa-hard-problem",
@@ -910,10 +672,8 @@
       "yieldTier": "P1",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -925,30 +685,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Both sides end up with different keys"
+          "text": "It omits authenticating peer identity"
         },
         {
           "key": "B",
-          "text": "It does not check who the other party is"
+          "text": "Both peers compute mismatched secrets"
         },
         {
           "key": "C",
-          "text": "It works only between machines on one LAN"
+          "text": "It fails outside a single subnet LAN"
         },
         {
           "key": "D",
-          "text": "An eavesdropper can read the secret numbers"
+          "text": "Attackers read secret x and y on wire"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "Both compute the same key.",
         "C": "It works over any network.",
-        "D": "The secrets are never transmitted."
+        "D": "The secrets are never transmitted.",
+        "B": "Both compute the same key."
       },
       "explanationMarkdown": "An attacker in the middle can agree on one key with each side. Signing the exchanged values prevents this.",
       "trapTag": "dh-man-in-the-middle",
@@ -979,11 +739,11 @@
       "options": [
         {
           "key": "A",
-          "text": "The sender's private key"
+          "text": "The sender's public key"
         },
         {
           "key": "B",
-          "text": "The sender's public key"
+          "text": "The sender's private key"
         },
         {
           "key": "C",
@@ -996,13 +756,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "The receiver uses this to verify.",
         "C": "The sender does not have it.",
-        "D": "This hides a message from others."
+        "D": "This hides a message from others.",
+        "A": "The receiver uses this to verify."
       },
       "explanationMarkdown": "Only the sender has the private key, so nobody else could have made the signature.",
       "trapTag": "signing-key",
@@ -1018,7 +778,6 @@
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -1074,8 +833,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1087,30 +845,30 @@
       "options": [
         {
           "key": "A",
-          "text": "That a public key belongs to a particular person or organization"
+          "text": "Guarantees a site has no malware"
         },
         {
           "key": "B",
-          "text": "That a message was delivered"
+          "text": "Proves a message reached its peer"
         },
         {
           "key": "C",
-          "text": "That a website has no viruses"
+          "text": "Binds an identity to a public key"
         },
         {
           "key": "D",
-          "text": "That a private key is long enough"
+          "text": "Certifies private key bit strength"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "Certificates do not track messages.",
-        "C": "It confirms identity only.",
-        "D": "The private key is never shown."
+        "D": "The private key is never shown.",
+        "A": "It confirms identity only."
       },
       "explanationMarkdown": "The certification authority signs it with its own private key.",
       "trapTag": "certificate-purpose",
@@ -1126,10 +884,8 @@
       "yieldTier": "P1",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1141,19 +897,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Block traffic to a particular port"
+          "text": "Block traffic targeting one TCP port"
         },
         {
           "key": "B",
-          "text": "Allow only certain protocols"
+          "text": "Permit only selected IP protocols"
         },
         {
           "key": "C",
-          "text": "Block packets from a particular IP address"
+          "text": "Filter packets by source IP range"
         },
         {
           "key": "D",
-          "text": "Inspect the commands inside an application's messages"
+          "text": "Inspect app-layer command payloads"
         }
       ],
       "answer": {
@@ -1180,10 +936,8 @@
       "yieldTier": "P0",
       "interviewStyle": "SYSTEM_TRADEOFF",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1195,7 +949,7 @@
       "options": [
         {
           "key": "A",
-          "text": "IKE alone"
+          "text": "ESP"
         },
         {
           "key": "B",
@@ -1203,7 +957,7 @@
         },
         {
           "key": "C",
-          "text": "ESP"
+          "text": "IKE alone"
         },
         {
           "key": "D",
@@ -1212,18 +966,877 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "This manages keys and does not carry the data.",
         "B": "This gives authentication and integrity, not confidentiality.",
-        "D": "This is not part of IPsec."
+        "D": "This is not part of IPsec.",
+        "C": "This manages keys and does not carry the data."
       },
       "explanationMarkdown": "ESP encrypts the payload. AH only shows that packets were not changed.",
       "trapTag": "ah-versus-esp",
       "tags": [
         "network-security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md",
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "A browser opens an **HTTPS (TLS)** connection to an unfamiliar bank website. Which sequence establishes a confidential, authenticated session on first contact?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Send password plain; server replies with AES key"
+        },
+        {
+          "key": "B",
+          "text": "Check CA-signed cert; share session key; use AES"
+        },
+        {
+          "key": "C",
+          "text": "Encrypt full HTML via RSA; skip cert checking"
+        },
+        {
+          "key": "D",
+          "text": "Run basic DH unsigned; trust embedded key pair"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Sending credentials in plain text exposes them before encryption exists.",
+        "C": "Bulk RSA is far too slow, and skipping certificate checks allows MitM attacks.",
+        "D": "Unsigned Diffie–Hellman does not verify who owns the remote public key."
+      },
+      "explanationMarkdown": "HTTPS uses PKI certificates signed by a trusted CA to authenticate the server's public key, then establishes a short symmetric **session key** for fast bulk encryption (e.g., AES).",
+      "trapTag": "tls-https-first-contact",
+      "tags": [
+        "network-security",
+        "tls",
+        "certificates"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "An attacker intercepts a browser connection and presents a **self-signed certificate** claiming to be `bank.com`, signed cleanly by the attacker's own private key. Why does the browser reject it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Self-signed signatures cannot match the payload"
+        },
+        {
+          "key": "B",
+          "text": "RSA rejects keys issued outside port 443"
+        },
+        {
+          "key": "C",
+          "text": "The browser trusts only CAs in its trust store"
+        },
+        {
+          "key": "D",
+          "text": "Only symmetric AES keys may sign certificates"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Mathematically, the signature verifies fine against the attacker's embedded public key.",
+        "D": "Certificates are signed with a CA's asymmetric private key, not AES.",
+        "B": "RSA keys are independent of port numbers."
+      },
+      "explanationMarkdown": "A signature only proves consistency with *some* key. A certificate establishes **whose** key it is only when signed by a CA in the client's trusted PKI hierarchy.",
+      "trapTag": "ca-chain-of-trust",
+      "tags": [
+        "network-security",
+        "pki",
+        "certificates"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "Alice wants both **confidentiality** and **authentication/non-repudiation** when sending message `M` to Bob using asymmetric keys. Which steps does Alice perform before transmission?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sign hash with Bob priv; send plaintext message"
+        },
+        {
+          "key": "B",
+          "text": "Sign hash with Bob pub; encrypt with Alice priv"
+        },
+        {
+          "key": "C",
+          "text": "Encrypt M with Alice priv; skip hashing digest"
+        },
+        {
+          "key": "D",
+          "text": "Sign hash with Alice priv; encrypt with Bob pub"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Anyone could use Bob's public key, and Alice's private key leaves ciphertext readable.",
+        "C": "Encrypting with Alice's private key provides zero confidentiality.",
+        "A": "Alice does not possess Bob's private key, and plaintext is readable."
+      },
+      "explanationMarkdown": "Alice hashes `M`, signs the digest with her **private** key (origin/non-repudiation), then encrypts message + signature with **Bob's public** key (confidentiality).",
+      "trapTag": "sign-and-encrypt-keys",
+      "tags": [
+        "network-security",
+        "signatures",
+        "asymmetric"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Why do digital signature schemes pass the message through a **cryptographic hash function** (with no key) and sign the short digest rather than signing the entire message directly?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Asymmetric signing is slow on large messages"
+        },
+        {
+          "key": "B",
+          "text": "Hashes hide the plaintext from eavesdroppers"
+        },
+        {
+          "key": "C",
+          "text": "Private keys work only on ASCII short strings"
+        },
+        {
+          "key": "D",
+          "text": "Hashing converts RSA into symmetric encryption"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Asymmetric math operates on numbers/bits, not specifically ASCII.",
+        "D": "Hashing is keyless and one-way; signing still uses asymmetric keys.",
+        "B": "The unencrypted message is typically still sent alongside its signature."
+      },
+      "explanationMarkdown": "Hashing uses **no key** and compresses an arbitrary message to a fixed-size digest so expensive asymmetric signing runs on a few dozen bytes instead of megabytes.",
+      "trapTag": "hash-then-sign-no-key",
+      "tags": [
+        "network-security",
+        "signatures",
+        "hashing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md",
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Two services share a secret symmetric key to authenticate API messages (like a MAC). Why can this mechanism **not** provide **non-repudiation** in a dispute between them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Symmetric algorithms skip integrity checks"
+        },
+        {
+          "key": "B",
+          "text": "Either party holding the key could forge tags"
+        },
+        {
+          "key": "C",
+          "text": "Shared keys cannot run over public networks"
+        },
+        {
+          "key": "D",
+          "text": "MAC tags change randomly on every check"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "MACs explicitly verify message integrity between the two key holders.",
+        "C": "Shared keys protect traffic across public networks routinely once exchanged.",
+        "D": "MAC verification is deterministic using the shared key and payload."
+      },
+      "explanationMarkdown": "Because both sender and receiver hold the exact same secret key, a receiver could fabricate a valid message/tag too. Only a sender-exclusive private key gives non-repudiation.",
+      "trapTag": "mac-vs-digital-signature",
+      "tags": [
+        "network-security",
+        "mac",
+        "non-repudiation"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/digital-signatures-and-certificates.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 80,
+      "stemMarkdown": "A security audit flags a legacy signing pipeline still using **MD5** and **SHA-1**, recommending a move to **SHA-256**. What core flaw makes MD5 and SHA-1 unsafe for signatures?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They require sharing a secret key with CAs"
+        },
+        {
+          "key": "B",
+          "text": "Their digests reveal the plaintext verbatim"
+        },
+        {
+          "key": "C",
+          "text": "Attackers can craft two messages sharing a hash"
+        },
+        {
+          "key": "D",
+          "text": "They cannot hash files larger than 64 bytes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Hash functions use no key.",
+        "D": "Both hash arbitrary-length inputs.",
+        "B": "Hashes are one-way digests; the weakness is collision resistance."
+      },
+      "explanationMarkdown": "A secure hash must make collisions infeasible. Practical collisions break MD5 and SHA-1, allowing forged documents to carry an identical signed digest.",
+      "trapTag": "md5-sha1-collisions",
+      "tags": [
+        "network-security",
+        "hashing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "An image is encrypted with a block cipher in **ECB mode**, and an attacker can still recognize the silhouette of the logo inside the ciphertext. Switching to **CBC mode** (with an IV for the first block) hides it. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CBC shrinks the key length on flat regions"
+        },
+        {
+          "key": "B",
+          "text": "CBC drops repeated pixels before encrypting"
+        },
+        {
+          "key": "C",
+          "text": "CBC switches from AES to public-key RSA"
+        },
+        {
+          "key": "D",
+          "text": "CBC XORs each plain block with prior cipher"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Encryption must be lossless and reversible.",
+        "C": "CBC is a mode of operation for symmetric block ciphers like AES.",
+        "A": "Every block uses the same full symmetric key."
+      },
+      "explanationMarkdown": "In ECB, identical plaintext blocks encrypt to identical ciphertext blocks, exposing patterns. CBC XORs each plaintext block with the previous ciphertext block (and block 1 with an IV), hiding repetition.",
+      "trapTag": "ecb-pattern-leak-cbc-iv",
+      "tags": [
+        "network-security",
+        "cryptography",
+        "cbc"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 65,
+      "stemMarkdown": "A startup claims its custom encryption is unbreakable solely because the algorithm source code is kept secret. Which foundational rule does this violate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kerckhoffs's principle"
+        },
+        {
+          "key": "B",
+          "text": "Karn's retransmission rule"
+        },
+        {
+          "key": "C",
+          "text": "Split-horizon poisoning"
+        },
+        {
+          "key": "D",
+          "text": "Bellman-Ford relaxation"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Split horizon prevents routing loops in distance vector protocols.",
+        "D": "Bellman-Ford computes shortest paths for routing.",
+        "B": "Karn's algorithm handles TCP RTT sampling on retransmits."
+      },
+      "explanationMarkdown": "Kerckhoffs's principle states that a cipher algorithm should be assumed public; security must depend on keeping the **key** secret and long enough.",
+      "trapTag": "kerckhoffs-principle",
+      "tags": [
+        "network-security",
+        "cryptography"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "A payment system is migrating off legacy **DES** (64-bit input key, 8 parity bits). Why is DES retired in favour of **AES** (`128`, `192`, or `256`-bit keys)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "DES cannot encrypt 64-bit block sizes"
+        },
+        {
+          "key": "B",
+          "text": "DES offers only 56 effective key bits"
+        },
+        {
+          "key": "C",
+          "text": "DES requires a public CA certificate"
+        },
+        {
+          "key": "D",
+          "text": "AES runs slower with shorter 48-bit keys"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "DES is a symmetric cipher, requiring no CA.",
+        "D": "AES is fast and uses 128/192/256-bit keys.",
+        "A": "DES specifically encrypts 64-bit blocks across 16 rounds."
+      },
+      "explanationMarkdown": "With 8 parity bits stripped, DES has only 56 effective key bits, small enough for exhaustive brute-force attacks today. AES replaces both DES and Triple DES.",
+      "trapTag": "des-56-bit-aes-replacement",
+      "tags": [
+        "network-security",
+        "des",
+        "aes"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/cryptography-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "For a mesh of `100` microservices needing private pairwise communication, how many total keys are required with **symmetric** vs **asymmetric** cryptography?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Symmetric: 200; asymmetric: 4,950"
+        },
+        {
+          "key": "B",
+          "text": "Symmetric: 100; asymmetric: 10,000"
+        },
+        {
+          "key": "C",
+          "text": "Symmetric: 4,950; asymmetric: 200"
+        },
+        {
+          "key": "D",
+          "text": "Symmetric: 5,050; asymmetric: 100"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The two totals are swapped.",
+        "D": "`n(n-1)/2 = 4,950`, and asymmetric needs `n` key pairs = `2n = 200` keys.",
+        "B": "Symmetric pairwise keys grow quadratically as `n(n-1)/2`, not linearly."
+      },
+      "explanationMarkdown": "Symmetric encryption requires `n(n−1)/2 = 100 × 99 / 2 = 4,950` shared secret keys, whereas asymmetric needs `n` key pairs (`2n = 200` keys).",
+      "trapTag": "key-scaling-100-peers",
+      "tags": [
+        "network-security",
+        "key-management"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/firewalls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "An attacker bypasses a stateless packet-filtering firewall blocking TCP port `23` by sending an IPv4 fragment so tiny that the destination port falls into the **second** fragment. What is this attack called?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SYN flood attack"
+        },
+        {
+          "key": "B",
+          "text": "Logic bomb injection"
+        },
+        {
+          "key": "C",
+          "text": "Man-in-the-middle attack"
+        },
+        {
+          "key": "D",
+          "text": "Tiny fragment attack"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "SYN flood exhausts half-open TCP tables, not fragment header parsing.",
+        "C": "MitM intercepts unauthenticated key exchanges like basic DH.",
+        "B": "A logic bomb is insider malware waiting for a trigger condition."
+      },
+      "explanationMarkdown": "In a **tiny fragment attack**, splitting the TCP header across tiny IP fragments hides port numbers from simple packet filters that only check fragment 1.",
+      "trapTag": "tiny-fragment-attack",
+      "tags": [
+        "network-security",
+        "firewalls",
+        "fragmentation"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/firewalls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Both a **circuit-level gateway** and an **application-level gateway** split an end-to-end TCP connection into two separate legs. What distinguishes them?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only app gateways inspect payload contents"
+        },
+        {
+          "key": "B",
+          "text": "Only circuit gateways inspect HTTP verbs"
+        },
+        {
+          "key": "C",
+          "text": "Only circuit gateways run on bastion hosts"
+        },
+        {
+          "key": "D",
+          "text": "Only app gateways skip connection setup"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "C": "A hardened bastion host can host either gateway type.",
+        "D": "Application proxies establish and terminate TCP sessions on both sides.",
+        "B": "Inspecting HTTP commands is an application-layer proxy task."
+      },
+      "explanationMarkdown": "Circuit-level gateways validate connection setup and relay bytes blindly; application-level gateways (proxies) parse and filter the actual application messages.",
+      "trapTag": "circuit-vs-app-gateway",
+      "tags": [
+        "network-security",
+        "firewalls"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/firewalls.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 80,
+      "stemMarkdown": "How does adding **stateful** tracking improve a packet-filtering firewall relative to a stateless packet filter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It encrypts all packets with IPsec ESP"
+        },
+        {
+          "key": "B",
+          "text": "It verifies whether packets match open flows"
+        },
+        {
+          "key": "C",
+          "text": "It decrypts TLS certificates on port 443"
+        },
+        {
+          "key": "D",
+          "text": "It runs faster than stateless header checks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Firewalls filter traffic; VPNs/IPsec ESP encrypt it.",
+        "C": "Inspecting encrypted TLS payloads requires proxy termination, not stateful tracking.",
+        "D": "Maintaining connection tables adds modest memory and lookup cost."
+      },
+      "explanationMarkdown": "A stateful packet filter tracks active connections and checks whether each arriving packet genuinely belongs to an established flow.",
+      "trapTag": "stateful-packet-filter",
+      "tags": [
+        "network-security",
+        "firewalls"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/vpn-and-ipsec.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "A site-to-site IPsec deployment using **AH (Authentication Header)** suddenly drops every packet as soon as traffic traverses a **NAT** router. Why does AH break under NAT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "AH encrypts ports so NAT drops the TCP SYN"
+        },
+        {
+          "key": "B",
+          "text": "AH skips mutable fields including the source"
+        },
+        {
+          "key": "C",
+          "text": "AH protects IP addresses that NAT rewrites"
+        },
+        {
+          "key": "D",
+          "text": "NAT strips the outer TLS session certificate"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "AH provides no encryption at all.",
+        "D": "IPsec AH operates at layer 3 without TLS certificates.",
+        "B": "AH skips mutable fields like TTL, but IP addresses are immutable and covered by AH."
+      },
+      "explanationMarkdown": "AH authenticates the IP header (skipping hop-changing fields like `TTL`). Because NAT rewrites source/destination IP addresses, the receiver's AH integrity check fails and drops the packet.",
+      "trapTag": "ipsec-ah-breaks-nat",
+      "tags": [
+        "network-security",
+        "ipsec",
+        "nat"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-040",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/vpn-and-ipsec.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Two branch-office routers connect private LANs over the public Internet using IPsec. Why do site-to-site VPNs choose **tunnel mode** over **transport mode**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Transport mode uses AH without integrity"
+        },
+        {
+          "key": "B",
+          "text": "Transport mode hides both endpoints in NAT"
+        },
+        {
+          "key": "C",
+          "text": "Tunnel mode replaces IKE key negotiation"
+        },
+        {
+          "key": "D",
+          "text": "Tunnel mode wraps the packet under a new IP"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Transport mode keeps the original IP header visible for routing.",
+        "C": "IKE still manages keys and Security Associations in tunnel mode.",
+        "A": "AH always provides authentication and integrity."
+      },
+      "explanationMarkdown": "Transport mode protects only the payload while keeping the original IP header. Tunnel mode encapsulates the entire original packet inside a **new IP header**, fitting gateway-to-gateway VPNs.",
+      "trapTag": "ipsec-tunnel-vs-transport",
+      "tags": [
+        "network-security",
+        "ipsec",
+        "vpn"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-network-security-prac-041",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/network-security/vpn-and-ipsec.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "Which statements about IPsec **ESP**, **IKE**, and **Security Associations (SAs)** are accurate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An SA is one-way; two-way traffic needs two"
+        },
+        {
+          "key": "B",
+          "text": "ESP encrypts the payload and ESP trailer"
+        },
+        {
+          "key": "C",
+          "text": "ESP encrypts the outer IPv4 header as well"
+        },
+        {
+          "key": "D",
+          "text": "IKE negotiates keys and manages SAs"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "ESP leaves its own header, auth field, and the outer IP header unencrypted so routers can forward it."
+      },
+      "explanationMarkdown": "SAs are unidirectional (requiring two for bidirectional VPN traffic), IKE sets up keys and SAs, and ESP encrypts payload + trailer without encrypting or authenticating the IP header.",
+      "trapTag": "ipsec-sa-esp-details",
+      "tags": [
+        "network-security",
+        "ipsec",
+        "vpn"
       ],
       "status": "IN_REVIEW"
     }

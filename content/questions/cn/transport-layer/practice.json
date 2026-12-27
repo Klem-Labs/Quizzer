@@ -25,19 +25,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Delivery to a particular process on a host"
+          "text": "Process-to-process delivery"
         },
         {
           "key": "B",
-          "text": "Delivery to a particular host"
+          "text": "Host-to-host IP forwarding"
         },
         {
           "key": "C",
-          "text": "Conversion of bits to signals"
+          "text": "Bit-to-signal modulation"
         },
         {
           "key": "D",
-          "text": "Delivery across a single link"
+          "text": "Single-link frame delivery"
         }
       ],
       "answer": {
@@ -58,60 +58,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "cn-transport-layer-prac-002",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/transport-layer/ports-and-sockets.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Which range holds the **well-known** ports?",
-      "options": [
-        {
-          "key": "A",
-          "text": "0 to 255"
-        },
-        {
-          "key": "B",
-          "text": "49,152 to 65,535"
-        },
-        {
-          "key": "C",
-          "text": "0 to 1023"
-        },
-        {
-          "key": "D",
-          "text": "1024 to 49,151"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "C"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The well-known range is larger.",
-        "B": "These are dynamic or ephemeral ports.",
-        "D": "These are registered ports."
-      },
-      "explanationMarkdown": "Servers use well-known ports so that clients know where to reach them.",
-      "trapTag": "well-known-range",
-      "tags": [
-        "transport-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "cn-transport-layer-prac-003",
       "type": "MCQ_SINGLE",
       "difficulty": "EASY",
@@ -120,8 +66,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -141,7 +86,7 @@
         },
         {
           "key": "C",
-          "text": "Two port numbers"
+          "text": "A source port and a dest port"
         },
         {
           "key": "D",
@@ -174,8 +119,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -187,63 +131,33 @@
       "options": [
         {
           "key": "A",
-          "text": "By the client's IP address and port together with its own"
+          "text": "By moving each client off port 80"
         },
         {
           "key": "B",
-          "text": "By the client's MAC address"
+          "text": "By each client Ethernet MAC address"
         },
         {
           "key": "C",
-          "text": "By giving each client a different server port"
+          "text": "By the full IP-and-port 4-tuple"
         },
         {
           "key": "D",
-          "text": "By the order in which the clients connected"
+          "text": "By arrival order in the SYN queue"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "It is not visible beyond the local link.",
-        "C": "The server port stays 80.",
-        "D": "Order does not identify a segment."
+        "D": "Order does not identify a segment.",
+        "A": "The server port stays 80."
       },
       "explanationMarkdown": "Four values identify a TCP connection: both IP addresses and both ports.",
       "trapTag": "same-server-port",
-      "tags": [
-        "transport-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "cn-transport-layer-prac-005",
-      "type": "NUMERICAL",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/transport-layer/udp.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 105,
-      "stemMarkdown": "How long is the UDP header, in bytes?",
-      "answer": {
-        "numericValue": 8,
-        "tolerance": 0,
-        "unit": "bytes"
-      },
-      "explanationMarkdown": "It has four 16-bit fields: source port, destination port, length and checksum.",
-      "trapTag": "udp-header-size",
       "tags": [
         "transport-layer"
       ],
@@ -288,8 +202,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -342,8 +255,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -355,30 +267,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Corrects the damaged bits"
+          "text": "Repairs the corrupted payload bits"
         },
         {
           "key": "B",
-          "text": "Discards the datagram silently"
+          "text": "Aborts the connection with RST"
         },
         {
           "key": "C",
-          "text": "Asks the sender to transmit it again"
+          "text": "Requests an immediate retransmit"
         },
         {
           "key": "D",
-          "text": "Closes the connection"
+          "text": "Drops the datagram silently"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "The checksum only detects errors.",
         "C": "UDP has no retransmission.",
-        "D": "UDP has no connection."
+        "B": "UDP has no connection."
       },
       "explanationMarkdown": "The sender is not told. An application that needs reliability must provide it.",
       "trapTag": "udp-error-handling",
@@ -394,8 +306,6 @@
       "yieldTier": "P2",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
       ],
@@ -409,30 +319,30 @@
       "options": [
         {
           "key": "A",
-          "text": "To encrypt the addresses"
+          "text": "To catch misrouted host deliveries"
         },
         {
           "key": "B",
-          "text": "To make the UDP header longer"
+          "text": "To expand the transmitted UDP header"
         },
         {
           "key": "C",
-          "text": "To detect a datagram delivered to the wrong host"
+          "text": "To encrypt the IP header addresses"
         },
         {
           "key": "D",
-          "text": "To replace the IP header"
+          "text": "To replace IPv4 checksum validation"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "A checksum does not encrypt.",
         "B": "The pseudo header is not transmitted.",
-        "D": "The IP header is still needed."
+        "D": "The IP header is still needed.",
+        "C": "A checksum does not encrypt."
       },
       "explanationMarkdown": "It also contains the protocol number and the UDP length.",
       "trapTag": "pseudo-header",
@@ -467,7 +377,7 @@
         },
         {
           "key": "B",
-          "text": "4000"
+          "text": "4001"
         },
         {
           "key": "C",
@@ -475,18 +385,18 @@
         },
         {
           "key": "D",
-          "text": "4001"
+          "text": "4000"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "distractorRationales": {
         "A": "This byte has already been received.",
-        "B": "The number names the next byte expected.",
-        "C": "Acknowledgement numbers count bytes of the stream."
+        "C": "Acknowledgement numbers count bytes of the stream.",
+        "D": "The number names the next byte expected."
       },
       "explanationMarkdown": "TCP acknowledgements are cumulative and name the next byte expected.",
       "trapTag": "ack-number-meaning",
@@ -525,36 +435,6 @@
       "status": "IN_REVIEW"
     },
     {
-      "id": "cn-transport-layer-prac-012",
-      "type": "NUMERICAL",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/cn/transport-layer/tcp-segment.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 135,
-      "stemMarkdown": "The HLEN field of a TCP header is 8. How long is the header, in bytes?",
-      "answer": {
-        "numericValue": 32,
-        "tolerance": 0,
-        "unit": "bytes"
-      },
-      "explanationMarkdown": "HLEN counts 4-byte words: $8 \\times 4 = 32$ bytes, of which 12 are options.",
-      "trapTag": "tcp-header-length",
-      "tags": [
-        "transport-layer"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "cn-transport-layer-prac-013",
       "type": "MCQ_SINGLE",
       "difficulty": "MEDIUM",
@@ -563,8 +443,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -576,7 +455,7 @@
       "options": [
         {
           "key": "A",
-          "text": "RST"
+          "text": "FIN"
         },
         {
           "key": "B",
@@ -584,7 +463,7 @@
         },
         {
           "key": "C",
-          "text": "FIN"
+          "text": "RST"
         },
         {
           "key": "D",
@@ -593,13 +472,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "This asks for prompt delivery of data.",
-        "C": "This ends a connection in an orderly way.",
-        "D": "This marks urgent data."
+        "D": "This marks urgent data.",
+        "A": "This ends a connection in an orderly way."
       },
       "explanationMarkdown": "FIN says that the sender has no more data. RST resets the connection.",
       "trapTag": "flag-roles",
@@ -615,10 +494,8 @@
       "yieldTier": "P1",
       "interviewStyle": "OA_TRICK",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -630,19 +507,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Some of the bytes may be missing"
+          "text": "Bytes may drop silently under congestion"
         },
         {
           "key": "B",
-          "text": "The 200 bytes may arrive before the 300"
+          "text": "The 200-byte write may arrive before 300"
         },
         {
           "key": "C",
-          "text": "It reads exactly 300 bytes and then 200"
+          "text": "Reads must return 300 then 200 bytes"
         },
         {
           "key": "D",
-          "text": "The 500 bytes arrive in order, but not necessarily as two pieces"
+          "text": "All 500 bytes arrive in order, unframed"
         }
       ],
       "answer": {
@@ -671,8 +548,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -684,7 +560,7 @@
       "options": [
         {
           "key": "A",
-          "text": "ACK, SYN, SYN + ACK"
+          "text": "SYN, SYN + ACK, ACK"
         },
         {
           "key": "B",
@@ -692,7 +568,7 @@
         },
         {
           "key": "C",
-          "text": "SYN, SYN + ACK, ACK"
+          "text": "ACK, SYN, SYN + ACK"
         },
         {
           "key": "D",
@@ -701,13 +577,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "There is nothing to acknowledge at the start.",
         "B": "The server sends SYN and ACK together.",
-        "D": "FIN ends a connection."
+        "D": "FIN ends a connection.",
+        "C": "There is nothing to acknowledge at the start."
       },
       "explanationMarkdown": "The client opens with SYN, and the server answers with its own SYN and an ACK.",
       "trapTag": "handshake-order",
@@ -752,10 +628,8 @@
       "yieldTier": "P0",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -767,30 +641,30 @@
       "options": [
         {
           "key": "A",
-          "text": "Neither side can send anything"
+          "text": "Neither peer can send anything else"
         },
         {
           "key": "B",
-          "text": "The client can open a new handshake on it"
+          "text": "The server can still send data back"
         },
         {
           "key": "C",
-          "text": "The client can send more data"
+          "text": "The client can keep sending new data"
         },
         {
           "key": "D",
-          "text": "The server can send data to the client"
+          "text": "The client can reopen a fresh handshake"
         }
       ],
       "answer": {
         "correctKeys": [
-          "D"
+          "B"
         ]
       },
       "distractorRationales": {
         "A": "Only one direction is closed.",
-        "B": "The connection is still closing.",
-        "C": "FIN says that it has no more."
+        "C": "FIN says that it has no more.",
+        "D": "The connection is still closing."
       },
       "explanationMarkdown": "This is a half-close. The server sends its own FIN when it has finished.",
       "trapTag": "half-close",
@@ -806,10 +680,8 @@
       "yieldTier": "P0",
       "interviewStyle": "FUNDAMENTALS",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -821,30 +693,30 @@
       "options": [
         {
           "key": "A",
-          "text": "To let delayed segments die out and to repeat its last ACK if needed"
+          "text": "Keep the socket warm for new requests"
         },
         {
           "key": "B",
-          "text": "To wait for its application to close"
+          "text": "Wait for the local app to invoke close()"
         },
         {
           "key": "C",
-          "text": "To keep the connection ready for new data"
+          "text": "Drain old packets; resend lost final ACK"
         },
         {
           "key": "D",
-          "text": "To wait for the ACK of its FIN"
+          "text": "Wait for the ACK confirming its own FIN"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "This is CLOSE-WAIT on the other side.",
-        "C": "The connection is over.",
-        "D": "This is FIN-WAIT-1."
+        "D": "This is FIN-WAIT-1.",
+        "A": "The connection is over."
       },
       "explanationMarkdown": "It lasts for twice the maximum segment lifetime.",
       "trapTag": "time-wait-reason",
@@ -861,8 +733,7 @@
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -874,30 +745,30 @@
       "options": [
         {
           "key": "A",
-          "text": "The server is waiting for 2 MSL"
+          "text": "The OS is still waiting for 2 MSL expiry"
         },
         {
           "key": "B",
-          "text": "The network loses every ACK"
+          "text": "Intermediate routers drop every plain ACK"
         },
         {
           "key": "C",
-          "text": "The server program does not close its sockets after the clients have closed"
+          "text": "Clients aborted without ever sending FIN"
         },
         {
           "key": "D",
-          "text": "The clients never sent a FIN"
+          "text": "The app leaked sockets and never closed them"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "This is TIME-WAIT.",
         "B": "This would affect other states.",
-        "D": "CLOSE-WAIT begins when a FIN arrives."
+        "C": "CLOSE-WAIT begins when a FIN arrives."
       },
       "explanationMarkdown": "In CLOSE-WAIT, TCP waits for its own application to close the connection.",
       "trapTag": "close-wait-state",
@@ -928,19 +799,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It doubles every round trip"
+          "text": "Doubles every round trip"
         },
         {
           "key": "B",
-          "text": "It stays constant"
+          "text": "Holds flat until timeout"
         },
         {
           "key": "C",
-          "text": "It halves every round trip"
+          "text": "Halves every round trip"
         },
         {
           "key": "D",
-          "text": "It grows by 1 MSS every round trip"
+          "text": "Adds 1 MSS per round trip"
         }
       ],
       "answer": {
@@ -997,7 +868,6 @@
       "yieldTier": "P0",
       "interviewStyle": "NUMERICAL_GATE",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
         "CORE_SYSTEMS",
         "GATE"
@@ -1012,11 +882,11 @@
       "options": [
         {
           "key": "A",
-          "text": "12 KB"
+          "text": "8 KB"
         },
         {
           "key": "B",
-          "text": "8 KB"
+          "text": "12 KB"
         },
         {
           "key": "C",
@@ -1029,13 +899,13 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "B"
         ]
       },
       "distractorRationales": {
-        "B": "The windows are not subtracted.",
         "C": "The two windows are not added.",
-        "D": "The receiver could not hold it all."
+        "D": "The receiver could not hold it all.",
+        "A": "The windows are not subtracted."
       },
       "explanationMarkdown": "The limit is the smaller of the two windows.",
       "trapTag": "effective-window",
@@ -1065,30 +935,30 @@
       "options": [
         {
           "key": "A",
-          "text": "It halves the window and continues with additive increase"
+          "text": "Ignores them until the timer expires"
         },
         {
           "key": "B",
-          "text": "It returns to a window of 1 MSS"
+          "text": "Resets cwnd back down to 1 MSS"
         },
         {
           "key": "C",
-          "text": "It ignores them"
+          "text": "Halves cwnd; continues additive increase"
         },
         {
           "key": "D",
-          "text": "It closes the connection"
+          "text": "Resets the connection immediately with RST"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "Reno does this only after a timeout.",
-        "C": "They signal a lost segment.",
-        "D": "The connection continues."
+        "D": "The connection continues.",
+        "A": "They signal a lost segment."
       },
       "explanationMarkdown": "Duplicate ACKs show that later segments are still arriving, so the congestion is less severe than with a timeout.",
       "trapTag": "reno-duplicate-acks",
@@ -1104,10 +974,8 @@
       "yieldTier": "P1",
       "interviewStyle": "SCENARIO_DEBUG",
       "tracks": [
-        "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1119,30 +987,30 @@
       "options": [
         {
           "key": "A",
-          "text": "The TIME-WAIT timer"
+          "text": "TIME-WAIT timer forcing a socket reset"
         },
         {
           "key": "B",
-          "text": "The persistence timer, which makes the sender probe the receiver"
+          "text": "Receiver NAK requesting retransmission"
         },
         {
           "key": "C",
-          "text": "The keep-alive timer, after 2 hours"
+          "text": "Keep-alive timer firing after two hours"
         },
         {
           "key": "D",
-          "text": "A NAK from the receiver"
+          "text": "Persistence timer sending window probes"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "It is used after closing.",
         "C": "It handles idle connections and would be far too slow.",
-        "D": "TCP has no NAKs."
+        "B": "TCP has no NAKs."
       },
       "explanationMarkdown": "Plain ACKs are not acknowledged, so the receiver cannot know that its ACK was lost.",
       "trapTag": "persistence-timer",
@@ -1160,8 +1028,7 @@
       "tracks": [
         "SERVICE_OA",
         "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
+        "CORE_SYSTEMS"
       ],
       "groundedIn": "REPO_NOTES",
       "sourceNotes": [
@@ -1202,6 +1069,1414 @@
       "trapTag": "tcp-error-tools",
       "tags": [
         "transport-layer"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "During a **SYN flood** attack, monitoring shows a web server flooded with connections stuck in `SYN-RECEIVED` while legitimate users time out connecting. What resource is exhausted?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The OS table of half-open connections"
+        },
+        {
+          "key": "B",
+          "text": "The pool of server ephemeral client ports"
+        },
+        {
+          "key": "C",
+          "text": "The receiver's TIME-WAIT 2 MSL queue"
+        },
+        {
+          "key": "D",
+          "text": "The client's local DNS resolver cache"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Servers accept inbound connections on their fixed listening port, not ephemeral ports.",
+        "C": "TIME-WAIT occurs after connection teardown, whereas SYN flood blocks setup.",
+        "D": "DNS resolution finishes before any TCP SYN reaches the server."
+      },
+      "explanationMarkdown": "Attackers send many `SYN` segments and never return the final `ACK`, filling the server's half-open (`SYN-RECEIVED`) table so real clients cannot complete the handshake.",
+      "trapTag": "syn-flood-exhaustion",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "security"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/ports-and-sockets.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A browser opens two parallel HTTPS tabs from the same laptop to the same server IP on port `443`. Which field in the TCP 4-tuple differs between the two connections?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Destination server port"
+        },
+        {
+          "key": "B",
+          "text": "Source ephemeral port"
+        },
+        {
+          "key": "C",
+          "text": "Destination IP address"
+        },
+        {
+          "key": "D",
+          "text": "Source host IP address"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both tabs connect to the server's listening port 443.",
+        "C": "Both tabs target the exact same server IP address.",
+        "D": "Both tabs originate from the same laptop IP address."
+      },
+      "explanationMarkdown": "The OS assigns a distinct temporary (ephemeral) source port to each outgoing client socket, keeping the two 4-tuples unique.",
+      "trapTag": "ephemeral-port-demux",
+      "tags": [
+        "transport-layer",
+        "ports",
+        "sockets"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/ports-and-sockets.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "A junior engineer worries that a web server listening only on port `443` can serve at most `65,535` concurrent clients total across the entire Internet. Why is that assumption wrong?",
+      "options": [
+        {
+          "key": "A",
+          "text": "TCP ports actually use 32-bit integers"
+        },
+        {
+          "key": "B",
+          "text": "HTTP/1.1 runs over UDP without ports"
+        },
+        {
+          "key": "C",
+          "text": "Connections key on the full 4-tuple"
+        },
+        {
+          "key": "D",
+          "text": "Routers silently rewrite port 443 away"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "TCP ports are 16-bit integers (0–65,535).",
+        "B": "HTTP/1.1 runs over TCP, not UDP.",
+        "D": "Port 443 stays fixed at the server; routers do not reassign it."
+      },
+      "explanationMarkdown": "Because TCP demultiplexes using `(srcIP, srcPort, dstIP, dstPort)`, different client IPs can reuse the same source port numbers concurrently while still talking to port `443`.",
+      "trapTag": "server-port-limit-myth",
+      "tags": [
+        "transport-layer",
+        "sockets",
+        "scalability"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/ports-and-sockets.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which matching correctly pairs each address type with what it identifies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MAC: host, IP: link, port: router"
+        },
+        {
+          "key": "B",
+          "text": "MAC: process, IP: host, port: link"
+        },
+        {
+          "key": "C",
+          "text": "MAC: host, IP: process, port: link NIC"
+        },
+        {
+          "key": "D",
+          "text": "MAC: link NIC, IP: host, port: process"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "MAC is local to a link interface, and ports identify processes.",
+        "B": "Processes are addressed by ports, not MAC addresses.",
+        "C": "IP addresses hosts, while ports address processes."
+      },
+      "explanationMarkdown": "MAC addresses identify a network interface on a single link, IP addresses identify a host, and port numbers identify a process on that host.",
+      "trapTag": "mac-ip-port-roles",
+      "tags": [
+        "transport-layer",
+        "addressing"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 70,
+      "stemMarkdown": "Why is the `ACK` flag **not** set on the very first `SYN` segment of a TCP three-way handshake?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No peer bytes exist to acknowledge yet"
+        },
+        {
+          "key": "B",
+          "text": "Plain SYN uses UDP rather than TCP"
+        },
+        {
+          "key": "C",
+          "text": "Servers drop packets carrying ACK flags"
+        },
+        {
+          "key": "D",
+          "text": "SYN headers cannot carry any flag bits"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The TCP handshake is strictly TCP.",
+        "C": "The client's third segment and data segments carry ACK flags normally.",
+        "D": "SYN itself is one of the 6 control flag bits."
+      },
+      "explanationMarkdown": "The `ACK` flag marks the acknowledgement number as valid; on the opening `SYN`, the client has not received any sequence number from the server yet.",
+      "trapTag": "first-syn-no-ack",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "handshake"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-031",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md",
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "A client sends `SYN` with `seq = 100`. The server replies `SYN+ACK` with `seq = 500`, `ack = 101`. Next, the client sends the handshake `ACK` along with `250` bytes of application data in that same segment. What `ack` number does the server return after receiving those `250` bytes?",
+      "answer": {
+        "numericValue": 351,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "The `SYN` consumed sequence `100`, so the first data byte is `101`. The 250 bytes span `101–350`, so the server expects byte `351` next.",
+      "trapTag": "handshake-plus-data-ack",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "sequence-numbers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-032",
+      "type": "MSQ_MULTI",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Which control-only TCP segments (carrying zero payload bytes) consume **1** sequence number?",
+      "options": [
+        {
+          "key": "A",
+          "text": "SYN"
+        },
+        {
+          "key": "B",
+          "text": "SYN + ACK"
+        },
+        {
+          "key": "C",
+          "text": "Pure ACK with no data"
+        },
+        {
+          "key": "D",
+          "text": "FIN"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "C": "An ACK without data uses 0 sequence numbers and is never acknowledged itself."
+      },
+      "explanationMarkdown": "`SYN`, `SYN+ACK`, and `FIN` each consume 1 sequence number even without payload bytes so they can be reliably acknowledged. Pure `ACK`s consume 0.",
+      "trapTag": "seq-number-consumption",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "sequence-numbers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-033",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "How do TCP's `PSH` and `URG` control flags differ at the receiver?",
+      "options": [
+        {
+          "key": "A",
+          "text": "URG flushes in order; PSH skips the buffer"
+        },
+        {
+          "key": "B",
+          "text": "PSH flushes in order; URG marks out-of-order"
+        },
+        {
+          "key": "C",
+          "text": "PSH aborts sockets; URG starts handshakes"
+        },
+        {
+          "key": "D",
+          "text": "Both flags drop buffered older segments"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "RST aborts connections and SYN starts handshakes.",
+        "D": "Neither flag discards previously received data.",
+        "A": "Those two meanings are reversed."
+      },
+      "explanationMarkdown": "`PSH` asks TCP to deliver buffered data promptly in normal byte order. `URG` flags urgent data via the urgent pointer so the app can read it out of order.",
+      "trapTag": "psh-vs-urg",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "flags"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-034",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md",
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Why is TCP generally a poor fit for live voice calls (VoIP) compared with UDP?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Its header length changes between packets"
+        },
+        {
+          "key": "B",
+          "text": "TCP refuses to send full-duplex streams"
+        },
+        {
+          "key": "C",
+          "text": "Retransmits and ordering stall newer audio"
+        },
+        {
+          "key": "D",
+          "text": "TCP limits payloads strictly to 512 bytes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Variable header length is not why TCP hurts real-time traffic.",
+        "D": "TCP supports much larger segments; 512 bytes is the classic DNS UDP limit.",
+        "B": "TCP is explicitly full duplex—both sides transmit simultaneously."
+      },
+      "explanationMarkdown": "This is head-of-line blocking: waiting for a lost packet to be retransmitted and reordered holds back newer audio frames, where late data is worse than lost data.",
+      "trapTag": "tcp-hol-blocking-realtime",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "udp",
+        "latency"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md",
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 105,
+      "stemMarkdown": "A TCP receiver has delivered bytes up to `1000`. Segment `1001–2000` is dropped, and then segments `2001–3000`, `3001–4000`, and `4001–5000` arrive intact. What ACK number does the receiver send for each of those three segments, and what happens to the sender?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ACK 3001, 4001, 5001; sender advances window"
+        },
+        {
+          "key": "B",
+          "text": "NAK 1001 once; receiver discards 2001–5000"
+        },
+        {
+          "key": "C",
+          "text": "ACK 2001 thrice; sender ignores until timeout"
+        },
+        {
+          "key": "D",
+          "text": "ACK 1001 thrice; sender fast-retransmits"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Cumulative ACKs cannot skip over the missing `1001–2000` gap.",
+        "B": "TCP has no NAKs and normally buffers out-of-order segments rather than discarding them.",
+        "C": "The next expected byte is `1001`, not `2001`, and 3 duplicate ACKs trigger fast retransmit immediately."
+      },
+      "explanationMarkdown": "Because ACKs are cumulative, each out-of-order arrival repeats `ACK 1001` (making 3 duplicate ACKs after the original `ACK 1001`), triggering fast retransmit of `1001–2000` without waiting for timeout.",
+      "trapTag": "dup-ack-fast-retransmit",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "congestion-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "A high-throughput API server closes HTTP connections before clients do, and soon `ss` / `netstat` shows thousands of sockets in `TIME-WAIT` **on the server** instead of on the clients. Why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The peer that initiates active close enters it"
+        },
+        {
+          "key": "B",
+          "text": "TIME-WAIT always stays on the server side"
+        },
+        {
+          "key": "C",
+          "text": "The server forgot to call close() on sockets"
+        },
+        {
+          "key": "D",
+          "text": "Clients closed with RST instead of FIN"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Forgetting to call close() piles up `CLOSE-WAIT`, not `TIME-WAIT`.",
+        "D": "Receiving RST jumps to CLOSED without entering TIME-WAIT.",
+        "B": "TIME-WAIT is tied to who closes first, not whether a host is client or server."
+      },
+      "explanationMarkdown": "Active open and active close are independent. Whichever side sends the first `FIN` enters `TIME-WAIT` for `2 MSL`.",
+      "trapTag": "server-time-wait",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "debugging"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "In a 4-way TCP teardown, the client sends the final `ACK` and enters `TIME-WAIT`, while the server sits in `LAST-ACK`. That final `ACK` is dropped by the network. What happens next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Client wakes from TIME-WAIT and opens a SYN"
+        },
+        {
+          "key": "B",
+          "text": "Server resends FIN; client re-ACKs in TIME-WAIT"
+        },
+        {
+          "key": "C",
+          "text": "Both peers deadlock permanently in LAST-ACK"
+        },
+        {
+          "key": "D",
+          "text": "Server jumps straight to LISTEN without ACK"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "Only the server is in LAST-ACK, and its FIN retransmission timer breaks the wait.",
+        "D": "The server waits for its FIN to be acknowledged before freeing the connection.",
+        "A": "Closing connections do not start a new SYN handshake."
+      },
+      "explanationMarkdown": "Because `FIN` consumes a sequence number, the server retransmits `FIN` on timeout. Staying in `TIME-WAIT` lets the client resend the final `ACK` cleanly.",
+      "trapTag": "lost-final-ack-teardown",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "states"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Compare `CLOSE-WAIT` and `TIME-WAIT` during TCP termination debugging. Which statement accurately matches each state?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CLOSE-WAIT waits 2 MSL; TIME-WAIT awaits app"
+        },
+        {
+          "key": "B",
+          "text": "Both occur only after receiving a TCP RST"
+        },
+        {
+          "key": "C",
+          "text": "CLOSE-WAIT awaits app close; TIME-WAIT 2 MSL"
+        },
+        {
+          "key": "D",
+          "text": "Both occur only on the initial active opener"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Those two states are reversed.",
+        "B": "Both are normal FIN-driven termination states, not RST states.",
+        "D": "CLOSE-WAIT happens on the passive closer, which may be either peer."
+      },
+      "explanationMarkdown": "`CLOSE-WAIT` means the passive side received `FIN` and is waiting for its own application to call `close()`. `TIME-WAIT` means the active closer is waiting `2 MSL`.",
+      "trapTag": "close-wait-vs-time-wait",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "states"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "In a TCP **three-way** termination (instead of four-way), how does the server collapse the middle two segments?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It sends RST to skip waiting for client ACK"
+        },
+        {
+          "key": "B",
+          "text": "It lets TIME-WAIT close both directions"
+        },
+        {
+          "key": "C",
+          "text": "It skips acknowledging the client's FIN"
+        },
+        {
+          "key": "D",
+          "text": "It piggybacks its own FIN onto the ACK"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "RST is an abrupt abort, not an orderly 3-way close.",
+        "C": "Every FIN must be acknowledged because it uses a sequence number.",
+        "B": "TIME-WAIT begins only after both sides have exchanged FINs."
+      },
+      "explanationMarkdown": "When the server also has no remaining data to send, it replies with `FIN+ACK` in one segment, closing both directions in 3 segments total.",
+      "trapTag": "three-way-termination",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "teardown"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-040",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-connection-management.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 95,
+      "stemMarkdown": "A server transitions cleanly from `LISTEN` → `SYN-RECEIVED` → `ESTABLISHED`, receives the client's `FIN`, replies `ACK`, and later calls `close()` to send its own `FIN`. What exact sequence of states does it pass through from receiving the client's `FIN` until `CLOSED`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CLOSE-WAIT → LAST-ACK → CLOSED"
+        },
+        {
+          "key": "B",
+          "text": "CLOSE-WAIT → TIME-WAIT → CLOSED"
+        },
+        {
+          "key": "C",
+          "text": "FIN-WAIT-1 → FIN-WAIT-2 → TIME-WAIT → CLOSED"
+        },
+        {
+          "key": "D",
+          "text": "FIN-WAIT-1 → LAST-ACK → CLOSED"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "The passive closer enters LAST-ACK after sending FIN, not TIME-WAIT.",
+        "D": "FIN-WAIT-1 is entered only by the peer sending the first FIN.",
+        "C": "Those are the active closer's states (the client here)."
+      },
+      "explanationMarkdown": "Upon receiving `FIN` and sending `ACK`, the server enters `CLOSE-WAIT`. Calling `close()` sends `FIN` and moves it to `LAST-ACK`; the final `ACK` transitions it to `CLOSED`.",
+      "trapTag": "server-passive-close-states",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "states"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-041",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 80,
+      "stemMarkdown": "A client attempts to connect to port `9090` on a reachable host where no process is listening. How does the host's TCP stack typically respond?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Replies with FIN to initiate half-close"
+        },
+        {
+          "key": "B",
+          "text": "Replies with RST to refuse the connection"
+        },
+        {
+          "key": "C",
+          "text": "Replies with SYN+ACK then drops data"
+        },
+        {
+          "key": "D",
+          "text": "Buffers the SYN until a server starts"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "C": "No socket is bound to 9090, so it will not complete the handshake.",
+        "D": "OS stacks immediately reject closed ports rather than queueing SYNs.",
+        "A": "FIN closes an already-established connection cleanly."
+      },
+      "explanationMarkdown": "TCP uses the `RST` flag to immediately refuse a connection attempt to a closed port or abort an invalid/stale connection.",
+      "trapTag": "rst-closed-port",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "flags"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-042",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Both **TCP Tahoe** and **TCP Reno** reach `cwnd = 16 MSS` and then receive **three duplicate ACKs**. What are their new `(ssthresh, cwnd)` pairs immediately after handling that signal?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tahoe: (8, 8); Reno: (8, 1)"
+        },
+        {
+          "key": "B",
+          "text": "Tahoe: (16, 1); Reno: (8, 8)"
+        },
+        {
+          "key": "C",
+          "text": "Tahoe: (8, 1); Reno: (8, 8)"
+        },
+        {
+          "key": "D",
+          "text": "Tahoe: (8, 1); Reno: (16, 8)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The two behaviors are swapped: Reno stays at 8 MSS, Tahoe resets to 1 MSS.",
+        "B": "Both Tahoe and Reno halve `ssthresh` to `16 / 2 = 8`.",
+        "D": "Reno also halves `ssthresh` to 8 MSS, not keeping it at 16."
+      },
+      "explanationMarkdown": "Both set `ssthresh = cwnd / 2 = 8 MSS`. Tahoe drops `cwnd` to `1 MSS` (slow start), whereas Reno uses fast recovery to continue at `cwnd = 8 MSS` with additive increase.",
+      "trapTag": "tahoe-vs-reno-dup-ack",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "congestion-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-043",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "Why does TCP Reno react **more gently** to three duplicate ACKs than to a retransmission timeout?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Timeouts happen only inside fast recovery"
+        },
+        {
+          "key": "B",
+          "text": "Timeouts mean the receiver closed cleanly"
+        },
+        {
+          "key": "C",
+          "text": "Duplicate ACKs never occur on lost data"
+        },
+        {
+          "key": "D",
+          "text": "Duplicate ACKs prove traffic still arrives"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Timeouts indicate severe congestion or total loss of packets/ACKs, not clean close.",
+        "C": "Out-of-order segments behind a missing packet are what generate duplicate ACKs.",
+        "A": "Timeouts can happen during slow start or congestion avoidance as well."
+      },
+      "explanationMarkdown": "Receiving duplicate ACKs means subsequent segments are still reaching the receiver—so congestion is milder than a timeout, where nothing appears to get through.",
+      "trapTag": "dup-ack-vs-timeout-severity",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "congestion-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-044",
+      "type": "NUMERICAL",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "With no packet loss and no delayed ACKs, TCP starts slow start at `cwnd = 1 MSS` with `ssthresh = 16 MSS`. How many round trips (RTTs) does it take for `cwnd` to reach `16 MSS`?",
+      "answer": {
+        "numericValue": 4,
+        "tolerance": 0,
+        "unit": "RTTs"
+      },
+      "explanationMarkdown": "`cwnd` doubles each RTT: `1 → 2` (1), `→ 4` (2), `→ 8` (3), `→ 16` (4 RTTs).",
+      "trapTag": "slow-start-rtt-count",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "congestion-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-045",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-flow-and-congestion-control.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which pairing correctly describes how TCP's sliding window borrows from both Go-Back-N and Selective Repeat?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cumulative ACKs (GBN); buffers gaps (SR)"
+        },
+        {
+          "key": "B",
+          "text": "Sends individual ACKs; never keeps buffers"
+        },
+        {
+          "key": "C",
+          "text": "Uses NAKs like SR; drops out-of-order data"
+        },
+        {
+          "key": "D",
+          "text": "No ACKs at all; fixed 1-packet stop-wait"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "TCP ACKs are cumulative and receivers do buffer out-of-order arrivals.",
+        "D": "TCP uses sliding windows with cumulative ACKs, not stop-and-wait.",
+        "C": "TCP has no NAKs and typically buffers out-of-order segments."
+      },
+      "explanationMarkdown": "Like Go-Back-N, TCP uses cumulative ACKs with no NAKs; like Selective Repeat, the receiver typically buffers out-of-order segments.",
+      "trapTag": "tcp-gbn-sr-hybrid",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "sliding-window"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-046",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-segment.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 70,
+      "stemMarkdown": "Who sets the value in TCP's 16-bit `Window Size` header field, and what is the maximum unscaled value it can advertise?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sender; 65,535 bytes"
+        },
+        {
+          "key": "B",
+          "text": "Receiver; 65,535 bytes"
+        },
+        {
+          "key": "C",
+          "text": "Router; 1,500 bytes"
+        },
+        {
+          "key": "D",
+          "text": "Receiver; 4,096 bytes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The receiver advertises how much buffer space it has left, not the sender.",
+        "D": "16 bits represent up to `2^16 - 1 = 65,535` bytes, not 4,096.",
+        "C": "Routers do not set the TCP window size; 1,500 bytes is Ethernet MTU."
+      },
+      "explanationMarkdown": "The receiver sets the 16-bit `Window Size` field (max `65,535` bytes without options) to apply flow control.",
+      "trapTag": "tcp-rwnd-owner-max",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "flow-control"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-047",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 100,
+      "stemMarkdown": "A sender retransmits a TCP segment after timeout and then receives an `ACK` matching that sequence range. Why does **Karn's algorithm** forbid feeding that RTT sample into `SRTT`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Retransmitted headers omit sequence numbers"
+        },
+        {
+          "key": "B",
+          "text": "Karn's algorithm only applies to UDP traffic"
+        },
+        {
+          "key": "C",
+          "text": "Cannot tell which copy triggered the ACK"
+        },
+        {
+          "key": "D",
+          "text": "Retransmissions always return RTT of zero"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Retransmitted segments carry the same sequence numbers as the original.",
+        "D": "Measured RTT is never zero; it is ambiguous between first and second send.",
+        "B": "Karn's algorithm is specifically for TCP retransmission timeout estimation."
+      },
+      "explanationMarkdown": "Because original and retried copies carry the same sequence numbers, it is unclear whether the ACK acknowledged the first copy or the retry—corrupting `SRTT` and `RTO`.",
+      "trapTag": "karns-algorithm-ambiguity",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "timers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-048",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Using modern TCP's EWMA formula $\\text{SRTT} = (1-\\alpha)\\,\\text{SRTT} + \\alpha \\cdot \\text{RTT}$ with $\\alpha = 1/8$, suppose current `SRTT = 40 ms` and a new non-retransmitted sample measures `80 ms`. What is the updated `SRTT` in milliseconds?",
+      "answer": {
+        "numericValue": 45,
+        "tolerance": 0,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "`(7/8) × 40 + (1/8) × 80 = 35 + 10 = 45 ms`.",
+      "trapTag": "srtt-ewma-calc",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "timers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-049",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A TCP sender has smoothed RTT `SRTT = 40 ms` and variation `RTTVAR = 10 ms`. Using `RTO = SRTT + 4 × RTTVAR`, what retransmission timeout (in ms) does it compute?",
+      "answer": {
+        "numericValue": 80,
+        "tolerance": 0,
+        "unit": "ms"
+      },
+      "explanationMarkdown": "`RTO = 40 + 4 × 10 = 80 ms`.",
+      "trapTag": "rto-formula-calc",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "timers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-050",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 80,
+      "stemMarkdown": "What happens if a TCP stack tunes its retransmission timeout (`RTO`) **much too short** relative to actual network RTT?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Packet loss waits minutes before recovery"
+        },
+        {
+          "key": "B",
+          "text": "Connections drop straight into CLOSE-WAIT"
+        },
+        {
+          "key": "C",
+          "text": "Zero-window deadlocks become permanent"
+        },
+        {
+          "key": "D",
+          "text": "Spurious retransmits waste link capacity"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "CLOSE-WAIT waits on the local app closing a socket after FIN.",
+        "C": "Persistence timers handle zero-window deadlocks independently of short RTO.",
+        "A": "Long recovery wait is the symptom of an RTO that is too long, not too short."
+      },
+      "explanationMarkdown": "An overly aggressive RTO fires before legitimate ACKs return, causing needless duplicate transmissions and false congestion slowdowns.",
+      "trapTag": "rto-too-short-tradeoff",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "timers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-051",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/tcp-error-control-and-timers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 85,
+      "stemMarkdown": "A database connection sits totally idle for hours and the client silently loses power without sending `FIN` or `RST`. Which TCP timer detects this dead peer, and what is its classic default interval?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep-alive: 2 h idle, 10 probes 75 s apart"
+        },
+        {
+          "key": "B",
+          "text": "Persistence timer: probes every 60 seconds"
+        },
+        {
+          "key": "C",
+          "text": "Keep-alive: 2 h idle, 10 probes 75 ms apart"
+        },
+        {
+          "key": "D",
+          "text": "TIME-WAIT: waits 2 MSL before closing peer"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "C": "The probe interval is 75 seconds, not 75 milliseconds.",
+        "D": "TIME-WAIT only runs after an orderly FIN teardown begins.",
+        "B": "The persistence timer probes an active connection whose receiver advertised window 0."
+      },
+      "explanationMarkdown": "Classic TCP keep-alive checks idle connections after 2 hours by sending up to 10 probes spaced 75 seconds apart (not milliseconds).",
+      "trapTag": "keepalive-vs-persistence",
+      "tags": [
+        "transport-layer",
+        "tcp",
+        "timers"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-052",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P2",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In IPv4, the UDP checksum is optional. If a sender computes a valid UDP checksum that happens to evaluate to all `0`s (`0x0000`), what does it place in the header field, and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All 0s, since receivers disable checks too"
+        },
+        {
+          "key": "B",
+          "text": "All 1s, since all 0s means checksum unused"
+        },
+        {
+          "key": "C",
+          "text": "0x0001, to signal one's-complement overflow"
+        },
+        {
+          "key": "D",
+          "text": "Random bits, so UDP drops the bad packet"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Sending all 0s would tell the receiver no checksum was computed at all.",
+        "D": "Random bits would corrupt verification and trigger silent drops.",
+        "C": "One's-complement arithmetic wraps carry to the least bit, never reserving 0x0001."
+      },
+      "explanationMarkdown": "In IPv4, `0x0000` indicates the UDP checksum is disabled. A genuine computed zero is transmitted as all 1s (`0xFFFF`) so the two cases remain distinct.",
+      "trapTag": "udp-zero-checksum-all-ones",
+      "tags": [
+        "transport-layer",
+        "udp",
+        "checksum"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "cn-transport-layer-prac-053",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/cn/transport-layer/udp.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 110,
+      "stemMarkdown": "An IPv4 packet arrives carrying a UDP datagram. The IPv4 header has `HLEN = 6` (with options) and `Total Length = 120` bytes. How many bytes of **application data** does the UDP datagram hold?",
+      "answer": {
+        "numericValue": 88,
+        "tolerance": 0,
+        "unit": "bytes"
+      },
+      "explanationMarkdown": "The IPv4 header is `6 × 4 = 24` bytes, so the UDP length is `120 − 24 = 96` bytes. Subtracting the 8-byte UDP header leaves `88` bytes of application data.",
+      "trapTag": "udp-payload-with-ip-options",
+      "tags": [
+        "transport-layer",
+        "udp",
+        "ipv4"
       ],
       "status": "IN_REVIEW"
     }
