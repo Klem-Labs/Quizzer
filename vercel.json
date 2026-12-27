@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/verify-dsa",
+      "schedule": "55 23 * * *"
+    }
+  ]
+}
