@@ -11,7 +11,7 @@ interface DsaPageProps {
 
 /** Shows today's problems, or the pair from the day of an earlier problem. */
 export default async function DsaPage({ searchParams }: DsaPageProps) {
-  await requireUser();
+  const user = await requireUser();
   const { problem } = await searchParams;
   const today = utcDay();
   const linkedDay =
@@ -27,6 +27,7 @@ export default async function DsaPage({ searchParams }: DsaPageProps) {
       day={day?.date ?? today}
       problems={problems}
       activeSlug={typeof problem === "string" ? problem : problems[0]?.slug}
+      leetcodeUsername={user.leetcodeUsername}
     />
   );
 }

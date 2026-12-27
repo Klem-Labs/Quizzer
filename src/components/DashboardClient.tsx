@@ -158,7 +158,7 @@ export function DashboardClient({
             Daily DSA Problems
           </h2>
           <span className="section-meta">
-            Solve on LeetCode, then mark as solved
+            Solve on LeetCode, then verify submission
           </span>
         </div>
 

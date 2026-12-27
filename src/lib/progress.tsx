@@ -10,24 +10,29 @@ import {
   useTransition,
   type ReactNode,
 } from "react";
-import { markCardReviewed, markNoteRead, setDsaSolved } from "@/app/actions/activity";
+import {
+  markCardReviewed,
+  markNoteRead,
+  verifyDsaOnLeetcode,
+  type DsaVerifyResult,
+} from "@/app/actions/activity";
 import type { MemberProgress } from "./types";
 
 type Change =
   | { kind: "note"; id: string }
-  | { kind: "card"; id: string }
-  | { kind: "dsa"; id: string; solved: boolean };
+  | { kind: "card"; id: string };
 
 interface LocalConfirmed {
   readNotes: string[];
   reviewedCardIds: string[];
+  solvedDsa: string[];
 }
 
 interface ProgressContextValue {
   progress: MemberProgress;
   markNoteRead: (repoPath: string) => void;
   markCardReviewed: (cardId: string) => void;
-  toggleDsaSolved: (slug: string) => void;
+  verifyDsa: (slug?: string) => Promise<DsaVerifyResult>;
 }
 
 const ProgressContext = createContext<ProgressContextValue | null>(null);
@@ -55,19 +60,11 @@ function applyChange(state: MemberProgress, change: Change): MemberProgress {
       return { ...state, readNotes: add(state.readNotes, change.id) };
     case "card":
       return { ...state, reviewedCardIds: add(state.reviewedCardIds, change.id) };
-    case "dsa":
-      return {
-        ...state,
-        solvedDsa: change.solved
-          ? add(state.solvedDsa, change.id)
-          : state.solvedDsa.filter((slug) => slug !== change.id),
-      };
   }
 }
 
-/** Shows changes immediately. Low-frequency actions revalidate from the server;
- * high-frequency note reads and card reviews persist in local confirmed state
- * so they do not flush the client router cache on every click. */
+/** Shows changes immediately. Note reads and card reviews persist in local confirmed
+ * state so they do not flush the client router cache on every click. */
 export function ProgressProvider({
   value,
   children,
@@ -78,6 +75,7 @@ export function ProgressProvider({
   const [confirmed, setConfirmed] = useState<LocalConfirmed>({
     readNotes: [],
     reviewedCardIds: [],
+    solvedDsa: [],
   });
 
   const merged = useMemo<MemberProgress>(
@@ -85,6 +83,7 @@ export function ProgressProvider({
       ...value,
       readNotes: mergeUnique(value.readNotes, confirmed.readNotes),
       reviewedCardIds: mergeUnique(value.reviewedCardIds, confirmed.reviewedCardIds),
+      solvedDsa: mergeUnique(value.solvedDsa, confirmed.solvedDsa),
     }),
     [value, confirmed],
   );
@@ -109,17 +108,25 @@ export function ProgressProvider({
     [applyOptimistic],
   );
 
+  const verifyDsa = useCallback(async (slug?: string): Promise<DsaVerifyResult> => {
+    const result = await verifyDsaOnLeetcode(slug);
+    if (result.verifiedSlugs.length > 0) {
+      setConfirmed((prev) => ({
+        ...prev,
+        solvedDsa: mergeUnique(prev.solvedDsa, result.verifiedSlugs),
+      }));
+    }
+    return result;
+  }, []);
+
   const context = useMemo<ProgressContextValue>(
     () => ({
       progress,
       markNoteRead: (id) => run({ kind: "note", id }, () => markNoteRead(id)),
       markCardReviewed: (id) => run({ kind: "card", id }, () => markCardReviewed(id)),
-      toggleDsaSolved: (id) => {
-        const solved = !progress.solvedDsa.includes(id);
-        run({ kind: "dsa", id, solved }, () => setDsaSolved(id, solved));
-      },
+      verifyDsa,
     }),
-    [progress, run],
+    [progress, run, verifyDsa],
   );
 
   return <ProgressContext value={context}>{children}</ProgressContext>;

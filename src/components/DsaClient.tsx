@@ -3,14 +3,17 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  AlertCircle,
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Circle,
   Clock,
   ExternalLink,
   Lightbulb,
+  Loader2,
+  RefreshCw,
 } from "lucide-react";
+import type { DsaVerifyResult } from "@/app/actions/activity";
 import { formatDay } from "@/lib/day";
 import { useProgress } from "@/lib/progress";
 import type { DsaProblem } from "@/lib/types";
@@ -20,11 +23,15 @@ interface DsaClientProps {
   day: string;
   problems: DsaProblem[];
   activeSlug?: string;
+  leetcodeUsername: string | null;
 }
 
-export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
+export function DsaClient({ day, problems, activeSlug, leetcodeUsername }: DsaClientProps) {
   const [revealedHints, setRevealedHints] = useState<Record<string, number>>({});
-  const { progress, toggleDsaSolved } = useProgress();
+  const [verifying, setVerifying] = useState<"single" | "all" | null>(null);
+  const [feedback, setFeedback] = useState<Record<string, DsaVerifyResult>>({});
+  const [syncFeedback, setSyncFeedback] = useState<DsaVerifyResult | null>(null);
+  const { progress, verifyDsa } = useProgress();
   const active = problems.find((p) => p.slug === activeSlug) ?? problems[0];
   const isToday = day === progress.today;
 
@@ -45,6 +52,51 @@ export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
 
   const isSolved = progress.solvedDsa.includes(active.slug);
   const hintCount = revealedHints[active.slug] ?? 0;
+  const activeFeedback = feedback[active.slug] ?? null;
+  const allSolved = problems.every((p) => progress.solvedDsa.includes(p.slug));
+
+  async function handleVerifyOne(slug: string) {
+    if (verifying) return;
+    setVerifying("single");
+    setSyncFeedback(null);
+    try {
+      const result = await verifyDsa(slug);
+      setFeedback((prev) => ({ ...prev, [slug]: result }));
+    } catch {
+      setFeedback((prev) => ({
+        ...prev,
+        [slug]: {
+          ok: false,
+          code: "ERROR",
+          verifiedSlugs: [],
+          message: "Could not verify right now. Try again shortly.",
+        },
+      }));
+    } finally {
+      setVerifying(null);
+    }
+  }
+
+  async function handleVerifyAll() {
+    if (verifying) return;
+    setVerifying("all");
+    try {
+      const result = await verifyDsa();
+      setSyncFeedback(result);
+    } catch {
+      setSyncFeedback({
+        ok: false,
+        code: "ERROR",
+        verifiedSlugs: [],
+        message: "Could not sync with LeetCode right now. Try again shortly.",
+      });
+    } finally {
+      setVerifying(null);
+    }
+  }
+
+  const needsProfileLink = (res: DsaVerifyResult | null) =>
+    res?.code === "NO_USERNAME" || res?.code === "USER_NOT_FOUND";
 
   return (
     <div className="page-container">
@@ -52,15 +104,88 @@ export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
         <div>
           <h1 className="page-title">Daily DSA Problems</h1>
           <p className="page-subtitle">
-            {isToday ? "Today" : "Scheduled for"} {formatDay(day)} · Solve on LeetCode, then
-            mark as solved here
+            {isToday ? "Today" : "Scheduled for"} {formatDay(day)} · Solve on LeetCode, then verify
+            (checks your 20 most recent accepted submissions)
           </p>
         </div>
-        <span className="badge badge-blue tabular">
-          {problems.filter((p) => progress.solvedDsa.includes(p.slug)).length}/{problems.length}{" "}
-          solved
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          {!allSolved ? (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={verifying !== null}
+              onClick={handleVerifyAll}
+            >
+              {verifying === "all" ? (
+                <Loader2 size={14} className="iv-spin" />
+              ) : (
+                <RefreshCw size={14} />
+              )}
+              <span>{verifying === "all" ? "Syncing…" : "Sync from LeetCode"}</span>
+            </button>
+          ) : null}
+          <span className="badge badge-blue tabular">
+            {problems.filter((p) => progress.solvedDsa.includes(p.slug)).length}/{problems.length}{" "}
+            verified
+          </span>
+        </div>
       </div>
+
+      {!leetcodeUsername ? (
+        <div
+          className="card card-pad"
+          role="status"
+          style={{
+            marginBottom: 16,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            flexWrap: "wrap",
+            borderColor: "var(--warning)",
+            background: "var(--bg-surface)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
+            <AlertCircle size={16} color="var(--warning)" />
+            <span>Add your LeetCode username so Quizzer can verify your accepted submissions.</span>
+          </div>
+          <Link href="/profile" className="btn btn-secondary btn-sm">
+            Open Profile
+          </Link>
+        </div>
+      ) : null}
+
+      {syncFeedback ? (
+        <div
+          role={syncFeedback.ok ? "status" : "alert"}
+          className="card card-pad"
+          style={{
+            marginBottom: 16,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            flexWrap: "wrap",
+            fontSize: 14,
+            borderColor: syncFeedback.ok ? "var(--success)" : "var(--border)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            {syncFeedback.ok ? (
+              <CheckCircle2 size={16} color="var(--success)" />
+            ) : (
+              <AlertCircle size={16} color="var(--warning)" />
+            )}
+            <span>{syncFeedback.message}</span>
+          </div>
+          {needsProfileLink(syncFeedback) ? (
+            <Link href="/profile" className="btn btn-secondary btn-sm">
+              Update username
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* Selector */}
       <div className="daily-grid" style={{ marginBottom: 20 }}>
@@ -83,7 +208,7 @@ export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
                 <DifficultyBadge difficulty={p.difficulty} />
                 {progress.solvedDsa.includes(p.slug) ? (
                   <span className="badge badge-green">
-                    <CheckCircle2 size={12} /> Solved
+                    <CheckCircle2 size={12} /> Verified
                   </span>
                 ) : (
                   <span className="badge">Pending</span>
@@ -127,19 +252,82 @@ export function DsaClient({ day, problems, activeSlug }: DsaClientProps) {
           </p>
         </div>
 
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <a href={active.url} target="_blank" rel="noreferrer" className="btn btn-primary">
-            Open on LeetCode <ExternalLink size={14} />
-          </a>
-          <button
-            type="button"
-            className={isSolved ? "btn btn-success" : "btn btn-secondary"}
-            aria-pressed={isSolved}
-            onClick={() => toggleDsaSolved(active.slug)}
-          >
-            {isSolved ? <CheckCircle2 size={16} /> : <Circle size={16} />}
-            <span>{isSolved ? "Solved" : "Mark as solved"}</span>
-          </button>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a href={active.url} target="_blank" rel="noreferrer" className="btn btn-primary">
+              Open on LeetCode <ExternalLink size={14} />
+            </a>
+            {isSolved ? (
+              <span className="btn btn-success" aria-label="Verified on LeetCode">
+                <CheckCircle2 size={16} />
+                <span>Verified on LeetCode</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={verifying !== null}
+                onClick={() => handleVerifyOne(active.slug)}
+              >
+                {verifying === "single" ? (
+                  <Loader2 size={16} className="iv-spin" />
+                ) : (
+                  <RefreshCw size={16} />
+                )}
+                <span>{verifying === "single" ? "Checking LeetCode…" : "Verify on LeetCode"}</span>
+              </button>
+            )}
+          </div>
+
+          {activeFeedback && !isSolved ? (
+            <div
+              role="alert"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                flexWrap: "wrap",
+                fontSize: 13.5,
+                color: "var(--text-secondary)",
+              }}
+            >
+              <AlertCircle size={15} color="var(--warning)" />
+              <span>{activeFeedback.message}</span>
+              {needsProfileLink(activeFeedback) ? (
+                <Link href="/profile" className="text-link" style={{ fontWeight: 600 }}>
+                  Go to Profile
+                </Link>
+              ) : null}
+            </div>
+          ) : activeFeedback && activeFeedback.code === "VERIFIED" ? (
+            <div
+              role="status"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                fontSize: 13.5,
+                color: "var(--success)",
+                fontWeight: 500,
+              }}
+            >
+              <CheckCircle2 size={15} />
+              <span>{activeFeedback.message}</span>
+            </div>
+          ) : leetcodeUsername && !isSolved ? (
+            <p style={{ margin: 0, fontSize: 12.5, color: "var(--text-subtle)" }}>
+              Checking submissions for{" "}
+              <a
+                href={`https://leetcode.com/u/${leetcodeUsername}/`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                @{leetcodeUsername}
+              </a>
+              . Auto-sync runs nightly at 5:25 AM IST when enabled.
+            </p>
+          ) : null}
         </div>
 
         {/* Progressive hints */}

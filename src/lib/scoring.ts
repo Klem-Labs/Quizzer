@@ -2,7 +2,7 @@ import { addDays } from "./day";
 
 /** Points for each correct answer in a ranked daily quiz (50 for a full score). */
 export const POINTS_PER_CORRECT = 5;
-/** Points for each scheduled DSA problem a member marks as solved. */
+/** Points for each scheduled DSA problem verified on LeetCode. */
 export const POINTS_PER_DSA = 25;
 
 /**

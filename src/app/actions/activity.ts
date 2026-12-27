@@ -1,24 +1,22 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
-import { requireVerifiedUser } from "@/lib/auth";
+import { revalidatePath } from "next/cache";
+import { requireUser } from "@/lib/auth";
 import { getAllNoteSummaries, getRevisionCards } from "@/lib/content";
 import { dayToDate, utcDay } from "@/lib/day";
 import { prisma } from "@/lib/db";
-import { getProblemsBySlug } from "@/lib/dsa";
-import { getScheduleDays } from "@/lib/schedule";
+import { getOpenDsaSlugs } from "@/lib/dsa-sync";
+import { fetchRecentAcceptedSubmissions, matchSolvedSlugs } from "@/lib/leetcode";
 
 async function record(kind: "NOTE_READ" | "CARD_REVIEWED", refId: string) {
-  const user = await requireVerifiedUser();
+  const user = await requireUser();
   const day = dayToDate(utcDay());
   await prisma.studyActivity.upsert({
     where: { userId_kind_refId_day: { userId: user.id, kind, refId, day } },
     create: { userId: user.id, kind, refId, day },
     update: {},
   });
-  // Intentionally skip revalidatePath("/", "layout") here: ProgressProvider
-  // updates client state immediately, avoiding full-cache invalidations on
-  // high-frequency note reads and flashcard reviews.
+  revalidatePath("/", "layout");
 }
 
 export async function markNoteRead(repoPath: string): Promise<void> {
@@ -31,24 +29,125 @@ export async function markCardReviewed(cardId: string): Promise<void> {
   await record("CARD_REVIEWED", cardId);
 }
 
-/** Only problems whose scheduled day has come can be marked as solved. */
-export async function setDsaSolved(slug: string, solved: boolean): Promise<void> {
-  const user = await requireVerifiedUser();
-  const today = utcDay();
-  const isOpen = getScheduleDays().some(
-    (d) => d.date <= today && d.dsa.includes(slug),
-  );
-  if (!isOpen || getProblemsBySlug([slug]).length === 0) return;
+export type DsaVerifyCode =
+  | "VERIFIED"
+  | "ALREADY_SOLVED"
+  | "NOT_FOUND"
+  | "NO_USERNAME"
+  | "USER_NOT_FOUND"
+  | "NOT_OPEN"
+  | "ERROR";
 
-  const where = { userId: user.id, kind: "DSA_SOLVED" as const, refId: slug };
-  if (!solved) {
-    await prisma.studyActivity.deleteMany({ where });
-  } else if (!(await prisma.studyActivity.findFirst({ where, select: { id: true } }))) {
-    await prisma.studyActivity.createMany({
-      data: [{ ...where, day: dayToDate(today) }],
-      skipDuplicates: true,
-    });
+export interface DsaVerifyResult {
+  ok: boolean;
+  code: DsaVerifyCode;
+  verifiedSlugs: string[];
+  message: string;
+}
+
+/**
+ * Verifies one open scheduled DSA problem (or all unsolved open problems when slug is omitted)
+ * against the member's 20 most recent accepted LeetCode submissions.
+ */
+export async function verifyDsaOnLeetcode(slug?: string): Promise<DsaVerifyResult> {
+  const user = await requireUser();
+  if (!user.leetcodeUsername) {
+    return {
+      ok: false,
+      code: "NO_USERNAME",
+      verifiedSlugs: [],
+      message: "Add your LeetCode username in Profile before verifying submissions.",
+    };
   }
-  revalidateTag("cohort", { expire: 0 });
+
+  const today = utcDay();
+  const openSlugs = getOpenDsaSlugs(today);
+
+  if (slug !== undefined && !openSlugs.includes(slug)) {
+    return {
+      ok: false,
+      code: "NOT_OPEN",
+      verifiedSlugs: [],
+      message: "This problem is not open for verification yet.",
+    };
+  }
+
+  const existing = await prisma.studyActivity.findMany({
+    where: { userId: user.id, kind: "DSA_SOLVED" },
+    select: { refId: true },
+  });
+  const alreadySolved = new Set(existing.map((a) => a.refId));
+
+  const candidates =
+    slug !== undefined
+      ? alreadySolved.has(slug)
+        ? []
+        : [slug]
+      : openSlugs.filter((s) => !alreadySolved.has(s));
+
+  if (candidates.length === 0) {
+    return {
+      ok: true,
+      code: "ALREADY_SOLVED",
+      verifiedSlugs: [],
+      message:
+        slug !== undefined
+          ? "Already verified on LeetCode."
+          : "All open DSA problems are already verified.",
+    };
+  }
+
+  const lookup = await fetchRecentAcceptedSubmissions(user.leetcodeUsername);
+  if (lookup.status === "user_not_found") {
+    return {
+      ok: false,
+      code: "USER_NOT_FOUND",
+      verifiedSlugs: [],
+      message: `LeetCode user "${user.leetcodeUsername}" was not found. Check your username in Profile.`,
+    };
+  }
+  if (lookup.status === "error") {
+    return {
+      ok: false,
+      code: "ERROR",
+      verifiedSlugs: [],
+      message: lookup.message,
+    };
+  }
+
+  const matched = matchSolvedSlugs(candidates, lookup.submissions, today);
+  if (matched.length === 0) {
+    return {
+      ok: false,
+      code: "NOT_FOUND",
+      verifiedSlugs: [],
+      message:
+        slug !== undefined
+          ? "No accepted submission found in your 20 most recent LeetCode solves. If you solved it earlier, re-submit once on LeetCode and verify again."
+          : "No new accepted submissions found in your 20 most recent LeetCode solves.",
+    };
+  }
+
+  await prisma.studyActivity.createMany({
+    data: matched.map((m) => ({
+      userId: user.id,
+      kind: "DSA_SOLVED" as const,
+      refId: m.slug,
+      day: dayToDate(m.day),
+    })),
+    skipDuplicates: true,
+  });
+
   revalidatePath("/", "layout");
+
+  const verifiedSlugs = matched.map((m) => m.slug);
+  return {
+    ok: true,
+    code: "VERIFIED",
+    verifiedSlugs,
+    message:
+      verifiedSlugs.length === 1
+        ? "Verified on LeetCode! +25 points."
+        : `Verified ${verifiedSlugs.length} problems on LeetCode! +${verifiedSlugs.length * 25} points.`,
+  };
 }
