@@ -88,7 +88,7 @@ components:
 
 ## Overview
 
-Quizzer follows a clean, familiar light study-workspace direction (`canon`) tuned to the craft bar of Linear, LeetCode, Stripe Docs / Mintlify, and Notion. The interface stays quiet and highly readable for long reading sessions on both laptops and phones, ensuring synced light-background SVG diagrams and KaTeX formulas read effortlessly without dark-mode inversion.
+Quizzer follows a clean, familiar light/dark study-workspace direction (`canon`) tuned to the craft bar of Linear, LeetCode, Stripe Docs / Mintlify, and Notion. The interface stays quiet and highly readable for long reading sessions on both laptops and phones, supporting Light, Dark, and System themes while keeping synced light-background SVG diagrams uninverted on crisp white inner plates.
 
 ## Colors
 
@@ -96,7 +96,9 @@ Quizzer follows a clean, familiar light study-workspace direction (`canon`) tune
 - **Ink:** Deep slate primary text (`#0F172A`) and calibrated secondary/muted tiers (`#334155`, `#475569`, `#64748B`) for comfortable contrast.
 - **Primary Accent:** Cobalt blue (`#2563EB`, hover/active `#1D4ED8`, soft tint `#EFF6FF`, hairline `#BFDBFE`) reserved for active navigation, primary actions, selected quiz options, and links.
 - **Semantic States:** Emerald (`#059669`) for completed/correct states and DBMS subject dots; Teal (`#0E7490`) for the Computer Networks subject; Amber (`#D97706`) for due-today, streaks, flags, and Medium DSA tags; Crimson (`#DC2626`) for incorrect quiz states and low timed-quiz countdowns.
-- **Streak Heatmap Ramp:** `#E2E8F0` → `#BBF7D0` → `#4ADE80` → `#16A34A` → `#15803D`.
+- **Streak Heatmap Ramp (Light):** `#E2E8F0` → `#BBF7D0` → `#4ADE80` → `#16A34A` → `#15803D`.
+- **Dark Mode Palette (`:root[data-theme="dark"]`):** Cool slate canvas (`#0B1120`), elevated surface (`#111827`), subtle surface (`#1E293B`), borders (`#253349` / `#3B4C66`), primary text (`#F1F5F9`), secondary (`#CBD5E1`), muted/subtle (`#94A3B8`), cobalt links/accents (`#60A5FA` text, `#2563EB` solid button), dark cobalt soft tint (`#172554`), calibrated emerald/amber/crimson/teal semantic surfaces, and dark heatmap ramp (`#1E293B` → `#0E4429` → `#006D32` → `#26A641` → `#39D353`).
+- **Diagrams in Dark Mode:** `.reader-figure` frames use `--diagram-frame-bg` while the `<img>` sits on a white inner plate (`background: #FFFFFF; padding: 10px;`) with zero CSS color inversion.
 
 ## Typography
 
