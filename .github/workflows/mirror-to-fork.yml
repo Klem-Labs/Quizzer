@@ -1,0 +1,31 @@
+name: Mirror to personal fork
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-to-fork
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    # Only run on the org repo, not on the mirrored fork
+    if: github.repository == 'Klem-Labs/Quizzer'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push main to personal fork
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          if [ -z "$MIRROR_TOKEN" ]; then
+            echo "::error::MIRROR_TOKEN secret is not set on Klem-Labs/Quizzer."
+            exit 1
+          fi
+          git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/aarkay06/quizzer.git" HEAD:main
