@@ -26,11 +26,11 @@
       "options": [
         {
           "key": "A",
-          "text": "These are reusable resources, and deadlock occurs"
+          "text": "These are consumable resources, and deadlock occurs"
         },
         {
           "key": "B",
-          "text": "These are consumable resources, and deadlock occurs"
+          "text": "These are reusable resources, and deadlock occurs"
         },
         {
           "key": "C",
@@ -43,18 +43,20 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "explanationMarkdown": "Messages are **consumable** resources: they are created and destroyed, unlike reusable resources (such as files or devices) that are not depleted by use. Because both `receive()` calls are blocking, P1 waits for a message from P2 while P2 waits for a message from P1, so neither can ever reach `send()`.\n\nC is a common trap: having no fixed limit on consumable resources does not prevent deadlock when each process waits for a resource the other has not yet created.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q001",
+      "distractorRationales": {
+        "B": "Messages are created and destroyed, so they are consumable, not reusable.",
+        "C": "Unbounded count does not stop P1 and P2 from blocking on messages not yet sent.",
+        "D": "Neither can make progress even if scheduled, so this is deadlock, not starvation."
+      },
+      "trapTag": "consumable-blocking-receive-deadlock",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-002",
@@ -78,35 +80,37 @@
       "options": [
         {
           "key": "A",
-          "text": "Hold and wait implies circular wait"
+          "text": "Hold and wait always implies circular wait"
         },
         {
           "key": "B",
-          "text": "Circular wait implies hold and wait, but hold and wait can exist without a cycle"
+          "text": "Circular wait occurs without hold and wait"
         },
         {
           "key": "C",
-          "text": "Hold and wait and circular wait are equivalent conditions"
+          "text": "Both conditions are logically equivalent"
         },
         {
           "key": "D",
-          "text": "Circular wait can occur without hold and wait as long as mutual exclusion holds"
+          "text": "Circular wait implies hold and wait, not vice versa"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "explanationMarkdown": "In a circular wait, each process in the chain holds at least one resource while waiting for the next process's resource, so hold and wait necessarily holds. However, a process can hold one resource and wait for another held by a process that is *not* waiting on anything—that is hold and wait without a cycle.\n\nA and C confuse the direction of implication. D is false because every process in a cycle must be both holding and waiting.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q002",
+      "distractorRationales": {
+        "A": "A process holding R1 and waiting on a non-waiting holder has no cycle.",
+        "C": "Hold and wait is strictly weaker than circular wait.",
+        "B": "Every process in a cycle must both hold one resource and wait for another."
+      },
+      "trapTag": "circular-wait-implies-hold-and-wait",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-003",
@@ -130,19 +134,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Deadlock exists because the graph contains a cycle"
+          "text": "Deadlocked because the RAG contains a cycle"
         },
         {
           "key": "B",
-          "text": "No deadlock exists, because a cycle never causes deadlock when there are multiple instances"
+          "text": "Safe because multi-instance cycles never deadlock"
         },
         {
           "key": "C",
-          "text": "No deadlock exists, because P2 and P4 are not waiting and can release instances needed by P1 and P3"
+          "text": "Safe because P2 and P4 can release needed units"
         },
         {
           "key": "D",
-          "text": "The graph is acyclic because P2 and P4 have no outgoing edges"
+          "text": "Acyclic because P2 and P4 lack outgoing edges"
         }
       ],
       "answer": {
@@ -151,14 +155,16 @@
         ]
       },
       "explanationMarkdown": "There is a cycle: P1 → R1 → P3 → R2 → P1. However, R1 and R2 each have two instances, and P2 and P4 are not waiting on any resource. When P2 releases its instance of R1, P1 can proceed; when P4 releases its instance of R2, P3 can proceed. The cycle is broken, so there is no deadlock.\n\nA assumes a cycle is always sufficient for deadlock, which holds only for single-instance resources. B goes too far in the opposite direction: with multiple instances, a cycle *may* cause deadlock. D is false because P2 and P4 simply lie outside the cycle.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q003",
+      "distractorRationales": {
+        "A": "A cycle proves deadlock only when every resource type has 1 instance.",
+        "B": "With multiple instances, a cycle *can* still deadlock if no holder can finish.",
+        "D": "P1 → R1 → P3 → R2 → P1 is still a cycle even though P2 and P4 sit outside it."
+      },
+      "trapTag": "multi-instance-rag-cycle-safe",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-004",
@@ -183,11 +189,11 @@
       "options": [
         {
           "key": "A",
-          "text": "No deadlock exists, because P1 and P4 are not part of any cycle"
+          "text": "Deadlock exists, and the cycle is P2 → P3 → P2"
         },
         {
           "key": "B",
-          "text": "Deadlock exists, and the cycle is P2 → P3 → P2"
+          "text": "No deadlock exists, because P1 and P4 are not part of any cycle"
         },
         {
           "key": "C",
@@ -200,18 +206,20 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "explanationMarkdown": "Replacing each resource node with direct process-to-process edges gives:\n\n- From R1 (held by P2, requested by P1 and P3): P1 → P2, P3 → P2\n- From R2 (held by P3, requested by P2): P2 → P3\n- From R3 (held by P1, requested by P4): P4 → P1\n\nThis graph contains the cycle P2 → P3 → P2. Because every resource has a single instance, a cycle guarantees deadlock.\n\nA is false because a cycle anywhere in a single-instance wait-for graph means deadlock (and P1 and P4 are blocked behind the deadlocked processes anyway). C is wrong because there is no edge from P3 to P1. D is irrelevant: multiple processes may request the same single-instance resource.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q004",
+      "distractorRationales": {
+        "B": "A cycle anywhere (P2 ↔ P3) means deadlock with single-instance resources.",
+        "C": "R3 is held by P1 and requested by P4, giving P4 → P1, not P3 → P1.",
+        "D": "Multiple processes may contend for the same single-instance resource."
+      },
+      "trapTag": "single-instance-wfg-collapse",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-005",
@@ -243,27 +251,29 @@
         },
         {
           "key": "C",
-          "text": "Disallowed, because P already holds R3, which follows R2 in the ordering"
+          "text": "Disallowed, because circular-wait prevention requires all resources to be requested at once"
         },
         {
           "key": "D",
-          "text": "Disallowed, because circular-wait prevention requires all resources to be requested at once"
+          "text": "Disallowed, because P already holds R3, which follows R2 in the ordering"
         }
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "D"
         ]
       },
       "explanationMarkdown": "Under total ordering, once a process holds a resource of type R, it may subsequently request only resource types that *follow* R in the ordering. Because P already holds R3, requesting R2 violates the increasing order rule.\n\nA ignores R3. B ignores the ordering constraint altogether. D confuses circular-wait prevention with hold-and-wait prevention.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q005",
+      "distractorRationales": {
+        "A": "Ordering must exceed the *highest* held resource (R3), not just R1.",
+        "B": "Even unheld resources cannot be requested out of increasing order.",
+        "C": "Requesting all at once prevents hold and wait, not circular wait."
+      },
+      "trapTag": "total-ordering-violation-r3-to-r2",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-006",
@@ -308,14 +318,16 @@
         ]
       },
       "explanationMarkdown": "Forcing a process to give up held resources when a new request blocks directly breaks the **no pre-emption** condition. Its main drawback is that it pre-empts more often than necessary, and it works best when resource state can be saved and restored easily.\n\nA describes the all-at-once request strategy. C describes total resource ordering. D describes a condition that in general cannot be removed.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q006",
+      "distractorRationales": {
+        "A": "Requesting all resources at once prevents hold and wait, not forced release.",
+        "C": "Total ordering prevents circular wait and disallows incremental requests.",
+        "D": "Mutual exclusion generally cannot be removed for non-sharable devices."
+      },
+      "trapTag": "release-held-breaks-no-preemption",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-007",
@@ -360,14 +372,16 @@
         ]
       },
       "explanationMarkdown": "First compute Available ($V = R - \\sum A$) and Need ($C - A$):\n\n- $\\sum A = (7, 5, 4)$, so $V = (9, 6, 6) - (7, 5, 4) = (2, 1, 2)$.\n- Need: P1 = (2, 2, 1), P2 = (2, 1, 1), P3 = (2, 1, 2), P4 = (3, 2, 2).\n\nRun the safety algorithm with Work = (2, 1, 2):\n\n| Step | Check (Need ≤ Work) | Work after release |\n| --- | --- | --- |\n| P2 | (2, 1, 1) ≤ (2, 1, 2) | (2, 1, 2) + (3, 1, 2) = (5, 2, 4) |\n| P1 | (2, 2, 1) ≤ (5, 2, 4) | (5, 2, 4) + (2, 1, 1) = (7, 3, 5) |\n| P3 | (2, 1, 2) ≤ (7, 3, 5) | (7, 3, 5) + (1, 2, 0) = (8, 5, 5) |\n| P4 | (3, 2, 2) ≤ (8, 5, 5) | (8, 5, 5) + (1, 1, 1) = (9, 6, 6) |\n\nEvery process finishes, so ⟨P2, P1, P3, P4⟩ is a safe sequence (note that other safe sequences starting with P2 or P3 also exist).\n\nA fails at step 1 because P1 needs 2 units of R2 while only 1 is available. B fails at step 1 because P4 needs 3 units of R1 while only 2 are available.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q007",
+      "distractorRationales": {
+        "A": "At step 1, P1 needs `(2, 2, 1)` but Available is `(2, 1, 2)` (short on R2).",
+        "B": "At step 1, P4 needs `(3, 2, 2)` but Available is `(2, 1, 2)` (short on R1).",
+        "D": "The sequence `⟨P2, P1, P3, P4⟩` completes all four processes safely."
+      },
+      "trapTag": "banker-multi-instance-safe-seq",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-008",
@@ -387,23 +401,23 @@
       ],
       "includeInQuizScore": true,
       "estimatedSec": 90,
-      "stemMarkdown": "Starting from the state in Question 7 ($V = (2, 1, 2)$), suppose P1 submits the request `(1, 0, 1)`. What does the banker's resource-request algorithm do?",
+      "stemMarkdown": "A system has four processes and three resource types with total resources $R = (9, 6, 6)$ and available vector $V = (2, 1, 2)$:\n\n| Process | Claim (R1, R2, R3) | Allocation (R1, R2, R3) |\n| --- | --- | --- |\n| P1 | 4, 3, 2 | 2, 1, 1 |\n| P2 | 5, 2, 3 | 3, 1, 2 |\n| P3 | 3, 3, 2 | 1, 2, 0 |\n| P4 | 4, 3, 3 | 1, 1, 1 |\n\nSuppose P1 submits the request `(1, 0, 1)`. What does the banker's resource-request algorithm do?",
       "options": [
         {
           "key": "A",
-          "text": "Grant it immediately, because `Request ≤ Need` and `Request ≤ Available`"
+          "text": "Grant immediately; Request ≤ Need and ≤ Available"
         },
         {
           "key": "B",
-          "text": "Raise an error, because `Request` exceeds P1's remaining need"
+          "text": "Raise error; Request exceeds P1's remaining Need"
         },
         {
           "key": "C",
-          "text": "Make P1 wait and restore the old state, because granting it leaves the system unsafe"
+          "text": "Wait and roll back; resulting state is unsafe"
         },
         {
           "key": "D",
-          "text": "Grant it immediately, because P1's new need `(1, 2, 0)` is less than $R$"
+          "text": "Grant immediately; P1's new Need is less than R"
         }
       ],
       "answer": {
@@ -412,14 +426,16 @@
         ]
       },
       "explanationMarkdown": "Step through the resource-request algorithm:\n\n1. `Request ≤ Need₁`: (1, 0, 1) ≤ (2, 2, 1) — passes.\n2. `Request ≤ Available`: (1, 0, 1) ≤ (2, 1, 2) — passes.\n3. Pretend to allocate:\n   - Available′ = (2, 1, 2) − (1, 0, 1) = (1, 1, 1)\n   - Allocation′₁ = (2, 1, 1) + (1, 0, 1) = (3, 1, 2)\n   - Need′₁ = (2, 2, 1) − (1, 0, 1) = (1, 2, 0)\n4. Run the safety check with Work = (1, 1, 1):\n   - P1 needs (1, 2, 0) — blocked on R2 (2 > 1).\n   - P2 needs (2, 1, 1) — blocked on R1 (2 > 1).\n   - P3 needs (2, 1, 2) — blocked on R1 and R3.\n   - P4 needs (3, 2, 2) — blocked on all three.\n\nNo process can finish, so the resulting state is **unsafe**. The allocation is rolled back and P1 must wait.\n\nA skips step 4 (the safety check), which is the whole point of the banker's algorithm. B fails to compare against P1's actual Need of (2, 2, 1). D checks the wrong condition entirely.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q008",
+      "distractorRationales": {
+        "A": "Passing the Need and Available checks is not enough; safety must also pass.",
+        "B": "P1's Need is `(2, 2, 1)`, so `(1, 0, 1) ≤ (2, 2, 1)` is valid.",
+        "D": "Comparing Need to total `R` ignores resources allocated to other processes."
+      },
+      "trapTag": "banker-request-unsafe-rollback",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-009",
@@ -443,7 +459,7 @@
       "options": [
         {
           "key": "A",
-          "text": "(4, 1)"
+          "text": "(3, 1)"
         },
         {
           "key": "B",
@@ -451,7 +467,7 @@
         },
         {
           "key": "C",
-          "text": "(3, 1)"
+          "text": "(4, 1)"
         },
         {
           "key": "D",
@@ -460,18 +476,20 @@
       ],
       "answer": {
         "correctKeys": [
-          "C"
+          "A"
         ]
       },
       "explanationMarkdown": "Process initiation denial starts $P_{n+1}$ only if:\n\n$$R_j \\ge C_{(n+1)j} + \\sum_{i=1}^{n} C_{ij}, \\quad \\forall j$$\n\nCurrent claims sum to (4, 3) + (3, 4) = (7, 7), leaving headroom of (10, 8) − (7, 7) = (3, 1).\n\nOnly (3, 1) fits: (7, 7) + (3, 1) = (10, 8) ≤ (10, 8). A pushes R1 to 11, B pushes R2 to 9, and D exceeds both.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q009",
+      "distractorRationales": {
+        "C": "`(7, 7) + (4, 1) = (11, 8)`, exceeding total R1 capacity of `10`.",
+        "B": "`(7, 7) + (3, 2) = (10, 9)`, exceeding total R2 capacity of `8`.",
+        "D": "`(7, 7) + (4, 2) = (11, 9)`, exceeding both R1 and R2 totals."
+      },
+      "trapTag": "process-initiation-denial-bound",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-010",
@@ -495,35 +513,37 @@
       "options": [
         {
           "key": "A",
-          "text": "Grant R2 to P2, because R2 is currently free"
+          "text": "Grant R2 to P2 since R2 is currently free"
         },
         {
           "key": "B",
-          "text": "Deny the request, because assigning R2 to P2 creates a cycle (an unsafe state)"
+          "text": "Abort P2 because deadlock already exists"
         },
         {
           "key": "C",
-          "text": "Pre-empt R1 from P1 so P2 can finish"
+          "text": "Pre-empt R1 from P1 so P2 can complete"
         },
         {
           "key": "D",
-          "text": "Abort P2, because the claim edge indicates a deadlock already exists"
+          "text": "Deny request; assigning R2 creates a cycle"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "explanationMarkdown": "If R2 is assigned to P2, the graph contains the edges P2 → R1 (wait), R1 → P1 (assigned), P1 → R2 (claim), and R2 → P2 (assigned)—a cycle. Under claim-edge avoidance, a request is granted only if it does not form a cycle, because a cycle indicates an unsafe state.\n\nA ignores future requests represented by claim edges. C and D describe recovery actions, which avoidance does not need because it refuses the unsafe allocation beforehand.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q010",
+      "distractorRationales": {
+        "A": "Ignoring future claim edges allows an unsafe cycle to form.",
+        "C": "Avoidance prevents unsafe allocations rather than pre-empting running holders.",
+        "B": "A claim edge means *possible* future request, not an existing deadlock."
+      },
+      "trapTag": "claim-edge-cycle-denial",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-011",
@@ -551,11 +571,11 @@
         },
         {
           "key": "B",
-          "text": "P1 and P3"
+          "text": "P1, P3 and P4"
         },
         {
           "key": "C",
-          "text": "P1, P3 and P4"
+          "text": "P1 and P3"
         },
         {
           "key": "D",
@@ -564,18 +584,20 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "explanationMarkdown": "Trace the detection algorithm:\n\n1. Mark any process whose Allocation row is all zeros: **P4** is marked.\n2. Initialize $W = V = (1, 0, 1)$.\n3. Check unmarked processes for $Q_i \\le W$:\n   - P2 has $Q_2 = (1, 0, 0) \\le (1, 0, 1)$. Mark **P2** and set $W = (1, 0, 1) + (1, 0, 1) = (2, 0, 2)$.\n4. Check remaining unmarked processes (P1 and P3):\n   - P1 needs (1, 1, 1) — blocked on R2 (1 > 0).\n   - P3 needs (2, 1, 1) — blocked on R2 (1 > 0).\n5. No more processes can be marked. Terminate.\n\nThe unmarked processes—**P1 and P3**—are deadlocked.\n\nC forgets that P4 is marked (in fact, P4 has both an all-zero Allocation row and $Q_4 = (0, 0, 1) \\le (1, 0, 1)$). A assumes that any process finishing means no deadlock, which is false.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q011",
+      "distractorRationales": {
+        "A": "P2 and P4 finish, leaving `W = (2, 0, 2)`, which cannot satisfy P1 or P3.",
+        "B": "P4 has all-zero Allocation (and `Q4 ≤ V`), so P4 is marked, not deadlocked.",
+        "D": "P2 (`Q2 ≤ V`) and P4 (zero Allocation) both finish and are marked."
+      },
+      "trapTag": "multi-instance-detection-zero-alloc",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     },
     {
       "id": "os-deadlocks-med-012",
@@ -600,19 +622,19 @@
       "options": [
         {
           "key": "A",
-          "text": "Detection compares current requests ($Q$) with available resources, whereas the safety algorithm compares maximum remaining needs (Claim − Allocation) with available resources"
+          "text": "Detection checks `Q`; safety checks `Claim − Alloc`"
         },
         {
           "key": "B",
-          "text": "Detection works only for single-instance resources, whereas the safety algorithm works for multiple instances"
+          "text": "Detection handles 1 instance; safety handles many"
         },
         {
           "key": "C",
-          "text": "Detection aborts processes during the check itself, whereas the safety algorithm only marks them"
+          "text": "Detection aborts during scan; safety only marks"
         },
         {
           "key": "D",
-          "text": "The safety algorithm ignores the Allocation matrix, whereas detection adds Allocation to Work"
+          "text": "Safety ignores Allocation; detection adds it"
         }
       ],
       "answer": {
@@ -621,14 +643,16 @@
         ]
       },
       "explanationMarkdown": "Both algorithms maintain a work vector and repeatedly find a process whose vector is ≤ Work, then add that process's Allocation back to Work. The difference is what they compare against Work: detection checks actual **current requests** ($Q$), while the safety algorithm checks **maximum remaining needs** (Claim − Allocation).\n\nB is false because the wait-for graph is for single-instance resources, while the matrix algorithm handles multiple instances. C and D are both false: neither algorithm aborts processes during the check, and both add Allocation to Work when a process can finish.",
-      "distractorRationales": {},
-      "trapTag": "legacy-deadlocks-q012",
+      "distractorRationales": {
+        "B": "The matrix detection algorithm handles multiple instances per resource.",
+        "C": "Neither algorithm aborts processes during the marking/safety scan.",
+        "D": "Both algorithms add a finished process's Allocation back to `Work`."
+      },
+      "trapTag": "detection-q-vs-banker-need",
       "tags": [
-        "deadlocks",
-        "legacy-medium"
+        "deadlocks"
       ],
-      "status": "IN_REVIEW",
-      "legacyImport": true
+      "status": "IN_REVIEW"
     }
   ]
 }

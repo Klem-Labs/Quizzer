@@ -4,60 +4,6 @@
   "topic": "synchronization",
   "questions": [
     {
-      "id": "os-synchronization-prac-001",
-      "type": "MCQ_SINGLE",
-      "difficulty": "EASY",
-      "yieldTier": "P0",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/synchronization/concurrency-and-race-conditions.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 60,
-      "stemMarkdown": "Two threads update the same counter without any protection, and the final value differs from run to run. What is this called?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Busy waiting"
-        },
-        {
-          "key": "B",
-          "text": "Starvation"
-        },
-        {
-          "key": "C",
-          "text": "A deadlock"
-        },
-        {
-          "key": "D",
-          "text": "A race condition"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "Neither thread is looping while it waits for a condition.",
-        "B": "Both threads run, so neither is overlooked.",
-        "C": "In a deadlock the threads would stop making progress."
-      },
-      "explanationMarkdown": "In a race condition the result depends on the relative timing of processes or threads that read and write shared data.",
-      "trapTag": "race-definition",
-      "tags": [
-        "synchronization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
       "id": "os-synchronization-prac-002",
       "type": "NUMERICAL",
       "difficulty": "MEDIUM",
@@ -167,7 +113,7 @@
       "options": [
         {
           "key": "A",
-          "text": "Three processes are blocked on it"
+          "text": "Three more processes can enter without blocking"
         },
         {
           "key": "B",
@@ -175,7 +121,7 @@
         },
         {
           "key": "C",
-          "text": "Three more processes can enter without blocking"
+          "text": "Three processes are blocked on it"
         },
         {
           "key": "D",
@@ -184,12 +130,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "The count of those inside cannot be read from a negative value.",
-        "C": "That would be the meaning of +3.",
+        "A": "That would be the meaning of +3.",
         "D": "A semaphore must start with a non-negative value."
       },
       "explanationMarkdown": "When the value is negative, its magnitude is the number of processes that wait to be unblocked.",
@@ -250,30 +196,30 @@
       "options": [
         {
           "key": "A",
-          "text": "When the waiting process must be served in FIFO order"
+          "text": "Waiters must be served strictly in FIFO order"
         },
         {
           "key": "B",
-          "text": "On a multiprocessor, when the lock is held for a very short time"
+          "text": "Waiters must never consume CPU cycles"
         },
         {
           "key": "C",
-          "text": "On a uniprocessor, when the lock is held for a long time"
+          "text": "Uniprocessor with long lock hold times"
         },
         {
           "key": "D",
-          "text": "When waiting processes should not use the CPU"
+          "text": "Multiprocessor with very short lock hold times"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "D"
         ]
       },
       "distractorRationales": {
         "A": "A simple spinlock gives no order at all.",
         "C": "The waiting process uses the CPU that the holder needs.",
-        "D": "A spinlock keeps using the CPU while it waits."
+        "B": "A spinlock keeps using the CPU while it waits."
       },
       "explanationMarkdown": "Blocking costs two process switches. If the lock is released within a few instructions by another processor, spinning is cheaper.",
       "trapTag": "spinlock-vs-blocking",
@@ -304,141 +250,33 @@
       "options": [
         {
           "key": "A",
-          "text": "Nothing, because the two calls still balance"
+          "text": "Two processes can enter the CS together"
         },
         {
           "key": "B",
-          "text": "Two processes can be in their critical sections at the same time"
+          "text": "Nothing fails; wait and signal still balance"
         },
         {
           "key": "C",
-          "text": "All processes block on their first operation"
+          "text": "Every process blocks on its very first call"
         },
         {
           "key": "D",
-          "text": "`S` becomes −1 immediately"
+          "text": "Semaphore `S` drops to −1 right away"
         }
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "A"
         ]
       },
       "distractorRationales": {
-        "A": "The order matters. The section is no longer protected.",
+        "B": "The order matters. The section is no longer protected.",
         "C": "The faulty process increments `S`, which lets more processes in.",
         "D": "The first operation of the faulty process increases `S`."
       },
       "explanationMarkdown": "The signal raises `S` to 2 or lets a waiting process in, so mutual exclusion is broken.",
       "trapTag": "swapped-wait-signal",
-      "tags": [
-        "synchronization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-synchronization-prac-008",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P0",
-      "interviewStyle": "SCENARIO_DEBUG",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/synchronization/producer-consumer.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "In the bounded buffer solution, the producer calls `semwait(S)` first and `semwait(e)` second, where `S` is the mutex and `e` counts empty slots. What can happen when the buffer is full?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The consumer reads from an empty buffer"
-        },
-        {
-          "key": "B",
-          "text": "The producer overwrites an item"
-        },
-        {
-          "key": "C",
-          "text": "Two producers enter the critical section together"
-        },
-        {
-          "key": "D",
-          "text": "The producer blocks while holding `S`, so the consumer cannot remove an item"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "The buffer is full, and `n` protects against reading an empty one.",
-        "B": "It blocks on `e` before it writes.",
-        "C": "`S` still allows only one process at a time."
-      },
-      "explanationMarkdown": "The consumer needs `S` to take an item and signal `e`. Both processes wait for each other, which is a deadlock. The wait on `e` must come first.",
-      "trapTag": "producer-order",
-      "tags": [
-        "synchronization"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-synchronization-prac-009",
-      "type": "MCQ_SINGLE",
-      "difficulty": "MEDIUM",
-      "yieldTier": "P1",
-      "interviewStyle": "FUNDAMENTALS",
-      "tracks": [
-        "SERVICE_OA",
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/synchronization/monitors.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 90,
-      "stemMarkdown": "A process calls `csignal(c)` in a monitor when no process waits on `c`. How does this differ from `semsignal(s)` with no waiting process?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Both have no effect"
-        },
-        {
-          "key": "B",
-          "text": "Both are remembered for the next waiter"
-        },
-        {
-          "key": "C",
-          "text": "`csignal` blocks the caller, while `semsignal` returns"
-        },
-        {
-          "key": "D",
-          "text": "`csignal` has no effect, while `semsignal` increases the value of the semaphore"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "D"
-        ]
-      },
-      "distractorRationales": {
-        "A": "`semsignal` always increments the value.",
-        "B": "Only the semaphore remembers the signal.",
-        "C": "The definition says that `csignal` does nothing if no process waits."
-      },
-      "explanationMarkdown": "A condition variable has no value. A signal that no one waits for is lost.",
-      "trapTag": "csignal-vs-semsignal",
       "tags": [
         "synchronization"
       ],
@@ -466,29 +304,29 @@
       "options": [
         {
           "key": "A",
-          "text": "Processes on the other processors keep running and can enter the critical section"
+          "text": "CPUs cannot disable interrupts in SMP"
         },
         {
           "key": "B",
-          "text": "The critical section would run in user mode"
+          "text": "The CS would drop back into user mode"
         },
         {
           "key": "C",
-          "text": "Interrupts cannot be disabled on a multiprocessor"
+          "text": "Other CPUs keep running and enter the CS"
         },
         {
           "key": "D",
-          "text": "It causes a deadlock between the processors"
+          "text": "It deadlocks all processors immediately"
         }
       ],
       "answer": {
         "correctKeys": [
-          "A"
+          "C"
         ]
       },
       "distractorRationales": {
         "B": "The mode has nothing to do with the problem.",
-        "C": "They can, but only on the processor that runs the instruction.",
+        "A": "They can, but only on the processor that runs the instruction.",
         "D": "The problem is that nothing stops the others, not that they stop."
       },
       "explanationMarkdown": "Disabling interrupts only stops the current processor from switching to another process.",
@@ -575,19 +413,19 @@
       "options": [
         {
           "key": "A",
-          "text": "It gives writers a chance to enter between readers"
+          "text": "It lets writers slip in between readers"
         },
         {
           "key": "B",
-          "text": "One wait is enough to keep writers out while any reader is reading"
+          "text": "One wait locks writers while readers stay"
         },
         {
           "key": "C",
-          "text": "Later readers must wait until the first one finishes"
+          "text": "Later readers must wait for reader 1"
         },
         {
           "key": "D",
-          "text": "The other readers do not need to be counted"
+          "text": "Later readers skip updating the counter"
         }
       ],
       "answer": {
@@ -657,6 +495,1487 @@
       },
       "explanationMarkdown": "Both correct changes make a circular wait impossible. With four at the table someone can always get two forks, and mixing the order breaks the circle.",
       "trapTag": "philosopher-fixes",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does concurrent execution on a **multiprocessor** differ from concurrency on a **uniprocessor**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multiprocessors only interleave; race conditions disappear"
+        },
+        {
+          "key": "B",
+          "text": "Multiprocessors can both interleave and overlap execution"
+        },
+        {
+          "key": "C",
+          "text": "Uniprocessors overlap instructions across two pipelines"
+        },
+        {
+          "key": "D",
+          "text": "Only multiprocessors need PCBs to track running processes"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Multiprocessors overlap processes in parallel, and races still occur.",
+        "C": "A single processor interleaves processes over time rather than overlapping them.",
+        "D": "Both uniprocessor and multiprocessor OSes maintain PCBs."
+      },
+      "explanationMarkdown": "Single processors **interleave** processes in time; multiprocessors can both **interleave** and **overlap** them simultaneously.",
+      "trapTag": "interleave-vs-overlap",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Process P is runnable and able to proceed, yet the scheduler overlooks it indefinitely while other processes keep running. What is this condition?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deadlock"
+        },
+        {
+          "key": "B",
+          "text": "Mutual exclusion"
+        },
+        {
+          "key": "C",
+          "text": "Starvation"
+        },
+        {
+          "key": "D",
+          "text": "Race condition"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "In deadlock, processes wait on each other and none can proceed.",
+        "B": "Mutual exclusion is the safety requirement keeping one process in a CS.",
+        "D": "A race condition produces timing-dependent incorrect results."
+      },
+      "explanationMarkdown": "**Starvation** occurs when a runnable process is indefinitely overlooked by the scheduler despite being able to proceed.",
+      "trapTag": "starvation-definition",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/process-interaction.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Two processes exchange messages directly and share no variables or memory. Which control problem from shared-memory cooperation does **not** apply here?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data coherence"
+        },
+        {
+          "key": "B",
+          "text": "Deadlock"
+        },
+        {
+          "key": "C",
+          "text": "Starvation"
+        },
+        {
+          "key": "D",
+          "text": "Blocking receive"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Direct communication can still deadlock if both call blocking receive.",
+        "C": "A communicating process can still starve waiting on messages.",
+        "D": "Blocking receive is a message-passing primitive, not excluded here."
+      },
+      "explanationMarkdown": "Cooperation by communication avoids **mutual exclusion** and **data coherence** problems because no memory is shared; deadlock and starvation remain possible.",
+      "trapTag": "communication-no-data-coherence",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/process-interaction.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Two processes compete for exclusive access to a single non-sharable printer. What is the **printer** itself called, as distinct from the code that drives it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Critical section"
+        },
+        {
+          "key": "B",
+          "text": "Condition variable"
+        },
+        {
+          "key": "C",
+          "text": "Remainder section"
+        },
+        {
+          "key": "D",
+          "text": "Critical resource"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "The critical section is the *code* that uses the shared resource.",
+        "B": "A condition variable is a monitor synchronization primitive.",
+        "C": "The remainder section is code outside the critical section."
+      },
+      "explanationMarkdown": "The non-sharable resource (e.g., printer) is the **critical resource**; the code accessing it is the **critical section**.",
+      "trapTag": "critical-resource-vs-section",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/critical-section.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In the formal definition of the **progress** requirement for a critical section, which processes may participate in deciding who enters next when the section is free?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only processes not in their remainder sections"
+        },
+        {
+          "key": "B",
+          "text": "Only processes running in their remainder sections"
+        },
+        {
+          "key": "C",
+          "text": "All processes, including terminated ones"
+        },
+        {
+          "key": "D",
+          "text": "Only the process with the smallest PID"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Processes in their remainder sections do not want to enter the CS.",
+        "C": "Terminated or uninterested processes must not block or postpone entry.",
+        "D": "Progress places no fixed PID rule on selection."
+      },
+      "explanationMarkdown": "Progress states that when the CS is free, only processes **not in their remainder sections** may participate in deciding who enters next, without indefinite postponement.",
+      "trapTag": "progress-remainder-section-rule",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "How does the integer value of a **spinlock** differ from that of a **blocking counting semaphore** when 3 processes are waiting to enter?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Spinlock is −3; blocking semaphore is 0"
+        },
+        {
+          "key": "B",
+          "text": "Spinlock is 0; blocking semaphore is −3"
+        },
+        {
+          "key": "C",
+          "text": "Both hold −3 while waiters block in RAM"
+        },
+        {
+          "key": "D",
+          "text": "Both hold +3 until all waiters finish"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This swaps spinlocks (minimum 0) with blocking semaphores (negative).",
+        "C": "Spinlocks loop while `S <= 0` and only decrement after exiting the loop.",
+        "D": "Positive values indicate remaining non-blocking permits, not waiters."
+      },
+      "explanationMarkdown": "A spinlock's value never drops below `0` because waiters spin before decrementing. A blocking counting semaphore decrements first, reaching `-3` for 3 waiters.",
+      "trapTag": "spinlock-zero-vs-blocking-negative",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-020",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/producer-consumer.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "A bounded buffer holds `10` slots using semaphores `S` (mutex), `n` (filled items), and `e` (empty slots). What must their initial values `(S, n, e)` be?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`(1, 10, 0)`"
+        },
+        {
+          "key": "B",
+          "text": "`(0, 0, 10)`"
+        },
+        {
+          "key": "C",
+          "text": "`(1, 0, 10)`"
+        },
+        {
+          "key": "D",
+          "text": "`(1, 10, 10)`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "An initially empty buffer has 0 filled items and 10 empty slots, not vice versa.",
+        "B": "Initializing mutex `S = 0` deadlocks the very first buffer access.",
+        "D": "Setting `n = 10` lets consumers read 10 nonexistent items from an empty buffer."
+      },
+      "explanationMarkdown": "Initially the buffer is unlocked (`S = 1`), contains `0` items (`n = 0`), and has all `10` slots free (`e = 10`).",
+      "trapTag": "bounded-buffer-init-values",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/message-passing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In **indirect** message passing, many senders send messages to a single receiver through a shared queue. What is this queue called in OS terminology?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Monitor entry"
+        },
+        {
+          "key": "B",
+          "text": "Critical section"
+        },
+        {
+          "key": "C",
+          "text": "PCB slot"
+        },
+        {
+          "key": "D",
+          "text": "Mailbox (port)"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "A monitor entry queue holds processes waiting to run monitor procedures.",
+        "B": "A critical section is a code block accessing shared state.",
+        "C": "A PCB slot stores process metadata, not IPC message queues."
+      },
+      "explanationMarkdown": "Indirect addressing sends messages through a **mailbox**; in the many-to-one case, a mailbox is commonly called a **port**.",
+      "trapTag": "mailbox-port-many-to-one",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-022",
+      "type": "CODE_OUTPUT",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/hardware-mutual-exclusion.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "language": "c",
+      "stemMarkdown": "`exchange(int *reg, int *mem)` atomically swaps `*reg` and `*mem`. Two threads run this entry snippet on shared `S = 0`:\n\n```c\nint k1 = 1, k2 = 1;\nexchange(&k1, &S);  // Thread 1 runs first\nexchange(&k2, &S);  // Thread 2 runs second\nprintf(\"%d %d %d\\n\", k1, k2, S);\n```\n\nWhat is printed?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`0 1 1`"
+        },
+        {
+          "key": "B",
+          "text": "`1 0 1`"
+        },
+        {
+          "key": "C",
+          "text": "`0 0 1`"
+        },
+        {
+          "key": "D",
+          "text": "`0 1 0`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Thread 1 runs first and claims the `0` from `S`, not Thread 2.",
+        "C": "Only one thread can receive the single `0` token; the other gets `1`.",
+        "D": "After Thread 1 puts `1` into `S`, Thread 2 swaps `1` with `1`, leaving `S = 1`."
+      },
+      "explanationMarkdown": "Initially `S=0, k1=1, k2=1`. Thread 1 swaps → `k1=0, S=1` (enters CS). Thread 2 swaps → `k2=1, S=1` (keeps spinning). Prints `0 1 1`.",
+      "trapTag": "exchange-atomic-trace",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/hardware-mutual-exclusion.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "On a **uniprocessor**, disabling interrupts around a critical section guarantees mutual exclusion. What is its main performance downside even with only one CPU?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It forces every waiting process to spin on a hardware lock"
+        },
+        {
+          "key": "B",
+          "text": "It limits process interleaving and can degrade efficiency"
+        },
+        {
+          "key": "C",
+          "text": "It fails to block clock interrupts on a single CPU"
+        },
+        {
+          "key": "D",
+          "text": "It requires user programs to own separate address spaces"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "With interrupts disabled on 1 CPU, no other process runs to spin.",
+        "C": "Interrupt disabling works precisely by masking interrupts on that CPU.",
+        "D": "Mutual exclusion via interrupt disabling does not alter address spaces."
+      },
+      "explanationMarkdown": "Disabling interrupts prevents the processor from interleaving other ready processes or handling events while the CS executes, degrading responsiveness and efficiency.",
+      "trapTag": "interrupt-disable-uniprocessor-cost",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-024",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Consider the atomic spinlock semaphore:\n\n```c\nwait(S)   { while (S <= 0) ; S--; }\nsignal(S) { S++; }\n```\n\nWhich critical-section requirements does this spinlock satisfy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mutual exclusion only"
+        },
+        {
+          "key": "B",
+          "text": "Mutual exclusion and bounded waiting only"
+        },
+        {
+          "key": "C",
+          "text": "Mutual exclusion and progress, not bounded waiting"
+        },
+        {
+          "key": "D",
+          "text": "Mutual exclusion, progress, and bounded waiting"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "When `S` returns to `1`, some spinning waiter enters immediately (progress holds).",
+        "B": "Selection among spinning waiters is arbitrary, so bounded waiting fails.",
+        "D": "Without a FIFO queue, a waiter may lose arbitrarily often and starve."
+      },
+      "explanationMarkdown": "Atomic `wait` enforces mutual exclusion and immediate entry when free (progress), but arbitrary selection among spinners violates **bounded waiting**.",
+      "trapTag": "spinlock-cs-requirements",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-025",
+      "type": "NUMERICAL",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "A strong (FIFO) blocking counting semaphore starts at `S = 2`. After `5` `semwait(S)` calls and `2` `semsignal(S)` calls have completed their atomic updates, how many processes remain **blocked** on `S`?",
+      "answer": {
+        "numericValue": 1,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "`S = 2 - 5 + 2 = -1`. Because `S` is negative, `|S| = 1` process remains blocked in `S`'s FIFO queue.",
+      "trapTag": "semaphore-blocked-count-calc",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-026",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/readers-writers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the **writers-priority** solution to readers/writers, once a writer is waiting, no new readers are admitted. Which starvation risk results?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only writers can starve while readers keep arriving"
+        },
+        {
+          "key": "B",
+          "text": "Neither readers nor writers can ever starve"
+        },
+        {
+          "key": "C",
+          "text": "Two writers can starve while writing concurrently"
+        },
+        {
+          "key": "D",
+          "text": "Readers can starve if writers keep arriving continuously"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Writer starvation happens under *readers*-priority, not writers-priority.",
+        "B": "Strict priority for either group allows indefinite delay of the other.",
+        "C": "Writers require exclusive access and never write concurrently."
+      },
+      "explanationMarkdown": "Readers-priority can starve **writers**; writers-priority blocks new readers whenever a writer waits, so continuous writers can starve **readers**.",
+      "trapTag": "writers-priority-reader-starve",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-027",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/producer-consumer.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the infinite-buffer producer–consumer solution using only binary semaphore `S = 1` and consumer loop `while (in <= out);`, what problem occurs when the producer is slow?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The consumer busy-waits, wasting CPU cycles"
+        },
+        {
+          "key": "B",
+          "text": "The buffer overflows immediately on empty reads"
+        },
+        {
+          "key": "C",
+          "text": "Both processes deadlock permanently on `S`"
+        },
+        {
+          "key": "D",
+          "text": "The producer is blocked by the consumer forever"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "An infinite buffer cannot overflow, and the loop prevents empty reads.",
+        "C": "The consumer checks `in <= out` *before* acquiring `S`, so no deadlock occurs.",
+        "D": "The producer never waits on `in <= out` and stays unblocked."
+      },
+      "explanationMarkdown": "With only binary semaphore `S`, the consumer spins on `while (in <= out);`. Adding counting semaphore `n` (items) lets it block instead of busy-waiting.",
+      "trapTag": "infinite-buffer-binary-busywait",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-028",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/producer-consumer.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the bounded-buffer solution, the consumer keeps `semwait(n); semwait(S);` in the right order, but **swaps its two signals** to `semsignal(e); semsignal(S);`. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deadlock occurs whenever the buffer becomes full"
+        },
+        {
+          "key": "B",
+          "text": "It stays correct; swapping `semsignal` order cannot deadlock"
+        },
+        {
+          "key": "C",
+          "text": "Buffer underflow occurs when two consumers overlap"
+        },
+        {
+          "key": "D",
+          "text": "Mutual exclusion breaks on `b[out]` immediately"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Signals never block, so reversing them cannot introduce a circular wait.",
+        "C": "`semwait(n)` still guards item count before accessing the buffer.",
+        "D": "`b[out]` and `out` are already finished before either `semsignal` runs."
+      },
+      "explanationMarkdown": "Wait order is critical (holding `S` before `e`/`n` deadlocks), whereas `semsignal` never blocks, so swapping `semsignal(e)` and `semsignal(S)` preserves correctness.",
+      "trapTag": "producer-consumer-signal-order-safe",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-029",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/dining-philosophers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "In the 5-philosopher problem, philosophers 0–3 pick up their left fork first, while philosopher 4 picks up their **right** fork first. Which deadlock condition does this directly break?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mutual exclusion on individual forks"
+        },
+        {
+          "key": "B",
+          "text": "Hold and wait between fork grabs"
+        },
+        {
+          "key": "C",
+          "text": "Circular wait around the table"
+        },
+        {
+          "key": "D",
+          "text": "No pre-emption of held forks"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Each fork is still held by at most one philosopher at a time.",
+        "B": "Philosophers still hold one fork while waiting for the second.",
+        "D": "Forks are never forcibly taken away from a philosopher."
+      },
+      "explanationMarkdown": "Reversing one philosopher's acquisition order imposes an asymmetry that eliminates the cycle of waiting around the table (**circular wait**).",
+      "trapTag": "philosopher-asymmetric-breaks-cycle",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-030",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/monitors.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Process P is active inside a monitor and calls `cwait(c)`. What must happen to the monitor's mutual exclusion lock so that another process can later call `csignal(c)`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "P suspends on `c` and releases the monitor"
+        },
+        {
+          "key": "B",
+          "text": "P holds the monitor until `csignal(c)` interrupts it"
+        },
+        {
+          "key": "C",
+          "text": "Two processes share the monitor entry queue at once"
+        },
+        {
+          "key": "D",
+          "text": "The OS moves `c` outside the monitor for global use"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "If P kept the monitor lock, no other process could enter to call `csignal(c)`.",
+        "C": "Only one process may actively execute inside a monitor at a time.",
+        "D": "Condition variables are accessible only inside their enclosing monitor."
+      },
+      "explanationMarkdown": "`cwait(c)` always suspends the caller on condition `c`'s queue and releases the monitor so another process can enter and eventually invoke `csignal(c)`.",
+      "trapTag": "monitor-cwait-releases-lock",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-031",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/message-passing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Which send/receive synchronization pair is called a **rendezvous**, giving the tightest synchronization between sender and receiver?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Non-blocking send and non-blocking receive"
+        },
+        {
+          "key": "B",
+          "text": "Non-blocking send and blocking receive"
+        },
+        {
+          "key": "C",
+          "text": "Blocking send and non-blocking receive"
+        },
+        {
+          "key": "D",
+          "text": "Blocking send and blocking receive"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Neither side waits, giving no synchronization handshake.",
+        "B": "The sender continues immediately without waiting for message receipt.",
+        "C": "A non-blocking receive may abort immediately when no message is waiting."
+      },
+      "explanationMarkdown": "With **blocking send and blocking receive**, both sender and receiver meet at the exchange point—a **rendezvous**.",
+      "trapTag": "message-passing-rendezvous",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-032",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/hardware-mutual-exclusion.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "On a **uniprocessor** with strict pre-emptive priority scheduling (no aging), low-priority process `L` enters a critical section guarded by a `compare_and_swap` spinlock `S = 0` (setting `S = 1`). Before `L` exits, high-priority process `H` arrives, pre-empts `L`, and spins on `while (compare_and_swap(&S, 0, 1) == 1);`. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CAS fails cleanly and yields the CPU back to `L`"
+        },
+        {
+          "key": "B",
+          "text": "Deadlock: `H` spins forever, starving `L` of the CPU"
+        },
+        {
+          "key": "C",
+          "text": "`H` breaks mutual exclusion after one spin cycle"
+        },
+        {
+          "key": "D",
+          "text": "Only `L` blocks; `H` enters after `L` times out"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Spinlocks busy-wait on the CPU instead of yielding to lower-priority tasks.",
+        "C": "CAS stays atomic and keeps returning `1`, so `H` never enters the CS.",
+        "D": "`L` is ready (not blocked), and `H` never yields, so `L` can never run to unlock."
+      },
+      "explanationMarkdown": "Because `H` outranks `L` and busy-waits instead of blocking, `H` monopolizes the single CPU while `L` waits to run and reset `S = 0`—a classic priority-inversion deadlock.",
+      "trapTag": "priority-inversion-spinlock-deadlock",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-033",
+      "type": "CODE_OUTPUT",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/concurrency-and-race-conditions.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "language": "c",
+      "stemMarkdown": "Shared integer `x` starts at `0`. Two threads run concurrently without locks, and each iteration's `x++` compiles to three separate atomic steps: `LOAD r, x`, `ADD r, 1`, `STORE x, r`.\n\n```c\nfor (int i = 0; i < 2; i++) {\n    x++;  // LOAD, ADD, STORE (not fused)\n}\n```\n\nWhat are the **minimum** and **maximum** possible final values of `x`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Minimum `1`, maximum `4`"
+        },
+        {
+          "key": "B",
+          "text": "Minimum `2`, maximum `3`"
+        },
+        {
+          "key": "C",
+          "text": "Minimum `2`, maximum `4`"
+        },
+        {
+          "key": "D",
+          "text": "Minimum `0`, maximum `4`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`1` is impossible: the thread storing last must have read at least `1` after its own first store.",
+        "B": "Serial execution yields `4`, so `3` is not the maximum.",
+        "D": "Both threads execute `ADD` to at least `1`, so `0` cannot be written."
+      },
+      "explanationMarkdown": "Max is `4` (serial). Min is `2`: T1 loads `0`; T2 completes iter 1 (`x=1`) and loads `1` for iter 2; T1 stores `1` and runs iter 2 (`x=2`); T2 stores `1+1 = 2`. Final `x` cannot drop below `2`.",
+      "trapTag": "two-threads-two-increments-minmax",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-034",
+      "type": "SCENARIO_DEBUG",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A developer implements a spinlock `wait(S)` **without** atomicity:\n\n```c\nwhile (S <= 0) ;\nS--;\n```\n\nInitially `S = 1`. Thread T1 runs on CPU 1 and Thread T2 runs on CPU 2. T1 finishes the `while` loop when `S == 1` and pauses right before `S--`. Meanwhile T2 runs the entire `wait(S)` and enters the CS; then T1 resumes and executes `S--`. What state results?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Only T2 enters CS; T1 blocks at `S = -1`"
+        },
+        {
+          "key": "B",
+          "text": "Both T1 and T2 are in CS, and `S = -1`"
+        },
+        {
+          "key": "C",
+          "text": "Both T1 and T2 deadlock waiting for `S = 1`"
+        },
+        {
+          "key": "D",
+          "text": "Both T1 and T2 are in CS, and `S = 0`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "T1 already passed `while (S <= 0)`, so it never re-checks `S`.",
+        "C": "Neither thread is stuck in the `while` loop anymore.",
+        "D": "Both threads execute `S--` starting from `1`, so `S` becomes `1 - 2 = -1`, not `0`."
+      },
+      "explanationMarkdown": "Because testing `S <= 0` and decrementing `S` are not atomic, both threads pass the loop when `S == 1`, both decrement `S` (giving `S = -1`), and both enter the critical section together.",
+      "trapTag": "nonatomic-spinlock-check-then-dec",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-035",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/readers-writers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "In the readers-priority entry code, a bug moves `if (Num == 1) semwait(S);` **after** `semsignal(x)`:\n\n```c\nsemwait(x);\nNum = Num + 1;\nsemsignal(x);\nif (Num == 1) semwait(S);\nreadunit();\n```\n\nInitially `Num = 0, S = 1, x = 1`. R1 increments `Num` to `1`, releases `x`, and pauses before `if (Num == 1)`. What failure can occur next?",
+      "options": [
+        {
+          "key": "A",
+          "text": "R2 reads `Num == 2`, skips `S`, and reads alongside a writer"
+        },
+        {
+          "key": "B",
+          "text": "R2 blocks forever on `x` because R1 never signaled `x`"
+        },
+        {
+          "key": "C",
+          "text": "Two writers acquire `S` simultaneously during `readunit()`"
+        },
+        {
+          "key": "D",
+          "text": "Readers lose concurrency because every reader waits on `S`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "R1 already called `semsignal(x)` before pausing, so R2 acquires `x` cleanly.",
+        "C": "Writers still contend for `S = 1` against each other, preventing two writers.",
+        "D": "R2 skips `semwait(S)` altogether; the bug lets reading overlap writing."
+      },
+      "explanationMarkdown": "R2 sees `Num == 2`, skips `semwait(S)`, and enters `readunit()`. Meanwhile a writer can call `semwait(S)` (since R1 paused before locking `S`) and write while R2 reads—breaking mutual exclusion.",
+      "trapTag": "readers-writers-entry-outside-x",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-036",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/readers-writers.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 135,
+      "stemMarkdown": "In the readers-priority exit code, a bug moves `if (Num == 0) semsignal(S);` **after** `semsignal(x)`:\n\n```c\nsemwait(x); Num = Num - 1; semsignal(x);\nif (Num == 0) semsignal(S);\n```\n\nR1 is the sole reader (`Num = 1, S = 0`), and Writer W blocks on `S`. R1 sets `Num = 0`, calls `semsignal(x)`, and pauses. Next, R2 enters (holds `x`, sets `Num = 1`, and blocks on `semwait(S)` behind W). Then R1 resumes. What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "R1 sees `Num == 0` and immediately wakes Writer W"
+        },
+        {
+          "key": "B",
+          "text": "R1 sees `Num == 1`, skips `semsignal(S)`: permanent deadlock"
+        },
+        {
+          "key": "C",
+          "text": "W runs concurrently with R2 because `S` is released"
+        },
+        {
+          "key": "D",
+          "text": "R2 reads immediately while W stays blocked on `S`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "R2 already incremented global `Num` back to `1` before R1 resumed.",
+        "C": "Nobody signals `S`, so neither W nor R2 is woken.",
+        "D": "R2 checked `Num == 1` and blocked on `S` (while still holding `x`)."
+      },
+      "explanationMarkdown": "When R1 resumes, `Num` is `1`, so R1 skips `semsignal(S)` and exits. Now W and R2 block on `S`, R2 still holds `x`, future readers block on `x`, and no thread can ever signal `S` → permanent deadlock.",
+      "trapTag": "readers-writers-exit-outside-x-deadlock",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-037",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/dining-philosophers.md",
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "For `5` dining philosophers and `5` forks using `wait(room)` before picking left then right fork, compare **(I)** `room = 5` with strong FIFO semaphores vs **(II)** `room = 4` with **weak** (non-FIFO) semaphores.",
+      "options": [
+        {
+          "key": "A",
+          "text": "(I) is deadlock-free; (II) can deadlock"
+        },
+        {
+          "key": "B",
+          "text": "Both (I) and (II) are deadlock-free and starvation-free"
+        },
+        {
+          "key": "C",
+          "text": "(I) can deadlock; (II) is deadlock-free but may starve"
+        },
+        {
+          "key": "D",
+          "text": "Both (I) and (II) can deadlock under simultaneous hunger"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "With `room = 5`, all 5 can grab their left fork and deadlock.",
+        "B": "Weak semaphores lack fairness, so starvation remains possible in (II).",
+        "D": "With `room = 4`, at most 4 compete for 5 forks, so deadlock is impossible."
+      },
+      "explanationMarkdown": "`room = 5` allows all 5 to hold one fork each (deadlock possible). `room = 4` guarantees deadlock freedom by pigeonhole, yet without strong (FIFO) queues an individual philosopher can still starve.",
+      "trapTag": "philosophers-room-5-vs-weak-sem",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-038",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/producer-consumer.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "In a bounded buffer of size `4`, the **producer** is correct (`semwait(e); semwait(S); ...`), but the **consumer** swaps its waits to `semwait(S); semwait(n);`. Starting from an **empty** buffer (`S = 1, n = 0, e = 4`), the consumer runs first and the producer arrives second. What are the final values of `(S, n, e)` once both block?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`S = -1, n = -1, e = 3`"
+        },
+        {
+          "key": "B",
+          "text": "`S = 0, n = -1, e = 3`"
+        },
+        {
+          "key": "C",
+          "text": "`S = -1, n = 0, e = 3`"
+        },
+        {
+          "key": "D",
+          "text": "`S = 1, n = -1, e = 4`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This forgets that the producer also decrements `S` to `-1` when blocking on it.",
+        "C": "This forgets that the consumer decremented `n` from `0` to `-1` when blocking.",
+        "D": "Neither process releases `S` or `e` before blocking."
+      },
+      "explanationMarkdown": "Consumer: `semwait(S)` (`S: 1→0`), `semwait(n)` (`n: 0→-1`, blocks). Producer: `semwait(e)` (`e: 4→3`), `semwait(S)` (`S: 0→-1`, blocks). Deadlocked state: `S=-1, n=-1, e=3`.",
+      "trapTag": "consumer-swapped-wait-sem-state",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-039",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/monitors.md",
+        "notes/os/synchronization/semaphores.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Inside monitor `M`, procedure `foo()` executes `semwait(L)` on an **external** semaphore `L = 1` and then calls `cwait(cond)`. Later, process Q enters `M.bar()`, calls `semwait(L)`, and plans to call `csignal(cond)`. Why does the system deadlock?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`cwait(cond)` fails to release monitor `M`'s lock"
+        },
+        {
+          "key": "B",
+          "text": "`cwait` frees `M`, but P still holds external lock `L`"
+        },
+        {
+          "key": "C",
+          "text": "Monitor `M` forbids calling `csignal` from `bar()`"
+        },
+        {
+          "key": "D",
+          "text": "`semsignal` must be called before any `cwait` call"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "`cwait(cond)` *does* release monitor `M`; that is how Q entered `bar()`.",
+        "C": "Any procedure inside `M` may signal `M`'s condition variables.",
+        "D": "Calling `semwait(L)` before `cwait` is what traps `L`, not a rule on `semsignal`."
+      },
+      "explanationMarkdown": "A monitor only knows about its own implicit lock: `cwait(cond)` releases `M` so Q can enter `bar()`, but leaves `L` locked by P. Q blocks on `L` before reaching `csignal(cond)` → deadlock.",
+      "trapTag": "monitor-cwait-external-lock-deadlock",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-040",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/message-passing.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Three processes enforce mutual exclusion via `receive(box, msg); CS; send(box, msg);` (non-blocking `send`, blocking `receive`). What fails if `box` is mistakenly initialized with **(I) `0` messages** versus **(II) `2` messages**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "(I) loses mutex; (II) deadlocks immediately"
+        },
+        {
+          "key": "B",
+          "text": "(I) starves one process; (II) stays completely correct"
+        },
+        {
+          "key": "C",
+          "text": "(I) deadlocks; (II) allows two processes in CS together"
+        },
+        {
+          "key": "D",
+          "text": "Both (I) and (II) deadlock on the second CS entry"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This swaps the failure modes of `0` tokens and `2` tokens.",
+        "B": "With `0` messages, *all* processes block immediately—none can enter.",
+        "D": "Two messages act as two permits, allowing concurrent entry rather than deadlock."
+      },
+      "explanationMarkdown": "Mailbox messages act like counting semaphore permits: `0` initial messages block every process on `receive` (deadlock), while `2` messages let 2 processes hold tokens inside the CS simultaneously.",
+      "trapTag": "mailbox-init-0-vs-2-tokens",
+      "tags": [
+        "synchronization"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-synchronization-prac-041",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/synchronization/semaphores.md",
+        "notes/os/synchronization/monitors.md",
+        "notes/os/synchronization/hardware-mutual-exclusion.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statements comparing synchronization primitives are **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Binary semaphores have the same expressive power as counting semaphores"
+        },
+        {
+          "key": "B",
+          "text": "Spinlock `wait` using `exchange` guarantees bounded waiting"
+        },
+        {
+          "key": "C",
+          "text": "A strong (FIFO) blocking semaphore prevents starvation"
+        },
+        {
+          "key": "D",
+          "text": "A `csignal` with no waiter is lost, unlike `semsignal`"
+        },
+        {
+          "key": "E",
+          "text": "A mutex may be unlocked safely by any arbitrary thread"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Hardware busy-wait loops select arbitrarily among spinners, so starvation is possible.",
+        "E": "A mutex enforces ownership: only the locking process/thread should unlock it."
+      },
+      "explanationMarkdown": "Binary semaphores match general semaphores in expressive power, strong FIFO queues prevent starvation, and `csignal` on an empty condition queue is a no-op (unlike `semsignal`, which increments the count).",
+      "trapTag": "sync-primitives-comparison-msq",
       "tags": [
         "synchronization"
       ],

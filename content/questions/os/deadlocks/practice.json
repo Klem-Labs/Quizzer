@@ -250,11 +250,11 @@
         },
         {
           "key": "B",
-          "text": "Hold and wait"
+          "text": "Mutual exclusion"
         },
         {
           "key": "C",
-          "text": "Mutual exclusion"
+          "text": "Hold and wait"
         },
         {
           "key": "D",
@@ -263,12 +263,12 @@
       ],
       "answer": {
         "correctKeys": [
-          "B"
+          "C"
         ]
       },
       "distractorRationales": {
         "A": "Nothing is taken away from a process.",
-        "C": "The resources are still used by one process at a time.",
+        "B": "The resources are still used by one process at a time.",
         "D": "No ordering is imposed here."
       },
       "explanationMarkdown": "A process never holds some resources while waiting for others. The costs are long waits and resources that sit unused.",
@@ -304,7 +304,7 @@
         },
         {
           "key": "B",
-          "text": "Deadlock may occur, but it is not certain"
+          "text": "Deadlock has already occurred"
         },
         {
           "key": "C",
@@ -312,60 +312,7 @@
         },
         {
           "key": "D",
-          "text": "Deadlock has already occurred"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "B"
-        ]
-      },
-      "distractorRationales": {
-        "A": "That is an error in the request and is handled separately.",
-        "C": "That is true of a safe state.",
-        "D": "An unsafe state can still finish without deadlock if processes request less than their maximum."
-      },
-      "explanationMarkdown": "In an unsafe state the system cannot guarantee that every process will finish. Every deadlocked state is unsafe, but not the other way round.",
-      "trapTag": "unsafe-vs-deadlock",
-      "tags": [
-        "deadlocks"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-deadlocks-prac-007",
-      "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/deadlocks/bankers-algorithm.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 120,
-      "stemMarkdown": "A system has 10 units of one resource.\n\n| Process | Maximum | Allocated |\n| --- | --- | --- |\n| P1 | 9 | 3 |\n| P2 | 4 | 2 |\n| P3 | 7 | 2 |\n\nWhich is a safe sequence?",
-      "options": [
-        {
-          "key": "A",
-          "text": "P2, P1, P3"
-        },
-        {
-          "key": "B",
-          "text": "P1, P2, P3"
-        },
-        {
-          "key": "C",
-          "text": "P3, P2, P1"
-        },
-        {
-          "key": "D",
-          "text": "P2, P3, P1"
+          "text": "Deadlock may occur, but it is not certain"
         }
       ],
       "answer": {
@@ -374,65 +321,12 @@
         ]
       },
       "distractorRationales": {
-        "A": "After P2 finishes, 5 units are free, but P1 still needs 6.",
-        "B": "P1 needs 6 units and only 3 are free.",
-        "C": "P3 needs 5 units and only 3 are free."
+        "A": "That is an error in the request and is handled separately.",
+        "C": "That is true of a safe state.",
+        "B": "An unsafe state can still finish without deadlock if processes request less than their maximum."
       },
-      "explanationMarkdown": "Free units: $10 - 7 = 3$. P2 needs 2, finishes and leaves 5 free. P3 needs 5, finishes and leaves 7 free. P1 needs 6 and can then finish.",
-      "trapTag": "banker-single-resource",
-      "tags": [
-        "deadlocks"
-      ],
-      "status": "IN_REVIEW"
-    },
-    {
-      "id": "os-deadlocks-prac-008",
-      "type": "MCQ_SINGLE",
-      "difficulty": "HARD",
-      "yieldTier": "P0",
-      "interviewStyle": "NUMERICAL_GATE",
-      "tracks": [
-        "PRODUCT_SDE",
-        "CORE_SYSTEMS",
-        "GATE"
-      ],
-      "groundedIn": "REPO_NOTES",
-      "sourceNotes": [
-        "notes/os/deadlocks/bankers-algorithm.md"
-      ],
-      "includeInQuizScore": true,
-      "estimatedSec": 120,
-      "stemMarkdown": "A system has 10 units of one resource. P1 holds 3 of a maximum of 9, P2 holds 2 of 4, and P3 holds 2 of 7. P1 now asks for 1 more unit. What does the banker's algorithm do?",
-      "options": [
-        {
-          "key": "A",
-          "text": "It makes P1 wait, because granting the request leads to an unsafe state"
-        },
-        {
-          "key": "B",
-          "text": "It grants the request, because 3 units are free"
-        },
-        {
-          "key": "C",
-          "text": "It aborts P2 to free its units"
-        },
-        {
-          "key": "D",
-          "text": "It rejects the request as an error, because P1 exceeds its claim"
-        }
-      ],
-      "answer": {
-        "correctKeys": [
-          "A"
-        ]
-      },
-      "distractorRationales": {
-        "B": "Free units are not enough. The resulting state must also be safe.",
-        "C": "Avoidance never aborts processes.",
-        "D": "P1 would hold 4 of its maximum of 9."
-      },
-      "explanationMarkdown": "After the grant, 2 units are free. P2 can finish and leave 4 free. P1 would still need 5 and P3 would need 5, so neither can finish and the state is unsafe.",
-      "trapTag": "banker-request-denied",
+      "explanationMarkdown": "In an unsafe state the system cannot guarantee that every process will finish. Every deadlocked state is unsafe, but not the other way round.",
+      "trapTag": "unsafe-vs-deadlock",
       "tags": [
         "deadlocks"
       ],
@@ -656,6 +550,605 @@
       },
       "explanationMarkdown": "Prevention is the most conservative strategy. Detection is the most liberal, but it accepts that deadlocks will happen and must be removed.",
       "trapTag": "strategy-comparison",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-014",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which statement accurately contrasts **reusable** and **consumable** resources in deadlock theory?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reusable resources deplete on use; consumables do not"
+        },
+        {
+          "key": "B",
+          "text": "Consumable resources can never participate in deadlock"
+        },
+        {
+          "key": "C",
+          "text": "Reusable persist after release; consumables are destroyed"
+        },
+        {
+          "key": "D",
+          "text": "Signals and interrupts are reusable OS hardware resources"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "C"
+        ]
+      },
+      "distractorRationales": {
+        "A": "This reverses the two definitions.",
+        "B": "Two processes blocking on `receive()` deadlock over consumable messages.",
+        "D": "Interrupts, signals, and messages are consumable, not reusable."
+      },
+      "explanationMarkdown": "Reusable resources (CPUs, files, memory) return to the pool on release. Consumable resources (messages, signals, interrupts) are created and destroyed—and both can deadlock.",
+      "trapTag": "reusable-vs-consumable-diff",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-015",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/resource-allocation-graph.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "In a Resource Allocation Graph (RAG), what do directed edges `P2 → R3` and `R3 → P1` represent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "P2 requests R3; P1 currently holds an instance of R3"
+        },
+        {
+          "key": "B",
+          "text": "P2 holds R3; P1 is requesting an instance of R3"
+        },
+        {
+          "key": "C",
+          "text": "Both edges mean P1 and P2 share R3 concurrently"
+        },
+        {
+          "key": "D",
+          "text": "P2 will reclaim R3 directly from P1 via pre-emption"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "This reverses request edges (`P → R`) and assignment edges (`R → P`).",
+        "C": "Outgoing edges from `R` mean ownership; incoming edges mean waiting.",
+        "D": "A RAG depicts current state, not pre-emption recovery."
+      },
+      "explanationMarkdown": "`P → R` is a **request edge** (process waiting for one instance of R). `R → P` is an **assignment edge** (one instance of R allocated to P).",
+      "trapTag": "rag-edge-direction",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-016",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P0",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-prevention.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which of the four necessary deadlock conditions can **generally NOT** be eliminated for intrinsically non-sharable devices like printers?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Circular wait"
+        },
+        {
+          "key": "B",
+          "text": "Mutual exclusion"
+        },
+        {
+          "key": "C",
+          "text": "Hold and wait"
+        },
+        {
+          "key": "D",
+          "text": "No pre-emption"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Circular wait is prevented by imposing a total resource ordering.",
+        "C": "Hold and wait is prevented by requiring all-at-once resource requests.",
+        "D": "No pre-emption can be broken by forcing release/rollback when blocked."
+      },
+      "explanationMarkdown": "Some resources (such as printers) are inherently non-sharable, so **mutual exclusion** must be supported by the OS and generally cannot be removed.",
+      "trapTag": "mutex-cannot-be-removed",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-017",
+      "type": "MCQ_SINGLE",
+      "difficulty": "EASY",
+      "yieldTier": "P1",
+      "interviewStyle": "FUNDAMENTALS",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-detection-and-recovery.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 60,
+      "stemMarkdown": "Which deadlock handling approach grants resource requests **whenever possible**, never delays process initiation, and accepts that deadlocks may happen and require recovery?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All-at-once prevention"
+        },
+        {
+          "key": "B",
+          "text": "Process initiation denial"
+        },
+        {
+          "key": "C",
+          "text": "Banker's avoidance"
+        },
+        {
+          "key": "D",
+          "text": "Deadlock detection"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Prevention blocks processes until all needed resources are available at once.",
+        "B": "Initiation denial delays starting new processes whose max claims exceed capacity.",
+        "C": "Banker's denies requests that lead to unsafe states so deadlock never occurs."
+      },
+      "explanationMarkdown": "Deadlock **detection** restricts neither process starts nor allocations; it runs periodically to spot cycles/unmarked processes and recovers afterward.",
+      "trapTag": "detection-grants-freely",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-018",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Processes P and Q share exclusive file `D` and tape `T`:\n\n- P: `P0:Req(D)`, `P1:Lock(D)`, `P2:Req(T)`, `P3:Lock(T)`, `P4:Use`, `P5:Unlock(D)`, `P6:Unlock(T)`\n- Q: `Q0:Req(T)`, `Q1:Lock(T)`, `Q2:Req(D)`, `Q3:Lock(D)`, `Q4:Use`, `Q5:Unlock(T)`, `Q6:Unlock(D)`\n\nWhich single-CPU interleaving leads to **deadlock**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`P0, P1, Q0, Q1, P2, Q2`"
+        },
+        {
+          "key": "B",
+          "text": "`P0, P1, P2, P3, P4, P5, P6, Q0`"
+        },
+        {
+          "key": "C",
+          "text": "`Q0, Q1, Q2, Q3, Q4, Q5, Q6, P0`"
+        },
+        {
+          "key": "D",
+          "text": "`P0, P1, P2, P3, Q0, P4, P5, P6`"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "P completes and releases both `D` and `T` before Q starts.",
+        "C": "Q completes and releases both `T` and `D` before P starts.",
+        "D": "P already acquired both `D` and `T` before Q requested `T`, so P finishes cleanly."
+      },
+      "explanationMarkdown": "In `P0, P1, Q0, Q1, P2, Q2`, P holds `D` and requests `T`, while Q holds `T` and requests `D`. Neither can advance—classic reusable-resource deadlock.",
+      "trapTag": "reusable-interleaving-deadlock",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-019",
+      "type": "MCQ_SINGLE",
+      "difficulty": "MEDIUM",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-detection-and-recovery.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 90,
+      "stemMarkdown": "Why can an OS detect deadlocks using a wait-for graph in $O(n^2)$ time only when every resource type has a **single instance**, rather than multiple instances?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Multi-instance graphs cannot contain directed edges"
+        },
+        {
+          "key": "B",
+          "text": "A cycle in a collapsed graph no longer guarantees deadlock"
+        },
+        {
+          "key": "C",
+          "text": "A single-instance resource cannot be held by a process"
+        },
+        {
+          "key": "D",
+          "text": "Wait-for graphs require knowing maximum claims upfront"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "B"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Multi-instance RAGs have directed request and assignment edges as usual.",
+        "C": "Every resource type can be held; single-instance simply limits holders to 1.",
+        "D": "Detection inspects current requests only, never future maximum claims."
+      },
+      "explanationMarkdown": "Collapsing resource nodes hides instance counts: with multiple instances, a cycle can resolve when an outside process releases a copy, so the $O(m \\times n^2)$ matrix check is needed instead.",
+      "trapTag": "wfg-single-instance-limit",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-020",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-basics.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Three processes share identical units of a single reusable resource, requesting one unit at a time and releasing all units only upon finishing. Their maximum needs are `2`, `3`, and `4` units respectively. What is the **smallest** total number of units that guarantees **no deadlock**?",
+      "answer": {
+        "numericValue": 7,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Maximum deadlocked allocation gives each process `need - 1` units: `(2 - 1) + (3 - 1) + (4 - 1) = 1 + 2 + 3 = 6`. Adding `1` extra unit guarantees at least one process reaches its max and finishes, so `7` units suffice.",
+      "trapTag": "min-units-heterogeneous-max",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-021",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/resource-allocation-graph.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "A RAG has processes `P1, P2, P3` and resource types `R1` (1 instance), `R2` (1 instance), and `R3` (**2 instances**):\n\n- Requests: `P1 → R1`, `P2 → R2`, `P3 → R3`\n- Assignments: `R1 → P2`, `R2 → P3`, `R3 → P1`, `R3 → P2`\n\nWhich statement is **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No deadlock, because `R3` has 2 instances and can satisfy `P3`"
+        },
+        {
+          "key": "B",
+          "text": "Only `P2` and `P3` deadlock; `P1` finishes using `R3`"
+        },
+        {
+          "key": "C",
+          "text": "No deadlock, because the graph has only one simple cycle"
+        },
+        {
+          "key": "D",
+          "text": "All three (`P1, P2, P3`) deadlock with zero free instances"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "A": "Both instances of `R3` are already held by `P1` and `P2`, which are blocked.",
+        "B": "`P1` is waiting on `R1` held by `P2`, so `P1` cannot progress either.",
+        "C": "There are two cycles (`P1→R1→P2→R2→P3→R3→P1` and `P2→R2→P3→R3→P2`), and all wait."
+      },
+      "explanationMarkdown": "Every instance is allocated (`R1`→P2, `R2`→P3, `R3`→P1,P2) and every process waits on a resource held by the others. Despite `R3` having 2 instances, all three processes are deadlocked.",
+      "trapTag": "multi-instance-rag-actually-deadlocked",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-022",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "SCENARIO_DEBUG",
+      "tracks": [
+        "SERVICE_OA",
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-prevention.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "To prevent `transfer(from, to)` deadlocks when Thread 1 transfers `A → B` and Thread 2 transfers `B → A`, a developer changes the code to lock the account with the **smaller ID first** and the **larger ID second** (using non-reentrant locks). Which deadlock bug still remains if the code omits a self-check?",
+      "options": [
+        {
+          "key": "A",
+          "text": "`transfer(A, A)` self-deadlocks locking `A` twice"
+        },
+        {
+          "key": "B",
+          "text": "`transfer(A, B)` and `transfer(B, A)` still deadlock"
+        },
+        {
+          "key": "C",
+          "text": "Total ordering breaks mutual exclusion on accounts"
+        },
+        {
+          "key": "D",
+          "text": "Locking smaller ID first causes hold-and-wait failure"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Both threads now lock `min(A,B)` first then `max(A,B)`, preventing circular wait.",
+        "C": "Each account's lock still enforces mutual exclusion.",
+        "D": "Ordered locking prevents circular wait, not hold and wait."
+      },
+      "explanationMarkdown": "Total ordering by account ID eliminates `A → B` vs `B → A` circular wait. However, calling `transfer(A, A)` tries to lock `A` twice on a non-reentrant lock, self-deadlocking unless `from == to` is handled.",
+      "trapTag": "lock-order-self-transfer-deadlock",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-023",
+      "type": "MCQ_SINGLE",
+      "difficulty": "HARD",
+      "yieldTier": "P1",
+      "interviewStyle": "SYSTEM_TRADEOFF",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-prevention.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Consider the second **no-pre-emption** prevention rule: *if P1 requests a resource held by P2, the OS pre-empts P2 to give it to P1.* Why is this rule restricted to cases where P1 and P2 have **different priorities**, and what is its general drawback?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Equal-priority peers can bounce resources back and forth; pre-empts too often"
+        },
+        {
+          "key": "B",
+          "text": "Same-priority processes share registers, making rollback impossible"
+        },
+        {
+          "key": "C",
+          "text": "Pre-emption only works for consumable messages, never reusable memory"
+        },
+        {
+          "key": "D",
+          "text": "It disables compile-time checks, allowing incremental requests"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A"
+        ]
+      },
+      "distractorRationales": {
+        "B": "Every process has its own PCB registers regardless of priority level.",
+        "C": "Pre-emption works best for *reusable* state that can be saved and restored easily.",
+        "D": "Compile-time ordering checks belong to circular-wait prevention."
+      },
+      "explanationMarkdown": "Without priority asymmetry, two equal-priority processes could endlessly steal resources from each other without finishing. Even with priorities, this strategy pre-empts more often than necessary.",
+      "trapTag": "no-preemption-priority-asymmetry",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-024",
+      "type": "NUMERICAL",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "NUMERICAL_GATE",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/deadlock-detection-and-recovery.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 150,
+      "stemMarkdown": "A system has total resources $R = (4, 3, 2)$ and available vector $V = (1, 0, 0)$:\n\n| Process | Allocation A | Request Q |\n| --- | --- | --- |\n| P1 | (1, 1, 0) | (0, 0, 1) |\n| P2 | (1, 0, 1) | (1, 0, 0) |\n| P3 | (0, 2, 1) | (0, 1, 0) |\n| P4 | (1, 0, 0) | (2, 0, 1) |\n\nUsing the multi-instance deadlock detection algorithm, **how many** processes are deadlocked?",
+      "answer": {
+        "numericValue": 0,
+        "tolerance": 0
+      },
+      "explanationMarkdown": "Trace `W = (1, 0, 0)`: only P2 fits `(1, 0, 0) ≤ W` → mark P2, `W = (2, 0, 1)`. Now P1 fits `(0, 0, 1) ≤ W` → mark P1, `W = (3, 1, 1)`. Now P3 fits `(0, 1, 0) ≤ W` → mark P3, `W = (3, 3, 2)`. Now P4 fits `(2, 0, 1) ≤ W` → mark P4. All 4 are marked → **0** deadlocked.",
+      "trapTag": "detection-cascading-zero-deadlock",
+      "tags": [
+        "deadlocks"
+      ],
+      "status": "IN_REVIEW"
+    },
+    {
+      "id": "os-deadlocks-prac-025",
+      "type": "MSQ_MULTI",
+      "difficulty": "HARD",
+      "yieldTier": "P0",
+      "interviewStyle": "OA_TRICK",
+      "tracks": [
+        "PRODUCT_SDE",
+        "CORE_SYSTEMS",
+        "GATE"
+      ],
+      "groundedIn": "REPO_NOTES",
+      "sourceNotes": [
+        "notes/os/deadlocks/resource-allocation-graph.md",
+        "notes/os/deadlocks/deadlock-detection-and-recovery.md"
+      ],
+      "includeInQuizScore": true,
+      "estimatedSec": 120,
+      "stemMarkdown": "Which statements about deadlock graphs and recovery are **TRUE**?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An acyclic RAG guarantees there is no deadlock"
+        },
+        {
+          "key": "B",
+          "text": "Absence of deadlock guarantees the RAG is acyclic"
+        },
+        {
+          "key": "C",
+          "text": "Wait-for graph cycle detection takes O(n²) time"
+        },
+        {
+          "key": "D",
+          "text": "Rolling back to a checkpoint is a valid recovery method"
+        },
+        {
+          "key": "E",
+          "text": "Aborting one process never resolves a multi-process deadlock"
+        }
+      ],
+      "answer": {
+        "correctKeys": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "distractorRationales": {
+        "B": "A multi-instance RAG can contain a cycle without being deadlocked.",
+        "E": "Successive abort often breaks the cycle after killing just one process."
+      },
+      "explanationMarkdown": "Acyclic RAG ⇒ no deadlock (the converse is false for multi-instance RAGs!). Wait-for graph cycle detection runs in `O(n²)`, and checkpoint rollback is a standard recovery option.",
+      "trapTag": "rag-converse-trap-and-recovery-msq",
       "tags": [
         "deadlocks"
       ],
