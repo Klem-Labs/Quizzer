@@ -127,12 +127,17 @@ const MOBILE_NAV = [
     icon: ListChecks,
     match: (p: string) => p.startsWith("/quizzes") || p.startsWith("/quiz/"),
   },
-  { href: "/dsa", label: "DSA", icon: Code2, match: (p: string) => p.startsWith("/dsa") },
   {
-    href: "/revision",
-    label: "Cards",
-    icon: Layers,
-    match: (p: string) => p.startsWith("/revision"),
+    href: "/interview",
+    label: "Interview",
+    icon: Mic,
+    match: (p: string) => p.startsWith("/interview"),
+  },
+  {
+    href: "/leaderboard",
+    label: "Leaderboard",
+    icon: Trophy,
+    match: (p: string) => p.startsWith("/leaderboard"),
   },
 ];
 
