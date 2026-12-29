@@ -393,4 +393,126 @@ test("DSA interviews use the DSA master prompt and 1-follow-up default directive
   );
   const techPrepSys = capturedBodies[2]?.systemInstruction?.parts?.[0]?.text ?? "";
   assert.ok(!techPrepSys.includes("DSA PLAYBOOK"));
+  assert.ok(techPrepSys.includes("TECHNICAL PLAYBOOK"));
+});
+
+test("technical, system_design, behavioral, and mixed use tailored playbooks and behavioral skips CS grounding", async () => {
+  const env = { GEMINI_API_KEY: "test-gemini" } as unknown as NodeJS.ProcessEnv;
+  const captured: {
+    type: string;
+    phase: "prep" | "turn";
+    sys: string;
+    user: string;
+  }[] = [];
+
+  const mockFetch =
+    (type: string, phase: "prep" | "turn", payload: unknown): typeof fetch =>
+    async (_input, init) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as {
+        systemInstruction?: { parts?: { text?: string }[] };
+        contents?: { parts?: { text?: string }[] }[];
+      };
+      captured.push({
+        type,
+        phase,
+        sys: body.systemInstruction?.parts?.[0]?.text ?? "",
+        user: body.contents?.[0]?.parts?.[0]?.text ?? "",
+      });
+      return new Response(
+        JSON.stringify({
+          candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    };
+
+  const cases = [
+    {
+      type: "system_design" as const,
+      persona: "Crisp & Analytical",
+      expectedPrep: "SYSTEM DESIGN PLAYBOOK",
+      expectedTurn: "SYSTEM DESIGN COMPLETENESS CHECK",
+      expectedDirective: "unexamined buzzword",
+      topics: ["Requirements & Scale", "Schema & Write Path", "Failure Modes"],
+    },
+    {
+      type: "behavioral" as const,
+      persona: "Bar-Raiser",
+      expectedPrep: "BEHAVIORAL PLAYBOOK",
+      expectedTurn: "BEHAVIORAL COMPLETENESS CHECK (STAR + REFLECTION)",
+      expectedDirective: "respectfully press for concrete ownership",
+      topics: ["Ownership", "Conflict Resolution", "Debugging Under Pressure"],
+    },
+    {
+      type: "mixed" as const,
+      persona: "Warm & Encouraging",
+      expectedPrep: "MIXED PLAYBOOK",
+      expectedTurn: "MODE-AWARE COMPLETENESS CHECK",
+      expectedDirective: "smooth transition if changing modes",
+      topics: ["Project Story", "DBMS Indexing", "Graph Shortest Paths"],
+    },
+  ];
+
+  for (const c of cases) {
+    const prep = await runPrep(
+      {
+        roleTitle: "Software Engineer",
+        level: "Mid-Level (2–5 yrs)",
+        interviewType: c.type,
+        targetMinutes: 30,
+        persona: c.persona,
+        preferredProvider: "auto",
+        resumeText: "Used Postgres SQL indexing, Linux threads, and TCP sockets.",
+        jobDescription: "Backend, DBMS, OS, collaboration",
+      },
+      {
+        env,
+        fetchImpl: mockFetch(c.type, "prep", {
+          openingQuestion: "Welcome! Let's get started with our first topic.",
+          topicsPlanned: c.topics,
+          initialTopic: c.topics[0],
+          initialDifficulty: "medium",
+        }),
+      },
+    );
+
+    if (c.type === "behavioral") {
+      assert.equal(prep.matchedNotes.length, 0);
+      const behavioralPrep = captured.find((x) => x.type === "behavioral" && x.phase === "prep")!;
+      assert.ok(!behavioralPrep.user.includes("Relevant Quizzer CS Study Notes"));
+      assert.ok(behavioralPrep.sys.includes("never adversarial"));
+    }
+
+    await runTurn(
+      {
+        session: {
+          roleTitle: "Software Engineer",
+          level: "Mid-Level (2–5 yrs)",
+          interviewType: c.type,
+          persona: c.persona,
+          targetMinutes: 30,
+        },
+        ledger: { ...prep.ledger, followUpDepth: 1 },
+        transcript: [
+          { index: 0, speaker: "interviewer", text: prep.openingQuestion, topic: c.topics[0] },
+          { index: 1, speaker: "candidate", text: "Here is my response.", durationSec: 8, wpm: 90 },
+        ],
+      },
+      {
+        env,
+        fetchImpl: mockFetch(c.type, "turn", {
+          spokenPrompt: "Thanks, let's keep going.",
+          decision: "pivot_topic",
+          topic: c.topics[1],
+          difficultyShift: "steady",
+        }),
+      },
+    );
+
+    const prepCall = captured.find((x) => x.type === c.type && x.phase === "prep")!;
+    const turnCall = captured.find((x) => x.type === c.type && x.phase === "turn")!;
+    assert.ok(prepCall.sys.includes(c.expectedPrep));
+    assert.ok(turnCall.sys.includes(c.expectedTurn));
+    assert.ok(turnCall.user.includes(c.expectedDirective));
+  }
 });
