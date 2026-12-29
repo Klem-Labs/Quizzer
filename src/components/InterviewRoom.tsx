@@ -100,6 +100,10 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
   const [typedAnswer, setTypedAnswer] = useState("");
   const [liveTranscript, setLiveTranscript] = useState("");
   const [interimTranscript, setInterimTranscript] = useState("");
+  const [recognitionStatus, setRecognitionStatus] = useState<
+    "idle" | "active" | "no_speech" | "error"
+  >("idle");
+  const [recognitionError, setRecognitionError] = useState<string | null>(null);
   const speechSupported = useSyncExternalStore(
     () => () => undefined,
     () => Boolean(getSpeechRecognitionCtor()),
@@ -131,6 +135,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
   const [reportStep, setReportStep] = useState("Reviewing complete transcript…");
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const restartTimerRef = useRef<number | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const micStreamRef = useRef<MediaStream | null>(null);
@@ -139,11 +144,41 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
   const recordedChunksRef = useRef<Blob[]>([]);
   const phaseRef = useRef<RoomPhase>(phase);
   const mutedRef = useRef(muted);
+  const useTypingRef = useRef(useTyping);
+  const useWhisperRef = useRef(useWhisper);
   const answerStartedAtRef = useRef<number | null>(null);
   const finalTranscriptRef = useRef("");
+  const interimTranscriptRef = useRef("");
   const speakSessionIdRef = useRef(0);
   const voicePrefsRef = useRef<{ voiceURI: string; rate: number }>({ voiceURI: "", rate: 1 });
   const typedInputRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const updatePhase = useCallback((next: RoomPhase) => {
+    phaseRef.current = next;
+    setPhase(next);
+  }, []);
+
+  const updateMuted = useCallback((next: boolean) => {
+    mutedRef.current = next;
+    setMuted(next);
+  }, []);
+
+  const updateUseTyping = useCallback((next: boolean) => {
+    useTypingRef.current = next;
+    setUseTyping(next);
+  }, []);
+
+  const updateUseWhisper = useCallback((next: boolean) => {
+    useWhisperRef.current = next;
+    setUseWhisper(next);
+  }, []);
+
+  const clearTranscript = useCallback(() => {
+    finalTranscriptRef.current = "";
+    interimTranscriptRef.current = "";
+    setLiveTranscript("");
+    setInterimTranscript("");
+  }, []);
 
   useEffect(() => {
     phaseRef.current = phase;
@@ -152,6 +187,14 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
   useEffect(() => {
     mutedRef.current = muted;
   }, [muted]);
+
+  useEffect(() => {
+    useTypingRef.current = useTyping;
+  }, [useTyping]);
+
+  useEffect(() => {
+    useWhisperRef.current = useWhisper;
+  }, [useWhisper]);
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -212,6 +255,10 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
   }, []);
 
   const stopSpeechRecognition = useCallback(() => {
+    if (restartTimerRef.current !== null) {
+      window.clearTimeout(restartTimerRef.current);
+      restartTimerRef.current = null;
+    }
     if (recognitionRef.current) {
       const rec = recognitionRef.current;
       recognitionRef.current = null;
@@ -288,108 +335,194 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
     }
   }, [reducedMotion]);
 
-  const startListening = useCallback(() => {
-    cancelSpeaking();
-    setErrorMsg(null);
-    if (!answerStartedAtRef.current) {
-      answerStartedAtRef.current = Date.now();
-    }
-    setPhase("listening");
+  const startListening = useCallback(
+    (overrides?: { useTyping?: boolean; useWhisper?: boolean; muted?: boolean }) => {
+      cancelSpeaking();
+      setErrorMsg(null);
+      setRecognitionError(null);
+      if (!answerStartedAtRef.current) {
+        answerStartedAtRef.current = Date.now();
+      }
 
-    if (useTyping) {
-      setTimeout(() => typedInputRef.current?.focus(), 40);
-      return;
-    }
+      const effectiveTyping = overrides?.useTyping ?? useTypingRef.current;
+      const effectiveWhisper = overrides?.useWhisper ?? useWhisperRef.current;
+      const effectiveMuted = overrides?.muted ?? mutedRef.current;
 
-    if (useWhisper && whisperAvailable) {
+      if (overrides?.useTyping !== undefined) useTypingRef.current = overrides.useTyping;
+      if (overrides?.useWhisper !== undefined) useWhisperRef.current = overrides.useWhisper;
+      if (overrides?.muted !== undefined) mutedRef.current = overrides.muted;
+
+      updatePhase("listening");
+
+      if (effectiveTyping) {
+        stopSpeechRecognition();
+        setRecognitionStatus("idle");
+        setTimeout(() => typedInputRef.current?.focus(), 40);
+        return;
+      }
+
+      if (effectiveMuted) {
+        stopSpeechRecognition();
+        setRecognitionStatus("idle");
+        return;
+      }
+
+      if (effectiveWhisper && whisperAvailable) {
+        stopSpeechRecognition();
+        setRecognitionStatus("idle");
+        void startMicMeter();
+        return;
+      }
+
+      const Ctor = getSpeechRecognitionCtor();
+      if (!Ctor) {
+        updateUseTyping(true);
+        setRecognitionStatus("error");
+        setRecognitionError(
+          "Speech recognition is not supported in this browser. Switched to typing.",
+        );
+        showToast("Speech recognition is not supported here. Switched to typing.");
+        setTimeout(() => typedInputRef.current?.focus(), 40);
+        return;
+      }
+
       void startMicMeter();
-      return;
-    }
+      stopSpeechRecognition();
 
-    const Ctor = getSpeechRecognitionCtor();
-    if (!Ctor) {
-      setUseTyping(true);
-      showToast("Speech recognition is not supported here. Switched to typing.");
-      setTimeout(() => typedInputRef.current?.focus(), 40);
-      return;
-    }
+      let fatalError = false;
 
-    void startMicMeter();
-    stopSpeechRecognition();
-
-    const startInstance = () => {
-      if (phaseRef.current !== "listening" || mutedRef.current) return;
-      const rec = new Ctor();
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.lang = "en-US";
-
-      rec.onresult = (event) => {
-        let interim = "";
-        let finalized = "";
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const result = event.results[i];
-          if (result.isFinal) {
-            finalized += `${result[0].transcript} `;
-          } else {
-            interim += result[0].transcript;
-          }
-        }
-        if (finalized) {
-          finalTranscriptRef.current = `${finalTranscriptRef.current} ${finalized}`.trim();
-          setLiveTranscript(finalTranscriptRef.current);
-        }
-        setInterimTranscript(interim.trim());
-      };
-
-      rec.onerror = (event) => {
-        if (event.error === "no-speech" || event.error === "aborted") return;
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          setErrorMsg(
-            "Microphone access was blocked. Allow microphone permissions in your browser or switch to typing below.",
-          );
-          setUseTyping(true);
-          stopSpeechRecognition();
-          stopMicMeter();
+      const startInstance = () => {
+        if (
+          phaseRef.current !== "listening" ||
+          mutedRef.current ||
+          useTypingRef.current ||
+          useWhisperRef.current
+        ) {
           return;
         }
-        showToast("Speech recognition hiccupped. You can keep speaking or type your answer.");
-      };
+        const rec = new Ctor();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.lang = "en-US";
 
-      rec.onend = () => {
-        // Automatically restart across browser recognition timeouts while still listening
-        if (phaseRef.current === "listening" && !mutedRef.current && !useWhisper) {
-          setTimeout(() => {
-            if (phaseRef.current === "listening" && !mutedRef.current) {
-              try {
-                startInstance();
-              } catch {
-                // Ignore rapid restart error
-              }
+        rec.onresult = (event) => {
+          let interim = "";
+          let finalized = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const result = event.results[i];
+            if (result.isFinal) {
+              finalized += `${result[0].transcript} `;
+            } else {
+              interim += result[0].transcript;
             }
-          }, 180);
+          }
+          if (finalized) {
+            finalTranscriptRef.current = `${finalTranscriptRef.current} ${finalized}`.trim();
+            setLiveTranscript(finalTranscriptRef.current);
+          }
+          const trimmedInterim = interim.trim();
+          interimTranscriptRef.current = trimmedInterim;
+          setInterimTranscript(trimmedInterim);
+          if (finalized || trimmedInterim) {
+            setRecognitionStatus("active");
+            setRecognitionError(null);
+          }
+        };
+
+        rec.onerror = (event) => {
+          if (event.error === "aborted") return;
+          if (event.error === "no-speech") {
+            if (!finalTranscriptRef.current && !interimTranscriptRef.current) {
+              setRecognitionStatus("no_speech");
+            }
+            return;
+          }
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            fatalError = true;
+            setRecognitionStatus("error");
+            setErrorMsg(
+              "Microphone access was blocked. Allow microphone permissions in your browser or switch to typing below.",
+            );
+            updateUseTyping(true);
+            stopSpeechRecognition();
+            stopMicMeter();
+            return;
+          }
+          if (event.error === "network" || event.error === "audio-capture") {
+            fatalError = true;
+            setRecognitionStatus("error");
+            const msg =
+              event.error === "network"
+                ? whisperAvailable
+                  ? "Browser speech recognition hit a network error. Switch to Whisper STT or type your answer below."
+                  : "Browser speech recognition hit a network error. Check your connection or switch to typing below."
+                : "No working microphone was detected. Check your input device or switch to typing below.";
+            setRecognitionError(msg);
+            showToast(msg);
+            return;
+          }
+          setRecognitionStatus("error");
+          setRecognitionError(
+            "Speech recognition hiccupped. Keep speaking, retry, or switch to typing below.",
+          );
+          showToast("Speech recognition hiccupped. You can keep speaking or type your answer.");
+        };
+
+        rec.onend = () => {
+          // Automatically restart across browser recognition timeouts while still listening
+          if (
+            !fatalError &&
+            phaseRef.current === "listening" &&
+            !mutedRef.current &&
+            !useTypingRef.current &&
+            !useWhisperRef.current
+          ) {
+            if (restartTimerRef.current !== null) {
+              window.clearTimeout(restartTimerRef.current);
+            }
+            restartTimerRef.current = window.setTimeout(() => {
+              restartTimerRef.current = null;
+              if (
+                !fatalError &&
+                phaseRef.current === "listening" &&
+                !mutedRef.current &&
+                !useTypingRef.current &&
+                !useWhisperRef.current
+              ) {
+                startInstance();
+              }
+            }, 180);
+          }
+        };
+
+        recognitionRef.current = rec;
+        try {
+          rec.start();
+          setRecognitionStatus((cur) => (cur === "no_speech" ? cur : "active"));
+        } catch {
+          fatalError = true;
+          setRecognitionStatus("error");
+          setRecognitionError(
+            whisperAvailable
+              ? "Could not start browser speech recognition. Try Resume listening, switch to Whisper STT, or type your answer."
+              : "Could not start browser speech recognition. Try Resume listening or switch to typing below.",
+          );
         }
       };
 
-      recognitionRef.current = rec;
-      try {
-        rec.start();
-      } catch {
-        // Already running or blocked
-      }
-    };
-
-    startInstance();
-  }, [
-    cancelSpeaking,
-    showToast,
-    startMicMeter,
-    stopMicMeter,
-    stopSpeechRecognition,
-    useTyping,
-    useWhisper,
-    whisperAvailable,
-  ]);
+      startInstance();
+    },
+    [
+      cancelSpeaking,
+      showToast,
+      startMicMeter,
+      stopMicMeter,
+      stopSpeechRecognition,
+      updatePhase,
+      updateUseTyping,
+      whisperAvailable,
+    ],
+  );
 
   const speakPrompt = useCallback(
     (text: string, autoListenAfter = true) => {
@@ -400,7 +533,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
         setCaptionsOn(true);
         if (autoListenAfter) startListening();
-        else setPhase("paused");
+        else updatePhase("paused");
         return;
       }
 
@@ -413,7 +546,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
         return;
       }
 
-      setPhase("speaking");
+      updatePhase("speaking");
       const voices = synth.getVoices();
       const chosenVoice = voices.find((v) => v.voiceURI === voicePrefsRef.current.voiceURI);
 
@@ -421,13 +554,11 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
         if (speakSessionIdRef.current !== sessionToken) return;
         if (idx >= sentences.length) {
           if (autoListenAfter && !lastWrapUp) {
-            finalTranscriptRef.current = "";
-            setLiveTranscript("");
-            setInterimTranscript("");
+            clearTranscript();
             answerStartedAtRef.current = Date.now();
             startListening();
           } else {
-            setPhase("paused");
+            updatePhase("paused");
           }
           return;
         }
@@ -439,14 +570,14 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
         u.onerror = () => {
           if (speakSessionIdRef.current !== sessionToken) return;
           if (autoListenAfter) startListening();
-          else setPhase("paused");
+          else updatePhase("paused");
         };
         synth.speak(u);
       };
 
       speakIndex(0);
     },
-    [cancelSpeaking, lastWrapUp, startListening, stopSpeechRecognition],
+    [cancelSpeaking, clearTranscript, lastWrapUp, startListening, stopSpeechRecognition, updatePhase],
   );
 
   // Subtle calm visual pulse while AI speaks (disabled under prefers-reduced-motion)
@@ -483,7 +614,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
     stopMicMeter();
     setPauseModalOpen(false);
     setErrorMsg(null);
-    setPhase("wrapping_up");
+    updatePhase("wrapping_up");
     setReportStep("Reviewing your complete transcript and delivery pacing…");
 
     const stepTimer = window.setTimeout(() => {
@@ -499,34 +630,42 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
       window.clearTimeout(stepTimer);
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        setPhase("error");
+        updatePhase("error");
         setErrorMsg(data.error ?? "Could not generate report right now. Try again.");
         return;
       }
       router.push(`/interview/report/${initialSession.id}`);
     } catch {
       window.clearTimeout(stepTimer);
-      setPhase("error");
+      updatePhase("error");
       setErrorMsg("Network error while generating the report. Please retry.");
     }
-  }, [cancelSpeaking, initialSession.id, router, stopMicMeter, stopSpeechRecognition]);
+  }, [cancelSpeaking, initialSession.id, router, stopMicMeter, stopSpeechRecognition, updatePhase]);
 
   const submitAnswer = useCallback(
     async (explicitText?: string) => {
       const rawAnswer = (
         explicitText ??
-        (useTyping ? typedAnswer : `${finalTranscriptRef.current} ${interimTranscript}`)
+        (useTypingRef.current
+          ? typedAnswer
+          : `${finalTranscriptRef.current} ${interimTranscriptRef.current}`)
       ).trim();
 
       if (!rawAnswer) {
-        showToast("Say or type your answer before sending.");
+        showToast(
+          recognitionError ??
+            (mutedRef.current
+              ? "Unmute your microphone or switch to typing before sending."
+              : "No speech captured yet. Speak into your mic or switch to typing."),
+        );
         return;
       }
 
       cancelSpeaking();
       stopSpeechRecognition();
       setErrorMsg(null);
-      setPhase("processing");
+      setRecognitionError(null);
+      updatePhase("processing");
 
       const durationSec = answerStartedAtRef.current
         ? Math.max(1, (Date.now() - answerStartedAtRef.current) / 1000)
@@ -554,18 +693,16 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
           error?: string;
         };
         if (!res.ok || !data.spokenPrompt || !data.ledger) {
-          setPhase("error");
+          updatePhase("error");
           setErrorMsg(data.error ?? "Could not reach the interviewer. Your answer is kept below.");
-          if (!useTyping) {
+          if (!useTypingRef.current) {
             setTypedAnswer(rawAnswer);
-            setUseTyping(true);
+            updateUseTyping(true);
           }
           return;
         }
 
-        finalTranscriptRef.current = "";
-        setLiveTranscript("");
-        setInterimTranscript("");
+        clearTranscript();
         setTypedAnswer("");
         answerStartedAtRef.current = null;
         setLedger(data.ledger);
@@ -599,25 +736,27 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
         setLastWrapUp(isWrapUp);
         speakPrompt(data.spokenPrompt, !isWrapUp);
       } catch {
-        setPhase("error");
+        updatePhase("error");
         setErrorMsg("Network error while sending your answer. You can retry below.");
-        if (!useTyping) {
+        if (!useTypingRef.current) {
           setTypedAnswer(rawAnswer);
-          setUseTyping(true);
+          updateUseTyping(true);
         }
       }
     },
     [
       cancelSpeaking,
+      clearTranscript,
       elapsedSec,
       initialSession.id,
-      interimTranscript,
       ledger.currentTopic,
+      recognitionError,
       showToast,
       speakPrompt,
       stopSpeechRecognition,
       typedAnswer,
-      useTyping,
+      updatePhase,
+      updateUseTyping,
     ],
   );
 
@@ -650,9 +789,9 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
             error?: string;
           };
           if (!res.ok || data.fallback) {
-            setUseWhisper(false);
+            updateUseWhisper(false);
             showToast(data.error ?? "Switched back to browser speech recognition.");
-            startListening();
+            startListening({ useWhisper: false, useTyping: false });
             return;
           }
           if (data.text) {
@@ -660,8 +799,9 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
             setLiveTranscript(finalTranscriptRef.current);
           }
         } catch {
-          setUseWhisper(false);
+          updateUseWhisper(false);
           showToast("Whisper unavailable right now. Switched back to browser speech.");
+          startListening({ useWhisper: false, useTyping: false });
         } finally {
           setWhisperTranscribing(false);
         }
@@ -669,25 +809,24 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
       if (!answerStartedAtRef.current) answerStartedAtRef.current = Date.now();
       recorder.start();
       setWhisperRecording(true);
-      setPhase("listening");
+      updatePhase("listening");
     } catch {
-      setUseWhisper(false);
+      updateUseWhisper(false);
       setErrorMsg("Microphone permission denied. Allow mic access or switch to typing.");
-      setUseTyping(true);
+      updateUseTyping(true);
     }
   };
 
   const toggleMute = () => {
-    setMuted((prev) => {
-      const next = !prev;
-      if (next) {
-        stopSpeechRecognition();
-        showToast("Microphone muted.");
-      } else if (phaseRef.current === "listening") {
-        startListening();
-      }
-      return next;
-    });
+    const next = !mutedRef.current;
+    updateMuted(next);
+    if (next) {
+      stopSpeechRecognition();
+      setRecognitionStatus("idle");
+      showToast("Microphone muted.");
+    } else if (phaseRef.current === "listening") {
+      startListening({ muted: false });
+    }
   };
 
   const repeatQuestion = useCallback(() => {
@@ -710,7 +849,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
         } else if (phaseRef.current !== "wrapping_up") {
           cancelSpeaking();
           stopSpeechRecognition();
-          setPhase("paused");
+          updatePhase("paused");
           setPauseModalOpen(true);
         }
         return;
@@ -721,12 +860,10 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
         e.preventDefault();
         if (phaseRef.current === "speaking") {
           cancelSpeaking();
-          finalTranscriptRef.current = "";
-          setLiveTranscript("");
-          setInterimTranscript("");
+          clearTranscript();
           answerStartedAtRef.current = Date.now();
           startListening();
-        } else if (phaseRef.current === "listening" && !useWhisper) {
+        } else if (phaseRef.current === "listening" && !useWhisperRef.current) {
           void submitAnswer();
         } else if (phaseRef.current === "paused") {
           startListening();
@@ -743,13 +880,14 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
     cancelSpeaking,
+    clearTranscript,
     pauseModalOpen,
     repeatQuestion,
     startListening,
     started,
     stopSpeechRecognition,
     submitAnswer,
-    useWhisper,
+    updatePhase,
   ]);
 
   const phaseTitle = (() => {
@@ -806,6 +944,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
     }
   })();
 
+  const hasCapturedSpeech = Boolean((`${liveTranscript} ${interimTranscript}`).trim());
   const haloScale = reducedMotion ? 1 : 1 + ampLevel * 0.24;
   const ringScale = reducedMotion ? 1 : 1 + ampLevel * 0.1;
 
@@ -897,13 +1036,33 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
           </div>
         ) : null}
 
-        {started && phase === "listening" && !useTyping && (liveTranscript || interimTranscript) ? (
+        {started && phase === "listening" && !useTyping && (useWhisper ? hasCapturedSpeech : !muted) ? (
           <div className="iv-caption-box">
-            <span className="iv-caption-label">Captured so far</span>
-            <span>{liveTranscript}</span>
-            {interimTranscript ? (
-              <span style={{ color: "var(--text-subtle)" }}> {interimTranscript}</span>
-            ) : null}
+            {hasCapturedSpeech ? (
+              <>
+                <span className="iv-caption-label">Captured so far</span>
+                <span>{liveTranscript}</span>
+                {interimTranscript ? (
+                  <span style={{ color: "var(--text-subtle)" }}> {interimTranscript}</span>
+                ) : null}
+              </>
+            ) : recognitionStatus === "error" && recognitionError ? (
+              <>
+                <span className="iv-caption-label" style={{ color: "var(--danger-text)" }}>
+                  Speech capture issue
+                </span>
+                <span>{recognitionError}</span>
+              </>
+            ) : (
+              <>
+                <span className="iv-caption-label">Captured so far · 0 words</span>
+                <span style={{ color: "var(--text-muted)" }}>
+                  {recognitionStatus === "no_speech"
+                    ? "No speech detected yet. Check your microphone input, keep speaking, or switch to typing below."
+                    : "Waiting for speech… Start speaking and words will appear here."}
+                </span>
+              </>
+            )}
           </div>
         ) : null}
 
@@ -948,9 +1107,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
                   className="btn btn-primary"
                   onClick={() => {
                     cancelSpeaking();
-                    finalTranscriptRef.current = "";
-                    setLiveTranscript("");
-                    setInterimTranscript("");
+                    clearTranscript();
                     answerStartedAtRef.current = Date.now();
                     startListening();
                   }}
@@ -987,13 +1144,14 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
                 <button
                   type="button"
                   className="btn btn-primary"
+                  disabled={muted || !hasCapturedSpeech}
                   onClick={() => void submitAnswer()}
                 >
                   <Send size={14} />
                   Done speaking
                 </button>
               ) : phase === "paused" || phase === "error" ? (
-                <button type="button" className="btn btn-primary" onClick={startListening}>
+                <button type="button" className="btn btn-primary" onClick={() => startListening()}>
                   <Play size={15} />
                   Resume listening
                 </button>
@@ -1034,13 +1192,14 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
                 type="button"
                 className="btn btn-ghost btn-sm"
                 onClick={() => {
-                  const next = !useTyping;
-                  setUseTyping(next);
+                  const next = !useTypingRef.current;
+                  updateUseTyping(next);
                   if (next) {
                     stopSpeechRecognition();
+                    setRecognitionStatus("idle");
                     setTimeout(() => typedInputRef.current?.focus(), 40);
-                  } else if (started && phase === "listening") {
-                    startListening();
+                  } else if (started && phaseRef.current === "listening") {
+                    startListening({ useTyping: false });
                   }
                 }}
               >
@@ -1053,14 +1212,19 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
                   type="button"
                   className="btn btn-ghost btn-sm"
                   onClick={() => {
-                    const next = !useWhisper;
-                    setUseWhisper(next);
+                    const next = !useWhisperRef.current;
+                    updateUseWhisper(next);
                     if (next) {
                       stopSpeechRecognition();
-                      setUseTyping(false);
+                      updateUseTyping(false);
+                      setRecognitionStatus("idle");
+                      setRecognitionError(null);
                       showToast("Switched to Groq Whisper push-to-talk.");
                     } else {
                       showToast("Switched to browser speech recognition.");
+                      if (started && phaseRef.current === "listening") {
+                        startListening({ useWhisper: false, useTyping: false });
+                      }
                     }
                   }}
                 >
@@ -1074,7 +1238,7 @@ export function InterviewRoom({ initialSession, whisperAvailable }: InterviewRoo
                 onClick={() => {
                   cancelSpeaking();
                   stopSpeechRecognition();
-                  setPhase("paused");
+                  updatePhase("paused");
                   setPauseModalOpen(true);
                 }}
               >
