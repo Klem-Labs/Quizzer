@@ -289,3 +289,108 @@ test("runPrep, runTurn, and runReport replay full context cleanly with mocked fe
   assert.equal(report.report.hireReadiness, "Hire");
   assert.equal(report.report.criteria.length, 6);
 });
+
+test("DSA interviews use the DSA master prompt and 1-follow-up default directive", async () => {
+  const env = { GEMINI_API_KEY: "test-gemini" } as unknown as NodeJS.ProcessEnv;
+  const capturedBodies: { systemInstruction?: { parts?: { text?: string }[] }; contents?: { parts?: { text?: string }[] }[] }[] = [];
+
+  const mockFetch =
+    (payload: unknown): typeof fetch =>
+    async (_input, init) => {
+      capturedBodies.push(JSON.parse(String(init?.body ?? "{}")));
+      return new Response(
+        JSON.stringify({
+          candidates: [{ content: { parts: [{ text: JSON.stringify(payload) }] } }],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    };
+
+  const prep = await runPrep(
+    {
+      roleTitle: "Software Engineer — DSA Round",
+      level: "Intern / New Grad",
+      interviewType: "dsa",
+      targetMinutes: 20,
+      persona: "Crisp & Analytical",
+      preferredProvider: "auto",
+      resumeText: "",
+      jobDescription: "sliding window, monotonic stack, graphs, dynamic programming",
+    },
+    {
+      env,
+      useGrounding: false,
+      fetchImpl: mockFetch({
+        openingQuestion: "Let's start with a graph scenario. How would you detect a cycle in a directed dependency graph?",
+        topicsPlanned: ["Graphs", "Monotonic Stack", "Dynamic Programming"],
+        initialTopic: "Graphs",
+        initialDifficulty: "medium",
+      }),
+    },
+  );
+
+  const prepSys = capturedBodies[0]?.systemInstruction?.parts?.[0]?.text ?? "";
+  assert.ok(prepSys.includes("TOPIC SELECTION (DSA PLAYBOOK)"));
+  assert.ok(prepSys.includes("do NOT automatically open with the first topic mentioned in the JD"));
+  assert.ok(prepSys.includes("Mini-problem scenarios"));
+  assert.ok(prepSys.includes("Pattern & trade-off questions"));
+
+  await runTurn(
+    {
+      session: {
+        roleTitle: "Software Engineer — DSA Round",
+        level: "Intern / New Grad",
+        interviewType: "dsa",
+        persona: "Crisp & Analytical",
+        targetMinutes: 20,
+      },
+      ledger: { ...prep.ledger, followUpDepth: 1 },
+      transcript: [
+        { index: 0, speaker: "interviewer", text: prep.openingQuestion, topic: "Graphs" },
+        { index: 1, speaker: "candidate", text: "Use Kahn's topological sort in O(V+E) time and space.", durationSec: 8, wpm: 90 },
+      ],
+    },
+    {
+      env,
+      fetchImpl: mockFetch({
+        spokenPrompt: "Good. Let's pivot to monotonic stack.",
+        decision: "pivot_topic",
+        topic: "Monotonic Stack",
+        difficultyShift: "steady",
+      }),
+    },
+  );
+
+  const turnSys = capturedBodies[1]?.systemInstruction?.parts?.[0]?.text ?? "";
+  const turnUser = capturedBodies[1]?.contents?.[0]?.parts?.[0]?.text ?? "";
+  assert.ok(turnSys.includes("ANTI-REDUNDANCY GATE"));
+  assert.ok(turnSys.includes("Default cap: at most 1 follow-up per topic."));
+  assert.ok(turnSys.includes("Persona overlay (Crisp & Analytical)"));
+  assert.ok(turnUser.includes("already asked 1 follow-up on 'Graphs' (the default cap)"));
+
+  // Non-DSA interviews should remain untouched
+  await runPrep(
+    {
+      roleTitle: "Backend Engineer",
+      level: "Mid-Level (2–5 yrs)",
+      interviewType: "technical",
+      targetMinutes: 20,
+      persona: "Warm & Encouraging",
+      preferredProvider: "auto",
+      resumeText: "",
+      jobDescription: "OS, DBMS",
+    },
+    {
+      env,
+      useGrounding: false,
+      fetchImpl: mockFetch({
+        openingQuestion: "Walk me through how virtual memory works.",
+        topicsPlanned: ["Virtual Memory", "Transactions", "Indexing"],
+        initialTopic: "Virtual Memory",
+        initialDifficulty: "medium",
+      }),
+    },
+  );
+  const techPrepSys = capturedBodies[2]?.systemInstruction?.parts?.[0]?.text ?? "";
+  assert.ok(!techPrepSys.includes("DSA PLAYBOOK"));
+});

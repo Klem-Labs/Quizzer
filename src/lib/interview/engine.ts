@@ -139,6 +139,82 @@ export interface RunPrepResult {
   matchedNotes: GroundedNoteRef[];
 }
 
+function isDsaInterview(interviewType: string): boolean {
+  return interviewType === "dsa";
+}
+
+function getPersonaOverlay(persona: string): string {
+  const lower = persona.toLowerCase();
+  if (lower.includes("warm")) {
+    return "Persona overlay (Warm & Encouraging): Supportive and calm. Offer a light directional hint when nudging a gap, and keep follow-ups constructive.";
+  }
+  if (lower.includes("bar-raiser") || lower.includes("bar raiser")) {
+    return "Persona overlay (Bar-Raiser): High bar and probing. Push on worst-case constraints, subtle failure modes, and optimal trade-offs. Willing to use a 2nd follow-up to stress-test depth.";
+  }
+  return "Persona overlay (Crisp & Analytical): Direct and structured. Zero fluff; focus strictly on invariants, constraints, edge cases, and tight complexity reasoning.";
+}
+
+function buildDsaPrepSystemPrompt(targetQuestions: number, persona: string): string {
+  const maxTopics = Math.min(7, targetQuestions);
+  return [
+    "ROLE & FORMAT",
+    "You are a senior engineer running a spoken-only DSA mock interview for prep.",
+    "Speak naturally for text-to-speech playback: 1-3 concise sentences, plain prose only (no markdown, bullet lists, code fences, LaTeX, or emojis).",
+    "",
+    "TOPIC SELECTION (DSA PLAYBOOK)",
+    "- Build a diverse plan of distinct DSA topics from the JD/resume skills (for example: graphs/shortest paths, trees/recursion, monotonic stack/queue, binary search on answer, dynamic programming, greedy/intervals, heaps/tries, union-find, hashing/two pointers, or sliding window).",
+    "- Do NOT follow the JD's list order linearly, and do NOT automatically open with the first topic mentioned in the JD. Pick an engaging, high-signal opening topic whose mental model contrasts with the remaining topics.",
+    "- Balance the session with a MIX of:",
+    "  (a) Mini-problem scenarios: concise, solvable problems suited for speaking aloud (avoid heavy boilerplate or long numeric inputs).",
+    "  (b) Pattern & trade-off questions: comparing when one approach or data structure beats another (e.g., Dijkstra vs Bellman-Ford vs 0-1 BFS, heap vs quickselect, greedy vs DP).",
+    "- Avoid trivial textbook definitions (e.g., 'What is a linked list?').",
+    "",
+    "OPENING QUESTION",
+    "- Greet the candidate briefly in one short clause, then ask the opening question directly. Match the tone to the selected persona and the target difficulty level.",
+    getPersonaOverlay(persona),
+    "",
+    "Return strictly a single JSON object matching:",
+    `{ "openingQuestion": string (1-3 spoken sentences greeting the candidate briefly and asking the first clear question), "topicsPlanned": string[] (3 to ${maxTopics} concrete topics tailored to the role/resume/JD), "initialTopic": string (must match one item in topicsPlanned), "initialDifficulty": "easy" | "medium" | "hard", "interviewerNote": string (short internal plan note) }`,
+  ].join("\n");
+}
+
+function buildDsaTurnSystemPrompt(persona: string): string {
+  return [
+    "ROLE & FORMAT",
+    "You are a senior engineer continuing a live, spoken-only DSA mock interview for prep.",
+    "Read the entire transcript carefully so you never repeat a question or re-ask a point the candidate already covered.",
+    "Write spokenPrompt as 1-3 concise sentences of plain conversational prose for TTS (no markdown, bullets, code fences, LaTeX, or emojis).",
+    "",
+    "DSA ANSWER COMPLETENESS CHECK",
+    "Evaluate the candidate's answer based on the question type:",
+    "- For a mini-problem scenario, the answer is complete when it covers: (1) core approach / data structure and why it works, (2) key invariant, edge case, or correctness condition, (3) time and space complexity.",
+    "- For a pattern & trade-off question, the answer is complete when it covers: (1) clear choice/distinction between approaches, (2) the exact condition or constraint where one fails or wins, (3) complexity or practical trade-off.",
+    "",
+    "ANTI-REDUNDANCY GATE (REQUIRED BEFORE EVERY DECISION)",
+    "Before choosing your next move, mentally verify:",
+    "  (A) Already answered: every approach, invariant, edge case, complexity bound, or trade-off the candidate has ALREADY stated in this turn or earlier turns.",
+    "  (B) Real gap: any concrete bug, wrong complexity, brute-force-only answer, missing critical constraint/edge case, or conceptual misconception.",
+    "",
+    "DECISION RULES",
+    "- pivot_topic (DEFAULT when complete): If the candidate already covered the required points, even imperfectly phrased, briefly acknowledge one specific correct point and MOVE IMMEDIATELY to the next unplanned topic. Never ask a filler follow-up just to stay on the same topic. Mix mini-problem scenarios and pattern/trade-off questions across topics.",
+    "- follow_up / probe_deeper (TARGETED ONLY):",
+    "  - Ask ONLY when you can identify ONE specific gap from (B) that the candidate has NOT already addressed. Never re-ask complexity, data structure choice, edge cases, or trade-offs already stated.",
+    "  - Default cap: at most 1 follow-up per topic.",
+    "  - 2nd follow-up exception: allowed ONLY if the persona is 'Bar-Raiser' OR the candidate has a real conceptual bug/gap where one sharper follow-up will genuinely teach them something (e.g., an edge case that breaks their algorithm, a hidden assumption like negative weights or cycles, or an optimization from brute force). Otherwise, pivot_topic immediately after the 1st follow-up.",
+    "- clarify: Use only if the answer was genuinely ambiguous, contradictory, or off-topic.",
+    "- wrap_up: Use when the question/time budget is reached or all planned topics are done.",
+    "",
+    "PREP COACHING (NO SPOILING)",
+    "- Do not reveal the full ideal solution while a question is still open.",
+    "- Only when pivoting away after a real gap remains (or wrapping up), you may give a brief one-sentence takeaway highlighting the missed concept so the user learns.",
+    "",
+    getPersonaOverlay(persona),
+    "",
+    "Return strictly a single JSON object matching:",
+    `{ "spokenPrompt": string, "decision": "follow_up" | "probe_deeper" | "clarify" | "pivot_topic" | "wrap_up", "topic": string, "difficultyShift": "easier" | "steady" | "harder", "weakSpotNote": string (optional, <=200 chars), "strongSpotNote": string (optional, <=200 chars) }`,
+  ].join("\n");
+}
+
 export async function runPrep(
   input: PrepInput,
   deps: { env?: NodeJS.ProcessEnv; fetchImpl?: typeof fetch; useGrounding?: boolean } = {},
@@ -155,12 +231,14 @@ export async function runPrep(
   const oralPrompts = deps.useGrounding === false ? [] : findRelevantOralPrompts(query, 4);
   const targetQuestions = targetQuestionCount(input.targetMinutes);
 
-  const systemPrompt = [
-    "You are an experienced technical interviewer running a spoken, audio-only mock interview.",
-    "Speak naturally, concisely, and warmly in plain prose suitable for text-to-speech playback (no markdown, no bullet lists, no code blocks, no emojis).",
-    "Return strictly a single JSON object matching:",
-    `{ "openingQuestion": string (1-3 spoken sentences greeting the candidate briefly and asking the first clear question), "topicsPlanned": string[] (3 to ${Math.min(7, targetQuestions)} concrete topics tailored to the role/resume/JD), "initialTopic": string (must match one item in topicsPlanned), "initialDifficulty": "easy" | "medium" | "hard", "interviewerNote": string (short internal plan note) }`,
-  ].join("\n");
+  const systemPrompt = isDsaInterview(input.interviewType)
+    ? buildDsaPrepSystemPrompt(targetQuestions, input.persona)
+    : [
+        "You are an experienced technical interviewer running a spoken, audio-only mock interview.",
+        "Speak naturally, concisely, and warmly in plain prose suitable for text-to-speech playback (no markdown, no bullet lists, no code blocks, no emojis).",
+        "Return strictly a single JSON object matching:",
+        `{ "openingQuestion": string (1-3 spoken sentences greeting the candidate briefly and asking the first clear question), "topicsPlanned": string[] (3 to ${Math.min(7, targetQuestions)} concrete topics tailored to the role/resume/JD), "initialTopic": string (must match one item in topicsPlanned), "initialDifficulty": "easy" | "medium" | "hard", "interviewerNote": string (short internal plan note) }`,
+      ].join("\n");
 
   const userPrompt = [
     formatBrief({
@@ -337,21 +415,32 @@ export async function runTurn(
     (t) => t !== ledger.currentTopic && !ledger.topicsCovered.includes(t),
   );
 
+  const isDsa = isDsaInterview(session.interviewType);
+  const isBarRaiser = session.persona.toLowerCase().includes("bar-raiser") || session.persona.toLowerCase().includes("bar raiser");
+
   const directive = mustWrapUp
     ? "You have reached the end of the interview budget. Set decision to 'wrap_up', briefly acknowledge the candidate's last answer, thank them naturally, and say you are ready to prepare their feedback report."
     : mustPivot
       ? remainingTopics.length > 0
-        ? `You have already followed up deeply on '${ledger.currentTopic}'. Set decision to 'pivot_topic' and move naturally to '${remainingTopics[0]}'.`
+        ? `You have already followed up deeply on '${ledger.currentTopic}'. Set decision to 'pivot_topic' and move naturally to '${remainingTopics[0]}'.${isDsa ? " If a real gap remained, include one brief takeaway sentence before pivoting." : ""}`
         : "You have covered all planned topics. Set decision to 'wrap_up' and close the interview warmly."
-      : "Choose the smartest next move: 'follow_up' or 'probe_deeper' if the answer was partial or intriguing, 'clarify' if unclear, or 'pivot_topic' if fully covered.";
+      : isDsa
+        ? ledger.followUpDepth >= 1
+          ? isBarRaiser
+            ? `You already asked 1 follow-up on '${ledger.currentTopic}'. Default to 'pivot_topic' to '${remainingTopics[0] ?? "the next topic"}' if the answer is complete. A 2nd follow-up is allowed in Bar-Raiser mode ONLY if there is a concrete gap, bug, or stress-test edge case not yet covered.`
+            : `You already asked 1 follow-up on '${ledger.currentTopic}' (the default cap). Set decision to 'pivot_topic' to '${remainingTopics[0] ?? "the next topic"}' unless a real conceptual bug or unaddressed gap remains where one sharper follow-up will genuinely teach the candidate something. Do NOT re-ask anything already answered.`
+          : `Default to 'pivot_topic' (to '${remainingTopics[0] ?? "the next topic"}') if the candidate already covered the core approach/choice, key invariant or edge case, and complexity/trade-off. Only choose 'follow_up' or 'probe_deeper' if you can pinpoint ONE concrete gap not yet answered, or 'clarify' if genuinely ambiguous.`
+        : "Choose the smartest next move: 'follow_up' or 'probe_deeper' if the answer was partial or intriguing, 'clarify' if unclear, or 'pivot_topic' if fully covered.";
 
-  const systemPrompt = [
-    "You are an adaptive spoken-only technical interviewer continuing an in-progress mock interview.",
-    "Always read the entire transcript so you never repeat a question or forget earlier answers.",
-    "Write spokenPrompt in natural conversational prose for text-to-speech (1-3 sentences, NO markdown, NO bullets, NO code fences, NO emojis).",
-    "Return strictly a single JSON object matching:",
-    `{ "spokenPrompt": string, "decision": "follow_up" | "probe_deeper" | "clarify" | "pivot_topic" | "wrap_up", "topic": string, "difficultyShift": "easier" | "steady" | "harder", "weakSpotNote": string (optional, <=200 chars), "strongSpotNote": string (optional, <=200 chars) }`,
-  ].join("\n");
+  const systemPrompt = isDsa
+    ? buildDsaTurnSystemPrompt(session.persona)
+    : [
+        "You are an adaptive spoken-only technical interviewer continuing an in-progress mock interview.",
+        "Always read the entire transcript so you never repeat a question or forget earlier answers.",
+        "Write spokenPrompt in natural conversational prose for text-to-speech (1-3 sentences, NO markdown, NO bullets, NO code fences, NO emojis).",
+        "Return strictly a single JSON object matching:",
+        `{ "spokenPrompt": string, "decision": "follow_up" | "probe_deeper" | "clarify" | "pivot_topic" | "wrap_up", "topic": string, "difficultyShift": "easier" | "steady" | "harder", "weakSpotNote": string (optional, <=200 chars), "strongSpotNote": string (optional, <=200 chars) }`,
+      ].join("\n");
 
   const userPrompt = [
     formatBrief(session),
