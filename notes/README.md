@@ -50,7 +50,7 @@ status: in_review                 # draft, in_review, published or archived
 - Leave exercises and past-year questions out of notes.
 - Every topic listed in `_subject.json` needs at least 25 scored questions in `content/questions/`. `npm run content:validate` fails otherwise.
 
-Each subject has a `_subject.json` with its name, source and ordered topics. It does not list files.
+Each subject has a `_subject.json` with its name, source and ordered topics. Each topic may include an optional `notes` array of note slugs (without `.md`) to define display and Prev/Next reading order; unlisted files fall back to alphabetical order after them.
 
 ## Relationship to the database
 

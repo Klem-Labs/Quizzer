@@ -4,15 +4,111 @@
   "description": "Computer network concepts for placement and GATE preparation.",
   "source": "CN notes.pdf",
   "topics": [
-    { "slug": "network-fundamentals", "name": "Network Fundamentals" },
-    { "slug": "physical-layer", "name": "Physical Layer" },
-    { "slug": "data-link-layer", "name": "Data Link Layer" },
-    { "slug": "medium-access-control", "name": "Medium Access Control" },
-    { "slug": "ip-addressing", "name": "IP Addressing" },
-    { "slug": "ipv4", "name": "IPv4 and ICMP" },
-    { "slug": "routing", "name": "Routing and Congestion Control" },
-    { "slug": "transport-layer", "name": "Transport Layer" },
-    { "slug": "application-layer", "name": "Application Layer" },
-    { "slug": "network-security", "name": "Network Security" }
+    {
+      "slug": "network-fundamentals",
+      "name": "Network Fundamentals",
+      "notes": [
+        "network-types-and-topologies",
+        "osi-model",
+        "tcp-ip-model",
+        "networking-devices"
+      ]
+    },
+    {
+      "slug": "physical-layer",
+      "name": "Physical Layer",
+      "notes": [
+        "transmission-media",
+        "links-and-transmission-modes",
+        "line-encoding",
+        "multiplexing"
+      ]
+    },
+    {
+      "slug": "data-link-layer",
+      "name": "Data Link Layer",
+      "notes": [
+        "framing",
+        "error-detection-and-correction",
+        "flow-control-and-arq"
+      ]
+    },
+    {
+      "slug": "medium-access-control",
+      "name": "Medium Access Control",
+      "notes": [
+        "channel-allocation-and-aloha",
+        "csma-cd",
+        "ethernet",
+        "token-ring"
+      ]
+    },
+    {
+      "slug": "ip-addressing",
+      "name": "IP Addressing",
+      "notes": [
+        "classful-addressing",
+        "subnetting",
+        "cidr",
+        "private-addresses-and-nat"
+      ]
+    },
+    {
+      "slug": "ipv4",
+      "name": "IPv4 and ICMP",
+      "notes": [
+        "ipv4-header",
+        "fragmentation",
+        "icmp",
+        "tunneling"
+      ]
+    },
+    {
+      "slug": "routing",
+      "name": "Routing and Congestion Control",
+      "notes": [
+        "routing-basics",
+        "distance-vector-routing",
+        "link-state-routing",
+        "hierarchical-routing-rip-ospf",
+        "congestion-control-and-traffic-shaping"
+      ]
+    },
+    {
+      "slug": "transport-layer",
+      "name": "Transport Layer",
+      "notes": [
+        "ports-and-sockets",
+        "udp",
+        "tcp-segment",
+        "tcp-connection-management",
+        "tcp-flow-and-congestion-control",
+        "tcp-error-control-and-timers"
+      ]
+    },
+    {
+      "slug": "application-layer",
+      "name": "Application Layer",
+      "notes": [
+        "application-layer-basics",
+        "email-protocols",
+        "http",
+        "ftp",
+        "dns"
+      ]
+    },
+    {
+      "slug": "network-security",
+      "name": "Network Security",
+      "notes": [
+        "security-basics",
+        "cryptography-basics",
+        "traditional-ciphers",
+        "public-key-algorithms",
+        "digital-signatures-and-certificates",
+        "firewalls",
+        "vpn-and-ipsec"
+      ]
+    }
   ]
 }

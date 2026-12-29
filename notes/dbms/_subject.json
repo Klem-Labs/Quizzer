@@ -4,17 +4,123 @@
   "description": "Database concepts for placement and GATE preparation.",
   "source": "dbms notes.pdf",
   "topics": [
-    { "slug": "database-fundamentals", "name": "Database Fundamentals" },
-    { "slug": "er-model", "name": "ER Model" },
-    { "slug": "relational-model", "name": "Relational Model" },
-    { "slug": "relational-algebra", "name": "Relational Algebra" },
-    { "slug": "relational-calculus", "name": "Relational Calculus" },
-    { "slug": "sql", "name": "SQL" },
-    { "slug": "normalization", "name": "Normalization" },
-    { "slug": "transactions", "name": "Transactions" },
-    { "slug": "serializability", "name": "Serializability and Recoverability" },
-    { "slug": "concurrency-control", "name": "Concurrency Control" },
-    { "slug": "file-organization", "name": "File Organization" },
-    { "slug": "indexing", "name": "Indexing" }
+    {
+      "slug": "database-fundamentals",
+      "name": "Database Fundamentals",
+      "notes": [
+        "database-concepts",
+        "three-schema-architecture"
+      ]
+    },
+    {
+      "slug": "er-model",
+      "name": "ER Model",
+      "notes": [
+        "entities-and-attributes",
+        "relationships-and-mapping-cardinality",
+        "participation-constraints",
+        "er-diagrams-and-weak-entities"
+      ]
+    },
+    {
+      "slug": "relational-model",
+      "name": "Relational Model",
+      "notes": [
+        "relations-and-schemas",
+        "keys",
+        "integrity-constraints",
+        "referential-actions"
+      ]
+    },
+    {
+      "slug": "relational-algebra",
+      "name": "Relational Algebra",
+      "notes": [
+        "select-and-project",
+        "set-operators",
+        "cartesian-product-join-and-division"
+      ]
+    },
+    {
+      "slug": "relational-calculus",
+      "name": "Relational Calculus",
+      "notes": [
+        "tuple-relational-calculus",
+        "domain-relational-calculus"
+      ]
+    },
+    {
+      "slug": "sql",
+      "name": "SQL",
+      "notes": [
+        "sql-basics",
+        "select-queries",
+        "aggregate-functions",
+        "nested-queries",
+        "joins",
+        "modifying-data",
+        "altering-and-dropping-tables",
+        "views",
+        "triggers"
+      ]
+    },
+    {
+      "slug": "normalization",
+      "name": "Normalization",
+      "notes": [
+        "normalization-and-anomalies",
+        "functional-dependencies",
+        "first-second-and-third-normal-forms",
+        "boyce-codd-normal-form",
+        "fourth-and-fifth-normal-forms"
+      ]
+    },
+    {
+      "slug": "transactions",
+      "name": "Transactions",
+      "notes": [
+        "transaction-basics",
+        "concurrency-problems",
+        "transaction-operations-and-states"
+      ]
+    },
+    {
+      "slug": "serializability",
+      "name": "Serializability and Recoverability",
+      "notes": [
+        "schedules-and-conflicts",
+        "recoverability",
+        "serializability"
+      ]
+    },
+    {
+      "slug": "concurrency-control",
+      "name": "Concurrency Control",
+      "notes": [
+        "locks",
+        "two-phase-locking",
+        "deadlocks",
+        "timestamp-and-optimistic-methods"
+      ]
+    },
+    {
+      "slug": "file-organization",
+      "name": "File Organization",
+      "notes": [
+        "storage-and-disks",
+        "file-records-and-blocking",
+        "file-organizations-and-sorted-files",
+        "hashing"
+      ]
+    },
+    {
+      "slug": "indexing",
+      "name": "Indexing",
+      "notes": [
+        "index-basics",
+        "single-level-ordered-indexes",
+        "b-trees-and-b-plus-trees"
+      ]
+    }
   ]
 }

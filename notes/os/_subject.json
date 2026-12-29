@@ -4,16 +4,144 @@
   "description": "Operating system concepts for placement and GATE preparation.",
   "source": "operating systems.pdf",
   "topics": [
-    { "slug": "os-fundamentals", "name": "OS Fundamentals" },
-    { "slug": "processes", "name": "Processes" },
-    { "slug": "threads", "name": "Threads" },
-    { "slug": "cpu-scheduling", "name": "CPU Scheduling" },
-    { "slug": "synchronization", "name": "Synchronization" },
-    { "slug": "deadlocks", "name": "Deadlocks" },
-    { "slug": "memory-management", "name": "Memory Management" },
-    { "slug": "virtual-memory", "name": "Virtual Memory" },
-    { "slug": "file-systems", "name": "File Systems" },
-    { "slug": "io-and-disk-scheduling", "name": "I/O and Disk Scheduling" },
-    { "slug": "protection-and-security", "name": "Protection and Security" }
+    {
+      "slug": "os-fundamentals",
+      "name": "OS Fundamentals",
+      "notes": [
+        "os-roles-and-services",
+        "evolution-of-os",
+        "os-control-structures",
+        "execution-modes-and-system-calls",
+        "kernel-execution-models",
+        "microkernels"
+      ]
+    },
+    {
+      "slug": "processes",
+      "name": "Processes",
+      "notes": [
+        "process-and-pcb",
+        "process-states",
+        "suspended-processes",
+        "process-creation-and-termination",
+        "process-switching"
+      ]
+    },
+    {
+      "slug": "threads",
+      "name": "Threads",
+      "notes": [
+        "thread-basics",
+        "user-and-kernel-level-threads",
+        "threading-issues"
+      ]
+    },
+    {
+      "slug": "cpu-scheduling",
+      "name": "CPU Scheduling",
+      "notes": [
+        "scheduling-basics",
+        "scheduler-types",
+        "scheduling-criteria",
+        "preemptive-and-non-preemptive-scheduling",
+        "priority-scheduling",
+        "first-come-first-served",
+        "round-robin",
+        "shortest-process-next",
+        "shortest-remaining-time",
+        "highest-response-ratio-next",
+        "multilevel-feedback-queue"
+      ]
+    },
+    {
+      "slug": "synchronization",
+      "name": "Synchronization",
+      "notes": [
+        "concurrency-and-race-conditions",
+        "process-interaction",
+        "critical-section",
+        "hardware-mutual-exclusion",
+        "semaphores",
+        "producer-consumer",
+        "readers-writers",
+        "dining-philosophers",
+        "monitors",
+        "message-passing"
+      ]
+    },
+    {
+      "slug": "deadlocks",
+      "name": "Deadlocks",
+      "notes": [
+        "deadlock-basics",
+        "resource-allocation-graph",
+        "deadlock-prevention",
+        "bankers-algorithm",
+        "deadlock-detection-and-recovery"
+      ]
+    },
+    {
+      "slug": "memory-management",
+      "name": "Memory Management",
+      "notes": [
+        "memory-requirements",
+        "address-binding",
+        "fixed-and-dynamic-partitioning",
+        "buddy-system",
+        "paging",
+        "segmentation"
+      ]
+    },
+    {
+      "slug": "virtual-memory",
+      "name": "Virtual Memory",
+      "notes": [
+        "demand-paging",
+        "page-table-structures",
+        "tlb-and-effective-access-time",
+        "segmentation-with-paging",
+        "page-replacement",
+        "resident-set-and-working-set",
+        "thrashing-and-load-control"
+      ]
+    },
+    {
+      "slug": "file-systems",
+      "name": "File Systems",
+      "notes": [
+        "file-concepts",
+        "file-system-architecture",
+        "file-organization",
+        "directories",
+        "record-blocking",
+        "file-allocation",
+        "free-space-management",
+        "unix-inodes",
+        "ntfs"
+      ]
+    },
+    {
+      "slug": "io-and-disk-scheduling",
+      "name": "I/O and Disk Scheduling",
+      "notes": [
+        "io-system-structure",
+        "io-buffering",
+        "disk-performance",
+        "disk-scheduling",
+        "raid",
+        "disk-cache"
+      ]
+    },
+    {
+      "slug": "protection-and-security",
+      "name": "Protection and Security",
+      "notes": [
+        "protection-domains",
+        "security-objectives",
+        "threats-and-attacks",
+        "intruders",
+        "malware"
+      ]
+    }
   ]
 }

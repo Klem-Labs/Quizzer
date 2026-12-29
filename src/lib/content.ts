@@ -22,7 +22,7 @@ interface RawSubjectJson {
   slug: SubjectSlug;
   name: string;
   description: string;
-  topics: { slug: string; name: string }[];
+  topics: { slug: string; name: string; notes?: string[] }[];
 }
 
 interface RawQuestion {
@@ -269,10 +269,22 @@ export function getSubjects(): SubjectInfo[] {
       const notes: NoteSummary[] = [];
 
       if (fs.existsSync(topicDir)) {
+        const orderIndex = new Map(
+          (t.notes ?? []).map((noteSlug, index) => [noteSlug, index]),
+        );
         const files = fs
           .readdirSync(topicDir)
           .filter((f) => f.endsWith(".md"))
-          .sort();
+          .sort((a, b) => {
+            const aSlug = a.replace(/\.md$/, "");
+            const bSlug = b.replace(/\.md$/, "");
+            const aIdx = orderIndex.get(aSlug);
+            const bIdx = orderIndex.get(bSlug);
+            if (aIdx !== undefined && bIdx !== undefined) return aIdx - bIdx;
+            if (aIdx !== undefined) return -1;
+            if (bIdx !== undefined) return 1;
+            return a.localeCompare(b);
+          });
 
         for (const file of files) {
           const noteSlug = file.replace(/\.md$/, "");
