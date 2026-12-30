@@ -50,6 +50,8 @@ Large blocks of bits are sent without start and stop bits. The two clocks are ke
 
 Each block begins and ends with a special bit pattern called a **flag**. The data together with its control information is called a **frame**. Because the flag pattern might also occur inside the data, **stuffing** is used to keep the two apart.
 
+![Comparison of asynchronous and synchronous serial transmission. In asynchronous transmission, each 7-bit character ('A' and 'B') is wrapped in a start bit (0), even parity bit (P), and stop bit (1) separated by a variable idle gap held at 1, giving 30% overhead and resynchronizing the clock on each 1-to-0 edge. In synchronous transmission, a continuous data block is sent inside a single frame delimited by flag bytes (01111110) with header and trailer fields, kept in step by a separate or embedded clock.](./assets/sync-vs-async-transmission.svg)
+
 ## Key facts
 
 - The start bit is 0, the stop bit is 1 and the idle line is 1.
