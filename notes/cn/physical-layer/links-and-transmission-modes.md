@@ -37,6 +37,15 @@ Small blocks, usually single bytes, are sent with no fixed timing between them. 
 - A **start bit** of 0 comes before each byte. The change from 1 to 0 tells the receiver that a byte is beginning and resynchronizes its clock.
 - A **stop bit** of 1 follows each byte. It lasts 1, 1.5 or 2 bit times and guarantees that the next start bit causes a 1-to-0 change, even when bytes follow one another immediately.
 
+### How a stop bit (`1`) is told apart from a data bit (`1`)
+
+Voltage alone cannot separate them — both are `1`. The receiver tells them apart by **position (bit counting)**:
+
+1. Both sides agree beforehand on the **bit rate** and **frame format** (for example, 1 start + 7 data + 1 parity + 1 stop = 10 bits).
+2. On seeing the `1`-to-`0` transition of the start bit, the receiver resets its clock and samples at each fixed bit interval (typically the middle of each bit).
+3. It reads the fixed number of data bits (and parity bit, if used), so the very next bit slot is known to be the **stop bit**. If the receiver samples `0` there instead of `1`, it reports a **framing error**.
+4. Any `1`s after the stop bit are treated as **idle** until the next `1`-to-`0` edge starts the next byte.
+
 The method is simple and cheap, but the overhead is high. A 7-bit character with 1 start bit, 1 stop bit and 1 parity bit takes 10 bits, so the overhead is $3/10 = 30\%$.
 
 Larger blocks reduce the overhead, but then small clock differences add up. With $n$ bits in a block, the clocks may differ by at most about $50/n$ per cent before a bit is sampled wrongly.
