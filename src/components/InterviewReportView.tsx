@@ -21,6 +21,7 @@ import {
   type InterviewType,
 } from "@/lib/interview/schemas";
 import { formatDuration, formatReportMarkdown } from "@/lib/interview/telemetry";
+import { POINTS_PER_INTERVIEW_MAX, interviewPoints } from "@/lib/scoring";
 
 interface InterviewReportViewProps {
   sessionId?: string;
@@ -274,9 +275,14 @@ export function InterviewReportView({
               <span className="iv-score-denom">/ 10</span>
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <span className={badgeClassForReadiness(report.hireReadiness)}>
-                {report.hireReadiness}
-              </span>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                <span className={badgeClassForReadiness(report.hireReadiness)}>
+                  {report.hireReadiness}
+                </span>
+                <span className="badge badge-blue tabular">
+                  {interviewPoints(report.overallScore)}/{POINTS_PER_INTERVIEW_MAX} leaderboard pts
+                </span>
+              </div>
               <h2 className="section-title" style={{ marginTop: 10 }}>
                 Executive summary
               </h2>

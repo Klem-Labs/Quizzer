@@ -1,12 +1,13 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { getAllNoteSummaries, getRevisionCards } from "@/lib/content";
 import { dayToDate, utcDay } from "@/lib/day";
 import { prisma } from "@/lib/db";
 import { getOpenDsaSlugs } from "@/lib/dsa-sync";
 import { fetchRecentAcceptedSubmissions, matchSolvedSlugs } from "@/lib/leetcode";
+import { POINTS_PER_DSA } from "@/lib/scoring";
 
 async function record(kind: "NOTE_READ" | "CARD_REVIEWED", refId: string) {
   const user = await requireUser();
@@ -16,6 +17,7 @@ async function record(kind: "NOTE_READ" | "CARD_REVIEWED", refId: string) {
     create: { userId: user.id, kind, refId, day },
     update: {},
   });
+  revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
 }
 
@@ -138,6 +140,7 @@ export async function verifyDsaOnLeetcode(slug?: string): Promise<DsaVerifyResul
     skipDuplicates: true,
   });
 
+  revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
 
   const verifiedSlugs = matched.map((m) => m.slug);
@@ -147,7 +150,7 @@ export async function verifyDsaOnLeetcode(slug?: string): Promise<DsaVerifyResul
     verifiedSlugs,
     message:
       verifiedSlugs.length === 1
-        ? "Verified on LeetCode! +25 points."
-        : `Verified ${verifiedSlugs.length} problems on LeetCode! +${verifiedSlugs.length * 25} points.`,
+        ? `Verified on LeetCode! +${POINTS_PER_DSA} points.`
+        : `Verified ${verifiedSlugs.length} problems on LeetCode! +${verifiedSlugs.length * POINTS_PER_DSA} points.`,
   };
 }

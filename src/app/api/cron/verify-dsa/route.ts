@@ -1,4 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
+import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { syncCohortDsaFromLeetcode } from "@/lib/dsa-sync";
 
@@ -27,5 +28,8 @@ export async function GET(request: Request) {
   }
 
   const summary = await syncCohortDsaFromLeetcode();
+  if (summary.verifiedCount > 0) {
+    revalidateTag("cohort", { expire: 0 });
+  }
   return NextResponse.json({ ok: true, ...summary });
 }

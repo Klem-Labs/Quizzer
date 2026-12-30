@@ -3,7 +3,16 @@ import { test } from "node:test";
 import { addDays, startOfWeek, utcDay } from "./day";
 import { isAnswerCorrect } from "./grading";
 import { hashPassword, verifyPassword } from "./password";
-import { computeStreaks, dailyQuizDay, isLateDailyAttempt, quizAttemptPoints } from "./scoring";
+import {
+  POINTS_PER_CORRECT,
+  POINTS_PER_INTERVIEW_MAX,
+  activityLevel,
+  computeStreaks,
+  dailyQuizDay,
+  interviewPoints,
+  isLateDailyAttempt,
+  quizAttemptPoints,
+} from "./scoring";
 
 test("days roll over at 5:30 AM IST", () => {
   assert.equal(utcDay(new Date("2026-12-26T05:29:59+05:30")), "2026-12-25");
@@ -65,4 +74,19 @@ test("expired daily quizzes award 50% marks at most based on start day", () => {
   assert.equal(quizAttemptPoints({ quizId, score: 15, total: 15, startedAt: lateStart }), 37);
   // Topic quizzes are never penalized
   assert.equal(quizAttemptPoints({ quizId: "os-threads", score: 10, total: 10, startedAt: lateStart }), 50);
+});
+
+test("completed interviews scale to a max score of two 15-question quizzes", () => {
+  assert.equal(POINTS_PER_INTERVIEW_MAX, 2 * 15 * POINTS_PER_CORRECT);
+  assert.equal(POINTS_PER_INTERVIEW_MAX, 150);
+  assert.equal(interviewPoints(10), 150);
+  assert.equal(interviewPoints(8), 120);
+  assert.equal(interviewPoints(7.5), 113);
+  assert.equal(interviewPoints(5), 75);
+  assert.equal(interviewPoints(0), 0);
+  assert.equal(interviewPoints(12), 150);
+  assert.equal(interviewPoints(-2), 0);
+  assert.equal(interviewPoints(null), 0);
+  assert.equal(interviewPoints(undefined), 0);
+  assert.ok(activityLevel({ quizzes: 0, dsa: 0, interviews: 1, cards: 0, notes: 0 }) > 0);
 });

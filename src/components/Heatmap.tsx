@@ -118,7 +118,11 @@ export function Heatmap({ days, streak, longestStreak }: HeatmapProps) {
               {weeks.map((week, wi) => (
                 <div key={wi} className="heatmap-week" role="row">
                   {week.map((day) => {
-                    const summary = `${day.label}: ${day.quizzes} quiz${day.quizzes === 1 ? "" : "zes"}, ${day.dsa} DSA, ${day.notes} note${day.notes === 1 ? "" : "s"}, ${day.cards} card${day.cards === 1 ? "" : "s"}`;
+                    const interviewPart =
+                      day.interviews > 0
+                        ? `, ${day.interviews} interview${day.interviews === 1 ? "" : "s"}`
+                        : "";
+                    const summary = `${day.label}: ${day.quizzes} quiz${day.quizzes === 1 ? "" : "zes"}, ${day.dsa} DSA${interviewPart}, ${day.notes} note${day.notes === 1 ? "" : "s"}, ${day.cards} card${day.cards === 1 ? "" : "s"}`;
                     return (
                       <button
                         key={day.date}
@@ -143,7 +147,11 @@ export function Heatmap({ days, streak, longestStreak }: HeatmapProps) {
         <div className="tabular" style={{ color: "var(--text-secondary)" }}>
           <strong>{inspected.label}:</strong>{" "}
           {inspected.quizzes} quiz{inspected.quizzes === 1 ? "" : "zes"} ·{" "}
-          {inspected.dsa} DSA · {inspected.notes} note
+          {inspected.dsa} DSA
+          {inspected.interviews > 0
+            ? ` · ${inspected.interviews} interview${inspected.interviews === 1 ? "" : "s"}`
+            : ""}{" "}
+          · {inspected.notes} note
           {inspected.notes === 1 ? "" : "s"} · {inspected.cards} card
           {inspected.cards === 1 ? "" : "s"}
         </div>

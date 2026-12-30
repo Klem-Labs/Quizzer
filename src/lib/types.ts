@@ -136,6 +136,27 @@ export interface DsaProblem {
   note: { title: string; href: string; label: string } | null;
 }
 
+export type InterviewTypeSlug =
+  | "technical"
+  | "system_design"
+  | "dsa"
+  | "behavioral"
+  | "mixed";
+
+export interface CohortInterviewSummary {
+  id: string;
+  roleTitle: string;
+  interviewType: InterviewTypeSlug;
+  overallScore: number;
+  points: number;
+}
+
+export interface CohortPointsBreakdown {
+  quizzes: number;
+  dsa: number;
+  interviews: number;
+}
+
 export interface CohortMember {
   id: string;
   name: string;
@@ -146,10 +167,24 @@ export interface CohortMember {
   longestStreak: number;
   quizzesCompleted: number;
   dsaSolved: number;
+  notesRead: number;
+  cardsReviewed: number;
+  interviewsStarted: number;
+  interviewsCompleted: number;
+  interviewsInProgress: number;
+  interviewsAbandoned: number;
+  interviewAvgScore: number | null;
+  interviewBestScore: number | null;
+  completedInterviews: CohortInterviewSummary[];
   /** Percentage by subject, or null before the first submitted quiz. */
   accuracy: Record<SubjectSlug, number | null>;
   overallAccuracy: number | null;
   points: { weekly: number; monthly: number; allTime: number };
+  pointsBreakdown: {
+    weekly: CohortPointsBreakdown;
+    monthly: CohortPointsBreakdown;
+    allTime: CohortPointsBreakdown;
+  };
 }
 
 export interface HeatmapDay {
@@ -157,6 +192,7 @@ export interface HeatmapDay {
   label: string;
   quizzes: number;
   dsa: number;
+  interviews: number;
   cards: number;
   notes: number;
   level: 0 | 1 | 2 | 3 | 4;

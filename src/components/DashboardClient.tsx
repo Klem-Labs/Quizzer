@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -23,6 +23,7 @@ import type {
 } from "@/lib/types";
 import { DifficultyBadge } from "./DifficultyBadge";
 import { Heatmap } from "./Heatmap";
+import { MemberProfileModal } from "./MemberProfileModal";
 
 interface DashboardClientProps {
   dailyQuizzes: QuizSummary[];
@@ -43,6 +44,10 @@ export function DashboardClient({
   nextNotes,
 }: DashboardClientProps) {
   const { progress } = useProgress();
+  const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
+  const selectedMember = cohort.find((m) => m.id === selectedMemberId) ?? null;
+  const rankOf = (m: CohortMember) =>
+    1 + cohort.filter((other) => other.points.monthly > m.points.monthly).length;
 
   const completedDailyCount = dailyQuizzes.filter(
     (q) => Boolean(progress.quizzes[q.id]),
@@ -282,10 +287,15 @@ export function DashboardClient({
                           >
                             {idx + 1}
                           </span>
-                          <span>
+                          <button
+                            type="button"
+                            className="member-name-trigger"
+                            onClick={() => setSelectedMemberId(m.id)}
+                            aria-label={`View profile card for ${m.name}`}
+                          >
                             {m.name}
                             {m.isCurrentUser ? " (you)" : ""}
-                          </span>
+                          </button>
                         </div>
                       </td>
                       <td className="num">
@@ -326,6 +336,12 @@ export function DashboardClient({
           </div>
         </section>
       ) : null}
+      <MemberProfileModal
+        member={selectedMember}
+        rank={selectedMember ? rankOf(selectedMember) : null}
+        initialTimeframe="monthly"
+        onClose={() => setSelectedMemberId(null)}
+      />
     </div>
   );
 }

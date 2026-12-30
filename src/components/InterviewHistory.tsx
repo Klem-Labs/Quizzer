@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search, Trash2 } from "lucide-react";
 import type { InterviewListItem } from "@/lib/interview/store";
 import { interviewTypeLabel, type InterviewType } from "@/lib/interview/schemas";
+import { POINTS_PER_INTERVIEW_MAX, interviewPoints } from "@/lib/scoring";
 
 interface InterviewHistoryProps {
   initialSessions: InterviewListItem[];
@@ -133,6 +134,7 @@ export function InterviewHistory({ initialSessions }: InterviewHistoryProps) {
                   <th>Focus</th>
                   <th>Date</th>
                   <th className="num">Overall</th>
+                  <th className="num">Marks</th>
                   <th className="num">Tech</th>
                   <th className="num">Comm</th>
                   <th>Status</th>
@@ -152,6 +154,11 @@ export function InterviewHistory({ initialSessions }: InterviewHistoryProps) {
                     <td style={{ whiteSpace: "nowrap" }}>{formatDate(s.createdAt)}</td>
                     <td className="num">
                       {s.overallScore !== null ? `${s.overallScore.toFixed(1)}/10` : "—"}
+                    </td>
+                    <td className="num">
+                      {s.status === "COMPLETED" && s.overallScore !== null
+                        ? `${interviewPoints(s.overallScore)}/${POINTS_PER_INTERVIEW_MAX}`
+                        : "—"}
                     </td>
                     <td className="num">
                       {s.technicalScore !== null ? s.technicalScore.toFixed(1) : "—"}

@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getVerifiedUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getUserInterview } from "@/lib/interview/store";
@@ -51,6 +52,8 @@ export async function PATCH(
   if (updated.count === 0) {
     return Response.json({ error: "Active session not found." }, { status: 404 });
   }
+  revalidateTag("cohort", { expire: 0 });
+  revalidatePath("/", "layout");
   return Response.json({ ok: true });
 }
 
@@ -73,5 +76,7 @@ export async function DELETE(
   if (deleted.count === 0) {
     return Response.json({ error: "Interview session not found." }, { status: 404 });
   }
+  revalidateTag("cohort", { expire: 0 });
+  revalidatePath("/", "layout");
   return Response.json({ ok: true });
 }

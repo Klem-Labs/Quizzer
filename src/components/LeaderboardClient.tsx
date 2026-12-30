@@ -2,11 +2,14 @@
 
 import React, { useMemo, useState } from "react";
 import { Flame } from "lucide-react";
-import { POINTS_PER_CORRECT, POINTS_PER_DSA } from "@/lib/scoring";
+import {
+  POINTS_PER_CORRECT,
+  POINTS_PER_DSA,
+  POINTS_PER_INTERVIEW_MAX,
+} from "@/lib/scoring";
 import { SUBJECT_META } from "@/lib/subjects";
 import type { CohortMember, SubjectSlug } from "@/lib/types";
-
-type Timeframe = "weekly" | "monthly" | "allTime";
+import { MemberProfileModal, type ProfileTimeframe } from "./MemberProfileModal";
 
 interface LeaderboardClientProps {
   members: CohortMember[];
@@ -14,7 +17,8 @@ interface LeaderboardClientProps {
 }
 
 export function LeaderboardClient({ members, subjects }: LeaderboardClientProps) {
-  const [timeframe, setTimeframe] = useState<Timeframe>("monthly");
+  const [timeframe, setTimeframe] = useState<ProfileTimeframe>("monthly");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const sorted = useMemo(
     () => [...members].sort((a, b) => b.points[timeframe] - a.points[timeframe]),
@@ -24,6 +28,10 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
   const rankOf = (m: CohortMember) =>
     1 + sorted.filter((other) => other.points[timeframe] > m.points[timeframe]).length;
   const percent = (value: number | null) => (value === null ? "–" : `${value}%`);
+  const selectedMember = useMemo(
+    () => members.find((m) => m.id === selectedId) ?? null,
+    [members, selectedId],
+  );
 
   return (
     <div className="page-container">
@@ -33,7 +41,8 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
           <p className="page-subtitle">
             {POINTS_PER_CORRECT} points per correct answer in your first timed attempt
             at a daily quiz (50% max if taken after the day ends), {POINTS_PER_DSA} per
-            DSA problem solved
+            DSA problem solved, and up to {POINTS_PER_INTERVIEW_MAX} per completed mock
+            interview (2 quizzes). Click any member to view their profile card.
           </p>
         </div>
 
@@ -47,7 +56,7 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
               ["weekly", "This week"],
               ["monthly", "This month"],
               ["allTime", "All time"],
-            ] as [Timeframe, string][]
+            ] as [ProfileTimeframe, string][]
           ).map(([val, label]) => (
             <button
               key={val}
@@ -83,6 +92,7 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                 <th className="num">Streak</th>
                 <th className="num wide-only">Quizzes</th>
                 <th className="num">DSA</th>
+                <th className="num wide-only">Interviews</th>
                 {subjects.map((s) => (
                   <th key={s} className="num wide-only">
                     {SUBJECT_META[s].short} acc.
@@ -101,19 +111,14 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                       <span className="avatar-circle">{m.initials}</span>
                       <span>
-                        {m.leetcodeUsername ? (
-                          <a
-                            href={`https://leetcode.com/u/${m.leetcodeUsername}/`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-link"
-                            title={`${m.leetcodeUsername} on LeetCode`}
-                          >
-                            {m.name}
-                          </a>
-                        ) : (
-                          m.name
-                        )}
+                        <button
+                          type="button"
+                          className="member-name-trigger"
+                          onClick={() => setSelectedId(m.id)}
+                          aria-label={`View profile card for ${m.name}`}
+                        >
+                          {m.name}
+                        </button>
                         {m.isCurrentUser ? (
                           <span
                             className="badge badge-blue"
@@ -139,6 +144,7 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                   </td>
                   <td className="num wide-only">{m.quizzesCompleted}</td>
                   <td className="num">{m.dsaSolved}</td>
+                  <td className="num wide-only">{m.interviewsCompleted}</td>
                   {subjects.map((s) => (
                     <td key={s} className="num wide-only">
                       {percent(m.accuracy[s])}
@@ -178,13 +184,16 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
                         marginBottom: 4,
                       }}
                     >
-                      <span
+                      <button
+                        type="button"
+                        className="member-name-trigger"
                         style={{
                           fontWeight: m.isCurrentUser ? 600 : 400,
                         }}
+                        onClick={() => setSelectedId(m.id)}
                       >
                         {m.name}
-                      </span>
+                      </button>
                       <span className="mono" style={{ color: "var(--text-muted)" }}>
                         {percent(m.accuracy[key])}
                       </span>
@@ -213,6 +222,14 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
           ))}
         </div>
       </section>
+
+      <MemberProfileModal
+        member={selectedMember}
+        rank={selectedMember ? rankOf(selectedMember) : null}
+        initialTimeframe={timeframe}
+        subjects={subjects}
+        onClose={() => setSelectedId(null)}
+      />
     </div>
   );
 }

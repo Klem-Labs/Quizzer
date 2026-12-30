@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { getVerifiedUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -108,6 +109,9 @@ export async function POST(request: Request) {
       });
       return created;
     });
+
+    revalidateTag("cohort", { expire: 0 });
+    revalidatePath("/", "layout");
 
     return Response.json({
       sessionId: session.id,

@@ -6,6 +6,19 @@ export const POINTS_PER_CORRECT = 5;
 export const LATE_DAILY_POINT_FACTOR = 0.5;
 /** Points for each scheduled DSA problem verified on LeetCode. */
 export const POINTS_PER_DSA = 40;
+/** Standard single quiz max marks (15 questions × 5 points). */
+export const QUIZ_POINTS_REFERENCE = 15 * POINTS_PER_CORRECT;
+/** Maximum points awarded for a completed mock interview (equivalent to 2 quizzes). */
+export const POINTS_PER_INTERVIEW_MAX = QUIZ_POINTS_REFERENCE * 2;
+
+/** Points awarded for a completed mock interview based on its 0–10 overall score. */
+export function interviewPoints(overallScore: number | null | undefined): number {
+  if (overallScore === null || overallScore === undefined || !Number.isFinite(overallScore)) {
+    return 0;
+  }
+  const clamped = Math.max(0, Math.min(10, overallScore));
+  return Math.round((clamped / 10) * POINTS_PER_INTERVIEW_MAX);
+}
 
 /** Extracts the scheduled YYYY-MM-DD from a daily quiz id, or null for topic quizzes. */
 export function dailyQuizDay(quizId: string): string | null {
@@ -64,12 +77,13 @@ export function computeStreaks(
 export function activityLevel(counts: {
   quizzes: number;
   dsa: number;
+  interviews?: number;
   cards: number;
   notes: number;
 }): 0 | 1 | 2 | 3 | 4 {
-  const { quizzes, dsa, cards, notes } = counts;
+  const { quizzes, dsa, interviews = 0, cards, notes } = counts;
   const score =
-    quizzes * 2 + dsa * 2 + notes + (cards >= 6 ? 2 : cards > 0 ? 1 : 0);
+    quizzes * 2 + dsa * 2 + interviews * 4 + notes + (cards >= 6 ? 2 : cards > 0 ? 1 : 0);
   if (score === 0) return 0;
   if (score <= 3) return 1;
   if (score <= 6) return 2;

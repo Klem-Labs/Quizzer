@@ -1,9 +1,11 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { getVerifiedUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { runReport } from "@/lib/interview/engine";
 import { ReportRequestSchema } from "@/lib/interview/schemas";
 import { getUserInterview } from "@/lib/interview/store";
+import { interviewPoints } from "@/lib/scoring";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +36,7 @@ export async function POST(request: Request) {
     return Response.json({
       sessionId: session.id,
       report: session.report,
+      pointsEarned: interviewPoints(session.overallScore),
       alreadyCompleted: true,
     });
   }
@@ -93,9 +96,15 @@ export async function POST(request: Request) {
       },
     });
 
+    const pointsEarned = interviewPoints(result.report.overallScore);
+
+    revalidateTag("cohort", { expire: 0 });
+    revalidatePath("/", "layout");
+
     return Response.json({
       sessionId: session.id,
       report: result.report,
+      pointsEarned,
       provider: result.provider,
       model: result.model,
     });
