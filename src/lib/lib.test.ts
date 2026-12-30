@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { addDays, startOfWeek, utcDay } from "./day";
 import { isAnswerCorrect } from "./grading";
 import { hashPassword, verifyPassword } from "./password";
-import { computeStreaks } from "./scoring";
+import { computeStreaks, dailyQuizDay, isLateDailyAttempt, quizAttemptPoints } from "./scoring";
 
 test("days roll over at 5:30 AM IST", () => {
   assert.equal(utcDay(new Date("2026-12-26T05:29:59+05:30")), "2026-12-25");
@@ -44,4 +44,25 @@ test("passwords verify only against their own hash", async () => {
   assert.equal(await verifyPassword("correct horse", stored), true);
   assert.equal(await verifyPassword("wrong horse", stored), false);
   assert.equal(await verifyPassword("anything", null), false);
+});
+
+test("expired daily quizzes award 50% marks at most based on start day", () => {
+  const quizId = "daily-2026-12-26-os";
+  assert.equal(dailyQuizDay(quizId), "2026-12-26");
+  assert.equal(dailyQuizDay("os-threads"), null);
+
+  // Started before the day rolled over (05:25 AM IST on Dec 27 = 23:55 UTC on Dec 26)
+  const onTimeStart = new Date("2026-12-26T23:55:00Z");
+  assert.equal(isLateDailyAttempt(quizId, onTimeStart), false);
+  assert.equal(quizAttemptPoints({ quizId, score: 10, total: 10, startedAt: onTimeStart }), 50);
+
+  // Started after expiry (05:30 AM IST on Dec 27 = 00:00 UTC on Dec 27)
+  const lateStart = new Date("2026-12-27T00:00:00Z");
+  assert.equal(isLateDailyAttempt(quizId, lateStart), true);
+  assert.equal(quizAttemptPoints({ quizId, score: 10, total: 10, startedAt: lateStart }), 25);
+  assert.equal(quizAttemptPoints({ quizId, score: 8, total: 10, startedAt: lateStart }), 20);
+  // 15/15 full marks = 75; floor(75 * 0.5) = 37 (strictly <= 50%)
+  assert.equal(quizAttemptPoints({ quizId, score: 15, total: 15, startedAt: lateStart }), 37);
+  // Topic quizzes are never penalized
+  assert.equal(quizAttemptPoints({ quizId: "os-threads", score: 10, total: 10, startedAt: lateStart }), 50);
 });

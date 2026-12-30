@@ -1,9 +1,38 @@
-import { addDays } from "./day";
+import { addDays, utcDay } from "./day";
 
 /** Points for each correct answer in a ranked daily quiz (75 for a full 15-question quiz). */
 export const POINTS_PER_CORRECT = 5;
+/** Fraction of points awarded when a missed daily quiz is taken after its scheduled day ends. */
+export const LATE_DAILY_POINT_FACTOR = 0.5;
 /** Points for each scheduled DSA problem verified on LeetCode. */
 export const POINTS_PER_DSA = 40;
+
+/** Extracts the scheduled YYYY-MM-DD from a daily quiz id, or null for topic quizzes. */
+export function dailyQuizDay(quizId: string): string | null {
+  const match = quizId.match(/^daily-(\d{4}-\d{2}-\d{2})-[a-z]+$/);
+  return match ? match[1] : null;
+}
+
+/** True when a daily quiz attempt was started on a later UTC day than its scheduled day. */
+export function isLateDailyAttempt(quizId: string, startedAt: Date): boolean {
+  const scheduledDay = dailyQuizDay(quizId);
+  if (!scheduledDay) return false;
+  return utcDay(startedAt) > scheduledDay;
+}
+
+/** Points awarded for a ranked daily quiz attempt. Late attempts earn 50% at most. */
+export function quizAttemptPoints(params: {
+  quizId: string;
+  score: number;
+  total: number;
+  startedAt: Date;
+}): number {
+  const raw = Math.max(0, Math.min(params.score, params.total)) * POINTS_PER_CORRECT;
+  if (isLateDailyAttempt(params.quizId, params.startedAt)) {
+    return Math.floor(raw * LATE_DAILY_POINT_FACTOR);
+  }
+  return raw;
+}
 
 /**
  * Streaks count consecutive days with a submitted quiz or a solved DSA problem.

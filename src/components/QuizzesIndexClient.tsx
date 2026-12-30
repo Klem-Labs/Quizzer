@@ -9,16 +9,23 @@ import type { QuizSummary, SubjectSlug } from "@/lib/types";
 
 interface QuizzesIndexClientProps {
   dailyQuizzes: QuizSummary[];
+  pastDailyQuizzes: QuizSummary[];
   topicQuizzes: QuizSummary[];
 }
 
 export function QuizzesIndexClient({
   dailyQuizzes,
+  pastDailyQuizzes,
   topicQuizzes,
 }: QuizzesIndexClientProps) {
   const [filter, setFilter] = useState<"all" | SubjectSlug>("all");
+  const [pastFilter, setPastFilter] = useState<"all" | "missed">("all");
   const { progress } = useProgress();
 
+  const missedPastCount = pastDailyQuizzes.filter((q) => !progress.quizzes[q.id]).length;
+  const visiblePastDailyQuizzes = pastDailyQuizzes.filter(
+    (q) => pastFilter === "all" || !progress.quizzes[q.id],
+  );
   const visibleTopicQuizzes = topicQuizzes.filter(
     (q) => filter === "all" || q.subject === filter,
   );
@@ -91,6 +98,102 @@ export function QuizzesIndexClient({
           })}
         </div>
       </section>
+
+      {/* Past Daily Quizzes */}
+      {pastDailyQuizzes.length > 0 ? (
+        <section style={{ marginBottom: 30 }}>
+          <div className="section-header" style={{ marginBottom: 14 }}>
+            <div>
+              <h2 className="section-title">Past daily quizzes</h2>
+              <span className="section-meta">
+                Missed quizzes stay open — first timed attempt earns 50% marks max
+              </span>
+            </div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className={
+                  pastFilter === "all"
+                    ? "btn btn-primary btn-sm"
+                    : "btn btn-secondary btn-sm"
+                }
+                onClick={() => setPastFilter("all")}
+              >
+                All ({pastDailyQuizzes.length})
+              </button>
+              <button
+                type="button"
+                className={
+                  pastFilter === "missed"
+                    ? "btn btn-primary btn-sm"
+                    : "btn btn-secondary btn-sm"
+                }
+                onClick={() => setPastFilter("missed")}
+              >
+                Missed ({missedPastCount})
+              </button>
+            </div>
+          </div>
+
+          {visiblePastDailyQuizzes.length === 0 ? (
+            <p className="card card-pad" style={{ margin: 0, color: "var(--text-muted)" }}>
+              You haven&apos;t missed any past daily quizzes.
+            </p>
+          ) : (
+            <div className="daily-grid">
+              {visiblePastDailyQuizzes.map((quiz) => {
+                const attempt = progress.quizzes[quiz.id];
+                return (
+                  <article key={quiz.id} className="task-card">
+                    <div>
+                      <div className="task-card-top">
+                        <span className={SUBJECT_META[quiz.subject].badgeClass}>
+                          {SUBJECT_META[quiz.subject].short}
+                        </span>
+                        {attempt ? (
+                          <span className="badge badge-green tabular">
+                            <CheckCircle2 size={12} /> {attempt.score}/{attempt.total}
+                          </span>
+                        ) : (
+                          <span className="badge badge-amber tabular">
+                            <Clock size={12} /> Missed · 50% max
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="task-card-title">{quiz.title}</h3>
+                      <p className="task-card-desc">
+                        {quiz.description}
+                        {!attempt ? ` · ${quiz.estimatedMinutes} min` : ""}
+                      </p>
+                      <div className="chip-row">
+                        {quiz.topics.map((t) => (
+                          <Link key={t.slug} href={t.noteHref} className="note-chip">
+                            <BookOpen size={12} />
+                            <span>{t.name}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="task-actions">
+                      <Link href={`/quiz/${quiz.id}`} className="btn btn-primary">
+                        <Play size={14} />
+                        <span>{attempt ? "Practise again" : "Attempt late"}</span>
+                      </Link>
+                      <Link
+                        href={quiz.topics[0]?.noteHref ?? "/notes"}
+                        className="btn btn-secondary"
+                      >
+                        <BookOpen size={14} />
+                        <span>Read notes</span>
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      ) : null}
 
       {/* Topic-wise Quizzes */}
       <section>

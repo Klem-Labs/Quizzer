@@ -32,7 +32,8 @@ export function LeaderboardClient({ members, subjects }: LeaderboardClientProps)
           <h1 className="page-title">Cohort Leaderboard</h1>
           <p className="page-subtitle">
             {POINTS_PER_CORRECT} points per correct answer in your first timed attempt
-            at a daily quiz, {POINTS_PER_DSA} per DSA problem solved
+            at a daily quiz (50% max if taken after the day ends), {POINTS_PER_DSA} per
+            DSA problem solved
           </p>
         </div>
 

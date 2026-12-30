@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { formatDay, utcDay } from "./day";
 import { getDsaProblems } from "./dsa";
-import { getScheduleDay } from "./schedule";
+import { getScheduleDay, getScheduleDays } from "./schedule";
 import { SUBJECT_META, SUBJECT_SLUGS, isSubjectSlug } from "./subjects";
 import type {
   NoteDocument,
@@ -573,6 +573,14 @@ export function getDailyQuizzes(day: string): Quiz[] {
     _cachedDailyQuizzes = { day: today, quizzes };
   }
   return quizzes;
+}
+
+/** Expired daily quizzes from earlier scheduled days, newest first. */
+export function getPastDailyQuizzes(today = utcDay()): Quiz[] {
+  return getScheduleDays()
+    .filter((d) => d.date < today)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .flatMap((d) => getDailyQuizzes(d.date));
 }
 
 function buildTopicQuiz(topic: TopicInfo): Quiz | null {

@@ -3,7 +3,12 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { addDays, dayToDate, formatDay, startOfMonth, startOfWeek, utcDay } from "./day";
 import { prisma } from "./db";
-import { POINTS_PER_CORRECT, POINTS_PER_DSA, activityLevel, computeStreaks } from "./scoring";
+import {
+  POINTS_PER_DSA,
+  activityLevel,
+  computeStreaks,
+  quizAttemptPoints,
+} from "./scoring";
 import { SUBJECT_SLUGS } from "./subjects";
 import type { CohortMember, HeatmapDay, MemberProgress, SubjectSlug } from "./types";
 
@@ -105,7 +110,15 @@ const getCachedCohort = unstable_cache(
         leetcodeUsername: true,
         quizAttempts: {
           where: { submittedAt: { not: null } },
-          select: { subjectSlug: true, score: true, total: true, isRanked: true, day: true },
+          select: {
+            quizId: true,
+            subjectSlug: true,
+            score: true,
+            total: true,
+            isRanked: true,
+            startedAt: true,
+            day: true,
+          },
         },
         activities: {
           where: { kind: "DSA_SOLVED" },
@@ -125,7 +138,17 @@ const getCachedCohort = unstable_cache(
         };
         const tally = new Map<string, { score: number; total: number }>();
         for (const a of u.quizAttempts) {
-          if (a.isRanked && a.day) award(utcDay(a.day), (a.score ?? 0) * POINTS_PER_CORRECT);
+          if (a.isRanked && a.day) {
+            award(
+              utcDay(a.day),
+              quizAttemptPoints({
+                quizId: a.quizId,
+                score: a.score ?? 0,
+                total: a.total,
+                startedAt: a.startedAt,
+              }),
+            );
+          }
           for (const key of [a.subjectSlug, "all"]) {
             const t = tally.get(key) ?? { score: 0, total: 0 };
             tally.set(key, { score: t.score + (a.score ?? 0), total: t.total + a.total });
@@ -157,7 +180,7 @@ const getCachedCohort = unstable_cache(
       })
       .sort((a, b) => b.points.monthly - a.points.monthly || a.name.localeCompare(b.name));
   },
-  ["cohort-standings-v1"],
+  ["cohort-standings-v2"],
   { tags: ["cohort"], revalidate: 60 },
 );
 

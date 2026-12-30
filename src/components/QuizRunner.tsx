@@ -69,7 +69,8 @@ function QuizStart({
 
   const last = progress.quizzes[quiz.id];
   const isToday = quiz.kind === "daily" && quiz.day === progress.today;
-  const canRank = isToday && !last;
+  const isPastDaily = quiz.kind === "daily" && Boolean(quiz.day && quiz.day < progress.today);
+  const canRank = (isToday || isPastDaily) && !last;
 
   const begin = (mode: Mode) => {
     setPendingMode(mode);
@@ -98,6 +99,9 @@ function QuizStart({
           <span className="badge tabular">
             <Clock size={12} /> {quiz.questionCount} questions · {quiz.estimatedMinutes} min
           </span>
+          {isPastDaily && !last ? (
+            <span className="badge badge-amber">Expired · 50% max marks</span>
+          ) : null}
           {last ? (
             <span className="badge badge-green tabular">
               <CheckCircle2 size={12} /> Last score {last.score}/{last.total}
@@ -138,9 +142,9 @@ function QuizStart({
         <ul className="plain-list" style={{ marginTop: 18 }}>
           {canRank ? (
             <li>
-              Your first timed attempt today counts for the leaderboard, at{" "}
-              {POINTS_PER_CORRECT} points per correct answer. Starting with practice gives up
-              those points.
+              {isPastDaily
+                ? `This daily quiz has expired. Your first timed attempt still counts for the leaderboard at 50% marks max (half of ${POINTS_PER_CORRECT} points per correct answer). Starting with practice gives up those points.`
+                : `Your first timed attempt today counts for the leaderboard, at ${POINTS_PER_CORRECT} points per correct answer. Starting with practice gives up those points.`}
             </li>
           ) : null}
           <li>Timed mode shows answers after you submit, and submits itself when time runs out.</li>
@@ -194,7 +198,13 @@ function QuizSession({
   const [answers, setAnswers] = useState<Answers>(() => readDraft(draftKey));
   const [results, setResults] = useState<Record<string, QuestionResult>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
-  const [summary, setSummary] = useState<{ score: number; total: number; isRanked: boolean } | null>(null);
+  const [summary, setSummary] = useState<{
+    score: number;
+    total: number;
+    isRanked: boolean;
+    isLateDaily: boolean;
+    pointsEarned: number;
+  } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [deadline] = useState(() =>
@@ -381,7 +391,10 @@ function QuizSession({
           <span className="badge">{mode === "timed" ? "Timed" : "Practice"}</span>
           {attempt.isRanked ? (
             <span className="badge badge-amber">
-              <Trophy size={12} /> Counts for the leaderboard
+              <Trophy size={12} />{" "}
+              {attempt.isLateDaily
+                ? "Counts for leaderboard (50% max)"
+                : "Counts for the leaderboard"}
             </span>
           ) : null}
         </div>
@@ -545,7 +558,7 @@ function QuizSession({
             </div>
             <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 2 }}>
               {summary.isRanked
-                ? `${summary.score * POINTS_PER_CORRECT} points added to the leaderboard. `
+                ? `${summary.pointsEarned} point${summary.pointsEarned === 1 ? "" : "s"} added to the leaderboard${summary.isLateDaily ? " (expired daily quiz · 50% max)" : ""}. `
                 : ""}
               Saved to your streak. Step through the questions to read each explanation.
             </div>

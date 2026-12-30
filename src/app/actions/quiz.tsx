@@ -9,6 +9,7 @@ import { TOPIC_QUIZ_SIZE, getDailyQuizzes, getNoteDocument, getQuestionsByIds, g
 import { dayToDate, utcDay } from "@/lib/day";
 import { prisma } from "@/lib/db";
 import { isAnswerCorrect, type AnswerInput } from "@/lib/grading";
+import { isLateDailyAttempt, quizAttemptPoints } from "@/lib/scoring";
 import type { NoteLink, QuestionType, Quiz, QuizQuestion } from "@/lib/types";
 
 /** A question as the browser sees it during an attempt. Has no answer key. */
@@ -26,6 +27,8 @@ export interface AttemptQuestion {
 export interface StartedAttempt {
   attemptId: string;
   isRanked: boolean;
+  /** True when a ranked daily quiz was started after its scheduled UTC day ended (50% max marks). */
+  isLateDaily: boolean;
   /** Milliseconds left, for timed attempts. Relative, so a wrong device clock does not matter. */
   remainingMs: number | null;
   questions: AttemptQuestion[];
@@ -161,6 +164,7 @@ export async function startAttempt(
     ok: true,
     attemptId: a.id,
     isRanked: a.isRanked,
+    isLateDaily: isLateDailyAttempt(a.quizId, a.startedAt),
     remainingMs: a.expiresAt ? Math.max(0, a.expiresAt.getTime() - Date.now()) : null,
     questions: getQuestionsByIds(a.questionIds).map(toAttemptQuestion),
   });
@@ -177,7 +181,7 @@ export async function startAttempt(
   const canRank =
     isTimed &&
     quiz.kind === "daily" &&
-    quiz.day === utcDay(now) &&
+    Boolean(quiz.day && quiz.day <= utcDay(now)) &&
     (await prisma.quizAttempt.count({ where: { userId: user.id, quizId: quiz.id } })) === 0;
   const questionIds = await pickQuestionIds(user.id, quiz);
   const data = {
@@ -235,7 +239,14 @@ export async function submitAttempt(
   attemptId: string,
   input: Record<string, AnswerInput>,
 ): Promise<
-  ActionResult<{ score: number; total: number; isRanked: boolean; results: Record<string, QuestionResult> }>
+  ActionResult<{
+    score: number;
+    total: number;
+    isRanked: boolean;
+    isLateDaily: boolean;
+    pointsEarned: number;
+    results: Record<string, QuestionResult>;
+  }>
 > {
   const user = await requireVerifiedUser();
   if (!isUuid(attemptId)) return NOT_FOUND;
@@ -258,6 +269,15 @@ export async function submitAttempt(
   const now = new Date();
   const isLate = attempt.expiresAt !== null && now.getTime() > attempt.expiresAt.getTime() + LATE_GRACE_MS;
   const isRanked = attempt.isRanked && !isLate;
+  const isLateDaily = isLateDailyAttempt(attempt.quizId, attempt.startedAt);
+  const pointsEarned = isRanked
+    ? quizAttemptPoints({
+        quizId: attempt.quizId,
+        score,
+        total: attempt.total,
+        startedAt: attempt.startedAt,
+      })
+    : 0;
 
   // The submittedAt filter makes a double submit harmless.
   const { count } = await prisma.quizAttempt.updateMany({
@@ -273,7 +293,7 @@ export async function submitAttempt(
   if (count === 0) return NOT_FOUND;
   revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
-  return { ok: true, score, total: attempt.total, isRanked, results };
+  return { ok: true, score, total: attempt.total, isRanked, isLateDaily, pointsEarned, results };
 }
 
 /** Loads a single paired topic note on demand when the quiz Notes drawer is opened. */
