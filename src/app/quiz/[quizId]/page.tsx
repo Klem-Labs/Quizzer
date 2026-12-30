@@ -1,11 +1,19 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { QuizRunner } from "@/components/QuizRunner";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser, requireUser } from "@/lib/auth";
 import { getPairedNoteSummaries, getQuizById, toQuizSummary } from "@/lib/content";
 
 interface QuizDetailPageProps {
   params: Promise<{ quizId: string }>;
+}
+
+export async function generateMetadata({ params }: QuizDetailPageProps): Promise<Metadata> {
+  if (!(await getCurrentUser())) return { title: "Quizzes" };
+  const { quizId } = await params;
+  const quiz = getQuizById(quizId);
+  return { title: quiz?.title ?? "Quiz" };
 }
 
 export default async function QuizDetailPage({ params }: QuizDetailPageProps) {

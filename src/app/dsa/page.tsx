@@ -1,9 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
 import { DsaClient } from "@/components/DsaClient";
 import { requireUser } from "@/lib/auth";
 import { utcDay } from "@/lib/day";
 import { getProblemsBySlug } from "@/lib/dsa";
 import { getScheduleDay, getScheduleDays } from "@/lib/schedule";
+
+export const metadata: Metadata = {
+  title: "DSA",
+};
 
 interface DsaPageProps {
   searchParams: Promise<{ problem?: string | string[] }>;

@@ -1,9 +1,22 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InterviewReportView } from "@/components/InterviewReportView";
 import { getSharedInterviewBySlug } from "@/lib/interview/store";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const shared = await getSharedInterviewBySlug(slug);
+  return {
+    title: shared ? `${shared.snapshot.roleTitle} — Report` : "Shared Interview Report",
+  };
+}
 
 export default async function SharedInterviewPage({
   params,

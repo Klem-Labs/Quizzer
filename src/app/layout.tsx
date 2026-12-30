@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Quizzer: Cohort Placement & GATE Prep",
+  title: "Quizzer",
   description:
     "Daily quizzes, daily DSA problems, study notes, revision cards and a cohort leaderboard.",
 };

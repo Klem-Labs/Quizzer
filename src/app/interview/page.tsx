@@ -1,8 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
 import { InterviewHistory } from "@/components/InterviewHistory";
 import { InterviewSetup } from "@/components/InterviewSetup";
 import { requireUser } from "@/lib/auth";
 import { listUserInterviews } from "@/lib/interview/store";
+
+export const metadata: Metadata = {
+  title: "Interview",
+};
 
 export const dynamic = "force-dynamic";
 

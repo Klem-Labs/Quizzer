@@ -1,7 +1,7 @@
 {
   "slug": "cn",
   "name": "Computer Networks",
-  "description": "Computer network concepts for placement and GATE preparation.",
+  "description": "Computer network concepts for placement and interview preparation.",
   "source": "CN notes.pdf",
   "topics": [
     {

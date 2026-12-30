@@ -1,11 +1,24 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { InterviewRoom } from "@/components/InterviewRoom";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser, requireUser } from "@/lib/auth";
 import { getAvailableProviders } from "@/lib/interview/providers";
 import { getUserInterview } from "@/lib/interview/store";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const user = await getCurrentUser();
+  if (!user) return { title: "Interview" };
+  const { id } = await params;
+  const session = await getUserInterview(user.id, id);
+  return { title: session?.roleTitle ?? "Interview" };
+}
 
 export default async function InterviewSessionByIdPage({
   params,

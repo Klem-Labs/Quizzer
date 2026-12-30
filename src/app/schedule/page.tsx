@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, CheckCircle2, ExternalLink } from "lucide-react";
 import { DifficultyBadge } from "@/components/DifficultyBadge";
@@ -10,6 +11,10 @@ import { getScheduleDays, type ScheduleDay } from "@/lib/schedule";
 import { getMemberProgress } from "@/lib/stats";
 import { SUBJECT_META } from "@/lib/subjects";
 import type { MemberProgress } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "Schedule",
+};
 
 export default async function SchedulePage() {
   const user = await requireUser();

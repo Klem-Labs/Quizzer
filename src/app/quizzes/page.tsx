@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { QuizzesIndexClient } from "@/components/QuizzesIndexClient";
 import { requireUser } from "@/lib/auth";
 import {
@@ -8,6 +9,10 @@ import {
   toQuizSummary,
 } from "@/lib/content";
 import { utcDay } from "@/lib/day";
+
+export const metadata: Metadata = {
+  title: "Quizzes",
+};
 
 export default async function QuizzesPage() {
   await requireUser();

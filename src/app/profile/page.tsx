@@ -1,8 +1,13 @@
 import React from "react";
+import type { Metadata } from "next";
 import { signOut } from "@/app/actions/auth";
 import { PasswordForm, ProfileForm } from "@/components/ProfileForms";
 import { ThemeSegmentedControl } from "@/components/ThemeProvider";
 import { requireUser } from "@/lib/auth";
+
+export const metadata: Metadata = {
+  title: "Profile",
+};
 
 export default async function ProfilePage() {
   const user = await requireUser();

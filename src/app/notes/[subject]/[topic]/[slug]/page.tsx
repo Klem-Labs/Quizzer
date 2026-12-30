@@ -1,8 +1,9 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, Layers, ListChecks } from "lucide-react";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser, requireUser } from "@/lib/auth";
 import { getNoteDocument, getSubjects } from "@/lib/content";
 import { SUBJECT_META } from "@/lib/subjects";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
@@ -14,6 +15,13 @@ import {
 
 interface NotePageProps {
   params: Promise<{ subject: string; topic: string; slug: string }>;
+}
+
+export async function generateMetadata({ params }: NotePageProps): Promise<Metadata> {
+  if (!(await getCurrentUser())) return { title: "Study Notes" };
+  const { subject, topic, slug } = await params;
+  const note = getNoteDocument(subject, topic, slug);
+  return { title: note ? note.title : "Study Notes" };
 }
 
 function formatStatusLabel(status: string): string {

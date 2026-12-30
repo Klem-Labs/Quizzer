@@ -1,8 +1,13 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import { RevisionClient } from "@/components/RevisionClient";
 import { getRevisionCards } from "@/lib/content";
 import { SUBJECT_SLUGS, isSubjectSlug } from "@/lib/subjects";
+
+export const metadata: Metadata = {
+  title: "Revision Cards",
+};
 
 const INITIAL_CARD_BATCH = 30;
 

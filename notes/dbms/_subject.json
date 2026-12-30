@@ -1,7 +1,7 @@
 {
   "slug": "dbms",
   "name": "Database Management Systems",
-  "description": "Database concepts for placement and GATE preparation.",
+  "description": "Database concepts for placement and interview preparation.",
   "source": "dbms notes.pdf",
   "topics": [
     {
