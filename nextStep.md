@@ -128,3 +128,5 @@ Each case study note must follow a consistent template: *Problem & Requirements 
 - **Notes only for now:** Do **not** edit `src/lib/types.ts`, `src/lib/subjects.ts`, `scripts/extend-schedule.ts`, `content/questions/`, or `content/schedule/daily.json` unless I ask separately.
 - **Note on `npm run content:validate`:** Adding `notes/system-design/_subject.json` will cause `scripts/validate-content.ts` to report `>= 25 scorable questions needed` for each new topic—that is expected in this notes-only phase. Mention it in your final summary instead of fabricating placeholder questions or weakening the validator.
 - Never commit or quote large chunks of the PDFs in `referances/`.
+
+Commit and push changes after you are done.
