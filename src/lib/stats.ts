@@ -303,7 +303,7 @@ const getCachedCohort = unstable_cache(
       })
       .sort((a, b) => b.points.monthly - a.points.monthly || a.name.localeCompare(b.name));
   },
-  ["cohort-standings-v3"],
+  ["cohort-standings-v4"],
   { tags: ["cohort"], revalidate: 60 },
 );
 

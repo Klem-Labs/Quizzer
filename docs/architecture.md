@@ -4,9 +4,9 @@
 
 Quizzer uses a **Git-as-Content-CMS** architecture backed by **Next.js 16 (App Router)**, **Prisma 7** (`@prisma/adapter-neon`), and **Neon PostgreSQL**:
 
-- **Git repository** is the canonical authoring source of truth for study notes (`notes/`), binary/SVG assets (`notes/**/assets/`), canonical question banks (`content/questions/`), DSA problems (`content/dsa/`), the daily schedule (`content/schedule/`), official quiz blueprints (`content/quizzes/`), and syllabus plans (`content/syllabus/`).
+- **Git repository** is the canonical authoring source of truth for study notes (`notes/`), binary/SVG assets (`notes/**/assets/`), canonical question banks (`content/questions/`), DSA problems (`content/dsa/`), and the daily schedule (`content/schedule/`). Optional CMS files (`content/quizzes/official-quizzes.json`, `content/syllabus/syllabus.json`, `content/syllabus/30-day-plan.json`) are supported by `validate-content.ts` and `sync-content.ts` when added.
 - **PostgreSQL (Neon)** mirrors published content via idempotent, versioned snapshots (`NoteVersion`, `QuestionVersion`) so future attempts and historical scores remain immutable when content is updated.
-- **Runtime quiz grading** is deterministic and zero-AI for `MCQ_SINGLE`, `MSQ_MULTI`, `NUMERICAL`, `CODE_OUTPUT`, and `SQL_QUERY` (executed locally on the user's device via `sql.js` / SQLite WASM). `INTERVIEW_ORAL` prompts carry `includeInQuizScore = false` and `points = 0` in quizzes.
+- **Runtime quiz grading** is deterministic and zero-AI for `MCQ_SINGLE`, `MSQ_MULTI`, `NUMERICAL`, and `CODE_OUTPUT` (`QUIZ_TYPES` in `src/lib/content.ts`). `SQL_QUERY` is schema- and validator-ready (executed via `sql.js` / SQLite WASM in `scripts/validate-content.ts`), with 0 questions currently in the bank and not yet wired into the browser quiz runner. `INTERVIEW_ORAL` prompts carry `includeInQuizScore = false` and `points = 0` in quizzes.
 
 ## Static Assets Convention
 
@@ -57,7 +57,12 @@ The app reads notes, questions, DSA problems and the schedule from the repositor
 
 ### Accounts
 
-Members create an account with an email address, a password and their LeetCode username. There is no email service, so a forgotten password cannot be reset by the member.
+Members create an account with an email address (stored lowercase), a `scrypt`-hashed password, and a required LeetCode username (accepts a handle or profile URL). Authentication uses a dual-cookie design (`src/lib/auth.ts`):
+
+- `quizzer_session` — opaque random token; only its SHA-256 hash is stored in `Session.tokenHash` (60-day TTL).
+- `quizzer_user` — short-lived HMAC-SHA256 signed companion cookie (15-min TTL, keyed from `SESSION_SECRET ?? DATABASE_URL`) used as a fast path for read-only page renders alongside a 5-min in-memory cache.
+
+Use `getVerifiedUser()` / `requireVerifiedUser()` for mutations and privileged API routes; `getCurrentUser()` / `requireUser()` is the fast path for read-only renders. There is no email service, so a forgotten password cannot be reset by the member.
 
 ### Day boundary
 
@@ -65,30 +70,36 @@ A day ends at 00:00 GMT (5:30 AM IST). `src/lib/day.ts` is the only place that c
 
 ### Schedule
 
-`content/schedule/daily.json` lists two quizzes of 10 questions and two DSA problems for each date. `npm run schedule:extend` only appends. Keeping it in Git means that all members get the same questions, and past days stay reproducible.
+`content/schedule/daily.json` lists two daily quizzes and two DSA problems per UTC date (currently 60 days: `2026-12-26` to `2027-02-23`). Day `2026-12-26` has legacy 10-question quizzes; `2026-12-27` onward has **15-question spiral quizzes** (9 from the current topic + 6 review questions: 3 from the last 3 covered topics + 3 from older least-used topics; a subject's very first day caps at 9). `npm run schedule:extend` only appends new days. Keeping it in Git ensures all members get the same questions and past days stay reproducible.
 
 ### Quiz attempts
 
-- A member's first attempt at a daily quiz is **ranked** if it is timed and is taken on the quiz's own day. Practising a daily quiz first gives up the ranked attempt. Topic quizzes and later attempts are not ranked.
-- A timed attempt has a deadline set by the server. Reloading resumes it, and a late submission is not ranked.
-- While a timed attempt is running, its questions cannot be checked in another attempt.
-- `startAttempt` stores the served question ids and returns questions without answers. `checkAnswer` works only in practice mode. `submitAttempt` grades on the server.
+- A member's first attempt at a daily quiz is **ranked** if it is timed and started on or after the quiz's scheduled day (`quiz.day <= utcDay()`). Practising a daily quiz first permanently consumes the ranked slot. Topic quizzes (which draw `TOPIC_QUIZ_SIZE = 15` least-seen questions while deprioritizing today's daily questions) and later attempts are not ranked.
+- Ranked daily quizzes started on a later UTC day than their scheduled day earn at most **50%** (`LATE_DAILY_POINT_FACTOR = 0.5`, floored).
+- A timed attempt has a deadline set by the server (`expiresAt`). Reloading resumes it, and submitting past `expiresAt + 20_000ms` (`LATE_GRACE_MS`) strips ranked status.
+- While a timed attempt is running, its questions cannot be checked or submitted in another attempt (`isLockedByTimedAttempt`).
+- `startAttempt` stores the served question IDs and returns pre-rendered `AttemptQuestion` React nodes without answers. `checkAnswer` works only in practice mode and locks the submitted answer. `submitAttempt` grades deterministically on the server.
 
 ### Points and streaks
 
 Defined in `src/lib/scoring.ts`:
 
-- 5 points for each correct answer in a ranked quiz, so 50 for a perfect score
-- 25 points for each scheduled DSA problem marked as solved
-- A streak counts consecutive days with a submitted quiz or a solved DSA problem
+- **5 points** per correct answer in a ranked daily quiz (**75 max** for a 15-question quiz; 50 for the legacy 10-question quiz)
+- **50% cap** (`Math.floor(raw * 0.5)`) on ranked daily quizzes started after their scheduled UTC day
+- **40 points** per scheduled DSA problem verified on LeetCode
+- **Up to 150 points** (`2 × 75`) per completed AI mock interview, scaled linearly from its 0–10 overall score
+- A streak counts consecutive UTC days with a submitted quiz, a verified `DSA_SOLVED`, or a `COMPLETED` mock interview
 
-Members mark DSA problems as solved themselves. LeetCode is not contacted to check them.
+DSA solves are verified against LeetCode's public GraphQL endpoint (`recentAcSubmissionList`, limit 20) via `src/lib/leetcode.ts` and `src/lib/dsa-sync.ts`. Members can trigger verification manually on `/dsa`, and Vercel Cron runs `GET /api/cron/verify-dsa` nightly at `23:55 UTC` (`5:25 AM IST`, protected by `CRON_SECRET` Bearer auth).
+
+Leaderboard and cohort aggregates use `unstable_cache` with tag `"cohort"`; mutations affecting scores, streaks, activity, or profiles call `revalidateTag("cohort", { expire: 0 })` and `revalidatePath("/", "layout")`.
 
 ### AI Mock Interviews
 
-- **Routes:** `/interview` (setup + history archive), `/interview/session/[id]` (live audio-only room with refresh-safe resume), `/interview/report/[id]` (owner report + exports), and `/interview/share/[slug]` (read-only sanitized share snapshot).
-- **API endpoints:** `/api/interview/{providers,prep,turn,report,transcribe,share}` and `/api/interview/sessions{,/[id]}`. All endpoints except the read-only `/interview/share/[slug]` page require an active session (`getCurrentUser()`).
-- **Zero-context-loss failover router (`src/lib/interview/providers.ts` & `engine.ts`):** Every turn replays the capped/PII-redacted brief, compact `InterviewLedger`, and full ordered `InterviewTurn[]` transcript from Postgres. Providers fail over automatically on HTTP `429`, transient `5xx`, timeouts, or malformed JSON in priority order: Gemini free tier (`gemini-3.5-flash-lite` turns / `gemini-3.8-flash` reports) → Groq (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) → OpenRouter (`openrouter/free`), all overridable via env vars.
+- **Routes:** `/interview` (setup + history archive), `/interview/session` & `/interview/session/[id]` (live audio-only room with refresh-safe resume), `/interview/report/[id]` (owner report + exports), and `/interview/share/[slug]` (read-only sanitized share snapshot).
+- **API endpoints:** `/api/interview/{providers,prep,turn,report,transcribe,share}` and `/api/interview/sessions{,/[id]}`. All endpoints except the read-only `/interview/share/[slug]` page require a DB-verified session (`getVerifiedUser()`).
+- **Resume parsing (`src/lib/interview/resume.ts`):** Zero-dependency `.txt`, `.docx`, and `.pdf` extraction (4 MB cap); scanned PDFs prompt the user to paste text.
+- **Zero-context-loss failover router (`src/lib/interview/providers.ts` & `engine.ts`):** Every turn replays the capped/PII-redacted brief, compact `InterviewLedger`, and full ordered `InterviewTurn[]` transcript from Postgres. Providers fail over automatically on HTTP `429`, `408`, transient `5xx`, timeouts, or malformed JSON in priority order: Gemini free tier (`gemini-3.5-flash-lite` turns / `gemini-3.8-flash` reports) → Groq (`openai/gpt-oss-20b` / `openai/gpt-oss-120b`) → OpenRouter (`openrouter/free`), all overridable via env vars.
 - **Voice pipeline:** Browser `SpeechRecognition` (with auto-restart) and sentence-by-sentence `speechSynthesis` by default at `$0` voice cost, plus optional push-to-talk Groq Whisper (`whisper-large-v3-turbo`) when `GROQ_API_KEY` is configured and typed-answer fallback for browsers without speech recognition.
 - **Quizzer-native grounding:** Prep and final reports match role/JD/weak spots against real `notes/{os,dbms,cn}/` files and `oral.json` marking points, linking study plan items straight to verified `/notes/[subject]/[topic]/[slug]` URLs.
 - **Privacy & soft limits:** Emails and phone numbers are redacted before storage/LLM calls, raw resume/JD text is omitted from `SharedInterview` snapshots by default, and `INTERVIEW_DAILY_LIMIT` (default `6`) enforces a per-user daily soft cap using the `utcDay()` boundary.

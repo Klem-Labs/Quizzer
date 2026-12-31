@@ -1358,10 +1358,71 @@ textarea.form-input {
   font-size: 15.5px;
   line-height: 1.65;
   color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.quiz-prose p {
+  margin: 0 0 12px;
 }
 
 .quiz-prose p:last-child {
   margin-bottom: 0;
+}
+
+.quiz-prose ul,
+.quiz-prose ol {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.quiz-prose li {
+  margin-bottom: 5px;
+}
+
+.quiz-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.quiz-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  padding: 1.5px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.quiz-prose pre {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--code-block-bg);
+  border: 1px solid var(--code-block-border);
+  color: var(--code-block-fg);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.quiz-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.quiz-prose .math-display {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
 }
 
 .quiz-prose blockquote {
@@ -1369,6 +1430,17 @@ textarea.form-input {
   padding: 9px 12px;
   margin: 0 0 14px;
   color: var(--text-muted);
+}
+
+/* Guarantee KaTeX screen-reader MathML never visually duplicates HTML output */
+.katex .katex-mathml {
+  position: absolute;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 0;
+  border: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
 }
 
 /* Shared responsive layout helper classes */

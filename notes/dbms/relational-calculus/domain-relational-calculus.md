@@ -10,47 +10,58 @@ status: in_review
 
 # Domain Relational Calculus
 
-In domain relational calculus (DRC), variables range over the domains of attributes, not over tuples.
+> **Placement focus:** Remember how DRC differs from TRC (**one variable per column**, not per row), that **only free variables appear left of `|`**, and that **safe DRC = safe TRC = relational algebra**.
+
+## What a domain variable is
+
+In **Domain Relational Calculus (DRC)**, each variable stands for a **single attribute value** (drawn from that column's domain) instead of a whole tuple.
+
+| | Tuple Relational Calculus (TRC) | Domain Relational Calculus (DRC) |
+| --- | --- | --- |
+| Variable stands for | One whole **tuple** (`E`) | One **attribute value** (`I`, `F`, `L`, `S`) |
+| Column access | Dot notation (`E.salary`) | Direct variable name (`S`) |
+| Table membership | `E ∈ Employee` | Positional pattern: `⟨I, F, L, S⟩ ∈ Employee` |
 
 ## Form of a DRC query
 
-$$\{\langle x_1, x_2, \ldots, x_n \rangle \mid P(\langle x_1, x_2, \ldots, x_n \rangle)\}$$
+$$\{\langle x_1, x_2, \ldots, x_n \rangle \mid P(x_1, x_2, \ldots, x_n)\}$$
 
-The result includes all tuples $\langle x_1, x_2, \ldots, x_n \rangle$ that make the formula $P$ true.
+- Position inside `⟨...⟩` matches the table's column order. For `Employee(EId, FName, LName, Salary)`, `⟨I, F, L, S⟩ ∈ Employee` maps `I → EId`, `F → FName`, `L → LName`, and `S → Salary`.
+- **Free vs bound:** A quantifier ($\exists$ or $\forall$) **binds** a variable. Only the **free** variables appear to the left of `|`—every projected-away column must be bound by $\exists$ (or $\forall$).
 
-1. Tuple and domain relational calculus are semantically similar.
-2. In TRC, a variable stands for a whole tuple, and field referencing is used to select tuple parts. In DRC, there is an explicit variable for each field.
-3. A formula is defined recursively. It starts with simple atomic formulas and expands them using the logical connectives.
+## Two quick examples
 
-## Free and bound variables
+Using `Employee(EId, FName, LName, Salary)` with `I, F, L, S`:
 
-The use of a quantifier ∃x or ∀x in a formula is said to **bind** x. A variable that is not bound is **free**.
-
-The variables $x_1, \ldots, x_n$ to the left of "|" must be the only free variables in the formula $P$.
-
-## Examples
-
-These use the Employee table from [Tuple Relational Calculus](./tuple-relational-calculus.md#examples-on-employee). I, F, L and S stand for EId, FName, LName and Salary.
-
-**Query 1:** Display the employees whose salary is above 2000.
+**1. Selection (all columns):** Employees with salary above 2000:
 
 $$\{\langle I, F, L, S \rangle \mid \langle I, F, L, S \rangle \in Employee \wedge S > 2000\}$$
 
-**Query 2:** Display the EIds of employees whose salary is above 1000 and below 3000.
+All four variables appear on the left, so all four stay free.
+
+**2. Projection (just `EId`):** IDs of employees with salary between 1000 and 3000:
 
 $$\{\langle I \rangle \mid \exists F, L, S\,(\langle I, F, L, S \rangle \in Employee \wedge S > 1000 \wedge S < 3000)\}$$
 
-F, L and S are bound by ∃. Only I is free, so only I appears on the left.
+`F`, `L`, and `S` are bound by $\exists$; only `I` is free, so only `⟨I⟩` is returned.
+
+**[Added]** **Joins in DRC:** Simply reuse the **same variable name** in two table patterns (e.g., reusing `Sid` in both `Sailors` and `Reserves`)—no explicit `R.sid = S.sid` is needed.
+
+## Safety & expressive power
+
+**[Added]** Same rule as TRC: every free variable must be bounded to finite relations (e.g., $\{\langle I, F, L, S \rangle \mid \neg(\langle I, F, L, S \rangle \in Employee)\}$ is **unsafe**). Safe DRC, safe TRC, and relational algebra have the **exact same expressive power**.
 
 ## Key facts
 
-- DRC variables stand for single attribute values.
-- Only the free variables appear in the result.
-- **[Added]** Safe TRC, safe DRC and relational algebra have the same expressive power.
+- DRC variables stand for **single attribute values** (domains).
+- Position inside `⟨...⟩` maps to column order in the schema.
+- Only **free** variables appear to the left of `|`; unused fields are bound with $\exists$ or $\forall$.
+- Safe TRC, safe DRC, and relational algebra have the **same expressive power**.
 
 ## Commonly confused
 
-- **TRC and DRC notation:** TRC writes $E.salary$, DRC writes the variable $S$.
+- **TRC vs DRC notation:** TRC writes $E.salary$; DRC writes the scalar variable $S$.
+- **Single-table myth:** DRC can express multi-table joins simply by sharing a variable name across predicates.
 
 ## Prerequisites
 

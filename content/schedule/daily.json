@@ -297,23 +297,24 @@
       "relational-calculus",
       "database-fundamentals",
       "er-model",
+      "relational-model",
       "relational-algebra"
      ],
      "questionIds": [
-      "dbms-relational-calculus-prac-019",
-      "dbms-relational-calculus-prac-016",
+      "dbms-relational-calculus-prac-001",
+      "dbms-relational-calculus-prac-002",
+      "dbms-relational-calculus-prac-003",
+      "dbms-relational-calculus-prac-012",
       "dbms-relational-calculus-prac-013",
-      "dbms-relational-calculus-prac-028",
-      "dbms-relational-calculus-prac-014",
-      "dbms-relational-calculus-prac-035",
-      "dbms-relational-calculus-prac-033",
-      "dbms-relational-calculus-prac-022",
-      "dbms-relational-calculus-prac-038",
+      "dbms-database-fundamentals-prac-021",
       "dbms-database-fundamentals-prac-025",
+      "dbms-er-model-prac-009",
       "dbms-er-model-prac-027",
-      "dbms-database-fundamentals-prac-034",
+      "dbms-relational-model-prac-008",
+      "dbms-relational-model-prac-014",
+      "dbms-relational-algebra-prac-007",
+      "dbms-relational-algebra-prac-012",
       "dbms-relational-algebra-prac-016",
-      "dbms-relational-algebra-prac-005",
       "dbms-relational-algebra-prac-025"
      ]
     },
@@ -500,7 +501,7 @@
       "dbms-normalization-prac-040",
       "dbms-relational-calculus-prac-026",
       "dbms-relational-model-prac-037",
-      "dbms-relational-calculus-prac-029",
+      "dbms-relational-calculus-prac-022",
       "dbms-sql-prac-027",
       "dbms-sql-prac-037",
       "dbms-relational-algebra-prac-023"
@@ -1641,7 +1642,7 @@
     {
      "subject": "dbms",
      "topics": [
-      "relational-calculus",
+      "indexing",
       "normalization",
       "transactions",
       "database-fundamentals",
@@ -1649,15 +1650,15 @@
       "file-organization"
      ],
      "questionIds": [
-      "dbms-relational-calculus-prac-027",
-      "dbms-relational-calculus-prac-025",
-      "dbms-relational-calculus-prac-011",
-      "dbms-relational-calculus-prac-032",
-      "dbms-relational-calculus-prac-001",
-      "dbms-relational-calculus-prac-036",
-      "dbms-relational-calculus-prac-037",
-      "dbms-relational-calculus-prac-003",
-      "dbms-relational-calculus-prac-013",
+      "dbms-indexing-prac-008",
+      "dbms-indexing-prac-010",
+      "dbms-indexing-prac-015",
+      "dbms-indexing-prac-032",
+      "dbms-indexing-prac-037",
+      "dbms-indexing-prac-042",
+      "dbms-indexing-prac-045",
+      "dbms-indexing-prac-051",
+      "dbms-indexing-prac-020",
       "dbms-normalization-prac-037",
       "dbms-transactions-prac-023",
       "dbms-database-fundamentals-prac-021",
@@ -2321,7 +2322,7 @@
     {
      "subject": "dbms",
      "topics": [
-      "relational-calculus",
+      "transactions",
       "sql",
       "relational-model",
       "relational-algebra",
@@ -2330,15 +2331,15 @@
       "normalization"
      ],
      "questionIds": [
-      "dbms-relational-calculus-prac-014",
-      "dbms-relational-calculus-prac-030",
-      "dbms-relational-calculus-prac-034",
-      "dbms-relational-calculus-prac-027",
-      "dbms-relational-calculus-prac-001",
-      "dbms-relational-calculus-prac-026",
-      "dbms-relational-calculus-prac-038",
-      "dbms-relational-calculus-prac-029",
-      "dbms-relational-calculus-prac-032",
+      "dbms-transactions-prac-023",
+      "dbms-transactions-prac-015",
+      "dbms-transactions-prac-020",
+      "dbms-transactions-prac-021",
+      "dbms-transactions-prac-024",
+      "dbms-transactions-prac-038",
+      "dbms-transactions-prac-040",
+      "dbms-transactions-prac-034",
+      "dbms-transactions-prac-033",
       "dbms-sql-prac-030",
       "dbms-relational-model-prac-013",
       "dbms-relational-algebra-prac-026",
@@ -3416,9 +3417,9 @@
       "dbms-sql-prac-008",
       "dbms-concurrency-control-prac-034",
       "dbms-relational-model-prac-020",
-      "dbms-relational-calculus-prac-019",
+      "dbms-relational-calculus-prac-027",
       "dbms-normalization-prac-027",
-      "dbms-relational-calculus-prac-025"
+      "dbms-relational-calculus-prac-032"
      ]
     },
     {

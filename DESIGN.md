@@ -109,7 +109,7 @@ Quizzer follows a clean, familiar light/dark study-workspace direction (`canon`)
 
 - **Desktop Shell:** Sticky `240px` left sidebar + sticky `60px` top bar with `Ctrl+K` quick-jump palette.
 - **Page set:** Dashboard, Schedule, Notes, Quizzes, Revision, DSA, Leaderboard, Interview and Profile, plus sign-in and join screens outside the shell.
-- **Mobile Shell (`≤960px`):** Sidebar collapses into a slide-over drawer; fixed `60px` bottom navigation bar surfaces Today, Notes, Quizzes, DSA, and Cards.
+- **Mobile Shell (`≤960px`):** Sidebar collapses into a slide-over drawer; fixed `60px` bottom navigation bar surfaces Today, Notes, Quizzes, Interview, and Leaderboard (with Schedule, DSA Problems, Revision Cards, and Profile in the menu drawer).
 - **Notes Reader:** 3-column desktop grid (`260px` topic tree / `minmax(0, 1fr)` reading card / `232px` outline & practice rail). Right rail hides at `≤1140px`; left tree moves to a drawer button at `≤960px`.
 - **Dashboard:** Two daily subject quizzes side by side, two daily DSA challenges side by side, followed by the 26-week LeetCode-style streak heatmap and cohort leaderboard.
 
@@ -128,14 +128,14 @@ Cards rely on `1px solid #E2E8F0` hairlines and subtle elevation (`0 1px 2px rgb
 
 - **Task Cards:** Clean metadata row (subject + duration + completion/due badge), crisp title/summary, paired topic note chips, and primary/secondary actions.
 - **Notes Reader Header:** Minimal breadcrumb, `In review` status pill, reading duration, and `Mark read` button.
-- **Quiz Runner:** Practice vs Timed mode switch (Timed mode hides answers until submit), numbered question navigator with flag indicators, full keyboard navigation (`1-4`/`A-D`, `←/→`, `F`, `N`), and slide-over Paired Topic Notes Drawer preserving active quiz progress.
+- **Quiz Runner:** Practice vs Timed mode switch (Timed mode hides answers until submit), numbered question navigator with flag indicators, full keyboard navigation (`1-5`/`A-E`, `J`/`→`, `K`/`←`, `F`, `N`, `Enter`, `Esc`), and slide-over Paired Topic Notes Drawer preserving active quiz progress.
 - **Revision Cards:** Keyboard-driven flip deck (`Space`, `1-4`, `←/→`) extracted directly from note `Key facts`, `Commonly confused`, and `oral.json` marking points.
 
 ## Do's and Don'ts
 
 - **Do** pair every daily quiz, topic quiz, DSA prompt, and revision card directly back to its real Git Markdown note.
 - **Do** show an honest empty state when a member or cohort has no activity yet. Every number comes from the database.
-- **Do** label features that are not working yet, such as mock interviews, as unavailable.
+- **Do** clearly label any incomplete or pending feature as unavailable.
 - **Don't** invent placement outcomes, testimonials, or live backend metrics.
 - **Don't** clutter the distraction-free notes reader with full source-PDF provenance or editorial tags inline; keep only the minimal status badge in the header.
 - **Don't** use dark-mode inversion hacks on light-background note diagrams.

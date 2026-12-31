@@ -26,6 +26,11 @@ export function dailyQuizDay(quizId: string): string | null {
   return match ? match[1] : null;
 }
 
+/** True when a replaced daily quiz attempt is preserved only for 50% compensation credit. */
+export function isCompensatedDailyAttempt(quizId: string): boolean {
+  return /^daily-\d{4}-\d{2}-\d{2}-[a-z]+-compensated$/.test(quizId);
+}
+
 /** True when a daily quiz attempt was started on a later UTC day than its scheduled day. */
 export function isLateDailyAttempt(quizId: string, startedAt: Date): boolean {
   const scheduledDay = dailyQuizDay(quizId);
@@ -33,7 +38,7 @@ export function isLateDailyAttempt(quizId: string, startedAt: Date): boolean {
   return utcDay(startedAt) > scheduledDay;
 }
 
-/** Points awarded for a ranked daily quiz attempt. Late attempts earn 50% at most. */
+/** Points awarded for a ranked daily quiz attempt. Late or compensated attempts earn 50% at most. */
 export function quizAttemptPoints(params: {
   quizId: string;
   score: number;
@@ -41,7 +46,10 @@ export function quizAttemptPoints(params: {
   startedAt: Date;
 }): number {
   const raw = Math.max(0, Math.min(params.score, params.total)) * POINTS_PER_CORRECT;
-  if (isLateDailyAttempt(params.quizId, params.startedAt)) {
+  if (
+    isCompensatedDailyAttempt(params.quizId) ||
+    isLateDailyAttempt(params.quizId, params.startedAt)
+  ) {
     return Math.floor(raw * LATE_DAILY_POINT_FACTOR);
   }
   return raw;

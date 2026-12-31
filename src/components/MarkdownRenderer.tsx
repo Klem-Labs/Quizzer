@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import katex from "katex";
-import "katex/dist/katex.min.css";
 import type { SubjectSlug } from "@/lib/types";
 
 interface MarkdownRendererProps {

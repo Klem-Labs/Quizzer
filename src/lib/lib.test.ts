@@ -10,6 +10,7 @@ import {
   computeStreaks,
   dailyQuizDay,
   interviewPoints,
+  isCompensatedDailyAttempt,
   isLateDailyAttempt,
   quizAttemptPoints,
 } from "./scoring";
@@ -74,6 +75,20 @@ test("expired daily quizzes award 50% marks at most based on start day", () => {
   assert.equal(quizAttemptPoints({ quizId, score: 15, total: 15, startedAt: lateStart }), 37);
   // Topic quizzes are never penalized
   assert.equal(quizAttemptPoints({ quizId: "os-threads", score: 10, total: 10, startedAt: lateStart }), 50);
+
+  // Replaced/compensated daily attempts retain exactly 50% credit even on the same day
+  const compId = "daily-2026-12-31-dbms-compensated";
+  assert.equal(isCompensatedDailyAttempt(compId), true);
+  assert.equal(isCompensatedDailyAttempt("daily-2026-12-31-dbms"), false);
+  assert.equal(
+    quizAttemptPoints({
+      quizId: compId,
+      score: 8,
+      total: 15,
+      startedAt: new Date("2026-12-31T08:59:46Z"),
+    }),
+    20,
+  );
 });
 
 test("completed interviews scale to a max score of two 15-question quizzes", () => {
