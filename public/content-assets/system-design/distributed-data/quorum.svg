@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="250" viewBox="0 0 700 250" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>With n = 3, w = 2 and r = 2, the write and read sets share a node</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M135 57 L330 57" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M135 76.71 L330 108.2" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M135 175.5 L330 138.2" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M135 194.5 L330 194.5" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M128.4 89 L349.4 180" stroke="#b04a3f" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="15" y="45" width="120" height="44" rx="6" fill="#f1f1f1"/>
+<text x="75" y="71.7" text-anchor="middle" fill="#231f20" stroke="none">Writer</text>
+<rect x="15" y="165" width="120" height="44" rx="6" fill="#f1f1f1"/>
+<text x="75" y="191.7" text-anchor="middle" fill="#231f20" stroke="none">Reader</text>
+<path d="M330 22V62A85.0 7 0 0 0 500 62V22" fill="#dcf3e3"/><ellipse cx="415.0" cy="22" rx="85.0" ry="7" fill="#dcf3e3"/>
+<text x="415" y="51.7" text-anchor="middle" fill="#231f20" stroke="none">Node 1: v7</text>
+<path d="M330 102V142A85.0 7 0 0 0 500 142V102" fill="#dcf3e3"/><ellipse cx="415.0" cy="102" rx="85.0" ry="7" fill="#dcf3e3"/>
+<text x="415" y="131.7" text-anchor="middle" fill="#231f20" stroke="none">Node 2: v7</text>
+<path d="M330 187V227A85.0 7 0 0 0 500 227V187" fill="#fbdfdc"/><ellipse cx="415.0" cy="187" rx="85.0" ry="7" fill="#fbdfdc"/>
+<text x="415" y="216.7" text-anchor="middle" fill="#231f20" stroke="none">Node 3: v6</text>
+<text x="515" y="212" text-anchor="start" fill="#231f20" stroke="none" font-size="13">was down, missed the write</text>
+<text x="515" y="127" text-anchor="start" fill="#231f20" stroke="none" font-size="13">in both sets: reader sees v7</text>
+<text x="75" y="34" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">w = 2</text>
+<text x="75" y="228" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">r = 2</text>
+</svg>

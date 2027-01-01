@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="250" viewBox="0 0 740 250" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>One leader with a synchronous and an asynchronous follower</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M115 112 L230 112" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M230 135 L115 135" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M370 107.2 L560 66.94" stroke="#231f20" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M370 137 L560 177.8" stroke="#231f20" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="15" y="100" width="100" height="44" rx="6" fill="#f1f1f1"/>
+<text x="65" y="126.7" text-anchor="middle" fill="#231f20" stroke="none">Client</text>
+<path d="M230 99V145A70.0 7 0 0 0 370 145V99" fill="#dbe9fb"/><ellipse cx="300.0" cy="99" rx="70.0" ry="7" fill="#dbe9fb"/>
+<text x="300" y="131.7" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Leader</text>
+<path d="M560 27V73A80.0 7 0 0 0 720 73V27" fill="#dcf3e3"/><ellipse cx="640.0" cy="27" rx="80.0" ry="7" fill="#dcf3e3"/>
+<text x="640" y="59.7" text-anchor="middle" fill="#231f20" stroke="none">Follower 1</text>
+<path d="M560 172V218A80.0 7 0 0 0 720 218V172" fill="#fdf1cd"/><ellipse cx="640.0" cy="172" rx="80.0" ry="7" fill="#fdf1cd"/>
+<text x="640" y="204.7" text-anchor="middle" fill="#231f20" stroke="none">Follower 2</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="172.5" y="105" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. write</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="465" y="91.5588" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. sync: wait for ok</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="465" y="161.926" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">async: do not wait</text>
+<text x="172" y="152" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">3. ok</text>
+<text x="640" y="98" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">always up to date</text>
+<text x="640" y="243" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">may lag behind</text>
+</svg>

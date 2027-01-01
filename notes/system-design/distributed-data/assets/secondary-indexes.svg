@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Local and global secondary indexes on two partitions</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="10" y="10" width="365" height="270" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="20" y="29" fill="#444" stroke="none" font-size="13" font-weight="bold">Local index (by document)</text>
+<rect x="385" y="10" width="365" height="270" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="395" y="29" fill="#444" stroke="none" font-size="13" font-weight="bold">Global index (by term)</text>
+<path d="M152.5 225 L152.5 190" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M232.5 225 L232.5 190" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M527.5 225 L527.5 190" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="25" y="45" width="160" height="60" rx="6" fill="#dbe9fb"/>
+<text x="105" y="71.2" text-anchor="middle" fill="#231f20" stroke="none">Partition 0</text>
+<text x="105" y="88.2" text-anchor="middle" fill="#231f20" stroke="none">cars 1 to 500</text>
+<rect x="200" y="45" width="160" height="60" rx="6" fill="#dbe9fb"/>
+<text x="280" y="71.2" text-anchor="middle" fill="#231f20" stroke="none">Partition 1</text>
+<text x="280" y="88.2" text-anchor="middle" fill="#231f20" stroke="none">cars 501 to 1000</text>
+<rect x="25" y="130" width="160" height="60" rx="6" fill="#dcf3e3"/>
+<text x="105" y="164.7" text-anchor="middle" fill="#231f20" stroke="none">red: 191, 306</text>
+<rect x="200" y="130" width="160" height="60" rx="6" fill="#dcf3e3"/>
+<text x="280" y="156.2" text-anchor="middle" fill="#231f20" stroke="none">red: 768, blue: 515</text>
+<text x="280" y="173.2" text-anchor="middle" fill="#231f20" stroke="none">silver: 893</text>
+<rect x="120" y="225" width="145" height="40" rx="6" fill="#f1f1f1"/>
+<text x="192.5" y="249.7" text-anchor="middle" fill="#231f20" stroke="none">Find red cars</text>
+<rect x="400" y="45" width="160" height="60" rx="6" fill="#dbe9fb"/>
+<text x="480" y="71.2" text-anchor="middle" fill="#231f20" stroke="none">Partition 0</text>
+<text x="480" y="88.2" text-anchor="middle" fill="#231f20" stroke="none">cars 1 to 500</text>
+<rect x="575" y="45" width="160" height="60" rx="6" fill="#dbe9fb"/>
+<text x="655" y="71.2" text-anchor="middle" fill="#231f20" stroke="none">Partition 1</text>
+<text x="655" y="88.2" text-anchor="middle" fill="#231f20" stroke="none">cars 501 to 1000</text>
+<rect x="400" y="130" width="160" height="60" rx="6" fill="#fdf1cd"/>
+<text x="480" y="156.2" text-anchor="middle" fill="#231f20" stroke="none">red: 191, 306, 768</text>
+<text x="480" y="173.2" text-anchor="middle" fill="#231f20" stroke="none">blue: 515</text>
+<rect x="575" y="130" width="160" height="60" rx="6" fill="#fdf1cd"/>
+<text x="655" y="164.7" text-anchor="middle" fill="#231f20" stroke="none">silver: 893</text>
+<rect x="495" y="225" width="145" height="40" rx="6" fill="#f1f1f1"/>
+<text x="567.5" y="249.7" text-anchor="middle" fill="#231f20" stroke="none">Find red cars</text>
+<text x="290" y="222" text-anchor="start" fill="#231f20" stroke="none" font-size="13">ask every</text>
+<text x="290" y="238" text-anchor="start" fill="#231f20" stroke="none" font-size="13">partition</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="610" y="212" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">ask one partition</text>
+</svg>
