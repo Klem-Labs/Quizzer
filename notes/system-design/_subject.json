@@ -1,0 +1,150 @@
+{
+  "slug": "system-design",
+  "name": "System Design",
+  "description": "System design components and case studies for placement and interview preparation.",
+  "source": "System Design Interview (Alex Xu); Designing Data-Intensive Applications (Kleppmann)",
+  "topics": [
+    {
+      "slug": "system-design-foundations",
+      "name": "Foundations and Mental Models",
+      "notes": [
+        "scaling-zero-to-millions",
+        "reliability-scalability-maintainability",
+        "architecture-tradeoffs",
+        "back-of-the-envelope-estimation",
+        "interview-framework"
+      ]
+    },
+    {
+      "slug": "networking-and-traffic",
+      "name": "Networking and Traffic",
+      "notes": [
+        "dns-and-request-routing",
+        "proxies-and-load-balancers",
+        "cdn"
+      ]
+    },
+    {
+      "slug": "apis-and-communication",
+      "name": "APIs and Communication",
+      "notes": [
+        "rest-api-design",
+        "encoding-and-schema-evolution",
+        "rpc-grpc-and-graphql",
+        "real-time-architecture"
+      ]
+    },
+    {
+      "slug": "caching",
+      "name": "Caching",
+      "notes": [
+        "caching-fundamentals-and-strategies",
+        "cache-invalidation-and-failure-modes"
+      ]
+    },
+    {
+      "slug": "databases-and-storage",
+      "name": "Databases and Storage",
+      "notes": [
+        "choosing-a-database",
+        "storage-engines-and-indexing",
+        "olap-and-data-warehousing",
+        "batch-processing",
+        "object-and-blob-storage"
+      ]
+    },
+    {
+      "slug": "distributed-data",
+      "name": "Distributed Data",
+      "notes": [
+        "replication",
+        "multi-leader-and-leaderless-replication",
+        "sharding-and-partitioning",
+        "consistent-hashing",
+        "transactions-and-isolation"
+      ]
+    },
+    {
+      "slug": "queues-and-stream-processing",
+      "name": "Queues and Stream Processing",
+      "notes": [
+        "message-queues-and-pubsub",
+        "stream-processing-and-cdc",
+        "delivery-semantics-and-reliability"
+      ]
+    },
+    {
+      "slug": "search",
+      "name": "Search",
+      "notes": [
+        "full-text-search-and-inverted-indexes",
+        "autocomplete-and-prefix-search"
+      ]
+    },
+    {
+      "slug": "authentication-and-security",
+      "name": "Authentication and Security",
+      "notes": [
+        "authentication-and-sessions",
+        "oauth-oidc-and-authorization",
+        "rate-limiting"
+      ]
+    },
+    {
+      "slug": "compute-containers-and-delivery",
+      "name": "Compute, Containers and Delivery",
+      "notes": [
+        "stateless-compute-and-scaling",
+        "containers-and-orchestration",
+        "serverless-and-faas",
+        "cicd-and-deployment-strategies"
+      ]
+    },
+    {
+      "slug": "monitoring-and-resilience",
+      "name": "Monitoring and Resilience",
+      "notes": [
+        "monitoring-and-observability",
+        "resilience-and-fault-tolerance",
+        "multi-datacenter-and-high-availability"
+      ]
+    },
+    {
+      "slug": "distributed-systems-and-building-blocks",
+      "name": "Distributed Systems and Building Blocks",
+      "notes": [
+        "clocks-pauses-and-partial-failures",
+        "consistency-models-and-ordering",
+        "consensus-and-coordination",
+        "unique-id-generator",
+        "distributed-key-value-store"
+      ]
+    },
+    {
+      "slug": "case-studies-core-services",
+      "name": "Case Studies: Core Services",
+      "notes": [
+        "url-shortener",
+        "web-crawler",
+        "notification-system",
+        "search-autocomplete-system"
+      ]
+    },
+    {
+      "slug": "case-studies-social-and-realtime",
+      "name": "Case Studies: Social and Real-Time",
+      "notes": [
+        "news-feed-system",
+        "chat-system"
+      ]
+    },
+    {
+      "slug": "case-studies-media-and-storage",
+      "name": "Case Studies: Media and Storage",
+      "notes": [
+        "youtube-video-streaming",
+        "google-drive-file-sync"
+      ]
+    }
+  ]
+}
