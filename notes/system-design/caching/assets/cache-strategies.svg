@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Where data flows in cache-aside, read-through, write-through and write-back</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="10" y="10" width="380" height="175" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="20" y="29" fill="#444" stroke="none" font-size="13" font-weight="bold">Cache-aside (app does the work)</text>
+<rect x="410" y="10" width="380" height="175" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="420" y="29" fill="#444" stroke="none" font-size="13" font-weight="bold">Read-through (cache does the work)</text>
+<rect x="10" y="195" width="380" height="175" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="20" y="214" fill="#444" stroke="none" font-size="13" font-weight="bold">Write-through (safe, slower writes)</text>
+<rect x="410" y="195" width="380" height="175" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="420" y="214" fill="#444" stroke="none" font-size="13" font-weight="bold">Write-back (fast, can lose data)</text>
+<path d="M105 98.6 L260 73.8" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M105 111.9 L260 138.5" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M495 95 L560 95" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M640 95 L705 95" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M95 280 L160 280" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M240 280 L305 280" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M495 280 L560 280" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M640 280 L705 280" stroke="#231f20" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="25" y="85" width="80" height="40" rx="6" fill="#f1f1f1"/>
+<text x="65" y="109.7" text-anchor="middle" fill="#231f20" stroke="none">App</text>
+<rect x="260" y="45" width="110" height="40" rx="6" fill="#fdf1cd"/>
+<text x="315" y="69.7" text-anchor="middle" fill="#231f20" stroke="none">Cache</text>
+<path d="M260 132V164A55.0 7 0 0 0 370 164V132" fill="#dbe9fb"/><ellipse cx="315.0" cy="132" rx="55.0" ry="7" fill="#dbe9fb"/>
+<text x="315" y="157.7" text-anchor="middle" fill="#231f20" stroke="none">Database</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="182.5" y="90.7" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. get (miss)</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="182.5" y="129.71" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. read</text>
+<text x="150" y="172" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">3. app stores it in the cache</text>
+<rect x="425" y="75" width="70" height="40" rx="6" fill="#f1f1f1"/>
+<text x="460" y="99.7" text-anchor="middle" fill="#231f20" stroke="none">App</text>
+<rect x="560" y="75" width="80" height="40" rx="6" fill="#fdf1cd"/>
+<text x="600" y="99.7" text-anchor="middle" fill="#231f20" stroke="none">Cache</text>
+<path d="M705 77V113A38.0 7 0 0 0 781 113V77" fill="#dbe9fb"/><ellipse cx="743.0" cy="77" rx="38.0" ry="7" fill="#dbe9fb"/>
+<text x="743" y="104.7" text-anchor="middle" fill="#231f20" stroke="none">DB</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="527.5" y="88" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. get</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="672.5" y="88" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. load</text>
+<text x="600" y="155" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">The app only ever talks to the cache</text>
+<rect x="25" y="260" width="70" height="40" rx="6" fill="#f1f1f1"/>
+<text x="60" y="284.7" text-anchor="middle" fill="#231f20" stroke="none">App</text>
+<rect x="160" y="260" width="80" height="40" rx="6" fill="#fdf1cd"/>
+<text x="200" y="284.7" text-anchor="middle" fill="#231f20" stroke="none">Cache</text>
+<path d="M305 262V298A38.0 7 0 0 0 381 298V262" fill="#dbe9fb"/><ellipse cx="343.0" cy="262" rx="38.0" ry="7" fill="#dbe9fb"/>
+<text x="343" y="289.7" text-anchor="middle" fill="#231f20" stroke="none">DB</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="127.5" y="273" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. write</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="272.5" y="273" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. write</text>
+<text x="200" y="345" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Reply only after both have the value</text>
+<rect x="425" y="260" width="70" height="40" rx="6" fill="#f1f1f1"/>
+<text x="460" y="284.7" text-anchor="middle" fill="#231f20" stroke="none">App</text>
+<rect x="560" y="260" width="80" height="40" rx="6" fill="#fdf1cd"/>
+<text x="600" y="284.7" text-anchor="middle" fill="#231f20" stroke="none">Cache</text>
+<path d="M705 262V298A38.0 7 0 0 0 781 298V262" fill="#dbe9fb"/><ellipse cx="743.0" cy="262" rx="38.0" ry="7" fill="#dbe9fb"/>
+<text x="743" y="289.7" text-anchor="middle" fill="#231f20" stroke="none">DB</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="527.5" y="273" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. write</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="672.5" y="273" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">3. later</text>
+<text x="600" y="345" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. Reply at once, flush in batches later</text>
+</svg>
