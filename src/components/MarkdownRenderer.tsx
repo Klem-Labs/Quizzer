@@ -9,6 +9,8 @@ interface MarkdownRendererProps {
   topic?: string;
   compact?: boolean;
   hideH1?: boolean;
+  /** Render internal links as plain <a> tags (avoids next/link client-manifest issues in Server Actions). */
+  plainLinks?: boolean;
 }
 
 function slugify(text: string): string {
@@ -93,6 +95,7 @@ function renderInline(
   keyPrefix: string,
   subject?: SubjectSlug,
   topic?: string,
+  plainLinks = false,
 ): React.ReactNode[] {
   const text = cleanEditorialPrefixes(rawText);
   const nodes: React.ReactNode[] = [];
@@ -120,7 +123,7 @@ function renderInline(
       nodes.push(<code key={`${keyPrefix}-c-${idx++}`}>{match[3]}</code>);
     } else if (match[4] !== undefined && match[5] !== undefined) {
       const href = resolveRelativeLink(match[5], subject, topic);
-      if (href.startsWith("/")) {
+      if (href.startsWith("/") && !plainLinks) {
         nodes.push(
           <Link key={`${keyPrefix}-a-${idx++}`} href={href}>
             {match[4]}
@@ -141,7 +144,7 @@ function renderInline(
     } else if (match[6] !== undefined) {
       nodes.push(
         <strong key={`${keyPrefix}-b-${idx++}`}>
-          {renderInline(match[6], `${keyPrefix}-b-${idx}`, subject, topic)}
+          {renderInline(match[6], `${keyPrefix}-b-${idx}`, subject, topic, plainLinks)}
         </strong>,
       );
     } else if (match[7] !== undefined) {
@@ -172,12 +175,14 @@ export function InlineMarkdown({
   text,
   subject,
   topic,
+  plainLinks = false,
 }: {
   text: string;
   subject?: SubjectSlug;
   topic?: string;
+  plainLinks?: boolean;
 }) {
-  return <>{renderInline(text, "inl", subject, topic)}</>;
+  return <>{renderInline(text, "inl", subject, topic, plainLinks)}</>;
 }
 
 export function MarkdownRenderer({
@@ -186,6 +191,7 @@ export function MarkdownRenderer({
   topic,
   compact = false,
   hideH1 = false,
+  plainLinks = false,
 }: MarkdownRendererProps) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const blocks: React.ReactNode[] = [];
@@ -265,25 +271,25 @@ export function MarkdownRenderer({
       if (level === 1) {
         blocks.push(
           <h1 key={`h-${blockKey++}`} id={id}>
-            {renderInline(text, `h-${blockKey}`, subject, topic)}
+            {renderInline(text, `h-${blockKey}`, subject, topic, plainLinks)}
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
           <h2 key={`h-${blockKey++}`} id={id}>
-            {renderInline(text, `h-${blockKey}`, subject, topic)}
+            {renderInline(text, `h-${blockKey}`, subject, topic, plainLinks)}
           </h2>,
         );
       } else if (level === 3) {
         blocks.push(
           <h3 key={`h-${blockKey++}`} id={id}>
-            {renderInline(text, `h-${blockKey}`, subject, topic)}
+            {renderInline(text, `h-${blockKey}`, subject, topic, plainLinks)}
           </h3>,
         );
       } else {
         blocks.push(
           <h4 key={`h-${blockKey++}`} id={id} style={{ fontWeight: 600, margin: "18px 0 6px" }}>
-            {renderInline(text, `h-${blockKey}`, subject, topic)}
+            {renderInline(text, `h-${blockKey}`, subject, topic, plainLinks)}
           </h4>,
         );
       }
@@ -328,7 +334,7 @@ export function MarkdownRenderer({
               <tr>
                 {headers.map((h, ci) => (
                   <th key={ci}>
-                    {renderInline(h, `th-${blockKey}-${ci}`, subject, topic)}
+                    {renderInline(h, `th-${blockKey}-${ci}`, subject, topic, plainLinks)}
                   </th>
                 ))}
               </tr>
@@ -343,6 +349,7 @@ export function MarkdownRenderer({
                         `td-${blockKey}-${ri}-${ci}`,
                         subject,
                         topic,
+                        plainLinks,
                       )}
                     </td>
                   ))}
@@ -372,6 +379,7 @@ export function MarkdownRenderer({
             subject={subject}
             topic={topic}
             compact
+            plainLinks={plainLinks}
           />
         </blockquote>,
       );
@@ -397,7 +405,7 @@ export function MarkdownRenderer({
         <ul key={`ul-${blockKey++}`}>
           {items.map((item, li) => (
             <li key={li}>
-              {renderInline(item, `ul-${blockKey}-${li}`, subject, topic)}
+              {renderInline(item, `ul-${blockKey}-${li}`, subject, topic, plainLinks)}
             </li>
           ))}
         </ul>,
@@ -416,7 +424,7 @@ export function MarkdownRenderer({
         <ol key={`ol-${blockKey++}`}>
           {items.map((item, li) => (
             <li key={li}>
-              {renderInline(item, `ol-${blockKey}-${li}`, subject, topic)}
+              {renderInline(item, `ol-${blockKey}-${li}`, subject, topic, plainLinks)}
             </li>
           ))}
         </ol>,
@@ -446,7 +454,7 @@ export function MarkdownRenderer({
     if (!cleaned) continue;
     blocks.push(
       <p key={`p-${blockKey++}`}>
-        {renderInline(para, `p-${blockKey}`, subject, topic)}
+        {renderInline(para, `p-${blockKey}`, subject, topic, plainLinks)}
       </p>,
     );
   }

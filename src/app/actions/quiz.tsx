@@ -58,11 +58,17 @@ function toAttemptQuestion(q: QuizQuestion): AttemptQuestion {
     type: q.type,
     difficulty: q.difficulty,
     stemNode: (
-      <MarkdownRenderer markdown={q.stemMarkdown} subject={q.subject} topic={q.topic} compact />
+      <MarkdownRenderer
+        markdown={q.stemMarkdown}
+        subject={q.subject}
+        topic={q.topic}
+        compact
+        plainLinks
+      />
     ),
     options: q.options?.map((o) => ({
       key: o.key,
-      node: <InlineMarkdown text={o.text} subject={q.subject} topic={q.topic} />,
+      node: <InlineMarkdown text={o.text} subject={q.subject} topic={q.topic} plainLinks />,
     })),
     numericUnit: q.numericUnit,
     sourceNoteLinks: q.sourceNoteLinks,
@@ -84,6 +90,7 @@ function toResult(q: QuizQuestion, answer: AnswerInput): QuestionResult {
         subject={q.subject}
         topic={q.topic}
         compact
+        plainLinks
       />
     ),
   };
@@ -316,6 +323,7 @@ export async function loadDrawerNote(
         markdown={doc.markdown}
         subject={doc.subject}
         topic={doc.topic}
+        plainLinks
       />
     ),
   };

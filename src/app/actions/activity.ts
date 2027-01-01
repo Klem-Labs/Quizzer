@@ -12,10 +12,11 @@ import { POINTS_PER_DSA } from "@/lib/scoring";
 async function record(kind: "NOTE_READ" | "CARD_REVIEWED", refId: string) {
   const user = await requireUser();
   const day = dayToDate(utcDay());
-  await prisma.studyActivity.upsert({
-    where: { userId_kind_refId_day: { userId: user.id, kind, refId, day } },
-    create: { userId: user.id, kind, refId, day },
-    update: {},
+  // Single-statement INSERT ... ON CONFLICT DO NOTHING (Prisma's no-op upsert
+  // opens a transaction, which PrismaNeonHttp does not support).
+  await prisma.studyActivity.createMany({
+    data: [{ userId: user.id, kind, refId, day }],
+    skipDuplicates: true,
   });
   // ProgressProvider keeps optimistic and confirmed client state, so skipping
   // revalidatePath("/", "layout") preserves the Router Cache on every read/flip.

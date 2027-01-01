@@ -13,6 +13,8 @@ import {
   ListChecks,
   Menu,
   Mic,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Trophy,
   X,
@@ -141,6 +143,46 @@ const MOBILE_NAV = [
   },
 ];
 
+const SIDEBAR_STORAGE_KEY = "quizzer-sidebar-collapsed";
+const SIDEBAR_EVENT = "quizzer:sidebar-change";
+
+function readSidebarCollapsed(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function subscribeSidebarCollapsed(onStoreChange: () => void): () => void {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === SIDEBAR_STORAGE_KEY) {
+      document.documentElement.setAttribute(
+        "data-sidebar-collapsed",
+        e.newValue === "true" ? "true" : "false",
+      );
+      onStoreChange();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(SIDEBAR_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(SIDEBAR_EVENT, onStoreChange);
+  };
+}
+
+function setSidebarCollapsed(next: boolean): void {
+  document.documentElement.setAttribute("data-sidebar-collapsed", next ? "true" : "false");
+  try {
+    window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+  } catch {
+    // Ignore storage errors in restricted contexts.
+  }
+  window.dispatchEvent(new Event(SIDEBAR_EVENT));
+}
+
 function getHeaderTitle(pathname: string): string {
   const noteSubject = pathname.match(/^\/notes\/([^/]+)\//)?.[1];
   if (isSubjectSlug(noteSubject)) return `${SUBJECT_META[noteSubject].short} Notes`;
@@ -173,6 +215,14 @@ function Shell({
   const [searchItems, setSearchItems] = useState<SearchItem[]>([]);
   const [searchStatus, setSearchStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const inputRef = useRef<HTMLInputElement>(null);
+  const sidebarCollapsed = React.useSyncExternalStore(
+    subscribeSidebarCollapsed,
+    readSidebarCollapsed,
+    () => false,
+  );
+  const toggleSidebar = useCallback(() => {
+    setSidebarCollapsed(!readSidebarCollapsed());
+  }, []);
 
   const ensureSearchIndex = useCallback(() => {
     const cached = readSessionSearchIndex(progress.today);
@@ -247,6 +297,17 @@ function Shell({
           }
           return next;
         });
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+        const target = e.target as HTMLElement | null;
+        const isEditable =
+          target?.tagName === "INPUT" ||
+          target?.tagName === "TEXTAREA" ||
+          target?.tagName === "SELECT" ||
+          target?.isContentEditable;
+        if (!isEditable && window.innerWidth > 960) {
+          e.preventDefault();
+          toggleSidebar();
+        }
       } else if (e.key === "Escape") {
         setCmdOpen(false);
         setMobileMenuOpen(false);
@@ -254,7 +315,7 @@ function Shell({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [ensureSearchIndex]);
+  }, [ensureSearchIndex, toggleSidebar]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -366,10 +427,17 @@ function Shell({
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
-        {renderSidebarContent()}
-        <div style={{ marginTop: 10 }}>
-          <ThemeSegmentedControl compact />
+      <aside
+        id="desktop-sidebar"
+        className="sidebar"
+        aria-label="Primary sidebar"
+        aria-hidden={sidebarCollapsed || undefined}
+      >
+        <div className="sidebar-inner">
+          {renderSidebarContent()}
+          <div style={{ marginTop: 10 }}>
+            <ThemeSegmentedControl compact />
+          </div>
         </div>
       </aside>
 
@@ -378,12 +446,41 @@ function Shell({
           <div className="topbar-left">
             <button
               type="button"
+              className="icon-btn desktop-only"
+              aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-expanded={!sidebarCollapsed}
+              aria-controls="desktop-sidebar"
+              aria-keyshortcuts="Control+B Meta+B"
+              title={sidebarCollapsed ? "Expand sidebar (Ctrl+B)" : "Collapse sidebar (Ctrl+B)"}
+              onClick={toggleSidebar}
+            >
+              {sidebarCollapsed ? (
+                <PanelLeftOpen size={17} strokeWidth={1.9} />
+              ) : (
+                <PanelLeftClose size={17} strokeWidth={1.9} />
+              )}
+            </button>
+            <button
+              type="button"
               className="icon-btn mobile-only"
               aria-label="Open navigation menu"
               onClick={() => setMobileMenuOpen(true)}
             >
               <Menu size={18} />
             </button>
+            <Link
+              href="/"
+              className="topbar-brand-collapsed"
+              aria-label="Quizzer home"
+            >
+              <span
+                className="brand-mark"
+                style={{ width: 24, height: 24, fontSize: 13 }}
+                aria-hidden="true"
+              >
+                Q
+              </span>
+            </Link>
             <Link href="/" className="topbar-brand-mobile">
               <span
                 className="brand-mark"
