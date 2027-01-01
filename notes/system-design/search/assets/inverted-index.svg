@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="260" viewBox="0 0 740 260" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>From documents to an inverted index</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M200 86 L285 86" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M200 136 L285 136" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M186.9 180 L285 153.2" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M455 130 L530 130" stroke="#231f20" marker-end="url(#a)"/>
+<text x="110" y="28" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Documents</text>
+<text x="370" y="28" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Analyzer</text>
+<text x="610" y="28" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Inverted index</text>
+<rect x="20" y="50" width="180" height="42" rx="6" fill="#f1f1f1"/>
+<text x="110" y="75.7" text-anchor="middle" fill="#231f20" stroke="none">1: Running shoes</text>
+<rect x="20" y="115" width="180" height="42" rx="6" fill="#f1f1f1"/>
+<text x="110" y="140.7" text-anchor="middle" fill="#231f20" stroke="none">2: Red shoe</text>
+<rect x="20" y="180" width="180" height="42" rx="6" fill="#f1f1f1"/>
+<text x="110" y="205.7" text-anchor="middle" fill="#231f20" stroke="none">3: Run faster</text>
+<rect x="285" y="80" width="170" height="100" rx="6" fill="#fdf1cd"/>
+<text x="370" y="117.7" text-anchor="middle" fill="#231f20" stroke="none">split into words</text>
+<text x="370" y="134.7" text-anchor="middle" fill="#231f20" stroke="none">lowercase</text>
+<text x="370" y="151.7" text-anchor="middle" fill="#231f20" stroke="none">stem: shoes to shoe</text>
+<rect x="530" y="45" width="80" height="40" rx="6" fill="#dbe9fb"/>
+<text x="570" y="69.7" text-anchor="middle" fill="#231f20" stroke="none">faster</text>
+<rect x="610" y="45" width="90" height="40" rx="6" fill="#dcf3e3"/>
+<text x="655" y="69.7" text-anchor="middle" fill="#231f20" stroke="none">3</text>
+<rect x="530" y="90" width="80" height="40" rx="6" fill="#dbe9fb"/>
+<text x="570" y="114.7" text-anchor="middle" fill="#231f20" stroke="none">red</text>
+<rect x="610" y="90" width="90" height="40" rx="6" fill="#dcf3e3"/>
+<text x="655" y="114.7" text-anchor="middle" fill="#231f20" stroke="none">2</text>
+<rect x="530" y="135" width="80" height="40" rx="6" fill="#dbe9fb"/>
+<text x="570" y="159.7" text-anchor="middle" fill="#231f20" stroke="none">run</text>
+<rect x="610" y="135" width="90" height="40" rx="6" fill="#dcf3e3"/>
+<text x="655" y="159.7" text-anchor="middle" fill="#231f20" stroke="none">1, 3</text>
+<rect x="530" y="180" width="80" height="40" rx="6" fill="#dbe9fb"/>
+<text x="570" y="204.7" text-anchor="middle" fill="#231f20" stroke="none">shoe</text>
+<rect x="610" y="180" width="90" height="40" rx="6" fill="#dcf3e3"/>
+<text x="655" y="204.7" text-anchor="middle" fill="#231f20" stroke="none">1, 2</text>
+<text x="370" y="245" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Search for &quot;shoes&quot; gives the term shoe, then documents 1 and 2</text>
+</svg>

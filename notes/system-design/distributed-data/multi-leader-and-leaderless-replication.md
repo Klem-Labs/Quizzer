@@ -49,7 +49,7 @@ Some conflicts are hidden. Two people book the same room for the same hour throu
 | --- | --- | --- |
 | Idea | Data types whose merges always agree, in any order | Adjust each edit for the edits made before it |
 | Needs a central server | No | **[Added]** Usually yes, in practice |
-| Used in | Riak, Redis Enterprise, Figma-like and offline apps | Google Docs |
+| Used in | Riak, Redis Enterprise, offline-first apps | Google Docs |
 
 **[Added]** **The simplest CRDT** is a like counter. Each replica counts only its own likes: `{A: 5, B: 3}`. To merge, take the **maximum** for each replica, then add them up. Merging twice, or in another order, still gives 8.
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>A trie whose nodes store their top suggestions</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M345 53 L345 80" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M309.9 118 L260.1 145" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M383 118 L437 145" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M197.9 183 L152.1 215" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M253.5 183 L301.5 215" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M455 183 L455 215" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M510 183 L510 215" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="300" y="15" width="90" height="38" rx="6" fill="#f1f1f1"/>
+<text x="345" y="38.7" text-anchor="middle" fill="#231f20" stroke="none">root</text>
+<rect x="300" y="80" width="90" height="38" rx="6" fill="#dbe9fb"/>
+<text x="345" y="103.7" text-anchor="middle" fill="#231f20" stroke="none">t</text>
+<rect x="180" y="145" width="90" height="38" rx="6" fill="#dbe9fb"/>
+<text x="225" y="168.7" text-anchor="middle" fill="#231f20" stroke="none">tr</text>
+<rect x="430" y="145" width="90" height="38" rx="6" fill="#dbe9fb"/>
+<text x="475" y="168.7" text-anchor="middle" fill="#231f20" stroke="none">to</text>
+<rect x="80" y="215" width="90" height="38" rx="6" fill="#dcf3e3"/>
+<text x="125" y="238.7" text-anchor="middle" fill="#231f20" stroke="none">tree 10</text>
+<rect x="285" y="215" width="90" height="38" rx="6" fill="#dcf3e3"/>
+<text x="330" y="238.7" text-anchor="middle" fill="#231f20" stroke="none">true 35</text>
+<rect x="390" y="215" width="90" height="38" rx="6" fill="#dcf3e3"/>
+<text x="435" y="238.7" text-anchor="middle" fill="#231f20" stroke="none">toy 14</text>
+<rect x="500" y="215" width="90" height="38" rx="6" fill="#dcf3e3"/>
+<text x="545" y="238.7" text-anchor="middle" fill="#231f20" stroke="none">top 22</text>
+<text x="405" y="103" text-anchor="start" fill="#231f20" stroke="none" font-size="13">cached top 2: true, top</text>
+<text x="165" y="169" text-anchor="end" fill="#231f20" stroke="none" font-size="13">cached: true, tree</text>
+<text x="535" y="169" text-anchor="start" fill="#231f20" stroke="none" font-size="13">cached: top, toy</text>
+<text x="360" y="290" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Typing &quot;tr&quot;: go to node tr and return its cached list. No need to walk the subtree.</text>
+</svg>

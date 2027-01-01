@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>A queue removes messages, a partitioned log keeps them and tracks offsets</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="10" y="10" width="740" height="130" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="20" y="29" fill="#444" stroke="none" font-size="13" font-weight="bold">Message queue (RabbitMQ, SQS): each message goes to one worker, then it is deleted</text>
+<rect x="10" y="155" width="740" height="215" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="20" y="174" fill="#444" stroke="none" font-size="13" font-weight="bold">Partitioned log (Kafka): messages stay, and each group keeps its own position</text>
+<path d="M115 87 L230 87" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M438 71.5 L600 71.5" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M438 100.5 L600 100.5" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M115 260.1 L212.7 245" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M115 273.3 L205 285.8" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M480 218 L590 212" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M480 295 L590 232" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M480 232 L590 290" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M480 310 L590 310" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="25" y="65" width="90" height="44" rx="6" fill="#f1f1f1"/>
+<text x="70" y="91.7" text-anchor="middle" fill="#231f20" stroke="none">Producer</text>
+<rect x="230" y="65" width="52" height="44" rx="6" fill="#fdf1cd"/>
+<text x="256" y="91.7" text-anchor="middle" fill="#231f20" stroke="none">m4</text>
+<rect x="282" y="65" width="52" height="44" rx="6" fill="#fdf1cd"/>
+<text x="308" y="91.7" text-anchor="middle" fill="#231f20" stroke="none">m3</text>
+<rect x="334" y="65" width="52" height="44" rx="6" fill="#fdf1cd"/>
+<text x="360" y="91.7" text-anchor="middle" fill="#231f20" stroke="none">m2</text>
+<rect x="386" y="65" width="52" height="44" rx="6" fill="#fdf1cd"/>
+<text x="412" y="91.7" text-anchor="middle" fill="#231f20" stroke="none">m1</text>
+<rect x="600" y="42" width="120" height="36" rx="6" fill="#dcf3e3"/>
+<text x="660" y="64.7" text-anchor="middle" fill="#231f20" stroke="none">Worker 1</text>
+<rect x="600" y="92" width="120" height="36" rx="6" fill="#dcf3e3"/>
+<text x="660" y="114.7" text-anchor="middle" fill="#231f20" stroke="none">Worker 2</text>
+<rect x="25" y="245" width="90" height="44" rx="6" fill="#f1f1f1"/>
+<text x="70" y="271.7" text-anchor="middle" fill="#231f20" stroke="none">Producer</text>
+<text x="222" y="230" text-anchor="middle" fill="#231f20" stroke="none" font-size="13" font-weight="bold">P0</text>
+<rect x="240" y="205" width="40" height="40" rx="6" fill="#dbe9fb"/>
+<text x="260" y="229.7" text-anchor="middle" fill="#231f20" stroke="none">0</text>
+<rect x="280" y="205" width="40" height="40" rx="6" fill="#dbe9fb"/>
+<text x="300" y="229.7" text-anchor="middle" fill="#231f20" stroke="none">1</text>
+<rect x="320" y="205" width="40" height="40" rx="6" fill="#dbe9fb"/>
+<text x="340" y="229.7" text-anchor="middle" fill="#231f20" stroke="none">2</text>
+<rect x="360" y="205" width="40" height="40" rx="6" fill="#dbe9fb"/>
+<text x="380" y="229.7" text-anchor="middle" fill="#231f20" stroke="none">3</text>
+<rect x="400" y="205" width="40" height="40" rx="6" fill="#fff"/>
+<text x="420" y="229.7" text-anchor="middle" fill="#231f20" stroke="none">4</text>
+<rect x="440" y="205" width="40" height="40" rx="6" fill="#fff"/>
+<text x="460" y="229.7" text-anchor="middle" fill="#231f20" stroke="none">5</text>
+<text x="222" y="310" text-anchor="middle" fill="#231f20" stroke="none" font-size="13" font-weight="bold">P1</text>
+<rect x="240" y="285" width="40" height="40" rx="6" fill="#dbe9fb"/>
+<text x="260" y="309.7" text-anchor="middle" fill="#231f20" stroke="none">0</text>
+<rect x="280" y="285" width="40" height="40" rx="6" fill="#dbe9fb"/>
+<text x="300" y="309.7" text-anchor="middle" fill="#231f20" stroke="none">1</text>
+<rect x="320" y="285" width="40" height="40" rx="6" fill="#dbe9fb"/>
+<text x="340" y="309.7" text-anchor="middle" fill="#231f20" stroke="none">2</text>
+<rect x="360" y="285" width="40" height="40" rx="6" fill="#fff"/>
+<text x="380" y="309.7" text-anchor="middle" fill="#231f20" stroke="none">3</text>
+<rect x="400" y="285" width="40" height="40" rx="6" fill="#fff"/>
+<text x="420" y="309.7" text-anchor="middle" fill="#231f20" stroke="none">4</text>
+<rect x="440" y="285" width="40" height="40" rx="6" fill="#fff"/>
+<text x="460" y="309.7" text-anchor="middle" fill="#231f20" stroke="none">5</text>
+<rect x="590" y="195" width="145" height="50" rx="6" fill="#dcf3e3"/>
+<text x="662.5" y="216.2" text-anchor="middle" fill="#231f20" stroke="none">Group A: billing</text>
+<text x="662.5" y="233.2" text-anchor="middle" fill="#231f20" stroke="none">P0 at 4, P1 at 3</text>
+<rect x="590" y="275" width="145" height="50" rx="6" fill="#eae2f8"/>
+<text x="662.5" y="296.2" text-anchor="middle" fill="#231f20" stroke="none">Group B: search</text>
+<text x="662.5" y="313.2" text-anchor="middle" fill="#231f20" stroke="none">P0 at 6, P1 at 5</text>
+<text x="360" y="355" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Blue = already read by group A. Nothing is deleted until the retention time ends.</text>
+</svg>

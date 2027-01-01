@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="240" viewBox="0 0 740 240" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>The transactional outbox pattern</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="190" y="15" width="200" height="190" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="200" y="34" fill="#444" stroke="none" font-size="13" font-weight="bold">One DB transaction</text>
+<path d="M125 94.5 L215 94.5" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M125 121.8 L215 141" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M365 157 L450 157" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M550 157 L625 157" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="15" y="85" width="110" height="50" rx="6" fill="#f1f1f1"/>
+<text x="70" y="114.7" text-anchor="middle" fill="#231f20" stroke="none">Order service</text>
+<path d="M215 57V97A75.0 7 0 0 0 365 97V57" fill="#dbe9fb"/><ellipse cx="290.0" cy="57" rx="75.0" ry="7" fill="#dbe9fb"/>
+<text x="290" y="86.7" text-anchor="middle" fill="#231f20" stroke="none">orders</text>
+<path d="M215 137V177A75.0 7 0 0 0 365 177V137" fill="#fdf1cd"/><ellipse cx="290.0" cy="137" rx="75.0" ry="7" fill="#fdf1cd"/>
+<text x="290" y="166.7" text-anchor="middle" fill="#231f20" stroke="none">outbox</text>
+<rect x="450" y="132" width="100" height="50" rx="6" fill="#eae2f8"/>
+<text x="500" y="161.7" text-anchor="middle" fill="#231f20" stroke="none">Relay</text>
+<rect x="625" y="132" width="100" height="50" rx="6" fill="#dcf3e3"/>
+<text x="675" y="161.7" text-anchor="middle" fill="#231f20" stroke="none">Broker</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="407.5" y="150" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">read</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="587.5" y="150" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">publish</text>
+<text x="572" y="212" text-anchor="middle" fill="#231f20" stroke="none" font-size="12.5">may publish twice, so consumers must be idempotent</text>
+</svg>
