@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>How a request reaches a Pod in Kubernetes</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="120" y="10" width="630" height="280" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="130" y="29" fill="#444" stroke="none" font-size="13" font-weight="bold">Cluster</text>
+<rect x="465" y="28" width="125" height="205" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="475" y="47" fill="#444" stroke="none" font-size="13" font-weight="bold"></text>
+<path d="M410 108.2 L480 84.25" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M410 133 L480 133" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M410 149.6 L480 178.4" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M635 127 L590 127" stroke="#231f20" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<path d="M687.5 215 L687.5 157" stroke="#231f20" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<path d="M95 127 L145 127" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M245 127 L300 127" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="15" y="105" width="80" height="44" rx="6" fill="#f1f1f1"/>
+<text x="55" y="131.7" text-anchor="middle" fill="#231f20" stroke="none">User</text>
+<rect x="145" y="105" width="100" height="44" rx="6" fill="#eae2f8"/>
+<text x="195" y="131.7" text-anchor="middle" fill="#231f20" stroke="none">Ingress</text>
+<rect x="300" y="97" width="110" height="60" rx="6" fill="#fdf1cd"/>
+<text x="355" y="123.2" text-anchor="middle" fill="#231f20" stroke="none">Service</text>
+<text x="355" y="140.2" text-anchor="middle" fill="#231f20" stroke="none">(stable name)</text>
+<rect x="480" y="45" width="95" height="46" rx="6" fill="#dcf3e3"/>
+<text x="527.5" y="72.7" text-anchor="middle" fill="#231f20" stroke="none">Pod 1</text>
+<rect x="480" y="110" width="95" height="46" rx="6" fill="#dcf3e3"/>
+<text x="527.5" y="137.7" text-anchor="middle" fill="#231f20" stroke="none">Pod 2</text>
+<rect x="480" y="175" width="95" height="46" rx="6" fill="#dcf3e3"/>
+<text x="527.5" y="202.7" text-anchor="middle" fill="#231f20" stroke="none">Pod 3</text>
+<rect x="635" y="97" width="105" height="60" rx="6" fill="#dbe9fb"/>
+<text x="687.5" y="123.2" text-anchor="middle" fill="#231f20" stroke="none">Deployment</text>
+<text x="687.5" y="140.2" text-anchor="middle" fill="#231f20" stroke="none">replicas: 3</text>
+<rect x="635" y="215" width="105" height="50" rx="6" fill="#fbdfdc"/>
+<text x="687.5" y="244.7" text-anchor="middle" fill="#231f20" stroke="none">Autoscaler</text>
+<text x="528" y="255" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">replaced when they die</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="688" y="192" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">changes the count</text>
+<text x="290" y="215" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Ingress routes by host and path. The Service</text>
+<text x="290" y="232" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">spreads traffic over the healthy Pods.</text>
+</svg>

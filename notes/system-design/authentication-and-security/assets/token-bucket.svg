@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="230" viewBox="0 0 700 230" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Token bucket algorithm</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M350 50 L350 85" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M130 125 L270 125" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M430 103.5 L560 103.5" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M430 157.5 L560 157.5" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="270" y="12" width="160" height="38" rx="6" fill="#eae2f8"/>
+<text x="350" y="35.7" text-anchor="middle" fill="#231f20" stroke="none">Refill: 2 per second</text>
+<rect x="270" y="85" width="160" height="80" rx="6" fill="#fdf1cd"/>
+<circle cx="310" cy="120" r="13" fill="#f5c95b"/>
+<circle cx="350" cy="120" r="13" fill="#f5c95b"/>
+<circle cx="390" cy="120" r="13" fill="#f5c95b"/>
+<text x="350" y="155" text-anchor="middle" fill="#231f20" stroke="none" font-size="12.5">bucket size 5, now 3</text>
+<rect x="20" y="102" width="110" height="46" rx="6" fill="#f1f1f1"/>
+<text x="75" y="129.7" text-anchor="middle" fill="#231f20" stroke="none">Request</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="200" y="118" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">take 1 token</text>
+<rect x="560" y="80" width="120" height="42" rx="6" fill="#dcf3e3"/>
+<text x="620" y="105.7" text-anchor="middle" fill="#231f20" stroke="none">Allowed</text>
+<rect x="560" y="150" width="120" height="42" rx="6" fill="#fbdfdc"/>
+<text x="620" y="175.7" text-anchor="middle" fill="#231f20" stroke="none">429, rejected</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="495" y="96.5" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">token found</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="495" y="162.5" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">bucket empty</text>
+<text x="350" y="210" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">A full bucket allows a short burst. The refill rate sets the long-term average.</text>
+</svg>
