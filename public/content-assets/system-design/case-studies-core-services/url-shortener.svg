@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>URL shortener architecture</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M95 152 L125 152" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M235.4 122 L286.1 94" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M235.4 182 L286.1 210" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M395 51.5 L460 51.5" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M395 78.04 L610 117.6" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M395 237 L460 237" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M561.6 210 L626.8 165" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M335 264 L335 290" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M395 306 L610 306" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="15" y="130" width="80" height="44" rx="6" fill="#f1f1f1"/>
+<text x="55" y="156.7" text-anchor="middle" fill="#231f20" stroke="none">User</text>
+<rect x="125" y="122" width="112" height="60" rx="6" fill="#eae2f8"/>
+<text x="181" y="148.2" text-anchor="middle" fill="#231f20" stroke="none">Load balancer,</text>
+<text x="181" y="165.2" text-anchor="middle" fill="#231f20" stroke="none">rate limiter</text>
+<rect x="275" y="40" width="120" height="54" rx="6" fill="#fdf1cd"/>
+<text x="335" y="71.7" text-anchor="middle" fill="#231f20" stroke="none">Create service</text>
+<rect x="275" y="210" width="120" height="54" rx="6" fill="#fdf1cd"/>
+<text x="335" y="233.2" text-anchor="middle" fill="#231f20" stroke="none">Redirect</text>
+<text x="335" y="250.2" text-anchor="middle" fill="#231f20" stroke="none">service</text>
+<rect x="460" y="15" width="125" height="48" rx="6" fill="#eae2f8"/>
+<text x="522.5" y="43.7" text-anchor="middle" fill="#231f20" stroke="none">ID generator</text>
+<path d="M610 102V158A67.5 7 0 0 0 745 158V102" fill="#dbe9fb"/><ellipse cx="677.5" cy="102" rx="67.5" ry="7" fill="#dbe9fb"/>
+<text x="677.5" y="131.2" text-anchor="middle" fill="#231f20" stroke="none">URL database</text>
+<text x="677.5" y="148.2" text-anchor="middle" fill="#231f20" stroke="none">(sharded)</text>
+<rect x="460" y="210" width="125" height="54" rx="6" fill="#dcf3e3"/>
+<text x="522.5" y="241.7" text-anchor="middle" fill="#231f20" stroke="none">Cache</text>
+<rect x="275" y="290" width="120" height="32" rx="6" fill="#f1f1f1"/>
+<text x="335" y="310.7" text-anchor="middle" fill="#231f20" stroke="none">Click events</text>
+<rect x="610" y="285" width="135" height="40" rx="6" fill="#f1f1f1"/>
+<text x="677.5" y="309.7" text-anchor="middle" fill="#231f20" stroke="none">Analytics</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="260.718" y="112.5" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">POST</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="260.718" y="200.5" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">GET /abc</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="427.5" y="42.5" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">next ID</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="502.5" y="102.31" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">save</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="427.5" y="230" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. look up</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="594.206" y="198" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. on a miss</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="502.5" y="299" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">stream</text>
+</svg>

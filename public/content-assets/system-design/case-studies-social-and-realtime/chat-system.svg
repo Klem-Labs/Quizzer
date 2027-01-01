@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Chat system architecture</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M100 62 L160 62" stroke="#231f20" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M600 62 L650 62" stroke="#231f20" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M220 94 L220 130" stroke="#231f20" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M280 93.88 L329.2 120" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M430.8 120 L480 93.88" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M380 174 L380 225" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M428.9 174 L521.1 225" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M588.5 225 L684.9 84" stroke="#231f20" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<path d="M55 84 L55 225" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="10" y="40" width="90" height="44" rx="6" fill="#f1f1f1"/>
+<text x="55" y="66.7" text-anchor="middle" fill="#231f20" stroke="none">User A</text>
+<rect x="650" y="40" width="100" height="44" rx="6" fill="#f1f1f1"/>
+<text x="700" y="66.7" text-anchor="middle" fill="#231f20" stroke="none">User B</text>
+<rect x="160" y="30" width="120" height="64" rx="6" fill="#fdf1cd"/>
+<text x="220" y="66.7" text-anchor="middle" fill="#231f20" stroke="none">Chat server 1</text>
+<rect x="480" y="30" width="120" height="64" rx="6" fill="#fdf1cd"/>
+<text x="540" y="66.7" text-anchor="middle" fill="#231f20" stroke="none">Chat server 2</text>
+<text x="130" y="52" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">ws</text>
+<text x="625" y="52" text-anchor="middle" fill="#231f20" stroke="none" font-size="12">ws</text>
+<rect x="160" y="130" width="120" height="36" rx="6" fill="#eae2f8"/>
+<text x="220" y="152.7" text-anchor="middle" fill="#231f20" stroke="none">ID generator</text>
+<rect x="320" y="120" width="120" height="54" rx="6" fill="#eae2f8"/>
+<text x="380" y="143.2" text-anchor="middle" fill="#231f20" stroke="none">Message</text>
+<text x="380" y="160.2" text-anchor="middle" fill="#231f20" stroke="none">queue</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="455.412" y="111.438" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">B online</text>
+<path d="M320 232V278A60.0 7 0 0 0 440 278V232" fill="#dbe9fb"/><ellipse cx="380.0" cy="232" rx="60.0" ry="7" fill="#dbe9fb"/>
+<text x="380" y="264.7" text-anchor="middle" fill="#231f20" stroke="none">Message store</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="380" y="204" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">store</text>
+<rect x="510" y="225" width="120" height="54" rx="6" fill="#fbdfdc"/>
+<text x="570" y="256.7" text-anchor="middle" fill="#231f20" stroke="none">Push service</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="509" y="204" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">B offline</text>
+<rect x="10" y="225" width="125" height="54" rx="6" fill="#dcf3e3"/>
+<text x="72.5" y="248.2" text-anchor="middle" fill="#231f20" stroke="none">Presence</text>
+<text x="72.5" y="265.2" text-anchor="middle" fill="#231f20" stroke="none">servers</text>
+<rect x="165" y="225" width="120" height="54" rx="6" fill="#f1f1f1"/>
+<text x="225" y="248.2" text-anchor="middle" fill="#231f20" stroke="none">Service</text>
+<text x="225" y="265.2" text-anchor="middle" fill="#231f20" stroke="none">discovery</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="55" y="159" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">heartbeat</text>
+<text x="380" y="322" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Service discovery tells each client which chat server to connect to</text>
+</svg>

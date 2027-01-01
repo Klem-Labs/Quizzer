@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Search autocomplete architecture</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="10" y="10" width="740" height="125" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="20" y="29" fill="#444" stroke="none" font-size="13" font-weight="bold">Offline: build the suggestions (weekly or daily)</text>
+<rect x="10" y="150" width="740" height="150" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="20" y="169" fill="#444" stroke="none" font-size="13" font-weight="bold">Online: answer each keystroke</text>
+<path d="M155 82 L205 82" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M330 82 L380 82" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M505 82 L570 82" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M155 230 L205 230" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M330 230 L380 230" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M505 230 L570 230" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M645 114 L645 205" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="30" y="55" width="125" height="54" rx="6" fill="#f1f1f1"/>
+<text x="92.5" y="86.7" text-anchor="middle" fill="#231f20" stroke="none">Search logs</text>
+<rect x="205" y="55" width="125" height="54" rx="6" fill="#eae2f8"/>
+<text x="267.5" y="78.2" text-anchor="middle" fill="#231f20" stroke="none">Aggregator</text>
+<text x="267.5" y="95.2" text-anchor="middle" fill="#231f20" stroke="none">(batch job)</text>
+<rect x="380" y="55" width="125" height="54" rx="6" fill="#fdf1cd"/>
+<text x="442.5" y="86.7" text-anchor="middle" fill="#231f20" stroke="none">Trie builder</text>
+<path d="M570 55V107A75.0 7 0 0 0 720 107V55" fill="#dbe9fb"/><ellipse cx="645.0" cy="55" rx="75.0" ry="7" fill="#dbe9fb"/>
+<text x="645" y="82.2" text-anchor="middle" fill="#231f20" stroke="none">Trie DB: prefix,</text>
+<text x="645" y="99.2" text-anchor="middle" fill="#231f20" stroke="none">top suggestions</text>
+<rect x="30" y="205" width="125" height="50" rx="6" fill="#f1f1f1"/>
+<text x="92.5" y="234.7" text-anchor="middle" fill="#231f20" stroke="none">Browser cache</text>
+<rect x="205" y="205" width="125" height="50" rx="6" fill="#fdf1cd"/>
+<text x="267.5" y="234.7" text-anchor="middle" fill="#231f20" stroke="none">API servers</text>
+<rect x="380" y="205" width="125" height="50" rx="6" fill="#fbdfdc"/>
+<text x="442.5" y="234.7" text-anchor="middle" fill="#231f20" stroke="none">Filter layer</text>
+<rect x="570" y="205" width="150" height="50" rx="6" fill="#dcf3e3"/>
+<text x="645" y="226.2" text-anchor="middle" fill="#231f20" stroke="none">Trie cache</text>
+<text x="645" y="243.2" text-anchor="middle" fill="#231f20" stroke="none">(sharded, in RAM)</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="585" y="164" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">load new version</text>
+<text x="380" y="285" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Each step reads only. No write happens while the user is typing.</text>
+</svg>

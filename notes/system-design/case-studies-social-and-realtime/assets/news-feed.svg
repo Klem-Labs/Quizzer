@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>News feed with hybrid fan-out</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M100 82 L140 82" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M197.5 112 L197.5 150" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M255 82 L300 82" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M390 82 L435 82" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M492.5 40 L492.5 52" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M550 82 L610 82" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M100 282 L300 282" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M419.6 250 L622.6 119" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M316.9 250 L243.9 206" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M440 282 L590 282" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="10" y="60" width="90" height="44" rx="6" fill="#f1f1f1"/>
+<text x="55" y="86.7" text-anchor="middle" fill="#231f20" stroke="none">Author</text>
+<rect x="140" y="52" width="115" height="60" rx="6" fill="#fdf1cd"/>
+<text x="197.5" y="86.7" text-anchor="middle" fill="#231f20" stroke="none">Post service</text>
+<path d="M140 157V199A57.5 7 0 0 0 255 199V157" fill="#dbe9fb"/><ellipse cx="197.5" cy="157" rx="57.5" ry="7" fill="#dbe9fb"/>
+<text x="197.5" y="187.7" text-anchor="middle" fill="#231f20" stroke="none">Posts</text>
+<rect x="300" y="60" width="90" height="44" rx="6" fill="#eae2f8"/>
+<text x="345" y="86.7" text-anchor="middle" fill="#231f20" stroke="none">Queue</text>
+<rect x="435" y="52" width="115" height="60" rx="6" fill="#dcf3e3"/>
+<text x="492.5" y="78.2" text-anchor="middle" fill="#231f20" stroke="none">Fan-out</text>
+<text x="492.5" y="95.2" text-anchor="middle" fill="#231f20" stroke="none">workers</text>
+<rect x="435" y="10" width="115" height="30" rx="6" fill="#dbe9fb"/>
+<text x="492.5" y="29.7" text-anchor="middle" fill="#231f20" stroke="none">Followers</text>
+<rect x="610" y="45" width="140" height="74" rx="6" fill="#fdf1cd"/>
+<text x="680" y="78.2" text-anchor="middle" fill="#231f20" stroke="none">Feed cache</text>
+<text x="680" y="95.2" text-anchor="middle" fill="#231f20" stroke="none">user: [post IDs]</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="120" y="75" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">post</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="580" y="75" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">push ID</text>
+<rect x="10" y="260" width="90" height="44" rx="6" fill="#f1f1f1"/>
+<text x="55" y="286.7" text-anchor="middle" fill="#231f20" stroke="none">Reader</text>
+<rect x="300" y="250" width="140" height="64" rx="6" fill="#fdf1cd"/>
+<text x="370" y="278.2" text-anchor="middle" fill="#231f20" stroke="none">Feed service</text>
+<text x="370" y="295.2" text-anchor="middle" fill="#231f20" stroke="none">merge, hydrate</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="200" y="275" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">open the feed</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="551.125" y="199" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. read my IDs</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="264.433" y="244.5" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. celebrity posts (pull)</text>
+<rect x="590" y="255" width="160" height="54" rx="6" fill="#dcf3e3"/>
+<text x="670" y="286.7" text-anchor="middle" fill="#231f20" stroke="none">Post and user cache</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="515" y="275" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">3. fill in details</text>
+<text x="380" y="345" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Normal authors are pushed to every follower. Celebrities are pulled when the feed is read.</text>
+</svg>

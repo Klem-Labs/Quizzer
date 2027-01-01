@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Video upload, processing and streaming</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="420" y="15" width="160" height="195" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="430" y="34" fill="#444" stroke="none" font-size="13" font-weight="bold">Transcode in parallel</text>
+<path d="M75 70.71 L140 49.74" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M75 97 L140 97" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M250 120 L300 120" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M390 120 L420 120" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M580 120 L620 120" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M250 32 L300 32" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M682.5 150 L682.5 220" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M420 245 L620 245" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="5" y="60" width="70" height="44" rx="6" fill="#f1f1f1"/>
+<text x="40" y="86.7" text-anchor="middle" fill="#231f20" stroke="none">Creator</text>
+<rect x="140" y="10" width="110" height="44" rx="6" fill="#fdf1cd"/>
+<text x="195" y="36.7" text-anchor="middle" fill="#231f20" stroke="none">API servers</text>
+<path d="M140 97V143A55.0 7 0 0 0 250 143V97" fill="#dbe9fb"/><ellipse cx="195.0" cy="97" rx="55.0" ry="7" fill="#dbe9fb"/>
+<text x="195" y="121.2" text-anchor="middle" fill="#231f20" stroke="none">Original</text>
+<text x="195" y="138.2" text-anchor="middle" fill="#231f20" stroke="none">storage</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="95.5" y="54.7258" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">get URL</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="99.5" y="102" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">upload</text>
+<rect x="300" y="95" width="90" height="50" rx="6" fill="#dcf3e3"/>
+<text x="345" y="116.2" text-anchor="middle" fill="#231f20" stroke="none">Split into</text>
+<text x="345" y="133.2" text-anchor="middle" fill="#231f20" stroke="none">chunks</text>
+<rect x="440" y="45" width="120" height="32" rx="6" fill="#fdf1cd"/>
+<text x="500" y="65.7" text-anchor="middle" fill="#231f20" stroke="none">240p to 4K</text>
+<rect x="440" y="85" width="120" height="32" rx="6" fill="#fdf1cd"/>
+<text x="500" y="105.7" text-anchor="middle" fill="#231f20" stroke="none">Audio</text>
+<rect x="440" y="125" width="120" height="32" rx="6" fill="#fdf1cd"/>
+<text x="500" y="145.7" text-anchor="middle" fill="#231f20" stroke="none">Thumbnails</text>
+<rect x="440" y="165" width="120" height="32" rx="6" fill="#fdf1cd"/>
+<text x="500" y="185.7" text-anchor="middle" fill="#231f20" stroke="none">Checks</text>
+<path d="M620 97V143A62.5 7 0 0 0 745 143V97" fill="#dbe9fb"/><ellipse cx="682.5" cy="97" rx="62.5" ry="7" fill="#dbe9fb"/>
+<text x="682.5" y="121.2" text-anchor="middle" fill="#231f20" stroke="none">Encoded</text>
+<text x="682.5" y="138.2" text-anchor="middle" fill="#231f20" stroke="none">storage</text>
+<path d="M300 17V53A45.0 7 0 0 0 390 53V17" fill="#dbe9fb"/><ellipse cx="345.0" cy="17" rx="45.0" ry="7" fill="#dbe9fb"/>
+<text x="345" y="44.7" text-anchor="middle" fill="#231f20" stroke="none">Metadata</text>
+<rect x="620" y="220" width="125" height="50" rx="6" fill="#dcf3e3"/>
+<text x="682.5" y="249.7" text-anchor="middle" fill="#231f20" stroke="none">CDN</text>
+<rect x="300" y="220" width="120" height="50" rx="6" fill="#f1f1f1"/>
+<text x="360" y="249.7" text-anchor="middle" fill="#231f20" stroke="none">Viewer</text>
+<text x="520" y="238" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">small segments</text>
+<text x="380" y="310" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Popular videos are served by the CDN, rare ones from our own storage.</text>
+<text x="380" y="332" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">The player picks the quality of every segment from its current speed.</text>
+</svg>
