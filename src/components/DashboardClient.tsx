@@ -68,7 +68,7 @@ export function DashboardClient({
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <Link href="/schedule" className="btn btn-secondary btn-sm">
-            Full schedule
+            This week&apos;s schedule
           </Link>
           <Link href="/revision" className="btn btn-secondary btn-sm">
             Review cards

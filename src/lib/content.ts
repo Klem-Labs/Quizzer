@@ -774,7 +774,7 @@ export function getSearchIndex(): SearchItem[] {
   if (_cachedSearchIndex?.day === today) return _cachedSearchIndex.items;
   const pages: [string, string, string][] = [
     ["/", "Today", "Daily quizzes, DSA problems and streak"],
-    ["/schedule", "Schedule", "Past and upcoming quizzes and DSA problems"],
+    ["/schedule", "Schedule", "This week's quizzes and DSA problems"],
     ["/notes", "Study Notes", "Browse notes by subject and topic"],
     ["/quizzes", "Quizzes", "Daily and topic-wise quizzes"],
     ["/revision", "Revision Cards", "Key facts, commonly confused pairs and oral prompts"],

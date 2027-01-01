@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ScheduleClient, type ScheduleDayView } from "@/components/ScheduleClient";
 import { requireUser } from "@/lib/auth";
 import { dailyQuizId, getTopicLinks } from "@/lib/content";
-import { formatDay, utcDay } from "@/lib/day";
+import { addDays, formatDay, startOfWeek, utcDay } from "@/lib/day";
 import { getProblemsBySlug } from "@/lib/dsa";
 import { getScheduleDays } from "@/lib/schedule";
 
@@ -38,5 +38,18 @@ function getScheduleViews(): ScheduleDayView[] {
 
 export default async function SchedulePage() {
   await requireUser();
-  return <ScheduleClient days={getScheduleViews()} today={utcDay()} />;
+  const today = utcDay();
+  const weekStart = startOfWeek(today);
+  const weekEnd = addDays(weekStart, 6);
+  const thisWeekDays = getScheduleViews().filter(
+    (day) => day.date >= weekStart && day.date <= weekEnd,
+  );
+  const weekRangeLabel = `${formatDay(weekStart)} – ${formatDay(weekEnd)}`;
+  return (
+    <ScheduleClient
+      days={thisWeekDays}
+      today={today}
+      weekRangeLabel={weekRangeLabel}
+    />
+  );
 }

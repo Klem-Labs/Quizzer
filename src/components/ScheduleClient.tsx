@@ -34,9 +34,11 @@ export interface ScheduleDayView {
 export function ScheduleClient({
   days,
   today,
+  weekRangeLabel,
 }: {
   days: ScheduleDayView[];
   today: string;
+  weekRangeLabel: string;
 }) {
   const { progress } = useProgress();
   const solvedSet = new Set(progress.solvedDsa);
@@ -46,9 +48,9 @@ export function ScheduleClient({
     <div className="page-container">
       <div className="page-header">
         <div>
-          <h1 className="page-title">Schedule</h1>
+          <h1 className="page-title">This Week&apos;s Schedule</h1>
           <p className="page-subtitle">
-            Two quizzes and two DSA problems a day. Each day starts at 5:30 AM IST (00:00 GMT).
+            {weekRangeLabel} · Two quizzes and two DSA problems a day. Each day starts at 5:30 AM IST (00:00 GMT).
           </p>
         </div>
         {hasToday ? (
@@ -60,7 +62,7 @@ export function ScheduleClient({
 
       {days.length === 0 ? (
         <p className="card card-pad" style={{ margin: 0, color: "var(--text-muted)" }}>
-          Nothing is scheduled yet.
+          Nothing is scheduled for this week.
         </p>
       ) : (
         <div className="card" style={{ overflow: "hidden" }}>
