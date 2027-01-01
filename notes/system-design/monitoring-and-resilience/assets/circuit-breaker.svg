@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="230" viewBox="0 0 740 230" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Circuit breaker states</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M180 90 L300 90" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M450 90 L570 90" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M570 118 L450 118" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M645 134 L645 185 L105 185 L105 134" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="30" y="70" width="150" height="64" rx="6" fill="#dcf3e3"/>
+<text x="105" y="98.2" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Closed</text>
+<text x="105" y="115.2" text-anchor="middle" fill="#231f20" stroke="none">calls go through</text>
+<rect x="300" y="70" width="150" height="64" rx="6" fill="#fbdfdc"/>
+<text x="375" y="98.2" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Open</text>
+<text x="375" y="115.2" text-anchor="middle" fill="#231f20" stroke="none">fail at once</text>
+<rect x="570" y="70" width="150" height="64" rx="6" fill="#fdf1cd"/>
+<text x="645" y="98.2" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Half-open</text>
+<text x="645" y="115.2" text-anchor="middle" fill="#231f20" stroke="none">try a few calls</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="240" y="83" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">many errors</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="510" y="83" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">after 30 s</text>
+<text x="510" y="136" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">still failing</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="375" y="178" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">trial calls succeed</text>
+</svg>

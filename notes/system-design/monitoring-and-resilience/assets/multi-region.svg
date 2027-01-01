@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Active-active regions with a database leader in one of them</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<rect x="20" y="150" width="260" height="126" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="30" y="169" fill="#444" stroke="none" font-size="13" font-weight="bold">Region A (Mumbai)</text>
+<rect x="480" y="150" width="260" height="126" rx="8" fill="#fafafa" stroke="#8a8a8a" stroke-dasharray="5 4"/><text x="490" y="169" fill="#444" stroke="none" font-size="13" font-weight="bold">Region B (Singapore)</text>
+<path d="M380 50 L380 80" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M145 230 L175 230" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M605 230 L635 230" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M300 123.3 L200 150" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M460 123.3 L560 150" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M220 265 L220 290 L680 290 L680 265" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="300" y="10" width="160" height="40" rx="6" fill="#f1f1f1"/>
+<text x="380" y="34.7" text-anchor="middle" fill="#231f20" stroke="none">User</text>
+<rect x="300" y="80" width="160" height="44" rx="6" fill="#eae2f8"/>
+<text x="380" y="106.7" text-anchor="middle" fill="#231f20" stroke="none">Geo DNS</text>
+<rect x="35" y="195" width="110" height="70" rx="6" fill="#fdf1cd"/>
+<text x="90" y="226.2" text-anchor="middle" fill="#231f20" stroke="none">Load balancer,</text>
+<text x="90" y="243.2" text-anchor="middle" fill="#231f20" stroke="none">servers, cache</text>
+<path d="M175 202V258A45.0 7 0 0 0 265 258V202" fill="#dbe9fb"/><ellipse cx="220.0" cy="202" rx="45.0" ry="7" fill="#dbe9fb"/>
+<text x="220" y="239.7" text-anchor="middle" fill="#231f20" stroke="none">DB leader</text>
+<rect x="495" y="195" width="110" height="70" rx="6" fill="#fdf1cd"/>
+<text x="550" y="226.2" text-anchor="middle" fill="#231f20" stroke="none">Load balancer,</text>
+<text x="550" y="243.2" text-anchor="middle" fill="#231f20" stroke="none">servers, cache</text>
+<path d="M635 202V258A45.0 7 0 0 0 725 258V202" fill="#dbe9fb"/><ellipse cx="680.0" cy="202" rx="45.0" ry="7" fill="#dbe9fb"/>
+<text x="680" y="239.7" text-anchor="middle" fill="#231f20" stroke="none">DB replica</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="250" y="141.167" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">nearest healthy</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="510" y="141.167" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">nearest healthy</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="450" y="283" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">async replication</text>
+</svg>

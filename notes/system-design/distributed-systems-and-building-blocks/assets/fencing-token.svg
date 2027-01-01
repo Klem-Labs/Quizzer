@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>A fencing token stops a paused client from writing</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M90 48V318" stroke="#aaa" stroke-dasharray="4 4"/>
+<path d="M300 48V318" stroke="#aaa" stroke-dasharray="4 4"/>
+<path d="M500 48V318" stroke="#aaa" stroke-dasharray="4 4"/>
+<path d="M680 48V318" stroke="#aaa" stroke-dasharray="4 4"/>
+<path d="M90 80 L300 80" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M300 108 L90 108" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M500 172 L300 172" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M300 200 L500 200" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M500 232 L680 232" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M90 290 L680 290" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="30" y="12" width="120" height="36" rx="6" fill="#fbdfdc"/>
+<text x="90" y="34.7" text-anchor="middle" fill="#231f20" stroke="none">Client 1</text>
+<rect x="240" y="12" width="120" height="36" rx="6" fill="#fdf1cd"/>
+<text x="300" y="34.7" text-anchor="middle" fill="#231f20" stroke="none">Lock service</text>
+<rect x="440" y="12" width="120" height="36" rx="6" fill="#dcf3e3"/>
+<text x="500" y="34.7" text-anchor="middle" fill="#231f20" stroke="none">Client 2</text>
+<rect x="620" y="12" width="120" height="36" rx="6" fill="#dbe9fb"/>
+<text x="680" y="34.7" text-anchor="middle" fill="#231f20" stroke="none">Storage</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="195" y="73" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">get lock</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="195" y="101" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">ok, token 33</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="400" y="165" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">get lock</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="400" y="193" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">ok, token 34</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="590" y="225" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">write, token 34</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="385" y="283" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">write, token 33</text>
+<rect x="25" y="125" width="130" height="135" rx="6" fill="#fbdfdc"/>
+<text x="90" y="180.2" text-anchor="middle" fill="#231f20" stroke="none">long pause</text>
+<text x="90" y="197.2" text-anchor="middle" fill="#231f20" stroke="none">(GC)</text>
+<text x="90" y="214.2" text-anchor="middle" fill="#231f20" stroke="none">lock expires</text>
+<rect x="620" y="244" width="120" height="26" rx="6" fill="#dcf3e3"/>
+<text x="680" y="261.7" text-anchor="middle" fill="#231f20" stroke="none">ok</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="675" y="313" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">rejected: 33 &lt; 34</text>
+</svg>

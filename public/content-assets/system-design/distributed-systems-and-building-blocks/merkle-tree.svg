@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="240" viewBox="0 0 740 240" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>Comparing two Merkle trees to find the one different bucket</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M140 66 L140 100" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M230 66 L230 100" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M67.5 136 L67.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M122.5 136 L122.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M247.5 136 L247.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M302.5 136 L302.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M510 66 L510 100" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M600 66 L600 100" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M437.5 136 L437.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M492.5 136 L492.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M617.5 136 L617.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M672.5 136 L672.5 170" stroke="#231f20" marker-end="url(#a)"/>
+<text x="185" y="18" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Replica 1</text>
+<rect x="135" y="30" width="100" height="36" rx="6" fill="#fbdfdc"/>
+<text x="185" y="52.7" text-anchor="middle" fill="#231f20" stroke="none">root</text>
+<rect x="45" y="100" width="100" height="36" rx="6" fill="#dcf3e3"/>
+<text x="95" y="122.7" text-anchor="middle" fill="#231f20" stroke="none">hash 1-2</text>
+<rect x="225" y="100" width="100" height="36" rx="6" fill="#fbdfdc"/>
+<text x="275" y="122.7" text-anchor="middle" fill="#231f20" stroke="none">hash 3-4</text>
+<rect x="10" y="170" width="80" height="36" rx="6" fill="#dcf3e3"/>
+<text x="50" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 1</text>
+<rect x="100" y="170" width="80" height="36" rx="6" fill="#dcf3e3"/>
+<text x="140" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 2</text>
+<rect x="190" y="170" width="80" height="36" rx="6" fill="#fbdfdc"/>
+<text x="230" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 3</text>
+<rect x="280" y="170" width="80" height="36" rx="6" fill="#dcf3e3"/>
+<text x="320" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 4</text>
+<text x="555" y="18" text-anchor="middle" fill="#231f20" stroke="none" font-weight="bold">Replica 2</text>
+<rect x="505" y="30" width="100" height="36" rx="6" fill="#fbdfdc"/>
+<text x="555" y="52.7" text-anchor="middle" fill="#231f20" stroke="none">root</text>
+<rect x="415" y="100" width="100" height="36" rx="6" fill="#dcf3e3"/>
+<text x="465" y="122.7" text-anchor="middle" fill="#231f20" stroke="none">hash 1-2</text>
+<rect x="595" y="100" width="100" height="36" rx="6" fill="#fbdfdc"/>
+<text x="645" y="122.7" text-anchor="middle" fill="#231f20" stroke="none">hash 3-4</text>
+<rect x="380" y="170" width="80" height="36" rx="6" fill="#dcf3e3"/>
+<text x="420" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 1</text>
+<rect x="470" y="170" width="80" height="36" rx="6" fill="#dcf3e3"/>
+<text x="510" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 2</text>
+<rect x="560" y="170" width="80" height="36" rx="6" fill="#fbdfdc"/>
+<text x="600" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 3</text>
+<rect x="650" y="170" width="80" height="36" rx="6" fill="#dcf3e3"/>
+<text x="690" y="192.7" text-anchor="middle" fill="#231f20" stroke="none">bucket 4</text>
+<text x="370" y="230" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">Red = hashes differ. Follow red only: just bucket 3 has to be copied.</text>
+</svg>
