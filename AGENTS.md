@@ -13,7 +13,7 @@ Quizzer is a **cohort placement, OA, and technical-interview prep platform** bac
 | Area | Status | Notes |
 | --- | --- | --- |
 | Dashboard (`/`), Schedule (`/schedule`), Leaderboard (`/leaderboard`) | **Live** | Neon-backed, UTC day rollover (`00:00 GMT / 5:30 AM IST`) |
-| Notes Reader (`/notes`, `/notes/[subject]/[topic]/[slug]`) | **Live** | 165 Markdown notes across OS, DBMS, CN + KaTeX + 162 SVG diagrams |
+| Notes Reader (`/notes`, `/notes/[subject]/[topic]/[slug]`) | **Live** | 165 Markdown notes across OS, DBMS, CN + KaTeX + 162 SVG diagrams. 52 System Design notes are written but not shown yet (see "Current Note Counts") |
 | Quizzes (`/quizzes`, `/quiz/[quizId]`) | **Live** | Daily + topic quizzes, Practice/Timed modes, server-side grading, answer-key stripping, Notes drawer |
 | Revision Cards (`/revision`) | **Live** | Auto-extracted from note `Key facts`, `Commonly confused`, and OS `oral.json` |
 | Daily DSA (`/dsa`) | **Live** | 161 LeetCode problems (23 concepts), live LeetCode GraphQL verification + nightly cron |
@@ -120,7 +120,7 @@ Supporting top-level directories:
 ### Directory layout
 ```text
 notes/
-  <subject>/                         # "os" | "dbms" | "cn" (future: "oops", "dsa")
+  <subject>/                         # "os" | "dbms" | "cn" | "system-design" (future: "oops", "dsa")
     _subject.json                    # Subject metadata + ordered topics + optional ordered note slugs
     <topic>/                         # lowercase kebab-case
       <concept>.md                   # canonical Markdown note
@@ -183,7 +183,10 @@ Markdown tables (use tables for Gantt charts), and relative links to sibling not
 - `os`: 11 topics, 73 `.md` files, 101 `.svg` files
 - `dbms`: 12 topics, 46 `.md` files, 44 `.svg` files
 - `cn`: 10 topics, 46 `.md` files, 17 `.svg` files
-- **Total:** 33 topics, 165 `.md` files, 162 `.svg` files
+- `system-design`: 15 topics, 52 `.md` files, 40 `.svg` files
+- **Total:** 48 topics, 217 `.md` files, 202 `.svg` files
+
+`system-design` is **notes only** for now. It is not in `SUBJECT_META` (`src/lib/subjects.ts`), so the app does not show it, and it has no question bank, so `npm run content:validate` reports one "at least 25 needed" error for each of its 15 topics. Notes that use two books prefix `source_pages` with the book (`"SDI 16"`, `"DDIA 168"`), and `printed_pages` lists DDIA only, because SDI has no printed page numbers.
 
 ---
 

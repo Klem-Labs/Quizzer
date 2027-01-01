@@ -13,7 +13,7 @@ notes/
         <concept>.md
 ```
 
-- **Subject** is one of `dbms`, `os`, `cn`, `oops` or `dsa`.
+- **Subject** is one of `dbms`, `os`, `cn`, `system-design`, `oops` or `dsa`.
 - **Topic** and **subtopic** group related concepts. Omit the subtopic level when a topic is small.
 - **Concept files** cover one concept, or a few closely related ones.
 
@@ -43,6 +43,7 @@ status: in_review                 # draft, in_review, published or archived
 ---
 ```
 
+- If a note uses two books, prefix each page with the book: `source_pages: ["SDI 16", "DDIA 168"]`. If it uses none, set `source: "supplemental"` and leave both page lists empty.
 - `**[Added]**` marks content that is not in the source.
 - `**[Corrected]**` marks a factual correction and states what the source said. Spelling and grammar slips are fixed without a mark.
 - End each note with `Key facts`, `Commonly confused` and `Prerequisites`. Key facts and unmarked items restate the note.
