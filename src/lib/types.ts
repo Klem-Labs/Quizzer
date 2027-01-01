@@ -1,4 +1,4 @@
-export type SubjectSlug = "os" | "dbms" | "cn";
+export type SubjectSlug = "os" | "dbms" | "cn" | "system-design";
 
 export interface TocHeading {
   depth: 2 | 3;

@@ -57,7 +57,7 @@ export function NotesIndexClient({ subjects }: NotesIndexClientProps) {
         <div>
           <h1 className="page-title">Study Notes</h1>
           <p className="page-subtitle">
-            {totalNotes} notes, each paired with a topic quiz and revision cards
+            {totalNotes} notes with revision cards and paired topic quizzes
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export function NotesIndexClient({ subjects }: NotesIndexClientProps) {
         <div className="card card-pad" style={{ textAlign: "center", padding: 36 }}>
           <p style={{ margin: 0, color: "var(--text-muted)" }}>
             No notes match &ldquo;{query}&rdquo;. Clear the search to browse all
-            Operating Systems and DBMS topics.
+            available topics.
           </p>
         </div>
       ) : (

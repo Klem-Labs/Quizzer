@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { interviewTypeLabel } from "@/lib/interview/schemas";
 import { POINTS_PER_DSA, POINTS_PER_INTERVIEW_MAX } from "@/lib/scoring";
-import { SUBJECT_META, SUBJECT_SLUGS } from "@/lib/subjects";
+import { QUIZ_SUBJECT_SLUGS, SUBJECT_META } from "@/lib/subjects";
 import type { CohortMember, SubjectSlug } from "@/lib/types";
 
 export type ProfileTimeframe = "weekly" | "monthly" | "allTime";
@@ -36,7 +36,7 @@ export function MemberProfileModal({
   member,
   rank = null,
   initialTimeframe = "monthly",
-  subjects = SUBJECT_SLUGS,
+  subjects = QUIZ_SUBJECT_SLUGS,
   onClose,
 }: MemberProfileModalProps) {
   if (!member) return null;
@@ -57,7 +57,7 @@ function MemberProfileDialog({
   member,
   rank = null,
   initialTimeframe = "monthly",
-  subjects = SUBJECT_SLUGS,
+  subjects = QUIZ_SUBJECT_SLUGS,
   onClose,
 }: Omit<MemberProfileModalProps, "member"> & { member: CohortMember }) {
   const [timeframe, setTimeframe] = useState<ProfileTimeframe>(initialTimeframe);

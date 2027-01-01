@@ -43,6 +43,10 @@
   --teal-bg: #ECFEFF;
   --teal-text: #0E7490;
 
+  /* System Design subject colour */
+  --purple-bg: #F5F3FF;
+  --purple-text: #6D28D9;
+
   /* Heatmap intensity (LeetCode-inspired emerald ramp on cool slate) */
   --hm-0: #E2E8F0;
   --hm-1: #BBF7D0;
@@ -123,6 +127,9 @@
 
   --teal-bg: #082B36;
   --teal-text: #67E8F9;
+
+  --purple-bg: #2E1065;
+  --purple-text: #C4B5FD;
 
   --hm-0: #1E293B;
   --hm-1: #0E4429;
@@ -838,6 +845,11 @@ textarea.form-input {
 .badge-teal {
   background: var(--teal-bg);
   color: var(--teal-text);
+}
+
+.badge-purple {
+  background: var(--purple-bg);
+  color: var(--purple-text);
 }
 
 .badge-amber {

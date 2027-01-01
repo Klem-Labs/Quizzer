@@ -14,7 +14,9 @@ export default async function LeaderboardPage() {
   return (
     <LeaderboardClient
       members={await getCohort(user.id)}
-      subjects={getSubjects().map((s) => s.slug)}
+      subjects={getSubjects()
+        .filter((s) => s.totalQuestions > 0)
+        .map((s) => s.slug)}
     />
   );
 }
