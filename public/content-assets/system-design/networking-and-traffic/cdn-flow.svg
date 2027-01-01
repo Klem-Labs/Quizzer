@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="240" viewBox="0 0 700 240" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="none" stroke="#231f20">
+<title>A CDN cache miss followed by a cache hit</title>
+<rect width="100%" height="100%" fill="#fff" stroke="none"/>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L9 4L0 8Z" fill="#231f20" stroke="none"/></marker></defs>
+<path d="M130 65.36 L290 104.2" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M420 110 L560 110" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M560 132 L420 132" stroke="#231f20" marker-end="url(#a)"/>
+<path d="M130 169.8 L290 134.4" stroke="#231f20" marker-end="url(#a)"/>
+<rect x="20" y="30" width="110" height="44" rx="6" fill="#f1f1f1"/>
+<text x="75" y="56.7" text-anchor="middle" fill="#231f20" stroke="none">User A</text>
+<rect x="20" y="160" width="110" height="44" rx="6" fill="#f1f1f1"/>
+<text x="75" y="186.7" text-anchor="middle" fill="#231f20" stroke="none">User B</text>
+<rect x="290" y="95" width="130" height="50" rx="6" fill="#dcf3e3"/>
+<text x="355" y="116.2" text-anchor="middle" fill="#231f20" stroke="none">CDN edge</text>
+<text x="355" y="133.2" text-anchor="middle" fill="#231f20" stroke="none">(nearby PoP)</text>
+<rect x="560" y="95" width="120" height="50" rx="6" fill="#dbe9fb"/>
+<text x="620" y="116.2" text-anchor="middle" fill="#231f20" stroke="none">Origin</text>
+<text x="620" y="133.2" text-anchor="middle" fill="#231f20" stroke="none">server</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="210" y="89.2857" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">1. GET /logo.png</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="490" y="103" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">2. miss</text>
+<text x="490" y="148" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">3. file + TTL</text>
+<text style="paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round" x="210" y="156.607" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">4. GET /logo.png</text>
+<text x="355" y="180" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">5. hit: served from the edge,</text>
+<text x="355" y="197" text-anchor="middle" fill="#231f20" stroke="none" font-size="13">origin is not contacted</text>
+</svg>
