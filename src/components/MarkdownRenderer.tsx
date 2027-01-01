@@ -21,13 +21,26 @@ function slugify(text: string): string {
     .replace(/\s+/g, "-");
 }
 
+const MAX_LATEX_CACHE = 2000;
+const latexCache = new Map<string, string>();
+
 function renderLatex(expr: string, displayMode: boolean): string {
+  const trimmed = expr.trim();
+  const key = `${displayMode ? "D" : "I"}:${trimmed}`;
+  const hit = latexCache.get(key);
+  if (hit !== undefined) return hit;
   try {
-    return katex.renderToString(expr.trim(), {
+    const html = katex.renderToString(trimmed, {
       displayMode,
       throwOnError: false,
       strict: false,
     });
+    if (latexCache.size >= MAX_LATEX_CACHE) {
+      const oldest = latexCache.keys().next().value;
+      if (oldest) latexCache.delete(oldest);
+    }
+    latexCache.set(key, html);
+    return html;
   } catch {
     return expr;
   }

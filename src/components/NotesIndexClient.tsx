@@ -11,11 +11,32 @@ import {
   Search,
 } from "lucide-react";
 import { SUBJECT_META, isSubjectSlug } from "@/lib/subjects";
-import type { SubjectInfo, SubjectSlug } from "@/lib/types";
+import type { SubjectSlug } from "@/lib/types";
 import { useProgress } from "@/lib/progress";
 
+export interface SlimNoteItem {
+  repoPath: string;
+  href: string;
+  title: string;
+  readingMinutes: number;
+}
+
+export interface SlimTopicItem {
+  slug: string;
+  name: string;
+  questionCount: number;
+  notes: SlimNoteItem[];
+}
+
+export interface SlimSubjectItem {
+  slug: SubjectSlug;
+  name: string;
+  totalNotes: number;
+  topics: SlimTopicItem[];
+}
+
 interface NotesIndexClientProps {
-  subjects: SubjectInfo[];
+  subjects: SlimSubjectItem[];
 }
 
 export function NotesIndexClient({ subjects }: NotesIndexClientProps) {

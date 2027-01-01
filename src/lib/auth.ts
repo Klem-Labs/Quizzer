@@ -3,13 +3,13 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { prisma } from "./db";
+import { getPrismaTx, prisma } from "./db";
 
 const COOKIE_NAME = "quizzer_session";
 const USER_COOKIE_NAME = "quizzer_user";
 const SESSION_DAYS = 60;
-const USER_COOKIE_TTL_MS = 15 * 60_000;
-const SESSION_CACHE_TTL_MS = 5 * 60_000;
+const USER_COOKIE_TTL_MS = 24 * 60 * 60_000;
+const SESSION_CACHE_TTL_MS = 15 * 60_000;
 const MAX_SESSION_CACHE = 500;
 
 export interface SessionUser {
@@ -194,11 +194,12 @@ export async function createSession(userId: string): Promise<void> {
   const token = randomBytes(32).toString("base64url");
   const tokenHash = hashToken(token);
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 86_400_000);
-  const [, created] = await prisma.$transaction([
-    prisma.session.deleteMany({
+  const txClient = getPrismaTx();
+  const [, created] = await txClient.$transaction([
+    txClient.session.deleteMany({
       where: { userId, expiresAt: { lte: new Date() } },
     }),
-    prisma.session.create({
+    txClient.session.create({
       data: { tokenHash, userId, expiresAt },
       include: { user: true },
     }),

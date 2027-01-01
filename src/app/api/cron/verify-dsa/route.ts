@@ -29,6 +29,7 @@ export async function GET(request: Request) {
 
   const summary = await syncCohortDsaFromLeetcode();
   if (summary.verifiedCount > 0) {
+    revalidateTag("progress", { expire: 0 });
     revalidateTag("cohort", { expire: 0 });
   }
   return NextResponse.json({ ok: true, ...summary });

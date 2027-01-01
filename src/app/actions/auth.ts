@@ -3,7 +3,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSession, destroySession, refreshUserCookie, requireVerifiedUser } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrismaTx, prisma } from "@/lib/db";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
 export interface FormState {
@@ -149,12 +149,13 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
   if (passwordError) return { error: passwordError };
 
   // Signs out every other device, then keeps this one signed in.
-  await prisma.$transaction([
-    prisma.user.update({
+  const txClient = getPrismaTx();
+  await txClient.$transaction([
+    txClient.user.update({
       where: { id: user.id },
       data: { passwordHash: await hashPassword(next) },
     }),
-    prisma.session.deleteMany({ where: { userId: user.id } }),
+    txClient.session.deleteMany({ where: { userId: user.id } }),
   ]);
   await createSession(user.id);
   return { success: "Password changed. Other devices have been signed out." };

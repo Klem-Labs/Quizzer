@@ -291,6 +291,7 @@ export async function submitAttempt(
     },
   });
   if (count === 0) return NOT_FOUND;
+  revalidateTag(`progress-${user.id}`, { expire: 0 });
   revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
   return { ok: true, score, total: attempt.total, isRanked, isLateDaily, pointsEarned, results };

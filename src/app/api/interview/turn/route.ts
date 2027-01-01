@@ -1,6 +1,6 @@
 import { Prisma } from "@/generated/prisma/client";
 import { getVerifiedUser } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrismaTx } from "@/lib/db";
 import { runTurn } from "@/lib/interview/engine";
 import { TurnRequestSchema } from "@/lib/interview/schemas";
 import { getUserInterview } from "@/lib/interview/store";
@@ -83,8 +83,9 @@ export async function POST(request: Request) {
       preferredProvider: parsed.data.preferredProvider,
     });
 
-    await prisma.$transaction([
-      prisma.interviewTurn.create({
+    const txClient = getPrismaTx();
+    await txClient.$transaction([
+      txClient.interviewTurn.create({
         data: {
           sessionId: session.id,
           index: nextIndex,
@@ -96,7 +97,7 @@ export async function POST(request: Request) {
           fillerCounts: metrics.fillerCounts as unknown as Prisma.InputJsonValue,
         },
       }),
-      prisma.interviewTurn.create({
+      txClient.interviewTurn.create({
         data: {
           sessionId: session.id,
           index: nextIndex + 1,
@@ -106,7 +107,7 @@ export async function POST(request: Request) {
           topic: turnResult.topic,
         },
       }),
-      prisma.interviewSession.update({
+      txClient.interviewSession.update({
         where: { id: session.id },
         data: {
           ledger: turnResult.ledger as unknown as Prisma.InputJsonValue,

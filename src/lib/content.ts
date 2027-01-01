@@ -47,6 +47,33 @@ interface RawQuestion {
 
 const NOTES_ROOT = path.join(process.cwd(), "notes");
 const QUESTIONS_ROOT = path.join(process.cwd(), "content", "questions");
+const MANIFEST_PATH = path.join(process.cwd(), "src", "generated", "content-manifest.json");
+
+interface ContentManifest {
+  schemaVersion: number;
+  subjects: SubjectInfo[];
+  revisionCards: RevisionCard[];
+}
+
+let _cachedManifest: ContentManifest | null | undefined = undefined;
+
+function getManifest(): ContentManifest | null {
+  if (process.env.QUIZZER_BUILD_MANIFEST === "1") return null;
+  if (_cachedManifest !== undefined) return _cachedManifest;
+  try {
+    if (fs.existsSync(MANIFEST_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8")) as ContentManifest;
+      if (parsed?.schemaVersion === 1 && Array.isArray(parsed.subjects) && Array.isArray(parsed.revisionCards)) {
+        _cachedManifest = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // Fall back to live filesystem parsing if the manifest is missing or malformed.
+  }
+  _cachedManifest = null;
+  return null;
+}
 
 /** Questions drawn from the bank for one topic quiz attempt. */
 export const TOPIC_QUIZ_SIZE = 15;
@@ -253,6 +280,12 @@ export function getQuestionsByIds(ids: string[]): QuizQuestion[] {
 
 export function getSubjects(): SubjectInfo[] {
   if (_cachedSubjects) return _cachedSubjects;
+
+  const manifest = getManifest();
+  if (manifest) {
+    _cachedSubjects = manifest.subjects;
+    return _cachedSubjects;
+  }
 
   const bank = getQuestionBank();
   const subjects: SubjectInfo[] = [];
@@ -633,6 +666,13 @@ export function getQuizById(id: string): Quiz | null {
 
 export function getRevisionCards(): RevisionCard[] {
   if (_cachedCards) return _cachedCards;
+
+  const manifest = getManifest();
+  if (manifest) {
+    _cachedCards = manifest.revisionCards;
+    return _cachedCards;
+  }
+
   const cards: RevisionCard[] = [];
   const allNotes = getAllNoteSummaries();
   const priorityTopics = new Set([

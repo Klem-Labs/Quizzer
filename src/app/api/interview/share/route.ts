@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { getVerifiedUser } from "@/lib/auth";
 import { ShareCreateSchema } from "@/lib/interview/schemas";
 import { createOrUpdateShare } from "@/lib/interview/store";
@@ -33,6 +34,8 @@ export async function POST(request: Request) {
       { status: 404 },
     );
   }
+
+  revalidateTag(`interviews-${user.id}`, { expire: 0 });
 
   return Response.json({
     slug: share.slug,

@@ -8,9 +8,27 @@ const nextConfig: NextConfig = {
       static: 300,
     },
   },
-  // Notes, questions and the schedule are read from disk at request time.
+  // Notes, questions, manifest and the schedule are read from disk at request time.
   outputFileTracingIncludes: {
-    "/*": ["./notes/**/*.md", "./notes/*/_subject.json", "./content/**/*.json"],
+    "/*": [
+      "./notes/**/*.md",
+      "./notes/*/_subject.json",
+      "./content/**/*.json",
+      "./src/generated/content-manifest.json",
+    ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/content-assets/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+    ];
   },
 };
 

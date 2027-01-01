@@ -52,8 +52,10 @@ export async function PATCH(
   if (updated.count === 0) {
     return Response.json({ error: "Active session not found." }, { status: 404 });
   }
+  revalidateTag(`interviews-${user.id}`, { expire: 0 });
+  revalidateTag(`progress-${user.id}`, { expire: 0 });
   revalidateTag("cohort", { expire: 0 });
-  revalidatePath("/", "layout");
+  revalidatePath("/interview");
   return Response.json({ ok: true });
 }
 
@@ -76,6 +78,8 @@ export async function DELETE(
   if (deleted.count === 0) {
     return Response.json({ error: "Interview session not found." }, { status: 404 });
   }
+  revalidateTag(`interviews-${user.id}`, { expire: 0 });
+  revalidateTag(`progress-${user.id}`, { expire: 0 });
   revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
   return Response.json({ ok: true });

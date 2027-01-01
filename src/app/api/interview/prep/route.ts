@@ -1,7 +1,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { getVerifiedUser } from "@/lib/auth";
-import { prisma } from "@/lib/db";
+import { getPrismaTx } from "@/lib/db";
 import { dayToDate, utcDay } from "@/lib/day";
 import { runPrep } from "@/lib/interview/engine";
 import { extractResumeFileText } from "@/lib/interview/resume";
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
     const prep = await runPrep(parsed.data);
     const today = utcDay();
 
-    const session = await prisma.$transaction(async (tx) => {
+    const session = await getPrismaTx().$transaction(async (tx) => {
       const created = await tx.interviewSession.create({
         data: {
           userId: user.id,
@@ -110,8 +110,9 @@ export async function POST(request: Request) {
       return created;
     });
 
+    revalidateTag(`interviews-${user.id}`, { expire: 0 });
     revalidateTag("cohort", { expire: 0 });
-    revalidatePath("/", "layout");
+    revalidatePath("/interview");
 
     return Response.json({
       sessionId: session.id,

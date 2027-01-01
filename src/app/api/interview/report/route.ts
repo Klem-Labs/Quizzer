@@ -98,6 +98,8 @@ export async function POST(request: Request) {
 
     const pointsEarned = interviewPoints(result.report.overallScore);
 
+    revalidateTag(`interviews-${user.id}`, { expire: 0 });
+    revalidateTag(`progress-${user.id}`, { expire: 0 });
     revalidateTag("cohort", { expire: 0 });
     revalidatePath("/", "layout");
 

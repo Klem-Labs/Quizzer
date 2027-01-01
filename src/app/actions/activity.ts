@@ -17,8 +17,10 @@ async function record(kind: "NOTE_READ" | "CARD_REVIEWED", refId: string) {
     create: { userId: user.id, kind, refId, day },
     update: {},
   });
+  // ProgressProvider keeps optimistic and confirmed client state, so skipping
+  // revalidatePath("/", "layout") preserves the Router Cache on every read/flip.
+  revalidateTag(`progress-${user.id}`, { expire: 0 });
   revalidateTag("cohort", { expire: 0 });
-  revalidatePath("/", "layout");
 }
 
 export async function markNoteRead(repoPath: string): Promise<void> {
@@ -140,6 +142,7 @@ export async function verifyDsaOnLeetcode(slug?: string): Promise<DsaVerifyResul
     skipDuplicates: true,
   });
 
+  revalidateTag(`progress-${user.id}`, { expire: 0 });
   revalidateTag("cohort", { expire: 0 });
   revalidatePath("/", "layout");
 

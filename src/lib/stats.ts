@@ -22,7 +22,26 @@ import type {
 
 const HEATMAP_WEEKS = 26;
 
-const loadHistory = cache(async (userId: string) => {
+interface CachedHistory {
+  attempts: {
+    quizId: string;
+    score: number | null;
+    total: number;
+    isRanked: boolean;
+    day: string | null;
+  }[];
+  activities: {
+    kind: string;
+    refId: string;
+    day: string;
+  }[];
+  interviews: {
+    status: string;
+    completedDay: string | null;
+  }[];
+}
+
+const fetchHistory = async (userId: string): Promise<CachedHistory> => {
   const [attempts, activities, interviews] = await Promise.all([
     prisma.quizAttempt.findMany({
       where: { userId, submittedAt: { not: null } },
@@ -38,20 +57,54 @@ const loadHistory = cache(async (userId: string) => {
       select: { status: true, completedAt: true },
     }),
   ]);
-  return { attempts, activities, interviews };
+  return {
+    attempts: attempts.map((a) => ({
+      quizId: a.quizId,
+      score: a.score,
+      total: a.total,
+      isRanked: a.isRanked,
+      day: a.day ? utcDay(a.day) : null,
+    })),
+    activities: activities.map((a) => ({
+      kind: a.kind,
+      refId: a.refId,
+      day: utcDay(a.day),
+    })),
+    interviews: interviews.map((s) => ({
+      status: s.status,
+      completedDay: s.completedAt ? utcDay(s.completedAt) : null,
+    })),
+  };
+};
+
+// Cross-request cache keyed & tagged per user; invalidated by progress-${userId}.
+// Strings are stored instead of Date objects so JSON deserialization is lossless.
+const loadHistory = cache(async (userId: string): Promise<CachedHistory> => {
+  const getCached = unstable_cache(
+    () => fetchHistory(userId),
+    ["member-history-v1", userId],
+    { tags: ["progress", `progress-${userId}`], revalidate: 60 },
+  );
+  return getCached();
 });
 
+function toDayString(value: Date | string): string {
+  return typeof value === "string" ? value : utcDay(value);
+}
+
 function activeDays(
-  attempts: { day: Date | null }[],
-  activities: { kind: string; day: Date }[],
-  interviews: { status: string; completedAt: Date | null }[] = [],
+  attempts: { day: Date | string | null }[],
+  activities: { kind: string; day: Date | string }[],
+  interviews: { status: string; completedAt?: Date | null; completedDay?: string | null }[] = [],
 ): Set<string> {
   return new Set([
-    ...attempts.flatMap((a) => (a.day ? [utcDay(a.day)] : [])),
-    ...activities.filter((a) => a.kind === "DSA_SOLVED").map((a) => utcDay(a.day)),
-    ...interviews.flatMap((s) =>
-      s.status === "COMPLETED" && s.completedAt ? [utcDay(s.completedAt)] : [],
-    ),
+    ...attempts.flatMap((a) => (a.day ? [toDayString(a.day)] : [])),
+    ...activities.filter((a) => a.kind === "DSA_SOLVED").map((a) => toDayString(a.day)),
+    ...interviews.flatMap((s) => {
+      if (s.status !== "COMPLETED") return [];
+      if (s.completedDay) return [s.completedDay];
+      return s.completedAt ? [utcDay(s.completedAt)] : [];
+    }),
   ]);
 }
 
@@ -95,15 +148,15 @@ export async function getHeatmap(userId: string): Promise<HeatmapDay[]> {
     counts.set(day, entry);
     return entry;
   };
-  for (const a of attempts) if (a.day) at(utcDay(a.day)).quizzes++;
+  for (const a of attempts) if (a.day) at(a.day).quizzes++;
   for (const a of activities) {
-    const entry = at(utcDay(a.day));
+    const entry = at(a.day);
     if (a.kind === "DSA_SOLVED") entry.dsa++;
     else if (a.kind === "CARD_REVIEWED") entry.cards++;
     else entry.notes++;
   }
   for (const s of interviews) {
-    if (s.completedAt) at(utcDay(s.completedAt)).interviews++;
+    if (s.completedDay) at(s.completedDay).interviews++;
   }
 
   const weekStart = addDays(today, -dayToDate(today).getUTCDay());
@@ -120,47 +173,64 @@ export function toInitials(name: string): string {
   return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2)).toUpperCase();
 }
 
+function groupByUserId<T extends { userId: string }>(rows: T[]): Map<string, T[]> {
+  const map = new Map<string, T[]>();
+  for (const row of rows) {
+    const list = map.get(row.userId);
+    if (list) list.push(row);
+    else map.set(row.userId, [row]);
+  }
+  return map;
+}
+
 const getCachedCohort = unstable_cache(
   async (today: string): Promise<CohortMember[]> => {
     const week = startOfWeek(today);
     const month = startOfMonth(today);
-    const users = await prisma.user.findMany({
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        leetcodeUsername: true,
-        quizAttempts: {
-          where: { submittedAt: { not: null } },
-          select: {
-            quizId: true,
-            subjectSlug: true,
-            score: true,
-            total: true,
-            isRanked: true,
-            startedAt: true,
-            day: true,
-          },
+    // Four flat parallel queries execute in ~1 HTTP RTT instead of Prisma's nested sequential waterfall.
+    const [users, allAttempts, allActivities, allInterviews] = await Promise.all([
+      prisma.user.findMany({
+        select: { id: true, name: true, email: true, leetcodeUsername: true },
+      }),
+      prisma.quizAttempt.findMany({
+        where: { submittedAt: { not: null } },
+        select: {
+          userId: true,
+          quizId: true,
+          subjectSlug: true,
+          score: true,
+          total: true,
+          isRanked: true,
+          startedAt: true,
+          day: true,
         },
-        activities: {
-          select: { kind: true, refId: true, day: true },
-          orderBy: { day: "asc" },
+      }),
+      prisma.studyActivity.findMany({
+        select: { userId: true, kind: true, refId: true, day: true },
+        orderBy: { day: "asc" },
+      }),
+      prisma.interviewSession.findMany({
+        select: {
+          userId: true,
+          id: true,
+          roleTitle: true,
+          interviewType: true,
+          status: true,
+          overallScore: true,
+          completedAt: true,
         },
-        interviewSessions: {
-          select: {
-            id: true,
-            roleTitle: true,
-            interviewType: true,
-            status: true,
-            overallScore: true,
-            completedAt: true,
-          },
-        },
-      },
-    });
+      }),
+    ]);
+
+    const attemptsByUser = groupByUserId(allAttempts);
+    const activitiesByUser = groupByUserId(allActivities);
+    const interviewsByUser = groupByUserId(allInterviews);
 
     return users
       .map((u) => {
+        const quizAttempts = attemptsByUser.get(u.id) ?? [];
+        const activities = activitiesByUser.get(u.id) ?? [];
+        const interviewSessions = interviewsByUser.get(u.id) ?? [];
         const name = u.name ?? u.email.split("@")[0];
         const points = { weekly: 0, monthly: 0, allTime: 0 };
         const emptyBreakdown = (): CohortPointsBreakdown => ({
@@ -191,7 +261,7 @@ const getCachedCohort = unstable_cache(
         };
 
         const tally = new Map<string, { score: number; total: number }>();
-        for (const a of u.quizAttempts) {
+        for (const a of quizAttempts) {
           if (a.isRanked && a.day) {
             award(
               utcDay(a.day),
@@ -213,7 +283,7 @@ const getCachedCohort = unstable_cache(
         const solvedSlugs = new Set<string>();
         const readNotesSet = new Set<string>();
         const reviewedCardsSet = new Set<string>();
-        for (const a of u.activities) {
+        for (const a of activities) {
           if (a.kind === "DSA_SOLVED") {
             if (!solvedSlugs.has(a.refId)) {
               solvedSlugs.add(a.refId);
@@ -233,7 +303,7 @@ const getCachedCohort = unstable_cache(
         let scoreCount = 0;
         let bestScore: number | null = null;
 
-        for (const s of u.interviewSessions) {
+        for (const s of interviewSessions) {
           if (s.status === "ACTIVE") {
             interviewsInProgress++;
           } else if (s.status === "ABANDONED") {
@@ -268,7 +338,7 @@ const getCachedCohort = unstable_cache(
           return t ? Math.round((t.score / t.total) * 100) : null;
         };
         const streaks = computeStreaks(
-          activeDays(u.quizAttempts, u.activities, u.interviewSessions),
+          activeDays(quizAttempts, activities, interviewSessions),
           today,
         );
 
@@ -280,11 +350,11 @@ const getCachedCohort = unstable_cache(
           isCurrentUser: false,
           streak: streaks.current,
           longestStreak: streaks.longest,
-          quizzesCompleted: u.quizAttempts.length,
+          quizzesCompleted: quizAttempts.length,
           dsaSolved: solvedSlugs.size,
           notesRead: readNotesSet.size,
           cardsReviewed: reviewedCardsSet.size,
-          interviewsStarted: u.interviewSessions.length,
+          interviewsStarted: interviewSessions.length,
           interviewsCompleted: completedInterviews.length,
           interviewsInProgress,
           interviewsAbandoned,
@@ -303,7 +373,7 @@ const getCachedCohort = unstable_cache(
       })
       .sort((a, b) => b.points.monthly - a.points.monthly || a.name.localeCompare(b.name));
   },
-  ["cohort-standings-v4"],
+  ["cohort-standings-v5"],
   { tags: ["cohort"], revalidate: 60 },
 );
 
