@@ -333,6 +333,7 @@ const getCachedCohort = unstable_cache(
           (a, b) => b.overallScore - a.overallScore || a.roleTitle.localeCompare(b.roleTitle),
         );
 
+        const allTally = tally.get("all") ?? { score: 0, total: 0 };
         const percent = (key: string) => {
           const t = tally.get(key);
           return t ? Math.round((t.score / t.total) * 100) : null;
@@ -351,6 +352,8 @@ const getCachedCohort = unstable_cache(
           streak: streaks.current,
           longestStreak: streaks.longest,
           quizzesCompleted: quizAttempts.length,
+          questionsCorrect: allTally.score,
+          questionsTotal: allTally.total,
           dsaSolved: solvedSlugs.size,
           notesRead: readNotesSet.size,
           cardsReviewed: reviewedCardsSet.size,
@@ -373,7 +376,7 @@ const getCachedCohort = unstable_cache(
       })
       .sort((a, b) => b.points.monthly - a.points.monthly || a.name.localeCompare(b.name));
   },
-  ["cohort-standings-v5"],
+  ["cohort-standings-v6"],
   { tags: ["cohort"], revalidate: 60 },
 );
 

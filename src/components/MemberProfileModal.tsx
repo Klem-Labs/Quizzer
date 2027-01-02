@@ -232,9 +232,9 @@ function MemberProfileDialog({
                 </div>
                 <div className="profile-stat-value tabular">{member.quizzesCompleted}</div>
                 <div className="profile-stat-sub tabular">
-                  {member.overallAccuracy === null
-                    ? "No accuracy yet"
-                    : `${member.overallAccuracy}% accuracy`}
+                  {member.questionsTotal === 0
+                    ? "No questions yet"
+                    : `${member.questionsCorrect.toLocaleString("en-IN")}/${member.questionsTotal.toLocaleString("en-IN")} Qs · ${member.overallAccuracy}%`}
                 </div>
               </div>
 

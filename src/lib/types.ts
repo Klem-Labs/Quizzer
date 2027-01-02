@@ -166,6 +166,8 @@ export interface CohortMember {
   streak: number;
   longestStreak: number;
   quizzesCompleted: number;
+  questionsCorrect: number;
+  questionsTotal: number;
   dsaSolved: number;
   notesRead: number;
   cardsReviewed: number;
